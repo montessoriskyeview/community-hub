@@ -5,6 +5,7 @@ import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { Typography } from '../components/shared/Typography';
 import { Box } from '../components/shared/Box';
+import { nonDiscriminationPolicy } from '../config/nonDiscriminationPolicy';
 import SponsorDirectory from '../components/family-business-partners/SponsorDirectory';
 import { hasSponsors } from '../data/sponsors';
 
@@ -179,6 +180,48 @@ export const Home = () => {
           includePopulatedTiers={!showSponsors}
           headingIdPrefix={showSponsors ? 'home-partner-cta' : 'home-partner'}
         />
+      </ContentContainer>
+
+      <ContentContainer
+        component="section"
+        aria-labelledby="home-nondiscrimination-notice-title"
+        variant="card"
+        spacing="lg"
+        style={{
+          textAlign: 'left',
+          background: 'var(--white)',
+          color: 'var(--text-dark)',
+          border: '3px solid var(--primary-blue)',
+          boxShadow: 'var(--shadow-lg)',
+        }}
+      >
+        <Typography
+          id="home-nondiscrimination-notice-title"
+          variant="h2"
+          component="h2"
+          sx={{
+            color: 'var(--text-dark)',
+            marginBottom: 'var(--spacing-lg)',
+            fontWeight: 700,
+            fontSize: { xs: 'var(--text-2xl)', md: 'var(--text-3xl)' },
+          }}
+        >
+          {nonDiscriminationPolicy.noticeTitle}
+        </Typography>
+        {nonDiscriminationPolicy.fullStatement.map(statement => (
+          <Typography
+            key={statement}
+            variant="body1"
+            sx={{
+              color: 'var(--text-dark)',
+              fontSize: 'var(--text-lg)',
+              lineHeight: 'var(--leading-loose)',
+              marginBottom: 'var(--spacing-md)',
+            }}
+          >
+            {statement}
+          </Typography>
+        ))}
       </ContentContainer>
     </CanvasView>
   );
