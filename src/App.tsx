@@ -11,7 +11,6 @@ import {
   Routes,
   Route,
   useLocation,
-  Navigate,
 } from 'react-router-dom';
 
 import { SEO } from './components/shared/SEO';
@@ -105,6 +104,11 @@ const FarmAnimalTime = React.lazy(() =>
 const Giveaway = React.lazy(() =>
   import('./views/Giveaway').then(module => ({
     default: module.Giveaway,
+  }))
+);
+const Donations = React.lazy(() =>
+  import('./views/Donations').then(module => ({
+    default: module.Donations,
   }))
 );
 const FamilyBusinessPartners = React.lazy(
@@ -381,7 +385,7 @@ function App() {
                 />
                 <Route path="/location" element={<Location />} />
                 <Route path="/schedule" element={<Schedule />} />
-                <Route path="/donations" element={<Navigate to="/schedule" replace />} />
+                <Route path="/donations" element={<Donations />} />
                 <Route
                   path="/schedule/full-time"
                   element={<FullTimeLanding />}

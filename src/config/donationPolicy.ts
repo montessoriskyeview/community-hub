@@ -2,7 +2,12 @@ import { coopLinks } from '../components/shared/resourceUtils';
 
 export const donationPolicy = {
   legalStatus:
-    'Skye View is transitioning to a 501(c)(3) nonprofit model.',
+    'Montessori Skye View is a 501(c)(3) in progress, soon to be finalized with the IRS.',
+  giving: {
+    service: 'Venmo',
+    handle: '@MSVABC',
+    url: 'https://venmo.com/u/MSVABC',
+  },
   familyParticipation: {
     hoursPerSemester: 20,
     hoursPerYear: 40,

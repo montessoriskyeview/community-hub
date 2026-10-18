@@ -31,12 +31,11 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/location',
   },
   donations: {
-    title:
-      'Family Donation Support | Montessori Skye View Community Hub Las Vegas',
+    title: 'Donate | Montessori Skye View Community Hub Las Vegas',
     description:
-      'Transparent suggested donation levels and family contribution options for our Montessori parent cooperative.',
+      'Donate to the Montessori Skye View Community Hub on Venmo at @MSVABC. 501(c)(3) status is in progress and soon to be finalized with the IRS.',
     keywords:
-      'Montessori family donations Las Vegas, nonprofit community hub support, parent cooperative contributions, Montessori donation options',
+      'donate Montessori Skye View, community hub donation Las Vegas, Venmo MSVABC, nonprofit community support',
     url: '/donations',
   },
   schedule: {

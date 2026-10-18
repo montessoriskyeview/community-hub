@@ -6,6 +6,7 @@ export type NavigationItemKey =
   | 'schedule'
   | 'farmAnimalTime'
   | 'giveaway'
+  | 'donations'
   | 'familyBusinessPartners'
   | 'location'
   | 'enrollments'
@@ -43,6 +44,11 @@ export const PRIMARY_NAVIGATION_ITEMS: NavigationItemContent[] = [
     key: 'giveaway',
     text: 'Community Giveaway',
     path: '/giveaway',
+  },
+  {
+    key: 'donations',
+    text: 'Donate',
+    path: '/donations',
   },
   {
     key: 'registration',

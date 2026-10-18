@@ -19,7 +19,7 @@ https://montessoriskyeview.com/?p=registration
 |-----------|-------|-------------|
 | `home` | `/` | Home page |
 | `registration` | `/registration` | Registration page |
-| `donations` | `/donations` | Donation information (redirects to schedule) |
+| `donations` | `/donations` | Dedicated donation page (Venmo @MSVABC) |
 | `schedule` | `/schedule` | Schedule page |
 | `location` | `/location` | Location page |
 | `philosophy` | `/philosophy` | Philosophy page |
