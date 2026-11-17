@@ -28,7 +28,7 @@ export const Schedule = () => {
         text={schedulePageContent.intro}
       />
 
-      {/* IMPORTANT: Active Participation Requirements */}
+      {/* IMPORTANT: Contribution is required */}
       <ContentContainer
         variant="card"
         spacing="lg"
@@ -50,7 +50,7 @@ export const Schedule = () => {
             fontSize: { xs: 'var(--text-2xl)', md: 'var(--text-3xl)' },
           }}
         >
-          ⚠️ IMPORTANT: This is an Active Participation Program
+          ⚠️ IMPORTANT: Contribution Is Required
         </Typography>
         <Typography
           variant="body1"
@@ -62,7 +62,8 @@ export const Schedule = () => {
             marginBottom: 'var(--spacing-lg)',
           }}
         >
-          This is a homeschool cooperative where parent participation options are flexible, but mandatory.
+          This is a homeschool cooperative. Contribution is required, and
+          families choose how they contribute.
         </Typography>
         <div
           style={{
@@ -82,8 +83,8 @@ export const Schedule = () => {
               fontWeight: 500,
             }}
           >
-            ✅ <strong>You MUST contribute monthly</strong> - time, resources,
-            or other support
+            ✅ <strong>Contribution is required</strong> each month — time,
+            resources, or other support
           </Typography>
           <Typography
             variant="body1"
@@ -94,8 +95,8 @@ export const Schedule = () => {
               fontWeight: 500,
             }}
           >
-            ✅ <strong>You MUST participate</strong> in classroom activities,
-            maintenance, or administration
+            ✅ <strong>Contribution is required</strong> in classroom
+            activities, maintenance, or administration
           </Typography>
           <Typography
             variant="body1"
@@ -122,8 +123,7 @@ export const Schedule = () => {
               We offer drop-off options with stipulations, but this is NOT a
               traditional drop-off program
             </strong>{' '}
-            — families must still meet co-op participation requirements.
-            Contact us for clarification.
+            — contribution is required. Contact us for clarification.
           </Typography>
         </div>
       </ContentContainer>
@@ -263,7 +263,7 @@ export const Schedule = () => {
       {/* H2 Section - About Montessori education */}
       <InfoText
         title="About Our Homeschool Parent Cooperative"
-        text="Montessori Skye View Community Hub hosts a homeschool parent cooperative where families are REQUIRED to be active partners in their child's education. We offer drop-off options with stipulations, but this is not a traditional drop-off school — parents must still participate monthly in classroom activities, maintenance, administration, or other contributions. Contact us for clarification. We combine the Montessori Method with mandatory family involvement, where parents work alongside educators to create an exceptional learning environment. As a cooperative, families share responsibility for education, governance, and daily operations. Your child is legally homeschooled in Nevada, and we provide guidance for state requirements. Located in the northwest corner of Las Vegas, our beautiful Skye Canyon campus also supports community programs like Farm Animal Time and the Community Giveaway."
+        text="Montessori Skye View Community Hub hosts a homeschool parent cooperative where families come together to educate, support, and grow. Contribution is required. We offer drop-off options with stipulations, but this is not a traditional drop-off school — contribution is required each month in classroom activities, maintenance, administration, or other support. Contact us for clarification. We combine the Montessori Method with shared family contribution, where parents work alongside educators to create an exceptional learning environment. As a cooperative, families share the joy and responsibility of learning, along with governance and daily operations. Your child is legally homeschooled in Nevada, and we provide guidance for state requirements. Located in the northwest corner of Las Vegas, our beautiful Skye Canyon campus also supports community programs like Farm Animal Time and the Community Giveaway."
         spacing="lg"
         titleVariant="h2"
       />
@@ -840,8 +840,8 @@ export const Schedule = () => {
 
       {/* H2 Section - Call to action */}
       <InfoText
-        title="Ready to Commit to Active Participation?"
-        text="We invite families who are ready to be ACTIVE PARTNERS in their child's education to explore our cooperative. This is perfect for families who want to be involved, can commit their time or materials on a monthly basis, and are comfortable with homeschooling requirements. We offer drop-off options with stipulations, but if you want a full traditional drop-off experience with no parent involvement, this program is not the right fit. Contact us for clarification on drop-off options, or to schedule a visit, meet our community, and learn about the participation requirements for joining our cooperative learning family!"
+        title="Ready to Contribute Together?"
+        text="We invite families who are ready to share the joy and responsibility of learning to explore our cooperative. This is a good fit for families who want to be involved, can commit their time or materials on a monthly basis, and are comfortable with homeschooling requirements. We offer drop-off options with stipulations, but if you want a full traditional drop-off experience with no family contribution, this program is not the right fit. Contact us for clarification on drop-off options, or to schedule a visit, meet our community, and learn how contribution is required for joining our cooperative."
         spacing="lg"
         titleVariant="h2"
       />

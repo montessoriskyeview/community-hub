@@ -39,8 +39,8 @@ export const FaqView = () => {
             fontWeight: 500,
           }}
         >
-          Find answers to common questions about our parent cooperative and
-          active participation requirements
+          Find answers to common questions about our parent cooperative.
+          Contribution is required.
         </Typography>
       </ContentContainer>
 
@@ -49,19 +49,18 @@ export const FaqView = () => {
         content={
           <>
             <Typography sx={{ marginBottom: 'var(--spacing-md)' }}>
-              A parent cooperative means that families are active partners in
-              their child's education, not just customers. This is a homeschool
-              operation where parents are required participants, not optional
-              volunteers.
+              A homeschool cooperative is a community of families who come
+              together to educate, support, and grow — together. Families share
+              the joy and responsibility of learning. Contribution is required.
             </Typography>
             <SchoolList
               items={[
-                'Parents are REQUIRED to contribute monthly - this is not optional',
-                'Each family must participate in classroom activities, maintenance, or administrative support',
+                'Contribution is required each month — this is not optional',
+                'That contribution can be classroom activities, maintenance, or administrative support',
                 'Parents help make decisions about curriculum, policies, and operations',
                 'Families share responsibility for creating and maintaining our learning environment',
                 'This collaborative model keeps suggested donation levels lower while building stronger community connections',
-                'Parents who cannot actively participate should consider traditional private schools instead',
+                'Families who cannot contribute should consider traditional private schools instead',
               ]}
             />
           </>
@@ -70,11 +69,13 @@ export const FaqView = () => {
       />
 
       <CollapseContainer
-        title="📋 What are the parent participation requirements?"
+        title="📋 What does it mean that contribution is required?"
         content={
           <>
             <Typography sx={{ marginBottom: 'var(--spacing-md)' }}>
-              <strong>IMPORTANT:</strong> Parent participation options are flexible, but mandatory. Every family must contribute monthly to maintain
+              <strong>IMPORTANT:</strong> Contribution is required. How you
+              contribute is flexible, and every family contributes each month
+              to keep the cooperative going.
             </Typography>
             <SchoolList
               items={[
@@ -84,7 +85,7 @@ export const FaqView = () => {
                 'Participate in monthly member meetings and decision-making',
                 'Help with classroom activities, events, maintenance, or administration',
                 `Alternative: Suggested donation of $${donationPolicy.familyParticipation.inLieuDonationPerHour}/hour in lieu of volunteer work (limited availability)`,
-                'Families who do not participate will be asked to leave the cooperative',
+                'Families who do not contribute will be asked to leave the cooperative',
               ]}
             />
           </>
@@ -107,7 +108,7 @@ export const FaqView = () => {
                 'Children attend our cooperative program 2-5 days per week depending on track',
                 'Parents supplement at home and participate actively in the cooperative',
                 'Families share teaching responsibilities, administrative tasks, and facility maintenance',
-                'We offer drop-off options with stipulations, but this is NOT a traditional drop-off program — families must still meet co-op participation requirements. Contact us for clarification',
+                'We offer drop-off options with stipulations, but this is NOT a traditional drop-off program — contribution is required. Contact us for clarification',
                 'We provide curriculum, materials, and professional guidance',
                 'Parents contribute their skills, time, and expertise to benefit all children',
               ]}
@@ -133,8 +134,8 @@ export const FaqView = () => {
                 "✅ You're comfortable with homeschooling legal requirements",
                 '✅ You want to build community with other engaged families',
                 '✅ You can attend monthly meetings and participate in decisions',
-                '❌ You want a full traditional drop-off school with no parent participation',
-                '❌ You cannot commit to monthly participation requirements',
+                '❌ You want a full traditional drop-off school with no family contribution',
+                '❌ Contribution is required each month, and you are unable to make that commitment',
                 '❌ You want minimal parent involvement in school operations',
               ]}
             />
@@ -187,7 +188,7 @@ export const FaqView = () => {
           <>
             <Typography sx={{ marginBottom: 'var(--spacing-md)' }}>
               We understand that many parents work full-time, and we offer
-              flexible ways to meet participation requirements:
+              flexible ways to contribute. Contribution is required:
             </Typography>
             <SchoolList
               items={[
@@ -197,7 +198,7 @@ export const FaqView = () => {
                 'Contribute resources or materials instead of time',
                 'Partner with other families to share responsibilities',
                 `Limited option for a $${donationPolicy.familyParticipation.inLieuDonationPerHour}/hour suggested donation in lieu of volunteer work`,
-                'However, some level of participation is still required - this is not a traditional daycare',
+                'Contribution is required — this is not a traditional daycare',
               ]}
             />
           </>
@@ -247,13 +248,13 @@ export const FaqView = () => {
             </Typography>
             <SchoolList
               items={[
-                '<strong>vs. Traditional Schools:</strong> Parents are required active participants, not customers. Families share teaching, administrative, and maintenance responsibilities.',
+                '<strong>vs. Traditional Schools:</strong> Contribution is required. Families share teaching, administrative, and maintenance responsibilities.',
                 '<strong>vs. Solo Homeschooling:</strong> You get community support, professional guidance, and shared resources while maintaining homeschool flexibility.',
                 '<strong>vs. Private Schools:</strong> Lower suggested donation levels because parents provide labor and expertise instead of replacing all services with cash contributions.',
                 'Legally, your child is homeschooled in Nevada - we provide documentation and guidance for state requirements.',
                 'Small class sizes (around 15 students) with mixed ages, like a one-room schoolhouse.',
                 'Curriculum and schedule tailored to each class with parent input and involvement.',
-                'This is a collaborative learning community — we offer drop-off options with stipulations, but this is not a traditional drop-off educational service; co-op participation is still required. Contact us for clarification.',
+                'This is a collaborative learning community — we offer drop-off options with stipulations, but this is not a traditional drop-off educational service. Contribution is required. Contact us for clarification.',
               ]}
             />
           </>

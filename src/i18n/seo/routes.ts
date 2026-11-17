@@ -17,7 +17,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     title:
       'Montessori Skye View Community Hub | Homeschool Coop Las Vegas',
     description:
-      'A Las Vegas community hub offering a Montessori homeschool parent cooperative, Farm Animal Time drop-in visits, and a resident giveaway swap for families.',
+      'A Las Vegas homeschool cooperative where families come together to educate, support, and grow. Contribution is required. The hub also offers Farm Animal Time and a resident giveaway.',
     keywords:
       'community hub Las Vegas, Montessori parent cooperative, homeschool coop Las Vegas, Farm Animal Time, community giveaway Las Vegas, Skye View',
     url: '/',
@@ -73,7 +73,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   faq: {
     title: 'Frequently Asked Questions | Montessori Skye View Community Hub',
     description:
-      'Find answers about our community hub, Montessori parent cooperative, suggested donations, and participation requirements.',
+      'Find answers about our community hub, Montessori parent cooperative, suggested donations, and how contribution is required.',
     keywords:
       'community hub FAQ, parent cooperative questions, Montessori coop FAQ, Las Vegas homeschool coop FAQ',
     url: '/faq',

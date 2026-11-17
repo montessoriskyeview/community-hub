@@ -19,7 +19,97 @@ export const Home = () => {
         title="Skye View Community Hub"
         subTitle="Homeschool Coop · Farm Animal Time · Community Giveaway"
         subTitleVariant="h2"
-        text="A Las Vegas community hub whose first program is a homeschool parent cooperative for Pre-K through 5th grade — where families are REQUIRED to actively participate — alongside Farm Animal Time drop-in visits and a resident giveaway swap."
+        text={
+          <>
+            <Typography
+              variant="body1"
+              component="p"
+              color="white"
+              sx={{
+                fontSize: 'var(--text-lg)',
+                lineHeight: 'var(--leading-loose)',
+                marginBottom: 0,
+              }}
+            >
+              A homeschool cooperative is a community of families who come
+              together to educate, support, and grow — together.
+            </Typography>
+            <Typography
+              variant="body1"
+              component="p"
+              color="white"
+              sx={{
+                fontSize: 'var(--text-lg)',
+                lineHeight: 'var(--leading-loose)',
+                marginBottom: 0,
+              }}
+            >
+              In a co-op, families:
+            </Typography>
+            <ul
+              style={{
+                margin: 0,
+                paddingLeft: '1.5rem',
+                color: 'white',
+                textAlign: 'left',
+                alignSelf: 'center',
+                width: '100%',
+                maxWidth: '36rem',
+                minWidth: 0,
+                boxSizing: 'border-box',
+              }}
+            >
+              {[
+                'Share the joy and responsibility of learning',
+                'Build meaningful relationships and community',
+                'Pool talent, time, and resources together',
+              ].map(item => (
+                <Typography
+                  key={item}
+                  component="li"
+                  variant="body1"
+                  color="white"
+                  sx={{
+                    fontSize: 'var(--text-lg)',
+                    lineHeight: 'var(--leading-loose)',
+                    marginBottom: 'var(--spacing-sm)',
+                  }}
+                >
+                  {item}
+                </Typography>
+              ))}
+            </ul>
+            <Typography
+              variant="body1"
+              component="p"
+              color="white"
+              sx={{
+                fontSize: 'var(--text-lg)',
+                lineHeight: 'var(--leading-loose)',
+                marginBottom: 0,
+              }}
+            >
+              More than a learning space, it&apos;s a supportive community
+              where families lean on one another, kids thrive, and education
+              is a shared journey. Contribution is required.
+            </Typography>
+            <Typography
+              variant="body1"
+              component="p"
+              color="white"
+              sx={{
+                fontSize: 'var(--text-lg)',
+                lineHeight: 'var(--leading-loose)',
+                marginBottom: 0,
+              }}
+            >
+              Skye View is that community in Las Vegas. Our first program is a
+              homeschool parent cooperative for Pre-K through 5th grade,
+              alongside Farm Animal Time drop-in visits and a resident
+              giveaway swap.
+            </Typography>
+          </>
+        }
         titleVariant="h1"
         spacing="lg"
         containerVariant="hero"
