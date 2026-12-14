@@ -154,6 +154,14 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
       'community giveaway Las Vegas, donation pickup Las Vegas, storage-fee thrift, resident giveaway swap',
     url: '/giveaway',
   },
+  teach: {
+    title: 'Teach with the coop | Montessori Skye View Community Hub',
+    description:
+      'Sign up for preschool, elementary, kindergarten, or structured free time. Half-hour blocks from 9:00 to 4:00, with family contribution hours.',
+    keywords:
+      'teach Montessori coop Las Vegas, parent volunteer hours, kindergarten signup, structured free time',
+    url: '/teach',
+  },
   familyBusinessPartners: {
     title:
       'Montessori Family Business Partners | Skye View Community Hub',

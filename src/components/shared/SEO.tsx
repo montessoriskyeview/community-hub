@@ -13,6 +13,7 @@ interface SEOProps {
   modifiedTime?: string;
   section?: string;
   tags?: string[];
+  robots?: string;
 }
 
 export const SEO: React.FC<SEOProps> = ({
@@ -27,6 +28,7 @@ export const SEO: React.FC<SEOProps> = ({
   modifiedTime,
   section,
   tags = [],
+  robots,
 }) => {
   const fullUrl = url.startsWith('http')
     ? url
@@ -68,6 +70,9 @@ export const SEO: React.FC<SEOProps> = ({
     updateMetaTag('description', description);
     updateMetaTag('keywords', keywords);
     updateMetaTag('author', author);
+    if (robots) {
+      updateMetaTag('robots', robots);
+    }
 
     // Update Open Graph tags
     updatePropertyTag('og:title', title);
@@ -126,6 +131,7 @@ export const SEO: React.FC<SEOProps> = ({
     modifiedTime,
     section,
     tags,
+    robots,
     fullUrl,
     fullImageUrl,
   ]);

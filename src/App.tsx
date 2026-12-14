@@ -119,6 +119,38 @@ const Donations = React.lazy(() =>
 const FamilyBusinessPartners = React.lazy(
   () => import('./views/FamilyBusinessPartners')
 );
+const ChessPage = React.lazy(() =>
+  import('./views/Chess/ChessPage').then(module => ({
+    default: module.ChessPage,
+  }))
+);
+const TeachPage = React.lazy(() =>
+  import('./views/Teach/TeachPage').then(module => ({
+    default: module.TeachPage,
+  }))
+);
+const TeachReview = React.lazy(() =>
+  import('./views/Teach/TeachReview').then(module => ({
+    default: module.TeachReview,
+  }))
+);
+const TeachStorage = React.lazy(() =>
+  import('./views/Teach/TeachStorage').then(module => ({
+    default: module.TeachStorage,
+  }))
+);
+const TeachRecord = React.lazy(() =>
+  import('./views/Teach/TeachRecord').then(module => ({
+    default: module.TeachRecord,
+  }))
+);
+
+const defaultRobots = (): string => {
+  const host = window.location.hostname;
+  const isLocal =
+    host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0';
+  return isLocal ? 'noindex, nofollow' : 'index, follow';
+};
 
 // Loading component optimized for mobile users
 const LoadingSpinner = () => (
@@ -218,11 +250,77 @@ const SEOUpdater: React.FC = () => {
     case '/family-business-partners':
       seoConfig = ROUTE_SEO_CONFIGS.familyBusinessPartners;
       break;
+    case '/chess':
+      seoConfig = {
+        title: 'Openings practice',
+        description: 'Private practice page.',
+        keywords: '',
+        url: 'chess',
+      };
+      break;
+    case '/teach':
+      seoConfig = {
+        title: 'Teach with the coop | Montessori Skye View Community Hub',
+        description:
+          'Sign up for preschool, elementary, kindergarten, or structured free time. Half-hour blocks from 9:00 to 4:00, with family contribution hours.',
+        keywords:
+          'teach Montessori coop Las Vegas, parent volunteer hours, kindergarten signup, structured free time',
+        url: '/teach',
+      };
+      break;
+    case '/teach/review':
+      seoConfig = {
+        title: 'Review teaching requests',
+        description: 'Director review for teaching signups.',
+        keywords: '',
+        url: '/teach/review',
+      };
+      break;
+    case '/teach/storage':
+      seoConfig = {
+        title: 'Signup storage',
+        description: 'Signup storage usage.',
+        keywords: '',
+        url: '/teach/storage',
+      };
+      break;
+    case '/teach/record':
+      seoConfig = {
+        title: 'Contribution hours | Montessori Skye View Community Hub',
+        description:
+          'Family contribution hours for teaching signups at the Skye View cooperative.',
+        keywords: 'coop contribution hours, teaching signup hours, parent volunteer hours',
+        url: '/teach/record',
+      };
+      break;
     default:
       seoConfig = ROUTE_SEO_CONFIGS.home;
   }
 
-  return <SEO {...seoConfig} />;
+  const isPrivatePractice =
+    path === '/chess' || path === '/teach/review' || path === '/teach/storage';
+
+  return (
+    <SEO
+      {...seoConfig}
+      author={isPrivatePractice ? 'Private' : undefined}
+      robots={isPrivatePractice ? 'noindex, nofollow' : defaultRobots()}
+    />
+  );
+};
+
+const AppChrome: React.FC = () => {
+  const { pathname } = useLocation();
+  if (pathname === '/chess') {
+    return null;
+  }
+
+  return (
+    <>
+      <GlobalFooter />
+      <ConsentBanner />
+    </>
+  );
 };
 
 function App() {
@@ -424,12 +522,16 @@ function App() {
                   path="/family-business-partners"
                   element={<FamilyBusinessPartners />}
                 />
+                <Route path="/chess" element={<ChessPage />} />
+                <Route path="/teach" element={<TeachPage />} />
+                <Route path="/teach/record" element={<TeachRecord />} />
+                <Route path="/teach/review" element={<TeachReview />} />
+                <Route path="/teach/storage" element={<TeachStorage />} />
                 <Route path="*" element={<ErrorPage />} />
               </Routes>
             </Suspense>
           </main>
-          <GlobalFooter />
-          <ConsentBanner />
+          <AppChrome />
           {/* <PerformanceDashboard /> */}
           {/* <CSSPerformanceMonitor /> */}
         </BrowserRouter>

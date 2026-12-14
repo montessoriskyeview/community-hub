@@ -1,6 +1,9 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Allow: /
+Disallow: /chess
+Disallow: /teach/review
+Disallow: /teach/storage
 
 # Sitemap location
 Sitemap: https://montessoriskyeview.com/sitemap.xml

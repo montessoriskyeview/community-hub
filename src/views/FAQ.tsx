@@ -130,7 +130,7 @@ export const FaqView = () => {
             <SchoolList
               items={[
                 "✅ You want to be an active partner in your child's education",
-                '✅ You can commit time each month for volunteer work or contributions',
+                '✅ You can commit time or donations each month for volunteer work or contributions',
                 "✅ You're comfortable with homeschooling legal requirements",
                 '✅ You want to build community with other engaged families',
                 '✅ You can attend monthly meetings and participate in decisions',
@@ -198,7 +198,7 @@ export const FaqView = () => {
                 'Contribute resources or materials instead of time',
                 'Partner with other families to share responsibilities',
                 `Limited option for a $${donationPolicy.familyParticipation.inLieuDonationPerHour}/hour suggested donation in lieu of volunteer work`,
-                'Contribution is required — this is not a traditional daycare',
+                'Contribution is required',
               ]}
             />
           </>
@@ -254,7 +254,6 @@ export const FaqView = () => {
                 'Legally, your child is homeschooled in Nevada - we provide documentation and guidance for state requirements.',
                 'Small class sizes (around 15 students) with mixed ages, like a one-room schoolhouse.',
                 'Curriculum and schedule tailored to each class with parent input and involvement.',
-                'This is a collaborative learning community — we offer drop-off options with stipulations, but this is not a traditional drop-off educational service. Contribution is required. Contact us for clarification.',
               ]}
             />
           </>

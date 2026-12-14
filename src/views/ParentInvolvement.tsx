@@ -9,6 +9,7 @@ import {
   parentInvolvementContent,
   VolunteerOpportunity,
 } from '../i18n/pages/parentInvolvement';
+import { TeachTeaser } from './Teach/TeachTeaser';
 
 export const ParentInvolvement = () => {
   const renderOpportunityCard = (
@@ -272,6 +273,7 @@ export const ParentInvolvement = () => {
         >
           {parentInvolvementContent.ctaDescription}
         </Typography>
+        <TeachTeaser />
       </ContentContainer>
     </CanvasView>
   );

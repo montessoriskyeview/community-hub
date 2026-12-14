@@ -4,6 +4,13 @@
   functions = "netlify/functions"
   publish = "build"
 
+  ## API before the SPA fallback so signup requests reach the function.
+  [[redirects]]
+    from = "/api/teach"
+    to = "/.netlify/functions/teach"
+    status = 200
+    force = true
+
   ## Redirect for Single Page Applications like create-react-app.
   [[redirects]]
     from = "/*"

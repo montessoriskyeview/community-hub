@@ -24,6 +24,7 @@
     "maxNodeModuleJsDepth": 1
   },
   "include": [
-    "src"
+    "src",
+    "netlify/functions"
   ]
 }
