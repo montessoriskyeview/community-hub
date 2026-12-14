@@ -96,15 +96,19 @@ export const slotEnded = (date: string, start: string, now: Date): boolean => {
 export const inSeason = (date: string): boolean =>
   date >= SEASON_START && date <= SEASON_END;
 
-/** Weekdays in this Monday week that are still in the season and not entirely in the past. */
+/** First date that can be reserved: the day after tomorrow, in Las Vegas time. */
+export const earliestSignupDate = (now: Date): string =>
+  addDays(zonedClock(now).isoDate, 2);
+
+export const signupTooSoon = (date: string, now: Date): boolean =>
+  date < earliestSignupDate(now);
+
+/** Weekdays in this Monday week that are still in season and at least the day after tomorrow. */
 export const visibleDays = (weekMonday: string, now: Date): string[] => {
-  const clock = zonedClock(now);
+  const earliest = earliestSignupDate(now);
   return schoolDays(weekMonday).filter(date => {
-    if (!inSeason(date) || date < clock.isoDate) {
+    if (!inSeason(date) || date < earliest) {
       return false;
-    }
-    if (date > clock.isoDate) {
-      return true;
     }
     return ACTIVITIES.some(activity =>
       activity.starts.some(start => !slotEnded(date, start, now))

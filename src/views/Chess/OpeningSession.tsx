@@ -194,6 +194,40 @@ export const OpeningSession = ({
     : `${line.name}. Your move as ${line.side}. ${formatMoveList(line.moves, shownMoves) || 'Starting position.'}`;
 
   const touch = coarsePointer();
+  const nextMoveDisabled = cursor === line.moves.length;
+  const showNextProblem = (solved || (failed && feedback)) && !finished;
+
+  const nextButton = (className: string) => {
+    if (studying) {
+      return (
+        <button
+          type="button"
+          className={className}
+          onClick={stepForward}
+          disabled={nextMoveDisabled}
+        >
+          Next move
+        </button>
+      );
+    }
+    if (finished) {
+      return (
+        <button type="button" className={className} onClick={() => onResult(!failed)}>
+          Next line
+        </button>
+      );
+    }
+    if (showNextProblem) {
+      return (
+        <button type="button" className={className} onClick={nextProblem}>
+          Next problem
+        </button>
+      );
+    }
+    return null;
+  };
+
+  const mobileNext = nextButton('chess-button');
 
   return (
     <div className="chess-layout" ref={layoutRef}>
@@ -205,6 +239,7 @@ export const OpeningSession = ({
           interactive={!studying && !finished && !waiting}
           onPlay={review}
         />
+        {mobileNext ? <div className="chess-next-mobile">{mobileNext}</div> : null}
         <p className="chess-caption">
           {line.side === 'white' ? 'White' : 'Black'} sits at the bottom.
           {studying
@@ -232,14 +267,7 @@ export const OpeningSession = ({
                   : `Move ${cursor} of ${line.moves.length}. Press Enter or Next move to step forward.`}
             </p>
             <div className="chess-actions">
-              <button
-                type="button"
-                className="chess-button"
-                onClick={stepForward}
-                disabled={cursor === line.moves.length}
-              >
-                Next move
-              </button>
+              {nextButton('chess-button chess-next-inline')}
               <button
                 type="button"
                 className="chess-button chess-button-secondary"
@@ -329,25 +357,12 @@ export const OpeningSession = ({
             ) : null}
 
             <div className="chess-actions">
-              {(solved || (failed && feedback)) && !finished ? (
-                <>
-                  <button type="button" className="chess-button chess-button-secondary" onClick={retry}>
-                    Try again
-                  </button>
-                  <button type="button" className="chess-button" onClick={nextProblem}>
-                    Next problem
-                  </button>
-                </>
-              ) : null}
-              {finished ? (
-                <button
-                  type="button"
-                  className="chess-button"
-                  onClick={() => onResult(!failed)}
-                >
-                  Next line
+              {showNextProblem ? (
+                <button type="button" className="chess-button chess-button-secondary" onClick={retry}>
+                  Try again
                 </button>
               ) : null}
+              {nextButton('chess-button chess-next-inline')}
               {canReset ? (
                 <button
                   type="button"

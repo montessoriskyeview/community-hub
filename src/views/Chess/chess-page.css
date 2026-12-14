@@ -138,10 +138,15 @@ main:has(.chess-page) {
 }
 
 .chess-board-column {
+  --chess-safe-bottom: env(safe-area-inset-bottom, 0px);
   grid-area: board;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
+}
+
+.chess-next-mobile {
+  display: none;
 }
 
 .chess-moves-column {
@@ -266,8 +271,11 @@ main:has(.chess-page) {
   align-items: center;
   justify-content: center;
   width: 100%;
+  min-width: 0;
+  min-height: 0;
   aspect-ratio: 1 / 1;
   align-self: start;
+  overflow: hidden;
 }
 
 .chess-square-light {
@@ -936,6 +944,29 @@ main:has(.chess-page) {
   .chess-frame,
   .chess-frame-edge {
     width: 100%;
+  }
+}
+
+@media (max-width: 720px), (orientation: landscape) and (max-height: 520px) {
+  .chess-next-mobile {
+    display: block;
+    align-self: center;
+    width: min(100%, var(--chess-board-size, 100%));
+    margin-top: 0;
+  }
+
+  .chess-next-mobile .chess-button {
+    width: 100%;
+  }
+
+  .chess-actions .chess-next-inline {
+    display: none;
+  }
+
+  .chess-frame:not(.chess-frame-edge) {
+    width: min(100%, var(--chess-board-size, calc(100svh - 15rem)));
+    max-width: 100%;
+    margin-inline: auto;
   }
 }
 

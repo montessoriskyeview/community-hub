@@ -1,5 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
-import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, TextField } from '@mui/material';
+import { Alert, Button, Dialog, DialogActions, DialogContent, DialogTitle, Fab, TextField } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { CanvasView } from '../../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../../components/shared/ContentContainer';
@@ -13,8 +13,9 @@ import {
   saveCancelToken,
   saveTeachName,
 } from '../../teach/browser';
-import { ACTIVITIES } from '../../teach/config';
+import { ACTIVITIES, MAX_SIGNUP_SLOTS } from '../../teach/config';
 import { identityForName, presentBoard } from '../../teach/model';
+import { beautifySlots, hasSameDayGap } from '../../teach/notice';
 import {
   defaultWeekStart,
   formatDayLabel,
@@ -22,7 +23,7 @@ import {
   formatSlotRange,
   slotEnded,
 } from '../../teach/time';
-import { ActivityBoardView, ActivityId, BoardView } from '../../teach/types';
+import { ActivityBoardView, ActivityId, BoardView, SignupSlot } from '../../teach/types';
 
 const cellKey = (date: string, start: string): string => `${date}|${start}`;
 
@@ -40,9 +41,11 @@ export const TeachPage = () => {
   const [memberName, setMemberName] = useState(loadTeachName);
   const [board, setBoard] = useState<BoardView | null>(null);
   const [activityId, setActivityId] = useState<ActivityId>('preschool');
-  const [pendingSlot, setPendingSlot] = useState<{ date: string; start: string } | null>(null);
+  const [selected, setSelected] = useState<SignupSlot[]>([]);
+  const [confirming, setConfirming] = useState(false);
   const [draftName, setDraftName] = useState(loadTeachName);
   const [error, setError] = useState('');
+  const [selectionError, setSelectionError] = useState('');
   const [formError, setFormError] = useState('');
   const [notice, setNotice] = useState('');
   const [loading, setLoading] = useState(false);
@@ -88,22 +91,46 @@ export const TeachPage = () => {
   const activity =
     activities.find(item => item.id === activityId) ?? activities[0] ?? null;
 
-  const openSlot = (date: string, start: string) => {
-    setDraftName(loadTeachName());
-    setPendingSlot({ date, start });
-    setFormError('');
-    setNotice('');
+  const clearPicks = () => {
+    setSelected([]);
+    setSelectionError('');
   };
 
-  const closeSlot = () => {
+  const toggleSlot = (date: string, start: string) => {
+    setNotice('');
+    const already = selected.some(slot => slot.date === date && slot.start === start);
+    if (already) {
+      setSelected(selected.filter(slot => !(slot.date === date && slot.start === start)));
+      setSelectionError('');
+      return;
+    }
+    if (selected.length >= MAX_SIGNUP_SLOTS) {
+      setSelectionError(teachPageContent.tooManySlots);
+      return;
+    }
+    setSelectionError('');
+    setSelected([...selected, { date, start }]);
+  };
+
+  const openConfirm = () => {
+    if (selected.length === 0) {
+      return;
+    }
+    setDraftName(loadTeachName());
+    setFormError('');
+    setNotice('');
+    setConfirming(true);
+  };
+
+  const closeConfirm = () => {
     if (!loading) {
-      setPendingSlot(null);
+      setConfirming(false);
     }
   };
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
-    if (!activity || !pendingSlot) {
+    if (!activity || selected.length === 0) {
       return;
     }
     const nextName = draftName.trim();
@@ -124,13 +151,14 @@ export const TeachPage = () => {
         activity: activity.id,
         lessonSource: activity.needsLesson ? 'hub' : null,
         lessonTitle: '',
-        slots: [pendingSlot],
+        slots: selected,
       });
       result.claims.forEach(claim => {
         saveCancelToken(claim.id, claim.cancelToken, claim.weekStart);
       });
       setTokens(loadCancelTokens());
-      setPendingSlot(null);
+      setConfirming(false);
+      clearPicks();
       const hours = result.claims.length / 2;
       setNotice(
         result.claims[0]?.status === 'pending'
@@ -201,7 +229,7 @@ export const TeachPage = () => {
       </ContentContainer>
 
       <ContentContainer variant="card" spacing="lg" style={cardStyle}>
-        {error && !pendingSlot && (
+        {error && !confirming && (
           <Alert severity="warning" sx={{ marginBottom: 2 }}>
             {error}
           </Alert>
@@ -222,6 +250,7 @@ export const TeachPage = () => {
               onClick={() => {
                 setActivityId(item.id);
                 setNotice('');
+                clearPicks();
               }}
             >
               {item.label}
@@ -233,7 +262,12 @@ export const TeachPage = () => {
             type="button"
             variant="outlined"
             disabled={!view.prevWeek}
-            onClick={() => view.prevWeek && setWeek(view.prevWeek)}
+            onClick={() => {
+              if (view.prevWeek) {
+                setWeek(view.prevWeek);
+                clearPicks();
+              }
+            }}
           >
             {teachPageContent.previousWeek}
           </Button>
@@ -246,7 +280,12 @@ export const TeachPage = () => {
             type="button"
             variant="outlined"
             disabled={!view.nextWeek}
-            onClick={() => view.nextWeek && setWeek(view.nextWeek)}
+            onClick={() => {
+              if (view.nextWeek) {
+                setWeek(view.nextWeek);
+                clearPicks();
+              }
+            }}
           >
             {teachPageContent.nextWeek}
           </Button>
@@ -260,7 +299,12 @@ export const TeachPage = () => {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               {byDay(activity, date).map(cell => {
                 const key = cellKey(cell.date, cell.start);
-                const spotLabel = !board
+                const picked = selected.some(
+                  slot => slot.date === cell.date && slot.start === cell.start
+                );
+                const spotLabel = picked
+                  ? teachPageContent.selectedLabel
+                  : !board
                   ? 'Spots unavailable'
                   : cell.spots === null
                     ? cell.mine === 'pending'
@@ -277,10 +321,11 @@ export const TeachPage = () => {
                   <Button
                     key={key}
                     type="button"
-                    variant={cell.mine === 'confirmed' ? 'contained' : 'outlined'}
+                    variant={cell.mine === 'confirmed' || picked ? 'contained' : 'outlined'}
                     color={cell.mine === 'pending' ? 'warning' : 'primary'}
+                    aria-pressed={picked}
                     disabled={!cell.selectable}
-                    onClick={() => openSlot(cell.date, cell.start)}
+                    onClick={() => toggleSlot(cell.date, cell.start)}
                     sx={{ minWidth: 148, minHeight: 64, flexDirection: 'column' }}
                   >
                     {formatSlotRange(cell.start)}
@@ -293,14 +338,45 @@ export const TeachPage = () => {
         ))}
       </ContentContainer>
 
-      <Dialog open={Boolean(pendingSlot)} onClose={closeSlot} fullWidth maxWidth="xs">
+      {selectionError && !confirming && (
+        <Alert
+          severity="error"
+          sx={{
+            position: 'fixed',
+            left: 16,
+            right: 16,
+            bottom: 156,
+            zIndex: 1500,
+            maxWidth: 480,
+            marginLeft: 'auto',
+          }}
+        >
+          {selectionError}
+        </Alert>
+      )}
+      {selected.length > 0 && !confirming && (
+        <Fab
+          variant="extended"
+          color="primary"
+          aria-label={teachPageContent.confirmSelection}
+          onClick={openConfirm}
+          sx={{ position: 'fixed', right: 16, bottom: 96, zIndex: 1500 }}
+        >
+          {teachPageContent.confirmSelection}
+        </Fab>
+      )}
+
+      <Dialog open={confirming} onClose={closeConfirm} fullWidth maxWidth="sm">
         <form onSubmit={submit}>
           <DialogTitle>{teachPageContent.nameFormTitle}</DialogTitle>
           <DialogContent>
-            {pendingSlot && (
-              <Typography variant="body2" sx={{ marginBottom: 2 }}>
-                {activity?.label} · {formatDayLabel(pendingSlot.date)} · {formatSlotRange(pendingSlot.start)}
-              </Typography>
+            <Typography variant="body2" sx={{ marginBottom: 2 }}>
+              {activity?.label} · {beautifySlots(selected)}
+            </Typography>
+            {hasSameDayGap(selected) && (
+              <Alert severity="warning" sx={{ marginBottom: 2 }}>
+                {teachPageContent.gapWarning}
+              </Alert>
             )}
             {formError && (
               <Alert severity="warning" sx={{ marginBottom: 2 }}>
@@ -319,7 +395,7 @@ export const TeachPage = () => {
             />
           </DialogContent>
           <DialogActions sx={{ padding: 2 }}>
-            <Button type="button" onClick={closeSlot} disabled={loading}>
+            <Button type="button" onClick={closeConfirm} disabled={loading}>
               Cancel
             </Button>
             <Button type="submit" variant="contained" disabled={loading}>

@@ -1,8 +1,15 @@
-import { ACTIVITIES, ACTIVITY_BY_ID, STORAGE_BUDGET_BYTES, PLATFORM_LIMITS } from './config';
+import {
+  ACTIVITIES,
+  ACTIVITY_BY_ID,
+  MAX_SIGNUP_SLOTS,
+  PLATFORM_LIMITS,
+  STORAGE_BUDGET_BYTES,
+} from './config';
 import {
   adjacentWeek,
   isIsoDate,
   mondayOfWeek,
+  signupTooSoon,
   slotEnded,
   visibleDays,
   zonedClock,
@@ -39,7 +46,6 @@ export type Mutation<T> = MutationOk<T> | MutationError;
 const MAX_NAME = 80;
 const MAX_LESSON = 200;
 const MAX_REASON = 300;
-const MAX_SLOTS = 40;
 
 const empty = (status: number, error: string): MutationError => ({
   ok: false,
@@ -289,8 +295,8 @@ export const applySignup = (
     return empty(400, 'That email is not valid.');
   }
   const email = typedEmail || identityForName(name);
-  if (!input.slots.length || input.slots.length > MAX_SLOTS) {
-    return empty(400, 'Choose at least one half hour, up to a full week.');
+  if (!input.slots.length || input.slots.length > MAX_SIGNUP_SLOTS) {
+    return empty(400, 'Choose at least one half hour, up to 8 at a time.');
   }
 
   let lessonSource = input.lessonSource;
@@ -323,6 +329,9 @@ export const applySignup = (
       return empty(400, 'Each half hour only needs to be selected once.');
     }
     seen.add(key);
+    if (signupTooSoon(date, now)) {
+      return empty(400, 'Signups open the day after tomorrow.');
+    }
     if (
       !isIsoDate(date) ||
       !activity.starts.includes(start) ||

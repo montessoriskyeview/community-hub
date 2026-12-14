@@ -1,6 +1,8 @@
 import { getStore } from '@netlify/blobs';
 import { handleTeachRequest } from '../../src/teach/handler';
+import { readPlainEmailConfig } from '../../src/teach/plain-email';
 import { TeachStore } from '../../src/teach/store';
+import { sendPlainEmail } from './plain-email';
 
 const blobs = (): TeachStore => {
   const store = getStore({
@@ -33,7 +35,12 @@ const blobs = (): TeachStore => {
   };
 };
 
+const directorMail = readPlainEmailConfig(process.env);
+
 export default async (req: Request): Promise<Response> =>
   handleTeachRequest(req, blobs(), {
     adminSecret: process.env.TEACH_ADMIN_SECRET,
+    notify: directorMail
+      ? text => sendPlainEmail(directorMail, text)
+      : undefined,
   });

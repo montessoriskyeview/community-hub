@@ -1,4 +1,11 @@
 import { handleTeachRequest } from './handler';
+import {
+  beautifySlots,
+  directorCancelMessage,
+  directorSignupMessage,
+  hasSameDayGap,
+} from './notice';
+import { plainEmailCommands, readPlainEmailConfig } from './plain-email';
 import { MemoryTeachStore } from './store';
 import { defaultWeekStart, visibleDays, zonedClock } from './time';
 
@@ -11,7 +18,8 @@ const signup = (
   store: MemoryTeachStore,
   body: Record<string, unknown>,
   now: Date,
-  secret?: string
+  secret?: string,
+  notify?: (text: string) => Promise<void> | void
 ) =>
   handleTeachRequest(
     new Request('https://hub.test/api/teach', {
@@ -23,16 +31,15 @@ const signup = (
       body: JSON.stringify(body),
     }),
     store,
-    { adminSecret: secret ? 'director-secret' : undefined },
+    { adminSecret: secret ? 'director-secret' : undefined, notify },
     now
   );
 
 describe('teaching weeks', () => {
-  it('opens on the coming Monday when today is Sunday night', () => {
+  it('opens on Tuesday when today is Sunday night', () => {
     expect(zonedClock(sundayEvening).isoDate).toBe('2026-12-13');
     expect(defaultWeekStart(sundayEvening)).toBe('2026-12-14');
     expect(visibleDays('2026-12-14', sundayEvening)).toEqual([
-      '2026-12-14',
       '2026-12-15',
       '2026-12-16',
       '2026-12-17',
@@ -40,12 +47,8 @@ describe('teaching weeks', () => {
     ]);
   });
 
-  it('hides past days and half hours that have already ended', () => {
-    expect(visibleDays('2026-12-14', wednesdayMidMorning)).toEqual([
-      '2026-12-16',
-      '2026-12-17',
-      '2026-12-18',
-    ]);
+  it('hides today and tomorrow', () => {
+    expect(visibleDays('2026-12-14', wednesdayMidMorning)).toEqual(['2026-12-18']);
   });
 
   it('moves to the next week after Friday afternoon', () => {
@@ -55,7 +58,7 @@ describe('teaching weeks', () => {
 });
 
 describe('teaching signups', () => {
-  const coverageSlot = { date: '2026-12-14', start: '09:00' };
+  const coverageSlot = { date: '2026-12-16', start: '09:00' };
   const person = {
     name: 'Alex Patel',
     email: 'alex@example.com',
@@ -143,7 +146,7 @@ describe('teaching signups', () => {
         activity: 'kindergarten',
         lessonSource: 'bring',
         lessonTitle: 'Counting jars',
-        slots: [coverageSlot, { date: '2026-12-15', start: '10:00' }],
+        slots: [coverageSlot, { date: '2026-12-17', start: '10:00' }],
       },
       mondayMorning,
       secret
@@ -235,7 +238,7 @@ describe('teaching signups', () => {
         op: 'signup',
         ...person,
         activity: 'free-time',
-        slots: [{ date: '2026-12-14', start: '13:00' }],
+        slots: [{ date: '2026-12-16', start: '13:00' }],
       },
       mondayMorning,
       'director-secret'
@@ -322,5 +325,208 @@ describe('teaching signups', () => {
       mondayMorning
     );
     expect(cancelled.status).toBe(200);
+  });
+
+  it('refuses today and tomorrow', async () => {
+    const store = new MemoryTeachStore();
+    const today = await signup(
+      store,
+      {
+        op: 'signup',
+        ...person,
+        activity: 'preschool',
+        slots: [{ date: '2026-12-14', start: '09:00' }],
+      },
+      mondayMorning
+    );
+    expect(today.status).toBe(400);
+    const tomorrow = await signup(
+      store,
+      {
+        op: 'signup',
+        ...person,
+        activity: 'preschool',
+        slots: [{ date: '2026-12-15', start: '09:00' }],
+      },
+      mondayMorning
+    );
+    expect(tomorrow.status).toBe(400);
+    expect(await tomorrow.json()).toEqual({
+      error: 'Signups open the day after tomorrow.',
+    });
+  });
+
+  it('stops a signup at 8 half hours', async () => {
+    const store = new MemoryTeachStore();
+    const morning = [
+      '09:00',
+      '09:30',
+      '10:00',
+      '10:30',
+      '11:00',
+      '11:30',
+      '12:00',
+      '12:30',
+    ];
+    const tooMany = await signup(
+      store,
+      {
+        op: 'signup',
+        ...person,
+        activity: 'preschool',
+        slots: [
+          ...morning.map(start => ({ date: '2026-12-16', start })),
+          { date: '2026-12-17', start: '09:00' },
+        ],
+      },
+      mondayMorning
+    );
+    expect(tooMany.status).toBe(400);
+    expect(await tooMany.json()).toEqual({
+      error: 'Choose at least one half hour, up to 8 at a time.',
+    });
+  });
+
+  it('tells the director when someone signs up and when they cancel', async () => {
+    const notes: string[] = [];
+    const store = new MemoryTeachStore();
+    const slots = [
+      { date: '2026-12-16', start: '09:00' },
+      { date: '2026-12-16', start: '09:30' },
+      { date: '2026-12-17', start: '09:00' },
+      { date: '2026-12-17', start: '09:30' },
+    ];
+    const created = await signup(
+      store,
+      { op: 'signup', ...person, activity: 'preschool', slots },
+      mondayMorning,
+      undefined,
+      text => {
+        notes.push(text);
+      }
+    );
+    expect(created.status).toBe(200);
+    expect(notes).toEqual([
+      'Sign up confirmed - Alex Patel - Wed Dec 16 9am-10am, Thu Dec 17 9am-10am',
+    ]);
+
+    const body = (await created.json()) as {
+      claims: Array<{ id: string; cancelToken: string; weekStart: string }>;
+    };
+    const cancelled = await signup(
+      store,
+      {
+        op: 'cancel',
+        claimId: body.claims[0].id,
+        token: body.claims[0].cancelToken,
+        weekStart: body.claims[0].weekStart,
+      },
+      mondayMorning,
+      undefined,
+      text => {
+        notes.push(text);
+      }
+    );
+    expect(cancelled.status).toBe(200);
+    expect(notes[1]).toBe('Sign up cancelled - Alex Patel - Wed Dec 16 9am-9:30am');
+  });
+
+  it('keeps the signup when the director email fails', async () => {
+    const spy = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    const store = new MemoryTeachStore();
+    const created = await signup(
+      store,
+      { op: 'signup', ...person, activity: 'preschool', slots: [coverageSlot] },
+      mondayMorning,
+      undefined,
+      async () => {
+        throw new Error('smtp down');
+      }
+    );
+    expect(created.status).toBe(200);
+    spy.mockRestore();
+  });
+});
+
+describe('teaching time notes', () => {
+  const morning = [
+    '09:00',
+    '09:30',
+    '10:00',
+    '10:30',
+    '11:00',
+    '11:30',
+    '12:00',
+    '12:30',
+  ];
+
+  it('prints a block from the first time to the last', () => {
+    const slots = morning.map(start => ({ date: '2026-12-14', start }));
+    expect(beautifySlots(slots)).toBe('Mon Dec 14 9am-1pm');
+    expect(hasSameDayGap(slots)).toBe(false);
+  });
+
+  it('does not warn when 9-10 is chosen on separate days', () => {
+    const slots = ['2026-12-14', '2026-12-15', '2026-12-16'].flatMap(date => [
+      { date, start: '09:00' },
+      { date, start: '09:30' },
+    ]);
+    expect(hasSameDayGap(slots)).toBe(false);
+    expect(beautifySlots(slots)).toBe(
+      'Mon Dec 14 9am-10am, Tue Dec 15 9am-10am, Wed Dec 16 9am-10am'
+    );
+  });
+
+  it('warns when the same day skips a half hour', () => {
+    const slots = [
+      { date: '2026-12-14', start: '09:00' },
+      { date: '2026-12-14', start: '10:00' },
+    ];
+    expect(hasSameDayGap(slots)).toBe(true);
+    expect(beautifySlots(slots)).toBe('Mon Dec 14 9am-9:30am, Mon Dec 14 10am-10:30am');
+  });
+
+  it('asks the director to review a request instead of calling it confirmed', () => {
+    const claims = [
+      {
+        name: 'Alex Patel',
+        date: '2026-12-14',
+        start: '09:00',
+        status: 'pending',
+      },
+    ];
+    expect(directorSignupMessage(claims)).toBe(
+      'Sign up requested - Alex Patel - Mon Dec 14 9am-9:30am'
+    );
+    expect(
+      directorCancelMessage({
+        name: 'Alex Patel',
+        date: '2026-12-17',
+        start: '13:00',
+      })
+    ).toBe('Sign up cancelled - Alex Patel - Thu Dec 17 1pm-1:30pm');
+  });
+});
+
+describe('director email', () => {
+  it('builds a text-only note and stays quiet without mail settings', () => {
+    expect(readPlainEmailConfig({})).toBeNull();
+    const config = readPlainEmailConfig({
+      TEACH_SMTP_HOST: 'smtp.example.com',
+      TEACH_SMTP_USER: 'desk@example.com',
+      TEACH_SMTP_PASSWORD: 'secret-pass',
+    });
+    expect(config).toMatchObject({
+      host: 'smtp.example.com',
+      port: 465,
+      to: 'nwlvmontessori@gmail.com',
+    });
+    const text = 'Sign up confirmed - Alex Patel - Mon Dec 14 9am-10am';
+    const commands = plainEmailCommands(config!, text);
+    expect(commands[7]).toContain('Content-Type: text/plain; charset=utf-8');
+    expect(commands[7]).toContain(`Subject: ${text}`);
+    expect(commands[7]).toContain(text);
+    expect(commands.join('')).not.toContain('secret-pass');
+    expect(commands.join('')).not.toContain('<html');
   });
 });

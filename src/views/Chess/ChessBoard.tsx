@@ -176,6 +176,7 @@ export const ChessBoard = ({
   const [drag, setDrag] = useState<IDrag | null>(null);
   const dragRef = useRef<IDrag | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const dragHandlers = useRef({
     move: (_event: PointerEvent) => {},
     end: (_event: PointerEvent) => {},
@@ -184,6 +185,66 @@ export const ChessBoard = ({
   });
   const displayedMoves = useRef(moves);
   const moveKey = moves.join(' ');
+
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    const column = frame?.closest('.chess-board-column');
+    if (!frame || !(column instanceof HTMLElement)) {
+      return undefined;
+    }
+
+    const mobileQuery = window.matchMedia(
+      '(max-width: 720px), (orientation: landscape) and (max-height: 520px)'
+    );
+
+    const fit = () => {
+      const squareMode = !frame.classList.contains('chess-frame-edge');
+      if (!mobileQuery.matches || !squareMode) {
+        column.style.removeProperty('--chess-board-size');
+        return;
+      }
+
+      const next = column.querySelector('.chess-next-mobile');
+      const nextShown = next instanceof HTMLElement && getComputedStyle(next).display !== 'none';
+      const frameRect = frame.getBoundingClientRect();
+      const reserve = nextShown
+        ? next.getBoundingClientRect().bottom - frameRect.bottom + 8
+        : 8;
+      const safeBottom =
+        Number.parseFloat(getComputedStyle(column).getPropertyValue('--chess-safe-bottom')) || 0;
+      const parentWidth = frame.parentElement?.clientWidth ?? frame.clientWidth;
+      const top = frameRect.top + window.scrollY;
+      const fitsWithPage = Math.floor(window.innerHeight - top - reserve - safeBottom);
+      const fitsInScreen = Math.floor(window.innerHeight - reserve - safeBottom - 12);
+      const size =
+        fitsWithPage >= 200
+          ? Math.min(parentWidth, fitsWithPage)
+          : Math.min(parentWidth, Math.max(fitsInScreen, 0));
+      const currentRaw = column.style.getPropertyValue('--chess-board-size');
+      const current = currentRaw.endsWith('px') ? Number.parseFloat(currentRaw) : parentWidth;
+      if (currentRaw && Math.abs(current - size) <= 4) {
+        return;
+      }
+      const nextValue = size > 0 && size < parentWidth - 1 ? `${size}px` : '100%';
+      if (currentRaw !== nextValue) {
+        column.style.setProperty('--chess-board-size', nextValue);
+      }
+    };
+
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(column);
+    window.addEventListener('resize', fit);
+    window.visualViewport?.addEventListener('resize', fit);
+    mobileQuery.addEventListener?.('change', fit);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', fit);
+      window.visualViewport?.removeEventListener('resize', fit);
+      mobileQuery.removeEventListener?.('change', fit);
+      column.style.removeProperty('--chess-board-size');
+    };
+  }, [coords]);
 
   useLayoutEffect(() => {
     const target = moves;
@@ -469,7 +530,10 @@ export const ChessBoard = ({
           </button>
         </div>
       </div>
-      <div className={`chess-frame ${coords === 'edge' ? 'chess-frame-edge' : ''}`}>
+      <div
+        ref={frameRef}
+        className={`chess-frame ${coords === 'edge' ? 'chess-frame-edge' : ''}`}
+      >
         <div className="chess-ranks" aria-hidden="true">
           {rankLabels.map(rankLabel => (
             <span key={rankLabel}>{rankLabel}</span>

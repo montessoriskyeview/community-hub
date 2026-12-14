@@ -1,3 +1,4 @@
+import { directorCancelMessage, directorSignupMessage } from './notice';
 import { isIsoDate, isWeekMonday } from './time';
 import {
   Mutation,
@@ -18,7 +19,19 @@ import { ReviewClaim, SignupInput, WeekDoc } from './types';
 
 export interface TeachEnv {
   adminSecret?: string | undefined;
+  notify?: ((text: string) => Promise<void> | void) | undefined;
 }
+
+const notifyQuietly = async (env: TeachEnv, text: string): Promise<void> => {
+  if (!env.notify || !text) {
+    return;
+  }
+  try {
+    await env.notify(text);
+  } catch (error) {
+    console.error('Director notice failed', error);
+  }
+};
 
 const json = (status: number, body: unknown): Response =>
   new Response(JSON.stringify(body), {
@@ -225,6 +238,7 @@ export const handleTeachRequest = async (
       if (!result.ok) {
         return json(result.status, { error: result.error });
       }
+      await notifyQuietly(env, directorSignupMessage(result.value));
       return json(200, { claims: result.value.map(publicClaim) });
     }
 
@@ -239,6 +253,7 @@ export const handleTeachRequest = async (
       if (!result.ok) {
         return json(result.status, { error: result.error });
       }
+      await notifyQuietly(env, directorCancelMessage(result.value));
       return json(200, { cancelled: true });
     }
 
