@@ -4,6 +4,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { Typography } from '../../components/shared/Typography';
 import { teachPageContent } from '../../i18n/pages/teach';
 import { fetchLeaderboard } from '../../teach/api';
+import { SHOW_CONTRIBUTOR_NAMES } from '../../teach/config';
 import { LeaderboardEntry } from '../../teach/types';
 import { formatHours } from '../../teach/time';
 
@@ -11,6 +12,9 @@ export const TeachTeaser = () => {
   const [entries, setEntries] = useState<LeaderboardEntry[] | null>(null);
 
   useEffect(() => {
+    if (!SHOW_CONTRIBUTOR_NAMES) {
+      return undefined;
+    }
     let cancelled = false;
     fetchLeaderboard()
       .then(result => {
@@ -42,7 +46,7 @@ export const TeachTeaser = () => {
       >
         {teachPageContent.parentBlurb}
       </Typography>
-      {entries && entries.length > 0 && (
+      {SHOW_CONTRIBUTOR_NAMES && entries && entries.length > 0 && (
         <ol style={{ textAlign: 'left', margin: '0 auto var(--spacing-md)', maxWidth: 360 }}>
           {entries.map(entry => (
             <li key={entry.family}>

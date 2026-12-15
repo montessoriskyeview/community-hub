@@ -13,7 +13,7 @@ import {
   saveCancelToken,
   saveTeachName,
 } from '../../teach/browser';
-import { ACTIVITIES, MAX_SIGNUP_SLOTS } from '../../teach/config';
+import { ACTIVITIES, MAX_SIGNUP_SLOTS, SHOW_CONTRIBUTOR_NAMES } from '../../teach/config';
 import { identityForName, presentBoard } from '../../teach/model';
 import { beautifySlots, hasSameDayGap } from '../../teach/notice';
 import {
@@ -223,9 +223,11 @@ export const TeachPage = () => {
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-md)' }}>
           {teachPageContent.heroDescription}
         </Typography>
-        <Button component={RouterLink} to="/teach/record" variant="outlined" sx={{ marginTop: 2 }}>
-          {teachPageContent.recordLink}
-        </Button>
+        {SHOW_CONTRIBUTOR_NAMES && (
+          <Button component={RouterLink} to="/teach/record" variant="outlined" sx={{ marginTop: 2 }}>
+            {teachPageContent.recordLink}
+          </Button>
+        )}
       </ContentContainer>
 
       <ContentContainer variant="card" spacing="lg" style={cardStyle}>

@@ -38,6 +38,9 @@ export const SLOT_MINUTES = 30;
 /** Half hours that can be reserved in one confirmation. */
 export const MAX_SIGNUP_SLOTS = 8;
 
+/** Public family names on the hours list. Off until we want that list visible. */
+export const SHOW_CONTRIBUTOR_NAMES = false;
+
 /** Watch our own store against this budget. Netlify does not publish a total Blobs quota. */
 export const STORAGE_BUDGET_BYTES = 10 * 1024 * 1024;
 

@@ -7,6 +7,7 @@ import { Typography } from '../../components/shared/Typography';
 import { teachPageContent } from '../../i18n/pages/teach';
 import { fetchBoard, fetchLeaderboard } from '../../teach/api';
 import { loadTeachName } from '../../teach/browser';
+import { SHOW_CONTRIBUTOR_NAMES } from '../../teach/config';
 import { identityForName } from '../../teach/model';
 import { defaultWeekStart, formatHours } from '../../teach/time';
 import { LeaderboardEntry, MineSummary } from '../../teach/types';
@@ -26,17 +27,19 @@ export const TeachRecord = () => {
 
   useEffect(() => {
     let cancelled = false;
-    fetchLeaderboard()
-      .then(result => {
-        if (!cancelled) {
-          setEntries(result.leaderboard);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setEntries([]);
-        }
-      });
+    if (SHOW_CONTRIBUTOR_NAMES) {
+      fetchLeaderboard()
+        .then(result => {
+          if (!cancelled) {
+            setEntries(result.leaderboard);
+          }
+        })
+        .catch(() => {
+          if (!cancelled) {
+            setEntries([]);
+          }
+        });
+    }
     const week = defaultWeekStart(new Date());
     if (name && week) {
       fetchBoard(week, identityForName(name))
@@ -67,21 +70,22 @@ export const TeachRecord = () => {
             {name}: {teachPageContent.confirmedLabel} {formatHours(mine.confirmedHours)}. {teachPageContent.pendingLabel}: {formatHours(mine.pendingHours)}.
           </Typography>
         )}
-        {entries.length === 0 ? (
-          <Typography variant="body1" sx={{ marginTop: 'var(--spacing-md)' }}>
-            {teachPageContent.leaderboardEmpty}
-          </Typography>
-        ) : (
-          <ol>
-            {entries.map(entry => (
-              <li key={entry.family}>
-                <Typography variant="body1">
-                  {entry.family} · {formatHours(entry.hours)}
-                </Typography>
-              </li>
-            ))}
-          </ol>
-        )}
+        {SHOW_CONTRIBUTOR_NAMES &&
+          (entries.length === 0 ? (
+            <Typography variant="body1" sx={{ marginTop: 'var(--spacing-md)' }}>
+              {teachPageContent.leaderboardEmpty}
+            </Typography>
+          ) : (
+            <ol>
+              {entries.map(entry => (
+                <li key={entry.family}>
+                  <Typography variant="body1">
+                    {entry.family} · {formatHours(entry.hours)}
+                  </Typography>
+                </li>
+              ))}
+            </ol>
+          ))}
         <Button component={RouterLink} to="/teach" variant="outlined" sx={{ marginTop: 2 }}>
           Back to signups
         </Button>
