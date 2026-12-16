@@ -7,6 +7,7 @@ export type NavigationItemKey =
   | 'tour'
   | 'registration'
   | 'nonDiscriminationPolicy'
+  | 'privacy'
   | 'accessibility'
   | 'philosophy'
   | 'blog'
@@ -63,6 +64,11 @@ export const FOOTER_SECONDARY_NAVIGATION_ITEMS: NavigationItemContent[] = [
     key: 'nonDiscriminationPolicy',
     text: 'Non-Discrimination Policy',
     path: '/non-discrimination-policy',
+  },
+  {
+    key: 'privacy',
+    text: 'Privacy',
+    path: '/privacy',
   },
   {
     key: 'accessibility',

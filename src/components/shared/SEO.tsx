@@ -87,7 +87,13 @@ export const SEO: React.FC<SEOProps> = ({
     updatePropertyTag('twitter:image', fullImageUrl);
     updatePropertyTag('twitter:url', fullUrl);
 
-    // Update article-specific tags if applicable
+    // Replace article tags on each navigation so a previous post cannot linger.
+    document
+      .querySelectorAll(
+        'meta[property="article:tag"], meta[property="article:published_time"], meta[property="article:modified_time"], meta[property="article:section"], meta[property="article:author"]'
+      )
+      .forEach(tagMeta => tagMeta.remove());
+
     if (type === 'article') {
       if (publishedTime) {
         updatePropertyTag('article:published_time', publishedTime);

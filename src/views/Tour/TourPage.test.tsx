@@ -7,6 +7,7 @@ import {
   privacySentence,
   statusBanner,
 } from '../../config/publicCopy';
+import { privacyFormNotice } from '../../config/privacyPolicy';
 import { clearMockAnalytics, getMockAnalytics } from '../../utils/analytics';
 import { TOUR_SUBMIT_EVENT } from '../../tour/analytics';
 import {
@@ -19,6 +20,7 @@ import {
   TOUR_CONSENT,
   TOUR_ENDPOINT,
   TOUR_PAPERWORK,
+  TOUR_REPLY,
 } from '../../tour/copy';
 import { tourFieldMessages } from '../../tour/validate';
 import TourPage from './TourPage';
@@ -79,9 +81,14 @@ describe('Book a Tour page', () => {
   it('shows the tour request, consent, and the area with the privacy sentence', () => {
     renderTour();
     expect(screen.getByRole('heading', { level: 1, name: 'Book a tour' })).toBeInTheDocument();
+    expect(screen.getByText(TOUR_REPLY)).toBeInTheDocument();
     expect(screen.getByText(statusBanner)).toBeInTheDocument();
     expect(screen.getByText(TOUR_PAPERWORK)).toBeInTheDocument();
     expect(screen.getByText(TOUR_CONSENT)).toBeInTheDocument();
+    expect(screen.getAllByText(privacyFormNotice).length).toBeGreaterThan(0);
+    screen.getAllByRole('link', { name: 'Privacy' }).forEach(link => {
+      expect(link).toHaveAttribute('href', '/privacy');
+    });
     const location = within(screen.getByTestId('tour-location'));
     expect(location.getByText(area)).toBeInTheDocument();
     expect(location.getByText(privacySentence)).toBeInTheDocument();

@@ -49,6 +49,14 @@
   font-size: var(--text-4xl);
 }
 
+.tour-reply {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
 .tour-subheading {
   font-size: var(--text-2xl);
 }

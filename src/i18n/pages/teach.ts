@@ -20,7 +20,7 @@ export const teachPageContent = {
   heroContribution:
     'Teaching time counts toward the family contribution. Paid or drop-off opportunities are possibilities only, discussed with Hannah, never guaranteed.',
   heroReply:
-    "Tell us you're interested and Hannah will reply within 48 hours to schedule a short screening chat. Already screened and a next-day teaching need comes up? We'll reach out within 24 hours.",
+    "Tell us you're interested and Hannah will reply within 48 hours to schedule a short screening chat. Already screened? We'll reach out within 24 hours.",
   screeningTitle: 'Tell us you are interested',
   nameLabel: 'Your name',
   phoneLabel: 'Phone',
@@ -29,13 +29,17 @@ export const teachPageContent = {
   agesLegend: 'Ages you would teach',
   availabilityLabel: 'When you are available',
   submitInterest: 'Send to Hannah',
+  interestSentTitle: 'Request sent',
+  interestSentBody:
+    'Your request has been sent to Hannah. She will reach out to you within 48 hours.',
+  interestSentClose: 'Close',
   emailHelp: 'Saved on this device and filled in next time.',
   previousWeek: 'Previous week',
   nextWeek: 'Next week',
   noDays: 'There are no open days left in this week.',
   seasonClosed: 'Teaching hours for this season have ended.',
   selectPrompt:
-    'Choose up to 8 half hours. An empty block is not confirmed when you select it.',
+    'Choose up to 8 half hours. An empty block is not confirmed when you select it. If we have not screened you, your request will be denied.',
   confirmSelection: 'Send these hours',
   tooManySlots: 'You can choose up to 8 half hours at a time.',
   gapWarning: 'These hours on the same day are not back to back.',
@@ -69,7 +73,7 @@ export const teachPageContent = {
   hoursUnavailable: 'Hours are not available to show yet.',
   hoursTitle: 'Already screened?',
   hoursNote:
-    'Half-hour blocks for people already screened. An empty block is not confirmed when you select it.',
+    'Half-hour blocks for people already screened. An empty block is not confirmed when you select it. If we have not screened you, your request will be denied.',
   hoursToggle: 'Choose hours',
   hoursHide: 'Hide hour choices',
   serviceDown:

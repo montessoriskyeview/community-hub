@@ -120,6 +120,14 @@ const PostContent = styled(Box)(({ theme }) => ({
   '& li': {
     marginBottom: '8px',
   },
+  '& a': {
+    color: theme.palette.primary.dark,
+    textDecoration: 'underline',
+    textUnderlineOffset: '3px',
+  },
+  '& a:hover, & a:focus-visible': {
+    textDecorationThickness: '2px',
+  },
   '& blockquote': {
     borderLeft: '4px solid',
     borderColor: theme.palette.primary.main,
@@ -158,7 +166,8 @@ const BlogPost: React.FC<IBlogPostProps> = ({
   showBreadcrumbs = true,
 }) => {
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
+    const [year, month, day] = dateString.split('-').map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',

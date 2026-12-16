@@ -19,6 +19,7 @@ import { ConsentBanner } from './components/shared/ConsentBanner';
 import { FormActionScroll } from './components/shared/FormActionScroll';
 import { GlobalFooter } from './components/shared/GlobalFooter';
 import { ROUTE_SEO_CONFIGS } from './i18n/seo/routes';
+import { getBlogPostBySlug } from './data/blogPosts';
 import { ErrorPage } from './views/ErrorView';
 import { useQueryParams } from './hooks/useQueryParams';
 import { performanceOptimizer, trackPageView } from './utils/performance';
@@ -68,6 +69,11 @@ const Accessibility = React.lazy(() =>
 const NonDiscriminationPolicy = React.lazy(() =>
   import('./views/NonDiscriminationPolicy').then(module => ({
     default: module.NonDiscriminationPolicy,
+  }))
+);
+const Privacy = React.lazy(() =>
+  import('./views/Privacy').then(module => ({
+    default: module.Privacy,
   }))
 );
 const FaqView = React.lazy(() =>
@@ -192,6 +198,7 @@ const SEOUpdater: React.FC = () => {
 
   const path = location.pathname;
   let seoConfig;
+  let noindex = false;
 
   switch (path) {
     case '/':
@@ -223,6 +230,9 @@ const SEOUpdater: React.FC = () => {
       break;
     case '/non-discrimination-policy':
       seoConfig = ROUTE_SEO_CONFIGS.nonDiscriminationPolicy;
+      break;
+    case '/privacy':
+      seoConfig = ROUTE_SEO_CONFIGS.privacy;
       break;
     case '/review':
       seoConfig = ROUTE_SEO_CONFIGS.review;
@@ -300,7 +310,43 @@ const SEOUpdater: React.FC = () => {
         url: '/teach/record',
       };
       break;
+    case '/blog':
+      seoConfig = {
+        title: 'Learning Insights & Resources | Montessori Skye View',
+        description:
+          'Guides for Las Vegas families on Montessori homeschool co-ops, elementary and middle school, and how a Montessori day differs from a traditional classroom.',
+        keywords:
+          'homeschool co-op Las Vegas, Montessori elementary Las Vegas, Montessori vs traditional school, Skye Canyon, Northwest Las Vegas',
+        url: '/blog',
+      };
+      break;
     default:
+      if (path.startsWith('/blog/')) {
+        const post = getBlogPostBySlug(path.slice('/blog/'.length));
+        if (post) {
+          seoConfig = {
+            title: `${post.title} | Montessori Skye View`,
+            description: post.excerpt,
+            keywords: post.tags.join(', '),
+            image: post.featuredImage,
+            url: `/blog/${post.slug}`,
+            type: 'article' as const,
+            author: post.author.name,
+            publishedTime: post.publishDate,
+            modifiedTime: post.publishDate,
+            section: post.category,
+            tags: post.tags,
+          };
+        } else {
+          noindex = true;
+          seoConfig = {
+            title: 'Blog Post Not Found | Montessori Skye View',
+            description: 'That article is not on the Montessori Skye View blog.',
+            url: path,
+          };
+        }
+        break;
+      }
       seoConfig = ROUTE_SEO_CONFIGS.home;
   }
 
@@ -311,7 +357,9 @@ const SEOUpdater: React.FC = () => {
     <SEO
       {...seoConfig}
       author={isPrivatePractice ? 'Private' : undefined}
-      robots={isPrivatePractice ? 'noindex, nofollow' : defaultRobots()}
+      robots={
+        isPrivatePractice || noindex ? 'noindex, nofollow' : defaultRobots()
+      }
     />
   );
 };
@@ -517,6 +565,7 @@ function App() {
                   path="/non-discrimination-policy"
                   element={<NonDiscriminationPolicy />}
                 />
+                <Route path="/privacy" element={<Privacy />} />
                 <Route path="/review" element={<Review />} />
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/blog/:slug" element={<BlogPostPage />} />

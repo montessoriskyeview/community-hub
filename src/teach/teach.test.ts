@@ -641,6 +641,9 @@ describe('teach recruiting copy', () => {
     expect(teachPageContent.heroKids).toContain('part-time enrollment is fine');
     expect(teachPageContent.heroReply).toContain('within 48 hours');
     expect(teachPageContent.heroReply).toContain('within 24 hours');
+    expect(teachPageContent.interestSentBody).toBe(
+      'Your request has been sent to Hannah. She will reach out to you within 48 hours.'
+    );
     expect(teachPageContent.heroContribution).toContain('family contribution');
     const copy = JSON.stringify(teachPageContent);
     expect(copy.toLowerCase()).not.toContain('confirmed when you sign up');

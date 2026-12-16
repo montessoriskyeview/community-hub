@@ -9,6 +9,8 @@ export const TOUR_ENDPOINT = '/.netlify/functions/tour';
 export const TOUR_CONFIRMATION_SENTENCE =
   'We will reach out within 2 business days to schedule your tour.';
 
+export const TOUR_REPLY = 'Reply within 2 business days.';
+
 export const TOUR_CONSENT =
   "We'll only use this to contact you about your tour.";
 

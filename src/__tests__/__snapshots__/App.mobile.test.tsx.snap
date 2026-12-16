@@ -177,129 +177,167 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               >
                 Donation and contribution
               </h2>
-              <div
-                style="overflow-x: auto;"
-              >
-                <table
-                  style="width: 100%; border-collapse: collapse; text-align: left;"
+              <div>
+                <div
+                  class="scroll-frame"
                 >
-                  <thead>
-                    <tr>
-                      <th
-                        style="padding: 16px;"
-                      />
-                      <th
-                        style="padding: 16px;"
+                  <div
+                    class="scroll-toolbar"
+                  >
+                    <p
+                      class="scroll-hint"
+                      id=":r5:"
+                    >
+                      <span
+                        aria-hidden="true"
                       >
-                        Part-time
-                      </th>
-                      <th
-                        style="padding: 16px;"
+                        ↔ 
+                      </span>
+                      Scroll sideways to see Part-time, Full-time, and Drop-in.
+                    </p>
+                    <button
+                      class="scroll-more"
+                      type="button"
+                    >
+                      Scroll the table
+                    </button>
+                  </div>
+                  <div
+                    class="scroll-viewport"
+                  >
+                    <div
+                      aria-labelledby=":r5:"
+                      class="scroll-region"
+                      role="region"
+                      tabindex="0"
+                    >
+                      <div
+                        class="scroll-wide"
                       >
-                        Full-time
-                      </th>
-                      <th
-                        style="padding: 16px;"
-                      >
-                        Drop-in
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th
-                        scope="row"
-                        style="padding: 16px;"
-                      >
-                        Schedule
-                      </th>
-                      <td
-                        style="padding: 16px;"
-                      >
-                        Mon–Thu, 9:00–1:00
-                      </td>
-                      <td
-                        style="padding: 16px;"
-                      >
-                        Mon–Fri, 8:00–4:00
-                      </td>
-                      <td
-                        style="padding: 16px;"
-                      >
-                        When full-time or part-time is not the fit
-                      </td>
-                    </tr>
-                    <tr>
-                      <th
-                        scope="row"
-                        style="padding: 16px;"
-                      >
-                        Donation
-                      </th>
-                      <td
-                        style="padding: 16px;"
-                      >
-                        $750 per child/month
-                      </td>
-                      <td
-                        style="padding: 16px;"
-                      >
-                        $1,100 per child/month
-                      </td>
-                      <td
-                        style="padding: 16px;"
-                      >
-                        Hourly suggested donation
-                      </td>
-                    </tr>
-                    <tr>
-                      <th
-                        scope="row"
-                        style="padding: 16px;"
-                      >
-                        Contribution
-                      </th>
-                      <td
-                        style="padding: 16px;"
-                      >
-                        Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
-                      </td>
-                      <td
-                        style="padding: 16px;"
-                      >
-                        Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
-                      </td>
-                      <td
-                        style="padding: 16px;"
-                      >
-                        Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
-                      </td>
-                    </tr>
-                    <tr>
-                      <th
-                        scope="row"
-                        style="padding: 16px;"
-                      >
-                        Best for
-                      </th>
-                      <td
-                        style="padding: 16px;"
-                      >
-                        Core learning and family afternoons
-                      </td>
-                      <td
-                        style="padding: 16px;"
-                      >
-                        Extended day / working families
-                      </td>
-                      <td
-                        style="padding: 16px;"
-                      >
-                        Occasional visits, arranged with Hannah
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                        <table
+                          style="width: 100%; border-collapse: collapse; text-align: left;"
+                        >
+                          <thead>
+                            <tr>
+                              <th
+                                style="padding: 16px;"
+                              />
+                              <th
+                                style="padding: 16px;"
+                              >
+                                Part-time
+                              </th>
+                              <th
+                                style="padding: 16px;"
+                              >
+                                Full-time
+                              </th>
+                              <th
+                                style="padding: 16px;"
+                              >
+                                Drop-in
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <th
+                                scope="row"
+                                style="padding: 16px;"
+                              >
+                                Schedule
+                              </th>
+                              <td
+                                style="padding: 16px;"
+                              >
+                                Mon–Thu, 9:00–1:00
+                              </td>
+                              <td
+                                style="padding: 16px;"
+                              >
+                                Mon–Fri, 8:00–4:00
+                              </td>
+                              <td
+                                style="padding: 16px;"
+                              >
+                                When full-time or part-time is not the fit
+                              </td>
+                            </tr>
+                            <tr>
+                              <th
+                                scope="row"
+                                style="padding: 16px;"
+                              >
+                                Donation
+                              </th>
+                              <td
+                                style="padding: 16px;"
+                              >
+                                $750 per child/month
+                              </td>
+                              <td
+                                style="padding: 16px;"
+                              >
+                                $1,100 per child/month
+                              </td>
+                              <td
+                                style="padding: 16px;"
+                              >
+                                Hourly suggested donation
+                              </td>
+                            </tr>
+                            <tr>
+                              <th
+                                scope="row"
+                                style="padding: 16px;"
+                              >
+                                Contribution
+                              </th>
+                              <td
+                                style="padding: 16px;"
+                              >
+                                Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
+                              </td>
+                              <td
+                                style="padding: 16px;"
+                              >
+                                Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
+                              </td>
+                              <td
+                                style="padding: 16px;"
+                              >
+                                Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
+                              </td>
+                            </tr>
+                            <tr>
+                              <th
+                                scope="row"
+                                style="padding: 16px;"
+                              >
+                                Best for
+                              </th>
+                              <td
+                                style="padding: 16px;"
+                              >
+                                Core learning and family afternoons
+                              </td>
+                              <td
+                                style="padding: 16px;"
+                              >
+                                Extended day / working families
+                              </td>
+                              <td
+                                style="padding: 16px;"
+                              >
+                                Occasional visits, arranged with Hannah
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
               <p
                 class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
@@ -579,6 +617,21 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                   </div>
                 </a>
               </div>
+              <div
+                class="privacy-notice privacy-notice-on-dark"
+              >
+                <p
+                  class="privacy-notice-copy"
+                >
+                  We do not sell any information. We use it only to contact you about what you request in that moment.
+                </p>
+                <a
+                  class="privacy-notice-link"
+                  href="/privacy"
+                >
+                  Privacy
+                </a>
+              </div>
               <h4
                 class="MuiTypography-root MuiTypography-h4 css-z5nl2j-MuiTypography-root"
               >
@@ -717,6 +770,16 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               tabindex="0"
             >
               Non-Discrimination Policy
+              <span
+                class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+              />
+            </a>
+            <a
+              class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-10l2un7-MuiButtonBase-root-MuiButton-root"
+              href="/privacy"
+              tabindex="0"
+            >
+              Privacy
               <span
                 class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
               />

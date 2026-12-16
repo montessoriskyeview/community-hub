@@ -3,6 +3,7 @@ import { Button } from '@mui/material';
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { FormActionButton } from '../components/shared/FormActionButton';
+import { HorizontalScroll } from '../components/shared/HorizontalScroll';
 import { Typography } from '../components/shared/Typography';
 import EmailAddress from '../components/shared/EmailAddress';
 import { PhoneContact } from '../components/shared/PhoneContact';
@@ -106,8 +107,9 @@ export const Home = () => {
         <Typography variant="h2" sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}>
           Donation and contribution
         </Typography>
-        <div style={{ overflowX: 'auto', marginTop: 'var(--spacing-lg)' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+        <div style={{ marginTop: 'var(--spacing-lg)' }}>
+          <HorizontalScroll>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
             <thead>
               <tr>
                 <th style={{ padding: '16px' }} />
@@ -142,7 +144,8 @@ export const Home = () => {
                 ))}
               </tr>
             </tbody>
-          </table>
+            </table>
+          </HorizontalScroll>
         </div>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
           {taxSentence}

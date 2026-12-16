@@ -3,6 +3,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { ContentContainer } from './ContentContainer';
 import { Typography } from './Typography';
 import { EnrollmentButtons } from './EnrollmentButtons';
+import { PrivacyNotice } from './PrivacyNotice';
 import {
   EMAIL,
   PHONE_FORMATTED,
@@ -62,6 +63,7 @@ export const ContactInfo = () => {
           marginBottom: 'var(--spacing-lg)', // Add spacing between buttons and contact info
         }}
       />
+      <PrivacyNotice onDark />
       <Typography
         variant="h4"
         sx={{

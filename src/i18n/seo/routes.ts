@@ -86,6 +86,14 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
       'homeschool co-op FAQ, parent cooperative questions, Montessori co-op FAQ, Las Vegas homeschool co-op FAQ',
     url: '/faq',
   },
+  privacy: {
+    title: 'Privacy | Montessori Skye View',
+    description:
+      'We do not sell any information. We use it only to contact you about what you request in that moment.',
+    keywords:
+      'Montessori Skye View privacy, homeschool co-op privacy, family information',
+    url: '/privacy',
+  },
   accessibility: {
     title: 'Accessibility Statement | Montessori Skye View',
     description:

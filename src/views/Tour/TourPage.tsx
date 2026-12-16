@@ -1,6 +1,7 @@
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
 import { CanvasView } from '../../components/shared/Canvas/CanvasView';
 import EmailAddress from '../../components/shared/EmailAddress';
+import { PrivacyNotice } from '../../components/shared/PrivacyNotice';
 import TourContactConfirm from './TourContactConfirm';
 import {
   area,
@@ -17,6 +18,7 @@ import {
   TOUR_CONFIRMATION_SENTENCE,
   TOUR_CONSENT,
   TOUR_PAPERWORK,
+  TOUR_REPLY,
   TOUR_SMTP_FAILURE_LEAD,
 } from '../../tour/copy';
 import {
@@ -189,6 +191,7 @@ const TourPage = () => {
           <h1 id="tour-heading" className={styles['tour-heading']}>
             Book a tour
           </h1>
+          <p className={styles['tour-reply']}>{TOUR_REPLY}</p>
           <p className={styles['tour-copy']}>{statusBanner}</p>
           <p className={styles['tour-copy']}>{TOUR_PAPERWORK}</p>
           <div className={styles['tour-location']} data-testid="tour-location">
@@ -453,6 +456,7 @@ const TourPage = () => {
               </div>
 
               <p className={styles['tour-consent']}>{TOUR_CONSENT}</p>
+              <PrivacyNotice />
               <button
                 ref={submitButtonRef}
                 className={styles['tour-button']}

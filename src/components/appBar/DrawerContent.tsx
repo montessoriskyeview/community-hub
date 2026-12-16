@@ -20,6 +20,7 @@ import QuestionIcon from '@mui/icons-material/QuestionAnswer';
 import AccessibilityIcon from '@mui/icons-material/Accessibility';
 import ArticleIcon from '@mui/icons-material/Article';
 import PolicyIcon from '@mui/icons-material/Policy';
+import PrivacyTipIcon from '@mui/icons-material/PrivacyTip';
 import SchoolIcon from '@mui/icons-material/School';
 import GroupIcon from '@mui/icons-material/Group';
 import { OverridableComponent } from '@mui/material/OverridableComponent';
@@ -292,6 +293,7 @@ export const NAVBAR_ITEMS: NavbarItem[] = [
       tour: LocationOnIcon,
       registration: RegistrationIcon,
       nonDiscriminationPolicy: PolicyIcon,
+      privacy: PrivacyTipIcon,
       accessibility: AccessibilityIcon,
       philosophy: LightbulbIcon,
       blog: ArticleIcon,

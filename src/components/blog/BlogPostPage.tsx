@@ -4,6 +4,7 @@ import { Box, Container, Button, Typography } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
 import BlogPost from './BlogPost';
 import { getBlogPostBySlug } from '../../data/blogPosts';
+import { generateBlogPostStructuredData } from '../../utils/seo';
 
 const BlogPostPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -12,11 +13,30 @@ const BlogPostPage: React.FC = () => {
   const post = slug ? getBlogPostBySlug(slug) : undefined;
 
   useEffect(() => {
-    if (post) {
-      document.title = `${post.title} | Skye View Community Hub`;
-    } else {
-      document.title = 'Blog Post Not Found | Skye View Community Hub';
+    const scriptId = 'blog-post-structured-data';
+    if (!post) {
+      document.getElementById(scriptId)?.remove();
+      return;
     }
+
+    const data = generateBlogPostStructuredData({
+      ...post,
+      featuredImage: post.featuredImage
+        ? `https://montessoriskyeview.com${post.featuredImage}`
+        : undefined,
+    });
+    let script = document.getElementById(scriptId) as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement('script');
+      script.id = scriptId;
+      script.type = 'application/ld+json';
+      document.head.appendChild(script);
+    }
+    script.text = JSON.stringify(data);
+
+    return () => {
+      document.getElementById(scriptId)?.remove();
+    };
   }, [post]);
 
   if (!post) {

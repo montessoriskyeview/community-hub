@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://montessoriskyeview.com?p=blog</loc>
-    <lastmod>2025-07-23</lastmod>
+    <lastmod>2026-11-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -89,6 +89,12 @@
     <lastmod>2026-10-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://montessoriskyeview.com/privacy</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://montessoriskyeview.com/tour</loc>
@@ -107,6 +113,24 @@
     <lastmod>2026-08-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://montessoriskyeview.com/blog/how-to-choose-a-montessori-homeschool-co-op-las-vegas</loc>
+    <lastmod>2026-09-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://montessoriskyeview.com/blog/montessori-vs-traditional-school-las-vegas</loc>
+    <lastmod>2026-10-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://montessoriskyeview.com/blog/montessori-elementary-middle-school-northwest-las-vegas</loc>
+    <lastmod>2026-11-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://montessoriskyeview.com/handbook.pdf</loc>

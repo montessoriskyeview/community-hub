@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { ContentContainer } from '../../components/shared/ContentContainer';
 import { FormActionButton } from '../../components/shared/FormActionButton';
+import { HorizontalScroll } from '../../components/shared/HorizontalScroll';
 import { Typography } from '../../components/shared/Typography';
 import {
   contributionSentence,
@@ -16,7 +17,7 @@ const cellStyle = { padding: '16px', verticalAlign: 'top' as const };
 export const ContributionTable = () => {
   return (
     <>
-      <div style={{ overflowX: 'auto' }}>
+      <HorizontalScroll>
         <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
           <caption style={{ textAlign: 'left', padding: '16px', fontWeight: 700 }}>
             Schedule & Contribution
@@ -58,7 +59,7 @@ export const ContributionTable = () => {
             </tr>
           </tbody>
         </table>
-      </div>
+      </HorizontalScroll>
       <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
         {workedExamplesSentence}
       </Typography>

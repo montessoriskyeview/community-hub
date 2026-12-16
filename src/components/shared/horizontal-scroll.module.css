@@ -1,0 +1,107 @@
+.scroll-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.scroll-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.scroll-hint {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.scroll-viewport {
+  position: relative;
+}
+
+.scroll-region {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 2px solid var(--text-light);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  scrollbar-color: var(--primary-blue) var(--medium-gray);
+  scrollbar-width: auto;
+}
+
+.scroll-region:focus {
+  outline: 3px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+.scroll-region::-webkit-scrollbar {
+  -webkit-appearance: none;
+  height: 14px;
+}
+
+.scroll-region::-webkit-scrollbar-track {
+  background: var(--medium-gray);
+}
+
+.scroll-region::-webkit-scrollbar-thumb {
+  background: var(--primary-blue);
+  border: 3px solid var(--medium-gray);
+  border-radius: var(--radius-full);
+}
+
+.scroll-wide {
+  min-width: 56rem;
+}
+
+.scroll-fade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 14px;
+  width: 3rem;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--white));
+  pointer-events: none;
+}
+
+.scroll-fade::after {
+  content: '›';
+  position: absolute;
+  top: 1rem;
+  right: 0.25rem;
+  color: var(--primary-blue);
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.scroll-more {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 16px 32px;
+  border: 2px solid var(--primary-blue);
+  border-radius: var(--radius-full);
+  background: var(--white);
+  color: var(--primary-blue);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.scroll-more:hover,
+.scroll-more:focus {
+  background: var(--light-gray);
+  outline: 3px solid var(--primary-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-region {
+    scroll-behavior: auto;
+  }
+}

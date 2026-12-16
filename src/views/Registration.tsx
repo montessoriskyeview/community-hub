@@ -1,5 +1,6 @@
 import { Link } from '@mui/material';
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
+import { PrivacyNotice } from '../components/shared/PrivacyNotice';
 import { SchoolList } from '../components/shared/ListText';
 import { getNextActiveEnrollmentPeriod } from '../i18n/entities/enrollments';
 import { CollapseContainer } from '../components/shared/CollapseContainer';
@@ -51,6 +52,7 @@ export const Registration = () => {
       <CollapseContainer
         title={`${registrationPageContent.currentEnrollmentTitlePrefix} ${currentEnrollmentPeriod.title}`}
         content={
+          <div>
           <SchoolList
             items={[
               ...registrationPageContent.currentEnrollmentItems,
@@ -78,6 +80,8 @@ export const Registration = () => {
               </Link>,
             ]}
           />
+          <PrivacyNotice />
+          </div>
         }
         spacing="lg"
       />

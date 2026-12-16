@@ -2,6 +2,223 @@ import { IBlogPost } from '../components/blog/BlogPost';
 
 export const blogPosts: IBlogPost[] = [
   {
+    id: '9',
+    title: 'Montessori Elementary and Middle School in Northwest Las Vegas',
+    excerpt:
+      'How Montessori elementary and middle school work for Northwest Las Vegas families, from kindergarten through 8th grade in Skye Canyon.',
+    content: `
+      <p>Montessori elementary in Northwest Las Vegas is a thin search. Most Montessori programs families find first are preschools, and many of the established elementary programs sit in Henderson or the southeast valley. If you live in Skye Canyon, the 89149 area, or elsewhere in the northwest, the practical question is closer to home: where can an elementary or middle school child do serious, hands-on work without a long drive?</p>
+
+      <p>Montessori Skye View is a homeschool co-op on a private campus in Skye Canyon for preschool-aged children through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. The age bands are Preschool, Kindergarten, Lower Elementary, Upper Elementary, and Middle School.</p>
+
+      <h2>What changes after the early years</h2>
+      <p>Early work is often about concentration, order, and practical life. Elementary students usually want the why. They ask how a place, a number, or a living thing fits a larger story, and they can follow a project across days. Upper elementary and middle school students can take on more of the planning themselves: research, writing, and responsibility to the group.</p>
+
+      <p>A Montessori elementary community keeps that work individual. The guide offers a lesson when a student is ready, and the student practices. Mixed ages mean a newer student can watch a capable one, and a capable student strengthens a skill by helping. The <a href="https://amshq.org/about-montessori/">American Montessori Society</a> describes these multi-age communities as a core of the method, not a staffing shortcut.</p>
+
+      <p>Our campus is small on purpose. Homeschool parents teach, children work hands-on and outdoors, and the same community can hold a kindergartner and an older sibling. That is a different day from a large school that changes teachers every period.</p>
+
+      <h2>Kindergarten is its own program</h2>
+      <p>Kindergarten is not leftover preschool, and it is not folded into lower elementary without a name. Families choosing kindergarten in Northwest Las Vegas are often deciding whether the next year should be a conventional classroom or another year of hands-on work, with reading, writing, and number work growing out of materials the child already trusts.</p>
+
+      <p>On a tour, ask to see what a kindergartner does in the morning, and ask what lower elementary looks like the year after. Continuity is the reason to stay. Our notes on <a href="/blog/magic-of-montessori-child-led-learning">child-led learning</a> describe the habits that make that next year easier.</p>
+
+      <h2>Lower elementary, upper elementary, and middle school</h2>
+      <p>Lower elementary is for children who are ready to connect ideas: stories of how people live, the way numbers behave, and the natural world outside the door. Upper elementary students can manage longer projects and a wider responsibility to younger children. Middle school, through 8th grade, is for students who can handle more independence and still need adults who know them well.</p>
+
+      <p>Because you homeschool in Nevada, the parent remains responsible for the educational plan. When compulsory attendance applies, file a notice of intent with the school district where the child lives. The <a href="https://doe.nv.gov/offices/craleo/nevada-homeschooling/">Nevada Department of Education</a> explains the notice, and <a href="https://www.ccsd.net/resources/homeschool">Clark County</a> explains local submission. Ask on a tour which parts of the week happen on campus and which parts you will keep at home. That split should be obvious before you join.</p>
+
+      <h2>Why northwest families look past a preschool-only list</h2>
+      <p>A program that ends at kindergarten forces another search just as a child is settled. Families with more than one child feel that search more than once. A community that runs through 8th grade lets you ask a better question now: can this place still be right when one child is in kindergarten and another is in middle school?</p>
+
+      <p>Geography matters in this valley. A program that looks ideal on a website can be a long drive from Skye Canyon. Starting with Northwest Las Vegas, 89149, and Skye Canyon keeps the daily drive inside the decision. We share the exact campus address when we schedule a tour, for the children's privacy and safety.</p>
+
+      <h2>How the day is offered</h2>
+      <p>Part-time is Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month, for families who want core learning and afternoons at home. Full-time is Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month, for families who need a longer day. Drop-in visits are arranged with Hannah at an hourly suggested donation. The <a href="/schedule">schedule and contribution</a> page is the reference.</p>
+
+      <p>Every family contributes with time, resources, or a financial contribution. Teaching time is one way to do that. If you have a subject you can share with elementary or middle school students, start at <a href="/teach">teach with us</a>. Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. Families can join midyear, including after a traditional school year has already started.</p>
+
+      <blockquote>
+        "Ask whether your child will still belong here in three years. The answer should name kindergarten, elementary, or middle school, not a general promise about children."
+      </blockquote>
+
+      <h2>What to ask when the child is past preschool</h2>
+      <ul>
+        <li>What does a lower elementary or upper elementary morning look like, in work the student chooses and lessons the guide gives?</li>
+        <li>How do older students help younger ones without losing their own work?</li>
+        <li>How much of the educational plan stays at home?</li>
+        <li>When do students go outdoors, and is that time part of the learning?</li>
+        <li>Can a sibling in another age band be on the same campus the same day?</li>
+      </ul>
+
+      <p>If you are still comparing structures, read <a href="/blog/montessori-vs-traditional-school-las-vegas">Montessori vs traditional school</a>. For the visit itself, use <a href="/blog/how-to-choose-a-montessori-homeschool-co-op-las-vegas">how to choose a Montessori homeschool co-op in Las Vegas</a>. Then <a href="/tour">book a tour</a> and tell Hannah which age band you need to see.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-11-18',
+    readTime: 8,
+    tags: [
+      'Montessori Elementary',
+      'Middle School',
+      'Northwest Las Vegas',
+      'Skye Canyon',
+      'Kindergarten',
+    ],
+    category: 'Elementary Education',
+    slug: 'montessori-elementary-middle-school-northwest-las-vegas',
+    featuredImage: '/IMG_6887.webp',
+  },
+  {
+    id: '8',
+    title: 'Montessori vs Traditional School: A Guide for Las Vegas Families',
+    excerpt:
+      'Compare a Montessori homeschool co-op with a traditional classroom, and see which fit matches your Las Vegas family.',
+    content: `
+      <p>Montessori vs traditional school is usually the search that starts a Las Vegas family's decision. The two days do not feel the same, and neither one is a personality type. Traditional classrooms are built to move a group through the same lesson. A Montessori homeschool co-op is built so each child can stay with meaningful work, in a mixed-age community, with the family still responsible for the education.</p>
+
+      <p>This guide is for parents in Las Vegas and the northwest valley who are comparing those structures honestly. Montessori Skye View is the second kind: a homeschool co-op on a private campus in Skye Canyon, Northwest Las Vegas (89149), for preschool-aged children through 8th grade.</p>
+
+      <h2>Montessori vs traditional school: who sets the pace</h2>
+      <p>In a traditional room, the teacher plans a lesson for the class. Children in the same grade hear it together, practice it, and move on when the unit is over. The strength of that design is clarity. Families can ask what the class is doing this week and get one answer.</p>
+
+      <p>In a Montessori room, the guide gives a short lesson to one child or a small group, then steps back. The child repeats the work until it is solid. The <a href="https://amshq.org/about-montessori/">American Montessori Society</a> treats that child-directed work, together with a long uninterrupted work period, as part of the method. A child who is absorbed is allowed to stay absorbed.</p>
+
+      <h3>How children are grouped</h3>
+      <p>Traditional grades usually reset the peer group every year. Montessori communities keep a span of ages together so a younger child can watch skilled work and an older child can lead. At Skye View the span runs from preschool-aged through 8th grade, with kindergarten as its own program and middle school through 8th grade. Siblings can share a campus even when they are not doing the same work.</p>
+
+      <h3>What the materials are for</h3>
+      <p>Traditional practice often moves quickly to worksheets and a whole-class explanation. Montessori materials are meant to be handled first. A child builds an idea with something concrete, then meets the same idea in symbols. You can see that difference on a visit: are children holding the work, or waiting for the next direction?</p>
+
+      <h3>Where the day happens</h3>
+      <p>Many traditional days treat outdoors as recess between subjects. We treat outdoor time as part of the classroom. Desert light, gardens, and weather are daily teachers here. The longer explanation is in <a href="/blog/outdoor-learning-nature-classroom">why nature is part of the classroom</a>.</p>
+
+      <h2>The part most comparison charts leave out</h2>
+      <p>A chart of Montessori vs traditional school often assumes both options are drop-off schools. That is not the choice at Skye View. You homeschool in Nevada. Parents teach, children learn hands-on and outdoors, and every family contributes with time, resources, or a financial contribution.</p>
+
+      <p>When compulsory attendance applies, the parent files a notice of intent to homeschool with the school district where the child lives. Start with the <a href="https://doe.nv.gov/offices/craleo/nevada-homeschooling/">Nevada Department of Education</a> and, in Clark County, the <a href="https://www.ccsd.net/resources/homeschool">district homeschool page</a>. A traditional public or charter school places the child in the district system instead. Those are different legal relationships, not just different furniture.</p>
+
+      <h2>Who tends to thrive in each setting</h2>
+      <p>A traditional classroom can be the right place for a child who wants a large peer group, a single grade-level plan, and a day the family does not help run. It can also be the right place when a child needs services a small co-op does not provide. Ask that question directly. A small community should tell you what it cannot offer.</p>
+
+      <p>A Montessori homeschool co-op tends to fit a family that wants:</p>
+      <ul>
+        <li>A child to practice choosing work and finishing it</li>
+        <li>Mixed ages, including older children who are ready for elementary or middle school work</li>
+        <li>Adults who guide more than they lecture</li>
+        <li>A real outdoor portion of the day</li>
+        <li>A part the parent still plays, on campus or at home</li>
+      </ul>
+
+      <p>Research that compares the two approaches is uneven, because families who seek Montessori are not a random sample and programs vary in how closely they follow the method. The useful summary is this: the label matters less than the morning you observe. If you want a checklist for that visit, use <a href="/blog/how-to-choose-a-montessori-homeschool-co-op-las-vegas">how to choose a Montessori homeschool co-op in Las Vegas</a>.</p>
+
+      <h2>How the week is shaped here</h2>
+      <p>Part-time runs Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month. Full-time runs Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month. Drop-in visits use an hourly suggested donation arranged with Hannah. Details live on the <a href="/schedule">schedule and contribution</a> page.</p>
+
+      <p>Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. Families can join midyear. The exact address is shared when a tour is scheduled.</p>
+
+      <blockquote>
+        "Pick the structure your child can use in February, not only the one that looks calm on a tour in October."
+      </blockquote>
+
+      <h2>See one morning before you decide</h2>
+      <p>Read the <a href="/philosophy">philosophy</a>, then come during work time. If elementary or middle school is the real question, continue with <a href="/blog/montessori-elementary-middle-school-northwest-las-vegas">Montessori elementary and middle school in Northwest Las Vegas</a>. <a href="/tour">Book a tour</a> when you want Hannah to walk the campus with you.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-10-21',
+    readTime: 8,
+    tags: [
+      'Montessori vs Traditional',
+      'Las Vegas',
+      'Homeschool Co-op',
+      'Child-Led Learning',
+    ],
+    category: 'Parent Resources',
+    slug: 'montessori-vs-traditional-school-las-vegas',
+    featuredImage: '/og-image.png',
+  },
+  {
+    id: '7',
+    title: 'How to Choose a Montessori Homeschool Co-op in Las Vegas',
+    excerpt:
+      'A Las Vegas parent guide to choosing a Montessori homeschool co-op, from the Nevada notice of intent to what to watch on a tour.',
+    content: `
+      <p>Choosing a homeschool co-op in Las Vegas is different from choosing a conventional preschool. A Montessori homeschool co-op is a small community where families share the work of education, children are legally homeschooled in Nevada, and the day is built around hands-on work rather than a whole-class lesson. At Montessori Skye View, that community sits on a private campus in Skye Canyon, Northwest Las Vegas (89149), and welcomes children from preschool-aged through 8th grade.</p>
+
+      <p>If you are comparing programs, use the questions below on every visit, including ours. A good fit is easier to see in a working morning than in a brochure.</p>
+
+      <h2>What a Las Vegas homeschool co-op asks of a family</h2>
+      <p>In this model, the parent directs the child's education and the co-op is one of the places that education happens. You homeschool in Nevada. Homeschool parents teach alongside the guides, and we coordinate the schedule. Every family contributes in approved ways, either with time, resources such as snacks and supplies, or a financial contribution.</p>
+
+      <p>That is a different promise from a drop-off school. Families who want a campus where they hand the day over and stay uninvolved usually feel the mismatch quickly. Families who want to know the other children, share a skill, and keep a mixed-age community tend to recognize themselves.</p>
+
+      <h2>File the Nevada notice when it applies</h2>
+      <p>When a child reaches the age at which public school attendance becomes mandatory, Nevada asks the parent to file a notice of intent to homeschool with the school district where the child lives. The <a href="https://doe.nv.gov/offices/craleo/nevada-homeschooling/">Nevada Department of Education homeschooling page</a> publishes the form and the rules. Clark County families use the <a href="https://www.ccsd.net/resources/homeschool">Clark County School District homeschool instructions</a> to submit it.</p>
+
+      <p>The form asks for an educational plan, appropriate to the child, in English, mathematics, science, and social studies. The state writes the rules. A tour is the right place to ask how a week at Skye View can sit inside the plan you write for your own child. We do not file the notice for you.</p>
+
+      <h2>Questions that separate one Montessori program from another</h2>
+      <p>Many Las Vegas programs use the word Montessori. The <a href="https://amshq.org/about-montessori/">American Montessori Society</a> describes a classroom where children choose purposeful work, adults give short individual or small-group lessons, and mixed ages learn together. On a tour, ask the version of these questions that matches your child:</p>
+
+      <ul>
+        <li><strong>Who is in the room?</strong> Look for a real mixed-age community, not a single grade sitting in rows.</li>
+        <li><strong>Who chooses the work?</strong> You want to see a child pick something, stay with it, and put it away.</li>
+        <li><strong>What do the adults do?</strong> Guides should be observing and giving short lessons, not lecturing the whole room.</li>
+        <li><strong>Where is the outdoors?</strong> Ask when children go outside and what they actually do there. Our <a href="/blog/outdoor-learning-nature-classroom">outdoor learning notes</a> explain why that time is part of the day, not a reward.</li>
+        <li><strong>What does the family do?</strong> Ask how contribution works, in time or in other support, and whether you can teach.</li>
+        <li><strong>Which ages are welcome?</strong> Some programs stop at kindergarten. Ask about elementary and middle school if you have older children or you want a sibling to stay.</li>
+      </ul>
+
+      <h2>Schedules, suggested donation, and where we are</h2>
+      <p>Skye View keeps three rhythms. Part-time is Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month. It suits core learning and family afternoons. Full-time is Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month. It suits an extended day. Drop-in visits are for families who are not choosing either of those schedules. The suggested donation is hourly, and Hannah shares the current amount.</p>
+
+      <p>Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. The exact campus address is shared when we schedule a tour, for the children's privacy and safety. Openings are at every stage from preschool-aged through 8th grade, and families can join midyear. Kindergarten is its own program, and middle school runs through 8th grade.</p>
+
+      <p>Read the <a href="/schedule">schedule and contribution</a> page before you visit so the conversation can stay on your child. Our <a href="/philosophy">cooperative philosophy</a> spells out how families share the room.</p>
+
+      <h2>What to watch in the first half hour</h2>
+      <p>Book a weekday tour while children are working. An empty room after pickup mostly shows you furniture. In a working room, notice four things:</p>
+
+      <ol>
+        <li>Can children reach the materials and return them without an adult doing it for them?</li>
+        <li>Does an adult notice a child who is stuck or upset, and then give that child a way back into the work?</li>
+        <li>Do older children help, or does every child wait for the same instruction?</li>
+        <li>Does the outdoor time look like part of the learning, or like a break from it?</li>
+      </ol>
+
+      <blockquote>
+        "The clearest answer is a morning you can see. Bring the two or three things your family cannot compromise on, and ask Hannah to show you those."
+      </blockquote>
+
+      <h2>A simple way to decide</h2>
+      <p>After two or three visits, write down which community your child relaxed in, and which one asked something of you that you can actually keep doing in September and in February. Independence at home matters too. Our notes on <a href="/blog/supporting-child-independence-montessori-parents">supporting independence</a> are a useful companion if you want the house and the co-op to feel like the same idea.</p>
+
+      <p>If you are also weighing a conventional classroom, read <a href="/blog/montessori-vs-traditional-school-las-vegas">Montessori vs traditional school</a> next. If your older child is the one you are placing, start with <a href="/blog/montessori-elementary-middle-school-northwest-las-vegas">Montessori elementary and middle school in Northwest Las Vegas</a>.</p>
+
+      <p>When you are ready to see the campus, <a href="/tour">book a tour</a> and meet Hannah. If you want to teach, <a href="/teach">teach with us</a> and bring your kids. Questions about the week are welcome on the <a href="/faq">FAQ</a> and through the <a href="/contact">contact page</a>.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-09-16',
+    readTime: 8,
+    tags: [
+      'Homeschool Co-op',
+      'Las Vegas',
+      'Montessori',
+      'School Tours',
+      'Skye Canyon',
+    ],
+    category: 'Parent Resources',
+    slug: 'how-to-choose-a-montessori-homeschool-co-op-las-vegas',
+    featuredImage: '/IMG_4940.webp',
+  },
+  {
     id: '1',
     title:
       'The Magic of Child-Led Learning: How Curiosity Transforms Education',

@@ -10,6 +10,7 @@ import {
   TextField,
 } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
+import { PrivacyNotice } from '../../components/shared/PrivacyNotice';
 import { Typography } from '../../components/shared/Typography';
 import { teachPageContent } from '../../i18n/pages/teach';
 import { trackTeachFormSubmit } from '../../teach/analytics';
@@ -37,8 +38,8 @@ import { ActivityBoardView, ActivityId, BoardView, SignupSlot } from '../../teac
 
 const cellKey = (date: string, start: string): string => `${date}|${start}`;
 
-export const TeachBoard = () => {
-  const openedAt = useMemo(() => new Date(), []);
+export const TeachBoard = ({ now }: { now?: Date }) => {
+  const openedAt = useMemo(() => now ?? new Date(), [now]);
   const [week, setWeek] = useState<string | null>(() => defaultWeekStart(openedAt));
   const [memberName, setMemberName] = useState(loadTeachName);
   const [memberEmail, setMemberEmail] = useState(loadTeachEmail);
@@ -412,8 +413,9 @@ export const TeachBoard = () => {
               autoComplete="email"
               error={Boolean(emailError)}
               helperText={emailError || teachPageContent.emailHelp}
-              sx={{ marginTop: 'var(--spacing-md)' }}
+              sx={{ marginTop: 'var(--spacing-md)', marginBottom: 'var(--spacing-md)' }}
             />
+            <PrivacyNotice />
           </DialogContent>
           <DialogActions sx={{ padding: 2 }}>
             <Button type="button" onClick={closeConfirm} disabled={loading} sx={{ minHeight: 44 }}>

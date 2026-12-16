@@ -4,9 +4,14 @@ import {
   Box,
   Button,
   Checkbox,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   FormControlLabel,
   TextField,
 } from '@mui/material';
+import { PrivacyNotice } from '../../components/shared/PrivacyNotice';
 import { Typography } from '../../components/shared/Typography';
 import { teachAgeOptions, teachPageContent } from '../../i18n/pages/teach';
 import { trackTeachFormSubmit } from '../../teach/analytics';
@@ -85,11 +90,30 @@ export const TeachScreeningForm = () => {
       <Typography variant="h2" sx={{ fontSize: 'var(--text-2xl)', fontWeight: 700 }}>
         {teachPageContent.screeningTitle}
       </Typography>
-      {sent && (
-        <Alert severity="success" sx={{ marginTop: 'var(--spacing-md)' }}>
-          {teachPageContent.heroReply}
-        </Alert>
-      )}
+      <Dialog
+        open={sent}
+        onClose={() => setSent(false)}
+        aria-labelledby="teach-interest-sent-title"
+        fullWidth
+        maxWidth="sm"
+      >
+        <DialogTitle id="teach-interest-sent-title">{teachPageContent.interestSentTitle}</DialogTitle>
+        <DialogContent>
+          <Typography variant="body1" sx={{ paddingTop: 'var(--spacing-sm)', lineHeight: 1.5 }}>
+            {teachPageContent.interestSentBody}
+          </Typography>
+        </DialogContent>
+        <DialogActions sx={{ padding: 2 }}>
+          <Button
+            type="button"
+            variant="contained"
+            onClick={() => setSent(false)}
+            sx={{ minHeight: 44, padding: '16px 32px' }}
+          >
+            {teachPageContent.interestSentClose}
+          </Button>
+        </DialogActions>
+      </Dialog>
       {error && (
         <Alert severity="warning" sx={{ marginTop: 'var(--spacing-md)' }}>
           {error}
@@ -193,6 +217,7 @@ export const TeachScreeningForm = () => {
           multiline
           minRows={3}
         />
+        <PrivacyNotice />
         <Button
           type="submit"
           variant="contained"

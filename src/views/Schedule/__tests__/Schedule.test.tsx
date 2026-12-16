@@ -35,6 +35,14 @@ describe('Schedule Component', () => {
     expect(screen.getByText(hannahQuestionsLine)).toBeInTheDocument();
     expect(screen.getByText(flexibleHoursLine)).toBeInTheDocument();
     expect(screen.getByText(taxSentence)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Scroll sideways to see Part-time, Full-time, and Drop-in/)
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Scroll the table' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: /Scroll sideways/ })).toHaveAttribute(
+      'tabindex',
+      '0'
+    );
   });
 
   test('does not publish removed prices, dates, or Venmo', () => {

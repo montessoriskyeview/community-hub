@@ -2,6 +2,7 @@ import React from 'react';
 import { Button, Box, Grid, Card, CardContent } from '@mui/material';
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
+import { PrivacyNotice } from '../components/shared/PrivacyNotice';
 import { Typography } from '../components/shared/Typography';
 import {
   ENROLLMENT_SLOTS,
@@ -80,6 +81,12 @@ export const Enrollments = () => {
             {enrollmentsPageContent.emptySlotDescription}
           </Typography>
         )}
+
+        {enrollment?.href ? (
+          <div style={{ marginTop: 'var(--spacing-md)', marginBottom: 'var(--spacing-md)' }}>
+            <PrivacyNotice />
+          </div>
+        ) : null}
 
         <Button
           {...(enrollment?.href
