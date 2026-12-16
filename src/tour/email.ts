@@ -59,6 +59,13 @@ export const formatSubmittedAt = (date: Date): string => {
 
 const provided = (value: string): string => (value.trim() ? value.trim() : '(not provided)');
 
+/** Appended to the staff note after the confirmation email is attempted. */
+export const TOUR_STAFF_CONFIRMATION_SENT = 'Confirmation email was sent successfully!';
+
+/** Appended to the staff note when the confirmation email does not send. */
+export const TOUR_STAFF_CONFIRMATION_FAILED =
+  'The confirmation email failed to send. Please contact this family another way to let them know their tour is confirmed.';
+
 export interface TourOutboundMail {
   to: string[];
   subject: string;
@@ -66,11 +73,12 @@ export interface TourOutboundMail {
   replyTo?: string;
 }
 
-/** Staff note. Every tour field, the timestamp, and the source page. No campus address. */
+/** Staff note. Every tour field, the timestamp, the source page, and whether the confirmation email sent. No campus address. */
 export const buildStaffEmail = (
   submission: TourSubmission,
   submittedAt: Date,
-  directorTo: string
+  directorTo: string,
+  confirmationSent: boolean
 ): TourOutboundMail => ({
   to: tourStaffRecipients(directorTo),
   subject: 'Tour request from the website',
@@ -92,6 +100,8 @@ export const buildStaffEmail = (
     provided(submission.message),
     '',
     `Consent shown: ${TOUR_CONSENT}`,
+    '',
+    confirmationSent ? TOUR_STAFF_CONFIRMATION_SENT : TOUR_STAFF_CONFIRMATION_FAILED,
   ].join('\n'),
 });
 

@@ -11,6 +11,11 @@ import { clearMockAnalytics, getMockAnalytics } from '../../utils/analytics';
 import { TOUR_SUBMIT_EVENT } from '../../tour/analytics';
 import {
   TOUR_CONFIRMATION_SENTENCE,
+  TOUR_CONFIRM_EDIT,
+  TOUR_CONFIRM_LEAD,
+  TOUR_CONFIRM_SEND,
+  TOUR_CONFIRM_SENDING,
+  TOUR_CONFIRM_TITLE,
   TOUR_CONSENT,
   TOUR_ENDPOINT,
   TOUR_PAPERWORK,
@@ -28,21 +33,22 @@ const renderTour = () =>
     </BrowserRouter>
   );
 
-const tourForm = () => within(screen.getByTestId('tour-page'));
-
 const fillRequired = () => {
-  fireEvent.change(screen.getByLabelText(/Your name/i), {
+  fireEvent.change(screen.getByLabelText('Your name (required)'), {
     target: { value: 'Ada Lovelace' },
   });
-  fireEvent.change(screen.getByLabelText(/^Phone/i), {
+  fireEvent.change(screen.getByLabelText('Phone (required)'), {
     target: { value: '7025550100' },
   });
-  fireEvent.change(screen.getByLabelText(/^Email/i), {
+  fireEvent.change(screen.getByLabelText('Email (required)'), {
     target: { value: 'ada@example.com' },
   });
-  fireEvent.change(screen.getByLabelText(/How many children/i), {
-    target: { value: '2' },
-  });
+  fireEvent.change(
+    screen.getByLabelText('How many children do you want to enroll? (required)'),
+    {
+      target: { value: '2' },
+    }
+  );
 };
 
 const jsonResponse = (status: number, body: unknown) => ({
@@ -50,6 +56,16 @@ const jsonResponse = (status: number, body: unknown) => ({
   status,
   json: async () => body,
 });
+
+const openConfirm = () => {
+  fireEvent.click(screen.getByRole('button', { name: 'Send tour request' }));
+  return screen.findByRole('dialog', { name: TOUR_CONFIRM_TITLE });
+};
+
+const confirmSend = async () => {
+  await openConfirm();
+  fireEvent.click(screen.getByRole('button', { name: TOUR_CONFIRM_SEND }));
+};
 
 describe('Book a Tour page', () => {
   const fetchMock = jest.fn();
@@ -62,24 +78,25 @@ describe('Book a Tour page', () => {
 
   it('shows the tour request, consent, and the area with the privacy sentence', () => {
     renderTour();
-    const page = within(screen.getByTestId('tour-page'));
-    expect(page.getByRole('heading', { level: 1, name: 'Book a tour' })).toBeInTheDocument();
-    expect(page.getByText(statusBanner)).toBeInTheDocument();
-    expect(page.getByText(TOUR_PAPERWORK)).toBeInTheDocument();
-    expect(page.getByText(TOUR_CONSENT)).toBeInTheDocument();
-    const location = within(page.getByTestId('tour-location'));
+    expect(screen.getByRole('heading', { level: 1, name: 'Book a tour' })).toBeInTheDocument();
+    expect(screen.getByText(statusBanner)).toBeInTheDocument();
+    expect(screen.getByText(TOUR_PAPERWORK)).toBeInTheDocument();
+    expect(screen.getByText(TOUR_CONSENT)).toBeInTheDocument();
+    const location = within(screen.getByTestId('tour-location'));
     expect(location.getByText(area)).toBeInTheDocument();
     expect(location.getByText(privacySentence)).toBeInTheDocument();
-    expect(page.getByLabelText(/Your name/i)).toBeRequired();
-    expect(page.getByLabelText(/^Phone/i)).toBeRequired();
-    expect(page.getByLabelText(/^Email/i)).toBeRequired();
-    expect(page.getByLabelText(/How many children/i)).toBeRequired();
-    expect(page.getByRole('option', { name: '6+' })).toBeInTheDocument();
-    expect(page.getByLabelText('Part-time')).toBeInTheDocument();
-    expect(page.getByLabelText('Full-time')).toBeInTheDocument();
-    expect(page.getByLabelText('Drop-in')).toBeInTheDocument();
-    expect(page.getByLabelText('Not sure')).toBeInTheDocument();
-    expect(page.queryByText(TOUR_CONFIRMATION_SENTENCE)).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Your name (required)')).toBeRequired();
+    expect(screen.getByLabelText('Phone (required)')).toBeRequired();
+    expect(screen.getByLabelText('Email (required)')).toBeRequired();
+    expect(
+      screen.getByLabelText('How many children do you want to enroll? (required)')
+    ).toBeRequired();
+    expect(screen.getByRole('option', { name: '6+' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Part-time')).toBeInTheDocument();
+    expect(screen.getByLabelText('Full-time')).toBeInTheDocument();
+    expect(screen.getByLabelText('Drop-in')).toBeInTheDocument();
+    expect(screen.getByLabelText('Not sure')).toBeInTheDocument();
+    expect(screen.queryByText(TOUR_CONFIRMATION_SENTENCE)).not.toBeInTheDocument();
     const pageText = screen.getByTestId('tour-page').textContent ?? '';
     expect(pageText).not.toMatch(streetAddress);
     expect(pageText).not.toMatch(/\b(tuition|payments?|fees?|billing|pricing|refunds?)\b/i);
@@ -96,7 +113,40 @@ describe('Book a Tour page', () => {
     expect(screen.getByText(tourFieldMessages.emailMissing)).toBeInTheDocument();
     expect(screen.getByText(tourFieldMessages.childCount)).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(screen.queryByText(TOUR_CONFIRMATION_SENTENCE)).not.toBeInTheDocument();
+  });
+
+  it('shows the phone and email for confirmation and waits to send', async () => {
+    renderTour();
+    fillRequired();
+    fireEvent.change(screen.getByLabelText('Phone (required)'), {
+      target: { value: '702-555-0199' },
+    });
+    fireEvent.change(screen.getByLabelText('Email (required)'), {
+      target: { value: 'Ada@Example.com' },
+    });
+    const dialog = await openConfirm();
+
+    expect(dialog).toHaveTextContent(TOUR_CONFIRM_LEAD);
+    expect(dialog).toHaveTextContent('702-555-0199');
+    expect(dialog).toHaveTextContent('ada@example.com');
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: TOUR_CONFIRM_EDIT }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(screen.getByLabelText('Phone (required)')).toHaveValue('702-555-0199');
+    expect(screen.getByLabelText('Email (required)')).toHaveValue('Ada@Example.com');
+  });
+
+  it('closes the confirmation without sending when Escape is pressed', async () => {
+    renderTour();
+    fillRequired();
+    const dialog = await openConfirm();
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('shows the 2-business-day sentence and tracks a successful submit', async () => {
@@ -105,8 +155,8 @@ describe('Book a Tour page', () => {
     );
     renderTour();
     fillRequired();
-    fireEvent.click(tourForm().getByLabelText('Part-time'));
-    fireEvent.click(tourForm().getByRole('button', { name: 'Send tour request' }));
+    fireEvent.click(screen.getByLabelText('Part-time'));
+    await confirmSend();
 
     expect(await screen.findByText(TOUR_CONFIRMATION_SENTENCE)).toBeInTheDocument();
     expect(screen.getByTestId('tour-confirmation')).toHaveTextContent(phone);
@@ -152,7 +202,7 @@ describe('Book a Tour page', () => {
     );
     renderTour();
     fillRequired();
-    fireEvent.click(screen.getByRole('button', { name: 'Send tour request' }));
+    await confirmSend();
 
     const alert = await screen.findByTestId('tour-smtp-failure');
     expect(alert).toHaveTextContent('We could not send your tour request by email.');
@@ -165,7 +215,7 @@ describe('Book a Tour page', () => {
       expect.stringMatching(new RegExp(`^mailto:${email}`))
     );
     expect(screen.queryByText(TOUR_CONFIRMATION_SENTENCE)).not.toBeInTheDocument();
-    expect(tourForm().getByLabelText(/Your name/i)).toHaveValue('Ada Lovelace');
+    expect(screen.getByLabelText('Your name (required)')).toHaveValue('Ada Lovelace');
     expect(getMockAnalytics()?.getEvents().some(event => event.event === TOUR_SUBMIT_EVENT)).toBe(
       false
     );
@@ -175,11 +225,34 @@ describe('Book a Tour page', () => {
     fetchMock.mockRejectedValue(new Error('offline'));
     renderTour();
     fillRequired();
-    fireEvent.click(screen.getByRole('button', { name: 'Send tour request' }));
+    await confirmSend();
 
     const alert = await screen.findByTestId('tour-smtp-failure');
     expect(within(alert).getByRole('link', { name: phone })).toBeInTheDocument();
     expect(within(alert).getByRole('link', { name: email })).toBeInTheDocument();
     expect(screen.queryByText(TOUR_CONFIRMATION_SENTENCE)).not.toBeInTheDocument();
+  });
+
+  it('keeps the confirmation open while the tour request is sending', async () => {
+    let resolveFetch: (value: ReturnType<typeof jsonResponse>) => void = () => undefined;
+    fetchMock.mockReturnValue(
+      new Promise(resolve => {
+        resolveFetch = resolve;
+      })
+    );
+    renderTour();
+    fillRequired();
+    await confirmSend();
+
+    const sending = screen.getByRole('button', { name: TOUR_CONFIRM_SENDING });
+    expect(sending).toBeDisabled();
+    fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+    fireEvent.click(screen.getByTestId('tour-confirm-backdrop'));
+    expect(screen.getByRole('dialog', { name: TOUR_CONFIRM_TITLE })).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    resolveFetch(jsonResponse(200, { ok: true, confirmation: TOUR_CONFIRMATION_SENTENCE }));
+    expect(await screen.findByText(TOUR_CONFIRMATION_SENTENCE)).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

@@ -6,6 +6,8 @@ import {
   buildParentEmail,
   buildStaffEmail,
   GAVIN_TOUR_EMAIL,
+  TOUR_STAFF_CONFIRMATION_FAILED,
+  TOUR_STAFF_CONFIRMATION_SENT,
   tourEmailCommands,
   tourStaffRecipients,
 } from './email';
@@ -166,8 +168,14 @@ describe('tour emails', () => {
       latitude: 'LATITUDE-LEAK',
       longitude: 'LONGITUDE-LEAK',
     });
-    const staff = buildStaffEmail(submission, submittedAt, email);
+    const staff = buildStaffEmail(submission, submittedAt, email, true);
     expect(staff.to).toEqual([email]);
+    expect(staff.subject).toBe('Tour request from the website');
+    expect(staff.text.endsWith(TOUR_STAFF_CONFIRMATION_SENT)).toBe(true);
+    expect(staff.text.indexOf(`Consent shown: ${TOUR_CONSENT}`)).toBeLessThan(
+      staff.text.indexOf(TOUR_STAFF_CONFIRMATION_SENT)
+    );
+    expect(staff.text).not.toContain(TOUR_STAFF_CONFIRMATION_FAILED);
     expect(staff.text).toContain(`Source page: ${TOUR_ROUTE}`);
     expect(staff.text).toContain(submittedAt.toISOString());
     expect(staff.text).toContain('Parent name: Ada Lovelace');
@@ -183,6 +191,11 @@ describe('tour emails', () => {
     expect(staff.text).not.toContain('456 Example Road');
     expect(staff.text).not.toContain('LATITUDE-LEAK');
     expect(staff.text).not.toMatch(locationLeak);
+
+    const failed = buildStaffEmail(submission, submittedAt, email, false);
+    expect(failed.subject).toBe('Tour request from the website');
+    expect(failed.text.endsWith(TOUR_STAFF_CONFIRMATION_FAILED)).toBe(true);
+    expect(failed.text).not.toContain(TOUR_STAFF_CONFIRMATION_SENT);
   });
 
   it('does not invent an address for Gavin', () => {
@@ -204,7 +217,7 @@ describe('tour emails', () => {
       ...validBody,
       message: '.Visit Tuesday',
     });
-    const staff = buildStaffEmail(submission, submittedAt, config!.to);
+    const staff = buildStaffEmail(submission, submittedAt, config!.to, true);
     const commands = tourEmailCommands(config!, staff);
     const payload = payloadOf(commands);
     expect(payload).toContain('Content-Type: text/plain; charset=utf-8');
@@ -242,23 +255,29 @@ describe('tour handler', () => {
       confirmation: TOUR_CONFIRMATION_SENTENCE,
     });
     expect(sent).toHaveLength(2);
-    expect(payloadOf(sent[0])).toContain('Source page: /tour');
-    expect(payloadOf(sent[0])).toContain('Parent name: Ada Lovelace');
-    expect(payloadOf(sent[1])).toContain(TOUR_CONFIRMATION_SENTENCE);
-    expect(payloadOf(sent[1])).not.toMatch(streetAddress);
-    expect(sent[1].some(command => command.startsWith('RCPT TO:<ada@example.com>'))).toBe(
+    expect(payloadOf(sent[0])).toContain(TOUR_CONFIRMATION_SENTENCE);
+    expect(payloadOf(sent[0])).not.toMatch(streetAddress);
+    expect(sent[0].some(command => command.startsWith('RCPT TO:<ada@example.com>'))).toBe(
       true
     );
+    expect(payloadOf(sent[1])).toContain('Subject: Tour request from the website');
+    expect(payloadOf(sent[1])).toContain('Source page: /tour');
+    expect(payloadOf(sent[1])).toContain('Parent name: Ada Lovelace');
+    expect(payloadOf(sent[1])).toContain(TOUR_STAFF_CONFIRMATION_SENT);
+    expect(payloadOf(sent[1])).not.toContain(TOUR_STAFF_CONFIRMATION_FAILED);
   });
 
   it('shows phone and email when SMTP fails and still tries both notes', async () => {
-    let calls = 0;
-    const send: SendTourMail = async () => {
-      calls += 1;
+    const sent: string[][] = [];
+    const send: SendTourMail = async (_config, commands) => {
+      sent.push(commands);
       throw new Error('smtp down');
     };
     const response = await postTour(validBody, mailEnv, send);
-    expect(calls).toBe(2);
+    expect(sent).toHaveLength(2);
+    expect(payloadOf(sent[1])).toContain('Subject: Tour request from the website');
+    expect(payloadOf(sent[1])).toContain(TOUR_STAFF_CONFIRMATION_FAILED);
+    expect(payloadOf(sent[1])).not.toContain(TOUR_STAFF_CONFIRMATION_SENT);
     expect(response.status).toBe(503);
     await expect(response.json()).resolves.toEqual({
       ok: false,
@@ -266,6 +285,30 @@ describe('tour handler', () => {
       phone: '(760) 534-0671',
       email: 'nwlvmontessori@gmail.com',
     });
+  });
+
+  it('tells the teachers when only the confirmation email fails', async () => {
+    const sent: string[][] = [];
+    const send: SendTourMail = async (_config, commands) => {
+      sent.push(commands);
+      if (commands.some(command => command.startsWith('RCPT TO:<ada@example.com>'))) {
+        throw new Error('confirmation smtp down');
+      }
+    };
+    const response = await postTour(validBody, mailEnv, send);
+    expect(response.status).toBe(503);
+    await expect(response.json()).resolves.toEqual({
+      ok: false,
+      smtpFailed: true,
+      phone: '(760) 534-0671',
+      email: 'nwlvmontessori@gmail.com',
+    });
+    expect(sent).toHaveLength(2);
+    expect(payloadOf(sent[1])).toContain('Subject: Tour request from the website');
+    expect(payloadOf(sent[1])).toContain(TOUR_STAFF_CONFIRMATION_FAILED);
+    expect(
+      sent[1].some(command => command.startsWith('RCPT TO:<nwlvmontessori@gmail.com>'))
+    ).toBe(true);
   });
 
   it('shows phone and email when mail is not configured', async () => {

@@ -64,7 +64,8 @@ const TourPage = () => {
   );
   const successRef = useRef<HTMLHeadingElement>(null);
   const failureRef = useRef<HTMLDivElement>(null);
-  const restoreConfirmFocus = useRef(true);
+  const submitButtonRef = useRef<HTMLButtonElement>(null);
+  const returnToSubmit = useRef(false);
   const fieldFocusRequest = useRef<TourFieldErrors | null>(null);
 
   useEffect(() => {
@@ -94,6 +95,14 @@ const TourPage = () => {
     focusField(fieldFocusRequest.current);
     fieldFocusRequest.current = null;
   }, [pending, errors]);
+
+  useEffect(() => {
+    if (pending || !returnToSubmit.current) {
+      return;
+    }
+    returnToSubmit.current = false;
+    submitButtonRef.current?.focus();
+  }, [pending]);
 
   const onChange =
     (key: keyof TourFormValues) =>
@@ -126,7 +135,6 @@ const TourPage = () => {
 
     setErrors({});
     setSmtpFailure(null);
-    restoreConfirmFocus.current = true;
     setPending(parsed.value);
   };
 
@@ -134,7 +142,7 @@ const TourPage = () => {
     if (submitting) {
       return;
     }
-    restoreConfirmFocus.current = true;
+    returnToSubmit.current = true;
     setPending(null);
   };
 
@@ -143,7 +151,6 @@ const TourPage = () => {
       return;
     }
     const request = pending;
-    restoreConfirmFocus.current = false;
     setSubmitting(true);
     submitTourRequest(request)
       .then(() => {
@@ -446,10 +453,24 @@ const TourPage = () => {
               </div>
 
               <p className={styles['tour-consent']}>{TOUR_CONSENT}</p>
-              <button className={styles['tour-button']} type="submit" disabled={submitting}>
-                {submitting ? 'Sending your tour request' : 'Send tour request'}
+              <button
+                ref={submitButtonRef}
+                className={styles['tour-button']}
+                type="submit"
+                disabled={submitting || Boolean(pending)}
+              >
+                Send tour request
               </button>
             </form>
+          )}
+          {pending && !submitted && (
+            <TourContactConfirm
+              phone={pending.phone}
+              email={pending.email}
+              sending={submitting}
+              onConfirm={sendPending}
+              onEdit={editContact}
+            />
           )}
           <noscript>
             <p>

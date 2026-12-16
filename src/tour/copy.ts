@@ -25,6 +25,6 @@ export const TOUR_CONFIRM_LEAD =
 
 export const TOUR_CONFIRM_EDIT = 'Edit contact details';
 
-export const TOUR_CONFIRM_SEND = 'Send tour request';
+export const TOUR_CONFIRM_SEND = 'Confirm and send';
 
 export const TOUR_CONFIRM_SENDING = 'Sending your tour request';

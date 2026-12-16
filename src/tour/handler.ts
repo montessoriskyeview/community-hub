@@ -27,8 +27,9 @@ const smtpFailure = (): Response =>
   });
 
 /**
- * Emails the tour request to Hannah (and the teach director inbox when that
- * address is different) and sends the parent a confirmation.
+ * Sends the parent a confirmation, then emails the tour request to Hannah
+ * (and the teach director inbox when that address is different).
+ * The staff note says whether that confirmation email was sent.
  * Tour leads are not stored.
  */
 export const handleTourRequest = async (
@@ -63,20 +64,24 @@ export const handleTourRequest = async (
     return smtpFailure();
   }
 
-  const messages = [
-    buildStaffEmail(parsed.value, now, config.to),
-    buildParentEmail(parsed.value),
-  ];
-  let failed = false;
-  for (const message of messages) {
-    try {
-      await send(config, tourEmailCommands(config, message));
-    } catch {
-      failed = true;
-      console.error('Tour email failed');
-    }
+  const parentMessage = buildParentEmail(parsed.value);
+  let confirmationSent = false;
+  try {
+    await send(config, tourEmailCommands(config, parentMessage));
+    confirmationSent = true;
+  } catch {
+    console.error('Tour confirmation email failed');
   }
-  if (failed) {
+
+  const staffMessage = buildStaffEmail(parsed.value, now, config.to, confirmationSent);
+  try {
+    await send(config, tourEmailCommands(config, staffMessage));
+  } catch {
+    console.error('Tour staff email failed');
+    return smtpFailure();
+  }
+
+  if (!confirmationSent) {
     return smtpFailure();
   }
 

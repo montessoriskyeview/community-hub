@@ -1,4 +1,4 @@
-import { KeyboardEvent, MutableRefObject, useEffect, useRef } from 'react';
+import { KeyboardEvent, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
   TOUR_CONFIRM_EDIT,
@@ -13,7 +13,6 @@ interface ITourContactConfirmProps {
   phone: string;
   email: string;
   sending: boolean;
-  restoreFocusRef: MutableRefObject<boolean>;
   onConfirm: () => void;
   onEdit: () => void;
 }
@@ -26,15 +25,12 @@ const TourContactConfirm = ({
   phone,
   email,
   sending,
-  restoreFocusRef,
   onConfirm,
   onEdit,
 }: ITourContactConfirmProps) => {
   const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const previous =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const root = document.getElementById('root');
     const previousOverflow = document.body.style.overflow;
     root?.setAttribute('inert', '');
@@ -46,11 +42,8 @@ const TourContactConfirm = ({
       root?.removeAttribute('inert');
       root?.removeAttribute('aria-hidden');
       document.body.style.overflow = previousOverflow;
-      if (restoreFocusRef.current && previous?.isConnected) {
-        previous.focus();
-      }
     };
-  }, [restoreFocusRef]);
+  }, []);
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape') {
@@ -115,7 +108,7 @@ const TourContactConfirm = ({
         data-testid="tour-contact-confirm"
         onKeyDown={onKeyDown}
       >
-        <h2 id="tour-confirm-title" className={styles['tour-subheading']} tabIndex={-1}>
+        <h2 id="tour-confirm-title" className={styles['tour-subheading']}>
           {TOUR_CONFIRM_TITLE}
         </h2>
         <p id="tour-confirm-lead" className={styles['tour-copy']}>
