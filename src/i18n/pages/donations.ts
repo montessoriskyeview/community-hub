@@ -11,8 +11,8 @@ export const donationsPageContent = {
   ctaAriaLabel: `Donate on ${giving.service} to ${giving.handle} (opens in a new tab)`,
   handleIntro: `Send your donation to ${giving.handle} on ${giving.service}.`,
   programNote:
-    'Suggested donations for coop programs are listed with each program.',
-  programLinkLabel: 'View coop programs',
+    'Suggested donations for co-op programs are listed with each program.',
+  programLinkLabel: 'View co-op programs',
   programPath: '/schedule',
   footnote: donationPolicy.legalStatus,
 };

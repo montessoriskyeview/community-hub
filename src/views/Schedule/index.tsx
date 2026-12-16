@@ -200,7 +200,7 @@ export const Schedule = () => {
             marginTop: 'var(--spacing-md)',
           }}
         >
-          Our Montessori Skye View homeschool coop offers the lowest
+          Our Montessori Skye View homeschool co-op offers the lowest
           learner-to-guide ratio and the best outdoor landscape in the Las
           Vegas valley, with active parent involvement creating an exceptional
           learning community in our beautiful suburban campus!

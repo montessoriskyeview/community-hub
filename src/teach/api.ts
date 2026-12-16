@@ -1,4 +1,4 @@
-import { BoardView, CreatedClaim, ReviewClaim, StorageReport, LeaderboardEntry, ActivityId, LessonSource, SignupSlot } from './types';
+import { BoardView, CreatedClaim, ReviewClaim, ScreeningInput, StorageReport, LeaderboardEntry, ActivityId, LessonSource, SignupSlot } from './types';
 
 const endpoint = '/api/teach';
 
@@ -52,6 +52,14 @@ export const submitSignup = (input: {
   request('', {
     method: 'POST',
     body: JSON.stringify({ op: 'signup', ...input }),
+  });
+
+export const submitScreening = (
+  input: ScreeningInput
+): Promise<{ id: string }> =>
+  request('', {
+    method: 'POST',
+    body: JSON.stringify({ op: 'screen', ...input }),
   });
 
 export const cancelSignup = (input: {

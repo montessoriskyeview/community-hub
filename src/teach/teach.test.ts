@@ -1,3 +1,6 @@
+import { teachPageContent } from '../i18n/pages/teach';
+import { TEACH_FORM_EVENT } from './analytics';
+import { ACTIVITIES, SLOT_MINUTES } from './config';
 import { handleTeachRequest } from './handler';
 import {
   beautifySlots,
@@ -67,7 +70,7 @@ describe('teaching signups', () => {
     lessonTitle: '',
   };
 
-  it('confirms a class spot and keeps emails off the public board', async () => {
+  it('keeps a class request pending and keeps emails off the public board', async () => {
     const store = new MemoryTeachStore();
     const created = await signup(
       store,
@@ -79,7 +82,7 @@ describe('teaching signups', () => {
     const body = (await created.json()) as {
       claims: Array<{ status: string; cancelToken: string }>;
     };
-    expect(body.claims[0].status).toBe('confirmed');
+    expect(body.claims[0].status).toBe('pending');
 
     const boardResponse = await handleTeachRequest(
       new Request(
@@ -93,15 +96,33 @@ describe('teaching signups', () => {
     expect(text).not.toContain('alex@example.com');
     expect(text).not.toContain(body.claims[0].cancelToken);
     const board = JSON.parse(text) as {
-      coverage: Array<{ id: string; cells: Array<{ filled: number; spots: number }> }>;
+      coverage: Array<{
+        id: string;
+        cells: Array<{
+          date: string;
+          start: string;
+          filled: number;
+          spots: number;
+          mine: string | null;
+        }>;
+      }>;
       leaderboard: Array<{ family: string; hours: number }>;
     };
     const preschool = board.coverage.find(item => item.id === 'preschool');
-    expect(preschool?.cells[0]).toMatchObject({ filled: 1, spots: 2 });
-    expect(board.leaderboard).toEqual([{ family: 'Patel', hours: 0.5 }]);
+    const cell = preschool?.cells.find(
+      item => item.date === '2026-12-16' && item.start === '09:00'
+    );
+    expect(cell).toMatchObject({ filled: 0, spots: 2, mine: 'pending' });
+    expect(board.leaderboard).toEqual([]);
+    const stored = await store.get('week/2026-12-14');
+    const doc = JSON.parse(stored?.value ?? '{}') as {
+      claims: Array<{ email: string }>;
+    };
+    expect(doc.claims[0].email).toBe('alex@example.com');
+    expect(doc.claims[0].email.startsWith('name:')).toBe(false);
   });
 
-  it('stops at two confirmed spots for a class', async () => {
+  it('stops at two signups for the same half hour', async () => {
     const store = new MemoryTeachStore();
     await signup(
       store,
@@ -263,9 +284,9 @@ describe('teaching signups', () => {
     expect(report.limits.perObjectLabel).toContain('5 GB');
   });
 
-  it('signs up from a name and lists that name on the leaderboard', async () => {
+  it('requires an email and stores that address instead of a name key', async () => {
     const store = new MemoryTeachStore();
-    const created = await signup(
+    const missing = await signup(
       store,
       {
         op: 'signup',
@@ -279,16 +300,55 @@ describe('teaching signups', () => {
       },
       mondayMorning
     );
-    expect(created.status).toBe(200);
-    const board = await handleTeachRequest(
-      new Request('https://hub.test/api/teach?op=leaderboard'),
+    expect(missing.status).toBe(400);
+    expect(await missing.json()).toEqual({ error: 'Your email is required.' });
+
+    const invalid = await signup(
       store,
-      {},
+      {
+        op: 'signup',
+        name: 'Alex Patel',
+        email: 'not-an-email',
+        family: '',
+        activity: 'preschool',
+        lessonSource: 'hub',
+        lessonTitle: '',
+        slots: [coverageSlot],
+      },
       mondayMorning
     );
-    expect(await board.json()).toEqual({
-      leaderboard: [{ family: 'Alex Patel', hours: 0.5 }],
-    });
+    expect(invalid.status).toBe(400);
+
+    const notes: string[] = [];
+    const created = await signup(
+      store,
+      {
+        op: 'signup',
+        name: 'Alex Patel',
+        email: 'Alex@Example.com',
+        family: '',
+        activity: 'preschool',
+        lessonSource: 'hub',
+        lessonTitle: '',
+        slots: [coverageSlot],
+      },
+      mondayMorning,
+      undefined,
+      text => {
+        notes.push(text);
+      }
+    );
+    expect(created.status).toBe(200);
+    const stored = await store.get('week/2026-12-14');
+    const doc = JSON.parse(stored?.value ?? '{}') as {
+      claims: Array<{ email: string; family: string; name: string }>;
+    };
+    expect(doc.claims).toHaveLength(1);
+    expect(doc.claims[0].email).toBe('alex@example.com');
+    expect(doc.claims[0].email.startsWith('name:')).toBe(false);
+    expect(doc.claims[0].family).toBe('Alex Patel');
+    expect(notes[0]).toContain('Alex Patel');
+    expect(notes[0]).toContain('alex@example.com');
   });
 
   it('cancels an open half hour only with its token', async () => {
@@ -407,7 +467,7 @@ describe('teaching signups', () => {
     );
     expect(created.status).toBe(200);
     expect(notes).toEqual([
-      'Sign up confirmed - Alex Patel - Wed Dec 16 9am-10am, Thu Dec 17 9am-10am',
+      'Sign up requested - Alex Patel - alex@example.com - Wed Dec 16 9am-10am, Thu Dec 17 9am-10am',
     ]);
 
     const body = (await created.json()) as {
@@ -428,7 +488,9 @@ describe('teaching signups', () => {
       }
     );
     expect(cancelled.status).toBe(200);
-    expect(notes[1]).toBe('Sign up cancelled - Alex Patel - Wed Dec 16 9am-9:30am');
+    expect(notes[1]).toBe(
+      'Sign up cancelled - Alex Patel - alex@example.com - Wed Dec 16 9am-9:30am'
+    );
   });
 
   it('keeps the signup when the director email fails', async () => {
@@ -444,6 +506,12 @@ describe('teaching signups', () => {
       }
     );
     expect(created.status).toBe(200);
+    const stored = await store.get('week/2026-12-14');
+    const doc = JSON.parse(stored?.value ?? '{}') as {
+      claims: Array<{ email: string }>;
+    };
+    expect(doc.claims[0].email).toBe('alex@example.com');
+    expect(doc.claims[0].email.startsWith('name:')).toBe(false);
     spy.mockRestore();
   });
 });
@@ -490,21 +558,123 @@ describe('teaching time notes', () => {
     const claims = [
       {
         name: 'Alex Patel',
+        email: 'alex@example.com',
         date: '2026-12-14',
         start: '09:00',
         status: 'pending',
       },
     ];
     expect(directorSignupMessage(claims)).toBe(
-      'Sign up requested - Alex Patel - Mon Dec 14 9am-9:30am'
+      'Sign up requested - Alex Patel - alex@example.com - Mon Dec 14 9am-9:30am'
     );
     expect(
       directorCancelMessage({
         name: 'Alex Patel',
+        email: 'alex@example.com',
         date: '2026-12-17',
         start: '13:00',
       })
-    ).toBe('Sign up cancelled - Alex Patel - Thu Dec 17 1pm-1:30pm');
+    ).toBe('Sign up cancelled - Alex Patel - alex@example.com - Thu Dec 17 1pm-1:30pm');
+  });
+});
+
+describe('teaching screening', () => {
+  const interest = {
+    op: 'screen',
+    name: 'Alex Patel',
+    phone: '(760) 555-0100',
+    email: 'alex@example.com',
+    experience: 'Homeschool teaching',
+    ages: 'Preschool-aged, Middle school',
+    availability: 'Tuesday mornings',
+  };
+
+  it('requires an email, stores it, and includes name and email in the director note', async () => {
+    const store = new MemoryTeachStore();
+    const missing = await signup(store, { ...interest, email: '' }, mondayMorning);
+    expect(missing.status).toBe(400);
+    expect(await missing.json()).toEqual({ error: 'Your email is required.' });
+
+    const invalid = await signup(
+      store,
+      { ...interest, email: 'not-an-email' },
+      mondayMorning
+    );
+    expect(invalid.status).toBe(400);
+
+    const notes: string[] = [];
+    const created = await signup(store, interest, mondayMorning, undefined, text => {
+      notes.push(text);
+    });
+    expect(created.status).toBe(200);
+    expect(notes[0]).toContain('Alex Patel');
+    expect(notes[0]).toContain('alex@example.com');
+    const listed = await store.list();
+    const screenKey = listed.find(item => item.key.startsWith('screen/'));
+    expect(screenKey).toBeTruthy();
+    const stored = await store.get(screenKey!.key);
+    const record = JSON.parse(stored?.value ?? '{}') as { email: string };
+    expect(record.email).toBe('alex@example.com');
+    expect(record.email.startsWith('name:')).toBe(false);
+  });
+
+  it('keeps the screening address when the director email fails', async () => {
+    const spy = jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    const store = new MemoryTeachStore();
+    const created = await signup(store, interest, mondayMorning, undefined, async () => {
+      throw new Error('smtp down');
+    });
+    expect(created.status).toBe(200);
+    const listed = await store.list();
+    const screenKey = listed.find(item => item.key.startsWith('screen/'));
+    const stored = await store.get(screenKey!.key);
+    const record = JSON.parse(stored?.value ?? '{}') as { email: string };
+    expect(record.email).toBe('alex@example.com');
+    spy.mockRestore();
+  });
+});
+
+describe('teach recruiting copy', () => {
+  it('uses the screening pitch and does not say spots are confirmed when you sign up', () => {
+    expect(teachPageContent.heroTitle).toBe('Teach with us, mama — bring your kids.');
+    expect(teachPageContent.heroBlocks).toBe('Flexible half-hour (30-minute) blocks.');
+    expect(teachPageContent.heroKids).toContain('part-time enrollment is fine');
+    expect(teachPageContent.heroReply).toContain('within 48 hours');
+    expect(teachPageContent.heroReply).toContain('within 24 hours');
+    expect(teachPageContent.heroContribution).toContain('family contribution');
+    const copy = JSON.stringify(teachPageContent);
+    expect(copy.toLowerCase()).not.toContain('confirmed when you sign up');
+    expect(copy).not.toContain('1/2-hour');
+    expect(copy).not.toContain('1/2 hour');
+    expect(copy.toLowerCase()).not.toContain('background check');
+    expect(copy.toLowerCase()).not.toContain('tuition');
+    expect(copy.toLowerCase()).not.toContain('billing');
+    expect(copy.toLowerCase()).not.toContain('pricing');
+    expect(copy.toLowerCase()).not.toContain('refund');
+  });
+
+  it('adds middle school and describes preschool as preschool-aged', () => {
+    expect(ACTIVITIES.find(item => item.id === 'preschool')?.description).toBe(
+      'Preschool-aged.'
+    );
+    expect(ACTIVITIES.some(item => item.id === 'kindergarten')).toBe(true);
+    expect(ACTIVITIES.find(item => item.id === 'middle-school')?.label).toBe(
+      'Middle school'
+    );
+    expect(ACTIVITIES.find(item => item.id === 'middle-school')?.description).toBe(
+      'Through 8th grade.'
+    );
+    expect(SLOT_MINUTES).toBe(30);
+    const descriptions = ACTIVITIES.map(item => `${item.label} ${item.description}`).join(
+      ' '
+    );
+    expect(descriptions).not.toContain('Ages 3');
+    expect(descriptions.toLowerCase()).not.toContain('right away');
+    expect(descriptions).not.toContain('1/2-hour');
+  });
+
+  it('names the analytics event for a teach form submit', () => {
+    expect(TEACH_FORM_EVENT).toBe('teach_form_submit');
   });
 });
 

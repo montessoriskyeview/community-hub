@@ -2,6 +2,7 @@ export type ActivityId =
   | 'preschool'
   | 'lower-elementary'
   | 'upper-elementary'
+  | 'middle-school'
   | 'kindergarten'
   | 'free-time';
 
@@ -16,7 +17,7 @@ export interface ActivityConfig {
   label: string;
   description: string;
   board: TeachBoard;
-  /** Confirmed signups per half hour. Null means the director decides. */
+  /** How many signups can hold one half hour. Null means no cap. */
   spots: number | null;
   starts: string[];
   needsLesson: boolean;
@@ -146,6 +147,20 @@ export interface StorageReport {
     budgetLabel: string;
     quotaNote: string;
   };
+}
+
+export interface ScreeningInput {
+  name: string;
+  phone: string;
+  email: string;
+  experience: string;
+  ages: string;
+  availability: string;
+}
+
+export interface ScreeningRecord extends ScreeningInput {
+  id: string;
+  createdAt: string;
 }
 
 export interface CreatedClaim {

@@ -23,6 +23,8 @@ import {
   MineClaim,
   MineSummary,
   ReviewClaim,
+  ScreeningInput,
+  ScreeningRecord,
   SignupInput,
   SlotCell,
   StorageReport,
@@ -71,7 +73,20 @@ export const normalizeEmail = (value: unknown): string =>
 const emailOk = (email: string): boolean =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-/** Stable private identity when a member signs up with a name and no email. */
+export const parsedTeachEmail = (
+  value: unknown
+): { ok: true; email: string } | { ok: false; error: string } => {
+  const email = normalizeEmail(value);
+  if (!email) {
+    return { ok: false, error: 'Your email is required.' };
+  }
+  if (!emailOk(email)) {
+    return { ok: false, error: 'That email is not valid.' };
+  }
+  return { ok: true, email };
+};
+
+/** Legacy private key. New signups store the member's real email instead. */
 export const identityForName = (name: string): string =>
   `name:${cleanText(name, MAX_NAME).toLocaleLowerCase()}`;
 
@@ -100,6 +115,20 @@ export const confirmedCount = (
       claim.date === date &&
       claim.start === start &&
       claim.status === 'confirmed'
+  ).length;
+
+export const occupyingCount = (
+  doc: WeekDoc,
+  activity: string,
+  date: string,
+  start: string
+): number =>
+  doc.claims.filter(
+    claim =>
+      claim.activity === activity &&
+      claim.date === date &&
+      claim.start === start &&
+      occupiesSpot(claim.status)
   ).length;
 
 export const parseWeek = (raw: string, weekStart: string): WeekDoc => {
@@ -167,7 +196,9 @@ const buildActivity = (
       }
       const filled = confirmedCount(doc, activity.id, date, start);
       const mine = mineStatus(doc, activity.id, date, start, email);
-      const full = activity.spots !== null && filled >= activity.spots;
+      const full =
+        activity.spots !== null &&
+        occupyingCount(doc, activity.id, date, start) >= activity.spots;
       const held = mine === 'confirmed' || mine === 'pending';
       cells.push({
         date,
@@ -287,14 +318,14 @@ export const applySignup = (
   }
   const name = cleanText(input.name, MAX_NAME);
   const family = cleanText(input.family, MAX_NAME) || name;
-  const typedEmail = normalizeEmail(input.email);
   if (!name) {
     return empty(400, 'Your name is required.');
   }
-  if (typedEmail && !emailOk(typedEmail)) {
-    return empty(400, 'That email is not valid.');
+  const emailResult = parsedTeachEmail(input.email);
+  if (!emailResult.ok) {
+    return empty(400, emailResult.error);
   }
-  const email = typedEmail || identityForName(name);
+  const email = emailResult.email;
   if (!input.slots.length || input.slots.length > MAX_SIGNUP_SLOTS) {
     return empty(400, 'Choose at least one half hour, up to 8 at a time.');
   }
@@ -354,15 +385,15 @@ export const applySignup = (
       return empty(400, 'You already have that half hour.');
     }
     if (activity.spots !== null) {
-      const filled = nextClaims.filter(
+      const holding = nextClaims.filter(
         claim =>
           claim.activity === activity.id &&
           claim.date === date &&
           claim.start === start &&
-          claim.status === 'confirmed'
+          occupiesSpot(claim.status)
       ).length;
-      if (filled >= activity.spots) {
-        return empty(409, 'That spot was just taken. Choose another half hour.');
+      if (holding >= activity.spots) {
+        return empty(409, 'That half hour was just taken. Choose another one.');
       }
     }
     const claim: Claim = {
@@ -375,7 +406,7 @@ export const applySignup = (
       family,
       lessonSource,
       lessonTitle,
-      status: activity.board === 'coverage' ? 'confirmed' : 'pending',
+      status: 'pending',
       cancelToken: ids(),
       createdAt,
       reviewedAt: null,
@@ -386,6 +417,73 @@ export const applySignup = (
   }
 
   return { ok: true, doc: { ...doc, claims: nextClaims }, value: created };
+};
+
+const MAX_PHONE = 40;
+const MAX_EXPERIENCE = 1000;
+const MAX_AGES = 200;
+const MAX_AVAILABILITY = 500;
+
+export const validateScreening = (
+  input: ScreeningInput
+):
+  | { ok: true; value: Omit<ScreeningRecord, 'id' | 'createdAt'> }
+  | MutationError => {
+  const name = cleanText(input.name, MAX_NAME);
+  const phone = cleanText(input.phone, MAX_PHONE);
+  const experience = cleanText(input.experience, MAX_EXPERIENCE);
+  const ages = cleanText(input.ages, MAX_AGES);
+  const availability = cleanText(input.availability, MAX_AVAILABILITY);
+  if (!name) {
+    return empty(400, 'Your name is required.');
+  }
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length < 7) {
+    return empty(400, 'A phone number is required.');
+  }
+  const emailResult = parsedTeachEmail(input.email);
+  if (!emailResult.ok) {
+    return empty(400, emailResult.error);
+  }
+  if (!experience) {
+    return empty(400, 'Tell us about your teaching experience.');
+  }
+  if (!ages) {
+    return empty(400, 'Tell us the ages you would teach.');
+  }
+  if (!availability) {
+    return empty(400, 'Tell us when you are available.');
+  }
+  return {
+    ok: true,
+    value: {
+      name,
+      phone,
+      email: emailResult.email,
+      experience,
+      ages,
+      availability,
+    },
+  };
+};
+
+export const applyScreening = (
+  input: ScreeningInput,
+  now: Date,
+  id: string
+): { ok: true; record: ScreeningRecord } | MutationError => {
+  const prepared = validateScreening(input);
+  if (!prepared.ok) {
+    return prepared;
+  }
+  return {
+    ok: true,
+    record: {
+      id,
+      ...prepared.value,
+      createdAt: now.toISOString(),
+    },
+  };
 };
 
 export const applyReview = (

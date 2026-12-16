@@ -1,9 +1,14 @@
-import { directorCancelMessage, directorSignupMessage } from './notice';
+import {
+  directorCancelMessage,
+  directorScreeningMessage,
+  directorSignupMessage,
+} from './notice';
 import { isIsoDate, isWeekMonday } from './time';
 import {
   Mutation,
   applyCancel,
   applyReview,
+  applyScreening,
   applySignup,
   emptyWeek,
   leaderboardFrom,
@@ -223,6 +228,34 @@ export const handleTeachRequest = async (
     }
     if (!body || typeof body !== 'object') {
       return json(400, { error: 'The signup could not be read.' });
+    }
+
+    if (body.op === 'screen') {
+      const result = applyScreening(
+        {
+          name: String(body.name ?? ''),
+          phone: String(body.phone ?? ''),
+          email: String(body.email ?? ''),
+          experience: String(body.experience ?? ''),
+          ages: String(body.ages ?? ''),
+          availability: String(body.availability ?? ''),
+        },
+        now,
+        createId()
+      );
+      if (!result.ok) {
+        return json(result.status, { error: result.error });
+      }
+      const wrote = await store.set(
+        `screen/${result.record.id}`,
+        JSON.stringify(result.record),
+        null
+      );
+      if (!wrote) {
+        return json(409, { error: 'Please try that again.' });
+      }
+      await notifyQuietly(env, directorScreeningMessage(result.record));
+      return json(200, { id: result.record.id });
     }
 
     if (body.op === 'signup') {

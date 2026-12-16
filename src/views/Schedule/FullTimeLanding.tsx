@@ -38,9 +38,9 @@ export const FullTimeLanding = () => {
   return (
     <>
       <SEO
-        title="Full-Time Coop Program | 8AM-4PM Daily | Montessori Skye View Community Hub"
-        description="Give your child the complete Montessori coop experience with our full-time program. Extended hours 8AM-4PM with enriched curriculum, outdoor learning, and comprehensive care."
-        keywords="full-time Montessori coop Las Vegas, 8AM-4PM cooperative program, working parents Montessori coop, Las Vegas full-time coop"
+        title="Full-Time Co-op Program | 8AM-4PM Daily | Montessori Skye View Community Hub"
+        description="Give your child the complete Montessori co-op experience with our full-time program. Extended hours 8AM-4PM with enriched curriculum, outdoor learning, and comprehensive care."
+        keywords="full-time Montessori co-op Las Vegas, 8AM-4PM cooperative program, working parents Montessori co-op, Las Vegas full-time co-op"
         url="/schedule/full-time"
       />
       <CanvasView>
@@ -65,7 +65,7 @@ export const FullTimeLanding = () => {
               color: 'white',
             }}
           >
-            Full-Time Coop Excellence
+            Full-Time Co-op Excellence
           </Typography>
           <Typography
             variant="h2"
@@ -112,7 +112,7 @@ export const FullTimeLanding = () => {
               minWidth: 200,
             }}
           >
-            Join the Coop
+            Join the Co-op
           </Button>
         </Box>
 
@@ -797,7 +797,7 @@ export const FullTimeLanding = () => {
                 textAlign: 'center',
               }}
             >
-              📝 Coop Membership Donation Guidelines
+              📝 Co-op Membership Donation Guidelines
             </Typography>
             <Grid container spacing={3} justifyContent="center">
               <Grid item xs={12} md={6}>
@@ -932,7 +932,7 @@ export const FullTimeLanding = () => {
                 minWidth: 200,
               }}
             >
-              Join the Coop
+              Join the Co-op
             </Button>
             <Button
               component={Link}

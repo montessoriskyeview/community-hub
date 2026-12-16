@@ -143,11 +143,11 @@ export const blogPosts: IBlogPost[] = [
   {
     id: '3',
     title:
-      "Supporting Your Child's Independence: Practical Tips for Coop Parents",
+      "Supporting Your Child's Independence: Practical Tips for Co-op Parents",
     excerpt:
       "Learn how to create a child-centered home environment that encourages your child's natural independence and self-confidence.",
     content: `
-      <p>As coop parents, we understand that supporting your child's independence doesn't end when they leave our learning center. Creating a home environment that aligns with child-centered principles can significantly enhance your child's development and strengthen the connection between school and home.</p>
+      <p>As co-op parents, we understand that supporting your child's independence doesn't end when they leave our learning center. Creating a home environment that aligns with child-centered principles can significantly enhance your child's development and strengthen the connection between school and home.</p>
       
       <h2>Understanding Childhood Independence</h2>
       <p>Independence in our approach doesn't mean leaving children to fend for themselves. Instead, it means providing the right support and environment so children can do things for themselves. This includes:</p>

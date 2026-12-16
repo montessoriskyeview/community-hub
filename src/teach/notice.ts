@@ -83,7 +83,13 @@ export const hasSameDayGap = (slots: SignupSlot[]): boolean => {
 };
 
 export const directorSignupMessage = (
-  claims: Array<{ name: string; date: string; start: string; status: string }>
+  claims: Array<{
+    name: string;
+    email: string;
+    date: string;
+    start: string;
+    status: string;
+  }>
 ): string => {
   if (claims.length === 0) {
     return '';
@@ -91,11 +97,23 @@ export const directorSignupMessage = (
   const verb = claims.every(claim => claim.status === 'confirmed')
     ? 'confirmed'
     : 'requested';
-  return `Sign up ${verb} - ${claims[0].name} - ${beautifySlots(claims)}`;
+  return `Sign up ${verb} - ${claims[0].name} - ${claims[0].email} - ${beautifySlots(claims)}`;
 };
 
 export const directorCancelMessage = (claim: {
   name: string;
+  email: string;
   date: string;
   start: string;
-}): string => `Sign up cancelled - ${claim.name} - ${beautifySlots([claim])}`;
+}): string =>
+  `Sign up cancelled - ${claim.name} - ${claim.email} - ${beautifySlots([claim])}`;
+
+export const directorScreeningMessage = (record: {
+  name: string;
+  email: string;
+  phone: string;
+  ages: string;
+  availability: string;
+  experience: string;
+}): string =>
+  `Teaching interest - ${record.name} - ${record.email} - ${record.phone} - ${record.ages} - ${record.availability} - ${record.experience}`;

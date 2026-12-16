@@ -29,7 +29,7 @@ describe('Donations page', () => {
       )
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('link', { name: 'View coop programs' })
+      screen.getByRole('link', { name: 'View co-op programs' })
     ).toHaveAttribute('href', '/schedule');
   });
 

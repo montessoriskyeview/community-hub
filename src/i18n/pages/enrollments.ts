@@ -1,5 +1,5 @@
 export const enrollmentsPageContent = {
-  heroTitle: '📚 Coop Membership Opportunities',
+  heroTitle: '📚 Co-op Membership Opportunities',
   heroDescription:
     "Welcome to the Skye View Community Hub cooperative! Explore our membership options and secure your child's spot in our nurturing learning environment.",
   currentlyOpenLabel: 'Currently Open',
@@ -11,6 +11,6 @@ export const enrollmentsPageContent = {
   allPeriodsTitle: 'All Membership Periods',
   questionsTitle: 'Questions?',
   questionsDescription:
-    "We're here to help! Contact us with any questions about coop membership, our programs, or our approach to learning.",
+    "We're here to help! Contact us with any questions about co-op membership, our programs, or our approach to learning.",
   contactUsLabel: 'Contact Us',
 };

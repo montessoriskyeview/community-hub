@@ -49,7 +49,7 @@ describe('MobileHeroCTA', () => {
         name: /expand membership options/i,
       });
       expect(header).toBeInTheDocument();
-      expect(screen.getByText(/ready to join the coop/i)).toBeInTheDocument();
+      expect(screen.getByText(/ready to join the co-op/i)).toBeInTheDocument();
     });
 
     test('renders expand/collapse icon correctly', () => {

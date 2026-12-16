@@ -1,29 +1,58 @@
+/** Nav label for the integrator. The page headline is separate. */
+export const TEACH_NAV_LABEL = 'Teach With Us';
+
+export const teachAgeOptions = [
+  { id: 'preschool', label: 'Preschool-aged' },
+  { id: 'kindergarten', label: 'Kindergarten' },
+  { id: 'lower-elementary', label: 'Lower elementary' },
+  { id: 'upper-elementary', label: 'Upper elementary' },
+  { id: 'middle-school', label: 'Middle school' },
+];
+
 export const teachPageContent = {
-  heroTitle: 'Teach with the coop',
-  heroDescription:
-    'Pick a few half hours on the days you can be here. Class spots from 9:00 to 1:00 are confirmed when you sign up. Kindergarten and structured free time wait for the director.',
+  heroTitle: 'Teach with us, mama — bring your kids.',
+  heroLead:
+    'Substitute rotation. We coordinate the schedule. Curriculum is provided, or your own with director approval.',
+  heroBlocks: 'Flexible half-hour (30-minute) blocks.',
+  heroKids:
+    'Substitute moms enroll their own children too — part-time enrollment is fine — so your kids learn alongside the children you teach.',
+  heroExperience: 'Preferred professional or homeschool teaching experience.',
+  heroContribution:
+    'Teaching time counts toward the family contribution. Paid or drop-off opportunities are possibilities only, discussed with Hannah, never guaranteed.',
+  heroReply:
+    "Tell us you're interested and Hannah will reply within 48 hours to schedule a short screening chat. Already screened and a next-day teaching need comes up? We'll reach out within 24 hours.",
+  screeningTitle: 'Tell us you are interested',
+  nameLabel: 'Your name',
+  phoneLabel: 'Phone',
+  emailLabel: 'Email',
+  experienceLabel: 'Teaching experience',
+  agesLegend: 'Ages you would teach',
+  availabilityLabel: 'When you are available',
+  submitInterest: 'Send to Hannah',
+  emailHelp: 'Saved on this device and filled in next time.',
   previousWeek: 'Previous week',
   nextWeek: 'Next week',
   noDays: 'There are no open days left in this week.',
-  seasonClosed: 'Teaching signups for this season have ended.',
-  selectPrompt: 'Tap half hours to add them, then confirm. You can choose up to 8 at a time.',
-  confirmSelection: 'Confirm',
+  seasonClosed: 'Teaching hours for this season have ended.',
+  selectPrompt:
+    'Choose up to 8 half hours. An empty block is not confirmed when you select it.',
+  confirmSelection: 'Send these hours',
   tooManySlots: 'You can choose up to 8 half hours at a time.',
   gapWarning: 'These hours on the same day are not back to back.',
-  nameFormTitle: 'Your name',
-  nameFormHelp: 'This name is saved on this device and filled in next time.',
+  nameFormTitle: 'Your name and email',
+  nameFormHelp: 'Your name and email are saved on this device and filled in next time.',
   recordTitle: 'Contribution hours',
   recordLink: 'Contribution hours',
+  recordBack: 'Back to Teach with us',
   selectedLabel: 'Selected',
-  nameLabel: 'Your name',
-  emailLabel: 'Email',
   familyLabel: 'Family name',
   lessonLegend: 'Lesson',
   hubLesson: 'I will use the hub curriculum',
   bringLesson: 'I will bring a preapproved lesson',
   lessonTitleLabel: 'Lesson title',
-  submitCoverage: 'Sign up',
+  submitCoverage: 'Request these hours',
   submitRequest: 'Request these hours',
+  requestedNotice: 'Requested these half hours. The director will approve or deny them.',
   leaderboardTitle: 'Contribution hours',
   leaderboardEmpty: 'Hours will show here once families are signed up.',
   yourHoursTitle: 'Your hours',
@@ -31,16 +60,21 @@ export const teachPageContent = {
   lookupButton: 'Show my hours',
   confirmedLabel: 'Signed up',
   pendingLabel: 'Waiting for approval',
-  yourSignupsTitle: 'Your signups',
+  yourSignupsTitle: 'Your requests',
   cancel: 'Cancel',
   full: 'Full',
   request: 'Request',
   pending: 'Pending',
   signedUp: 'Signed up',
-  spots: 'spots',
+  hoursUnavailable: 'Hours are not available to show yet.',
+  hoursTitle: 'Already screened?',
+  hoursNote:
+    'Half-hour blocks for people already screened. An empty block is not confirmed when you select it.',
+  hoursToggle: 'Choose hours',
+  hoursHide: 'Hide hour choices',
   serviceDown:
-    'The signup service is not reachable, so open spots and saved hours cannot be shown yet.',
-  parentCta: 'Sign up to teach',
+    'The signup service is not reachable, so open hours and saved hours cannot be shown yet.',
+  parentCta: 'Teach with us',
   parentBlurb:
-    'Choose half-hour blocks for preschool, elementary, kindergarten, or afternoon structured free time.',
+    'Substitute moms enroll their own children too — part-time enrollment is fine — so your kids learn alongside the children you teach.',
 };

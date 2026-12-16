@@ -222,7 +222,7 @@ export const FaqView = () => {
       <CollapseContainer
         title="🍎 Is lunch provided or should my child bring their own?"
         content={
-          `Learners can bring a healthy lunch from home or choose our nutritious cooperative meal option for a ${donationPolicy.meals.suggestedDonationPerDay} per-day suggested donation. We understand that forgetting a lunch happens, and our program ensures your child has a healthy option available each day they're at the coop. Lunch options include ham, cheese and crackers or a peanut butter and jelly sandwich along with fresh fruit (apple, banana, orange) and vegetables (carrot sticks, cucumber).`
+          `Learners can bring a healthy lunch from home or choose our nutritious cooperative meal option for a ${donationPolicy.meals.suggestedDonationPerDay} per-day suggested donation. We understand that forgetting a lunch happens, and our program ensures your child has a healthy option available each day they're at the co-op. Lunch options include ham, cheese and crackers or a peanut butter and jelly sandwich along with fresh fruit (apple, banana, orange) and vegetables (carrot sticks, cucumber).`
         }
         spacing="lg"
       />
@@ -272,7 +272,7 @@ export const FaqView = () => {
         content={
           <>
             <Typography>
-              If a learner's coop membership is ended for any reason, the
+              If a learner's co-op membership is ended for any reason, the
               following donation policy will apply:
             </Typography>
             <SchoolList

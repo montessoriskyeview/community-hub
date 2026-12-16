@@ -87,7 +87,7 @@ export const MobileHeroCTA = () => {
               fontWeight: 600,
             }}
           >
-            📚 Ready to Join the Coop?{' '}
+            📚 Ready to Join the Co-op?{' '}
           </span>
         </Box>
         <IconButton
@@ -129,7 +129,7 @@ export const MobileHeroCTA = () => {
                 lineHeight: 1.5,
               }}
             >
-              Join our coop community today
+              Join our co-op community today
             </p>
           </Box>
 

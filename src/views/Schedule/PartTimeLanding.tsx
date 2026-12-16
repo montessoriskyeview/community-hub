@@ -39,9 +39,9 @@ export const PartTimeLanding = () => {
   return (
     <>
       <SEO
-        title="Part-Time Coop Program | 9AM-1PM Daily | Montessori Skye View Community Hub"
-        description="Perfect Montessori introduction with our part-time coop program. Core learning hours 9AM-1PM with focused academics, outdoor activities, and family time balance."
-        keywords="part-time Montessori coop Las Vegas, 9AM-1PM cooperative program, half-day Montessori coop, flexible homeschool coop schedule"
+        title="Part-Time Co-op Program | 9AM-1PM Daily | Montessori Skye View Community Hub"
+        description="Perfect Montessori introduction with our part-time co-op program. Core learning hours 9AM-1PM with focused academics, outdoor activities, and family time balance."
+        keywords="part-time Montessori co-op Las Vegas, 9AM-1PM cooperative program, half-day Montessori co-op, flexible homeschool co-op schedule"
         url="/schedule/part-time"
       />
       <CanvasView>
@@ -66,7 +66,7 @@ export const PartTimeLanding = () => {
               color: 'white',
             }}
           >
-            Part-Time Coop Excellence
+            Part-Time Co-op Excellence
           </Typography>
           <Typography
             variant="h2"
@@ -113,7 +113,7 @@ export const PartTimeLanding = () => {
               minWidth: 200,
             }}
           >
-            Join the Coop
+            Join the Co-op
           </Button>
         </Box>
 
@@ -923,7 +923,7 @@ export const PartTimeLanding = () => {
                 textAlign: 'center',
               }}
             >
-              📝 Coop Membership Donation Guidelines
+              📝 Co-op Membership Donation Guidelines
             </Typography>
             <Grid container spacing={3} justifyContent="center">
               <Grid item xs={12} md={6}>
@@ -1058,7 +1058,7 @@ export const PartTimeLanding = () => {
                 minWidth: 200,
               }}
             >
-              Join the Coop
+              Join the Co-op
             </Button>
             <Button
               component={Link}

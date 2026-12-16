@@ -15,11 +15,11 @@ interface RouteSEOConfig {
 export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   home: {
     title:
-      'Montessori Skye View Community Hub | Homeschool Coop Las Vegas',
+      'Montessori Skye View Community Hub | Homeschool Co-op Las Vegas',
     description:
       'A Las Vegas homeschool cooperative where families come together to educate, support, and grow. Contribution is required. The hub also offers Farm Animal Time and a resident giveaway.',
     keywords:
-      'community hub Las Vegas, Montessori parent cooperative, homeschool coop Las Vegas, Farm Animal Time, community giveaway Las Vegas, Skye View',
+      'community hub Las Vegas, Montessori parent cooperative, homeschool co-op Las Vegas, Farm Animal Time, community giveaway Las Vegas, Skye View',
     url: '/',
   },
   location: {
@@ -27,7 +27,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     description:
       'Learn how our Las Vegas community hub and parent cooperative coordinate learning locations and on-site community programs.',
     keywords:
-      'community hub location Las Vegas, Skye Canyon cooperative, Montessori coop location, Las Vegas community programs',
+      'community hub location Las Vegas, Skye Canyon cooperative, Montessori co-op location, Las Vegas community programs',
     url: '/location',
   },
   donations: {
@@ -39,19 +39,19 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/donations',
   },
   schedule: {
-    title: 'Coop Programs & Schedule | Montessori Skye View Community Hub',
+    title: 'Co-op Programs & Schedule | Montessori Skye View Community Hub',
     description:
-      'Explore full-time and part-time Montessori coop program tracks for Pre-K through 5th grade homeschool families in Las Vegas.',
+      'Explore full-time and part-time Montessori co-op program tracks for Pre-K through 5th grade homeschool families in Las Vegas.',
     keywords:
-      'Montessori coop schedule, homeschool cooperative programs, Pre-K coop Las Vegas, flexible learning schedules',
+      'Montessori co-op schedule, homeschool cooperative programs, Pre-K co-op Las Vegas, flexible learning schedules',
     url: '/schedule',
   },
   registration: {
-    title: 'Coop Membership & Registration | Montessori Skye View Community Hub',
+    title: 'Co-op Membership & Registration | Montessori Skye View Community Hub',
     description:
-      "Join our Montessori homeschool parent cooperative. Simple coop membership registration for Pre-K through 5th grade families.",
+      "Join our Montessori homeschool parent cooperative. Simple co-op membership registration for Pre-K through 5th grade families.",
     keywords:
-      'Montessori coop registration Las Vegas, parent cooperative membership, homeschool coop enrollment, Las Vegas Montessori coop',
+      'Montessori co-op registration Las Vegas, parent cooperative membership, homeschool co-op enrollment, Las Vegas Montessori co-op',
     url: '/registration',
   },
   philosophy: {
@@ -65,9 +65,9 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   contact: {
     title: 'Contact Us | Montessori Skye View Community Hub Las Vegas',
     description:
-      'Get in touch with our Las Vegas community hub. Ask about the homeschool coop, Farm Animal Time, or the community giveaway.',
+      'Get in touch with our Las Vegas community hub. Ask about the homeschool co-op, Farm Animal Time, or the community giveaway.',
     keywords:
-      'contact community hub Las Vegas, Montessori coop contact, Farm Animal Time Las Vegas, giveaway pickup Las Vegas',
+      'contact community hub Las Vegas, Montessori co-op contact, Farm Animal Time Las Vegas, giveaway pickup Las Vegas',
     url: '/contact',
   },
   faq: {
@@ -75,7 +75,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     description:
       'Find answers about our community hub, Montessori parent cooperative, suggested donations, and how contribution is required.',
     keywords:
-      'community hub FAQ, parent cooperative questions, Montessori coop FAQ, Las Vegas homeschool coop FAQ',
+      'community hub FAQ, parent cooperative questions, Montessori co-op FAQ, Las Vegas homeschool co-op FAQ',
     url: '/faq',
   },
   accessibility: {
@@ -106,9 +106,9 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   parents: {
     title: 'Parent Resources | Montessori Skye View Community Hub',
     description:
-      'Access important documents, forms, and resources for coop member families. Handbooks, agreements, and communication guidelines.',
+      'Access important documents, forms, and resources for co-op member families. Handbooks, agreements, and communication guidelines.',
     keywords:
-      'parent resources, Montessori coop documents, membership forms, parent handbook, Las Vegas cooperative resources',
+      'parent resources, Montessori co-op documents, membership forms, parent handbook, Las Vegas cooperative resources',
     url: '/parents',
   },
   staffResources: {
@@ -121,20 +121,20 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   },
   fullTimeLanding: {
     title:
-      'Full-Time Coop Program | 8AM-4PM Daily | Montessori Skye View Community Hub',
+      'Full-Time Co-op Program | 8AM-4PM Daily | Montessori Skye View Community Hub',
     description:
-      'Give your child the complete Montessori coop experience with our full-time program. Extended hours 8AM-4PM with enriched curriculum and outdoor learning.',
+      'Give your child the complete Montessori co-op experience with our full-time program. Extended hours 8AM-4PM with enriched curriculum and outdoor learning.',
     keywords:
-      'full-time Montessori coop Las Vegas, 8AM-4PM cooperative program, working parents Montessori coop',
+      'full-time Montessori co-op Las Vegas, 8AM-4PM cooperative program, working parents Montessori co-op',
     url: '/schedule/full-time',
   },
   partTimeLanding: {
     title:
-      'Part-Time Coop Program | 9AM-1PM Daily | Montessori Skye View Community Hub',
+      'Part-Time Co-op Program | 9AM-1PM Daily | Montessori Skye View Community Hub',
     description:
-      'Join our part-time Montessori coop program. Core learning hours 9AM-1PM with focused academics, outdoor activities, and family balance.',
+      'Join our part-time Montessori co-op program. Core learning hours 9AM-1PM with focused academics, outdoor activities, and family balance.',
     keywords:
-      'part-time Montessori coop Las Vegas, 9AM-1PM cooperative program, flexible homeschool coop schedule',
+      'part-time Montessori co-op Las Vegas, 9AM-1PM cooperative program, flexible homeschool co-op schedule',
     url: '/schedule/part-time',
   },
   farmAnimalTime: {
@@ -155,11 +155,11 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/giveaway',
   },
   teach: {
-    title: 'Teach with the coop | Montessori Skye View Community Hub',
+    title: 'Teach with the co-op | Montessori Skye View Community Hub',
     description:
       'Sign up for preschool, elementary, kindergarten, or structured free time. Half-hour blocks from 9:00 to 4:00, with family contribution hours.',
     keywords:
-      'teach Montessori coop Las Vegas, parent volunteer hours, kindergarten signup, structured free time',
+      'teach Montessori co-op Las Vegas, parent volunteer hours, kindergarten signup, structured free time',
     url: '/teach',
   },
   familyBusinessPartners: {

@@ -143,7 +143,7 @@ const ReviewDesk = ({ secret, reject }: { secret: string; reject: () => void }) 
           Review teaching requests
         </Typography>
         <Typography variant="body1" sx={{ marginY: 'var(--spacing-md)' }}>
-          Approve the kindergarten and structured free time requests this week needs. Removing a confirmed signup frees that spot.
+          Approve teaching requests this week. Removing a confirmed signup frees that half hour.
         </Typography>
         {error && <Alert severity="warning" sx={{ marginBottom: 2 }}>{error}</Alert>}
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, marginBottom: 16 }}>

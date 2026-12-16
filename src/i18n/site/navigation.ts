@@ -33,7 +33,7 @@ export const PRIMARY_NAVIGATION_ITEMS: NavigationItemContent[] = [
   },
   {
     key: 'schedule',
-    text: 'Coop Programs',
+    text: 'Co-op Programs',
     path: '/schedule',
   },
   {
@@ -53,7 +53,7 @@ export const PRIMARY_NAVIGATION_ITEMS: NavigationItemContent[] = [
   },
   {
     key: 'registration',
-    text: 'Coop Registration',
+    text: 'Co-op Registration',
     path: '/registration',
   },
   {
@@ -81,7 +81,7 @@ export const FOOTER_SECONDARY_NAVIGATION_ITEMS: NavigationItemContent[] = [
   },
   {
     key: 'enrollments',
-    text: 'Coop Membership',
+    text: 'Co-op Membership',
     path: '/enrollments',
   },
   {

@@ -26,11 +26,11 @@ export interface IStructuredData {
 
 // Default SEO metadata for the site
 export const defaultSEO: ISEOMetadata = {
-  title: 'Montessori Skye View Community Hub | Homeschool Coop Las Vegas',
+  title: 'Montessori Skye View Community Hub | Homeschool Co-op Las Vegas',
   description:
     'A Las Vegas homeschool cooperative where families come together to educate, support, and grow. Contribution is required. The hub also offers Farm Animal Time and a resident giveaway.',
   keywords:
-    'community hub Las Vegas, Montessori parent cooperative, Farm Animal Time, community giveaway, homeschool coop Las Vegas',
+    'community hub Las Vegas, Montessori parent cooperative, Farm Animal Time, community giveaway, homeschool co-op Las Vegas',
   ogType: 'website',
   twitterCard: 'summary_large_image',
 };

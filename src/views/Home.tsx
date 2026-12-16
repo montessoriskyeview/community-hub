@@ -17,7 +17,7 @@ export const Home = () => {
       {/* Main H1 - Primary keyword focus */}
       <InfoText
         title="Skye View Community Hub"
-        subTitle="Homeschool Coop · Farm Animal Time · Community Giveaway"
+        subTitle="Homeschool Co-op · Farm Animal Time · Community Giveaway"
         subTitleVariant="h2"
         text={
           <>
@@ -147,7 +147,7 @@ export const Home = () => {
             marginBottom: 'var(--spacing-xl)',
           }}
         >
-          Beyond the homeschool coop, visit Farm Animal Time drop-in hours or
+          Beyond the homeschool co-op, visit Farm Animal Time drop-in hours or
           the Community Giveaway for Las Vegas residents.
         </Typography>
         <Box
@@ -171,7 +171,7 @@ export const Home = () => {
               alignItems: 'center',
             }}
           >
-            Coop Programs
+            Co-op Programs
           </MuiLink>
           <MuiLink
             component={RouterLink}

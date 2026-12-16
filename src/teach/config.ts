@@ -72,21 +72,7 @@ const coverage = (
 });
 
 export const ACTIVITIES: ActivityConfig[] = [
-  coverage(
-    'preschool',
-    'Preschool',
-    'Ages 3–5. A signup takes one of the open spots right away.'
-  ),
-  coverage(
-    'lower-elementary',
-    'Lower elementary',
-    'Grades 1–3. A signup takes one of the open spots right away.'
-  ),
-  coverage(
-    'upper-elementary',
-    'Upper elementary',
-    'Grades 4–5. A signup takes one of the open spots right away.'
-  ),
+  coverage('preschool', 'Preschool', 'Preschool-aged.'),
   {
     id: 'kindergarten',
     label: 'Kindergarten',
@@ -97,6 +83,9 @@ export const ACTIVITIES: ActivityConfig[] = [
     starts: MORNING_STARTS,
     needsLesson: true,
   },
+  coverage('lower-elementary', 'Lower elementary', 'Grades 1–3.'),
+  coverage('upper-elementary', 'Upper elementary', 'Grades 4–5.'),
+  coverage('middle-school', 'Middle school', 'Through 8th grade.'),
   {
     id: 'free-time',
     label: 'Structured free time',

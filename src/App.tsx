@@ -260,11 +260,11 @@ const SEOUpdater: React.FC = () => {
       break;
     case '/teach':
       seoConfig = {
-        title: 'Teach with the coop | Montessori Skye View Community Hub',
+        title: 'Teach with the co-op | Montessori Skye View Community Hub',
         description:
           'Sign up for preschool, elementary, kindergarten, or structured free time. Half-hour blocks from 9:00 to 4:00, with family contribution hours.',
         keywords:
-          'teach Montessori coop Las Vegas, parent volunteer hours, kindergarten signup, structured free time',
+          'teach Montessori co-op Las Vegas, parent volunteer hours, kindergarten signup, structured free time',
         url: '/teach',
       };
       break;
@@ -289,7 +289,7 @@ const SEOUpdater: React.FC = () => {
         title: 'Contribution hours | Montessori Skye View Community Hub',
         description:
           'Family contribution hours for teaching signups at the Skye View cooperative.',
-        keywords: 'coop contribution hours, teaching signup hours, parent volunteer hours',
+        keywords: 'co-op contribution hours, teaching signup hours, parent volunteer hours',
         url: '/teach/record',
       };
       break;

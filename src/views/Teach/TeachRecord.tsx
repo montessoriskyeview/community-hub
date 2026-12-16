@@ -6,9 +6,9 @@ import { ContentContainer } from '../../components/shared/ContentContainer';
 import { Typography } from '../../components/shared/Typography';
 import { teachPageContent } from '../../i18n/pages/teach';
 import { fetchBoard, fetchLeaderboard } from '../../teach/api';
-import { loadTeachName } from '../../teach/browser';
+import { loadTeachEmail, loadTeachName } from '../../teach/browser';
 import { SHOW_CONTRIBUTOR_NAMES } from '../../teach/config';
-import { identityForName } from '../../teach/model';
+import { normalizeEmail } from '../../teach/model';
 import { defaultWeekStart, formatHours } from '../../teach/time';
 import { LeaderboardEntry, MineSummary } from '../../teach/types';
 
@@ -24,6 +24,7 @@ export const TeachRecord = () => {
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
   const [mine, setMine] = useState<MineSummary | null>(null);
   const [name] = useState(loadTeachName);
+  const [email] = useState(() => normalizeEmail(loadTeachEmail()));
 
   useEffect(() => {
     let cancelled = false;
@@ -41,8 +42,8 @@ export const TeachRecord = () => {
         });
     }
     const week = defaultWeekStart(new Date());
-    if (name && week) {
-      fetchBoard(week, identityForName(name))
+    if (email && week) {
+      fetchBoard(week, email)
         .then(board => {
           if (!cancelled) {
             setMine(board.mine);
@@ -57,7 +58,7 @@ export const TeachRecord = () => {
     return () => {
       cancelled = true;
     };
-  }, [name]);
+  }, [email]);
 
   return (
     <CanvasView>
@@ -87,7 +88,7 @@ export const TeachRecord = () => {
             </ol>
           ))}
         <Button component={RouterLink} to="/teach" variant="outlined" sx={{ marginTop: 2 }}>
-          Back to signups
+          {teachPageContent.recordBack}
         </Button>
       </ContentContainer>
     </CanvasView>
