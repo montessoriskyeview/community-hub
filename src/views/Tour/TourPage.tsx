@@ -1,6 +1,7 @@
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
 import { CanvasView } from '../../components/shared/Canvas/CanvasView';
 import EmailAddress from '../../components/shared/EmailAddress';
+import TourContactConfirm from './TourContactConfirm';
 import {
   area,
   email,
@@ -23,6 +24,7 @@ import {
   TOUR_PROGRAMS,
   TourFieldErrors,
   TourFormValues,
+  TourSubmission,
 } from '../../tour/types';
 import { emptyTourForm, parseTourSubmission } from '../../tour/validate';
 import styles from './tour-page.module.css';
@@ -56,11 +58,14 @@ const TourPage = () => {
   const [errors, setErrors] = useState<TourFieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [pending, setPending] = useState<TourSubmission | null>(null);
   const [smtpFailure, setSmtpFailure] = useState<{ phone: string; email: string } | null>(
     null
   );
   const successRef = useRef<HTMLHeadingElement>(null);
   const failureRef = useRef<HTMLDivElement>(null);
+  const restoreConfirmFocus = useRef(true);
+  const fieldFocusRequest = useRef<TourFieldErrors | null>(null);
 
   useEffect(() => {
     const previous = document.title;
@@ -82,6 +87,14 @@ const TourPage = () => {
     }
   }, [smtpFailure]);
 
+  useEffect(() => {
+    if (pending || !fieldFocusRequest.current) {
+      return;
+    }
+    focusField(fieldFocusRequest.current);
+    fieldFocusRequest.current = null;
+  }, [pending, errors]);
+
   const onChange =
     (key: keyof TourFormValues) =>
     (
@@ -100,7 +113,7 @@ const TourPage = () => {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (submitting) {
+    if (submitting || pending) {
       return;
     }
     const parsed = parseTourSubmission(values);
@@ -113,21 +126,42 @@ const TourPage = () => {
 
     setErrors({});
     setSmtpFailure(null);
+    restoreConfirmFocus.current = true;
+    setPending(parsed.value);
+  };
+
+  const editContact = () => {
+    if (submitting) {
+      return;
+    }
+    restoreConfirmFocus.current = true;
+    setPending(null);
+  };
+
+  const sendPending = () => {
+    if (!pending || submitting) {
+      return;
+    }
+    const request = pending;
+    restoreConfirmFocus.current = false;
     setSubmitting(true);
-    submitTourRequest(parsed.value)
+    submitTourRequest(request)
       .then(() => {
-        trackEvent(TOUR_SUBMIT_EVENT, tourSubmitParams(parsed.value));
+        trackEvent(TOUR_SUBMIT_EVENT, tourSubmitParams(request));
         setSubmitted(true);
+        setPending(null);
       })
       .catch((reason: unknown) => {
         if (reason instanceof TourSubmitError && !reason.smtpFailed) {
+          fieldFocusRequest.current = reason.fields;
           setErrors(reason.fields);
-          focusField(reason.fields);
+          setPending(null);
           return;
         }
         const phoneNumber = reason instanceof TourSubmitError ? reason.phone : phone;
         const emailAddress = reason instanceof TourSubmitError ? reason.email : email;
         setSmtpFailure({ phone: phoneNumber, email: emailAddress });
+        setPending(null);
       })
       .finally(() => {
         setSubmitting(false);
@@ -413,7 +447,7 @@ const TourPage = () => {
 
               <p className={styles['tour-consent']}>{TOUR_CONSENT}</p>
               <button className={styles['tour-button']} type="submit" disabled={submitting}>
-                {submitting ? 'Sending your tour request' : 'Book a tour'}
+                {submitting ? 'Sending your tour request' : 'Send tour request'}
               </button>
             </form>
           )}

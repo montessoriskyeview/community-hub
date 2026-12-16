@@ -17,3 +17,14 @@ export const TOUR_PAPERWORK =
 
 export const TOUR_SMTP_FAILURE_LEAD =
   'We could not send your tour request by email.';
+
+export const TOUR_CONFIRM_TITLE = 'Check your phone and email';
+
+export const TOUR_CONFIRM_LEAD =
+  'Please confirm these are correct. We will use them to reach you about your tour.';
+
+export const TOUR_CONFIRM_EDIT = 'Edit contact details';
+
+export const TOUR_CONFIRM_SEND = 'Send tour request';
+
+export const TOUR_CONFIRM_SENDING = 'Sending your tour request';

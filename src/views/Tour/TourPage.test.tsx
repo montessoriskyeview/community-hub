@@ -31,17 +31,16 @@ const renderTour = () =>
 const tourForm = () => within(screen.getByTestId('tour-page'));
 
 const fillRequired = () => {
-  const form = tourForm();
-  fireEvent.change(form.getByLabelText(/Your name/i), {
+  fireEvent.change(screen.getByLabelText(/Your name/i), {
     target: { value: 'Ada Lovelace' },
   });
-  fireEvent.change(form.getByLabelText(/^Phone/i), {
+  fireEvent.change(screen.getByLabelText(/^Phone/i), {
     target: { value: '7025550100' },
   });
-  fireEvent.change(form.getByLabelText(/^Email/i), {
+  fireEvent.change(screen.getByLabelText(/^Email/i), {
     target: { value: 'ada@example.com' },
   });
-  fireEvent.change(form.getByLabelText(/How many children/i), {
+  fireEvent.change(screen.getByLabelText(/How many children/i), {
     target: { value: '2' },
   });
 };
@@ -91,7 +90,7 @@ describe('Book a Tour page', () => {
 
   it('blocks submit until the required fields are filled', () => {
     renderTour();
-    fireEvent.click(screen.getByRole('button', { name: 'Book a tour' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send tour request' }));
     expect(screen.getByText(tourFieldMessages.parentName)).toBeInTheDocument();
     expect(screen.getByText(tourFieldMessages.phone)).toBeInTheDocument();
     expect(screen.getByText(tourFieldMessages.emailMissing)).toBeInTheDocument();
@@ -107,7 +106,7 @@ describe('Book a Tour page', () => {
     renderTour();
     fillRequired();
     fireEvent.click(tourForm().getByLabelText('Part-time'));
-    fireEvent.click(tourForm().getByRole('button', { name: 'Book a tour' }));
+    fireEvent.click(tourForm().getByRole('button', { name: 'Send tour request' }));
 
     expect(await screen.findByText(TOUR_CONFIRMATION_SENTENCE)).toBeInTheDocument();
     expect(screen.getByTestId('tour-confirmation')).toHaveTextContent(phone);
@@ -153,7 +152,7 @@ describe('Book a Tour page', () => {
     );
     renderTour();
     fillRequired();
-    fireEvent.click(screen.getByRole('button', { name: 'Book a tour' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send tour request' }));
 
     const alert = await screen.findByTestId('tour-smtp-failure');
     expect(alert).toHaveTextContent('We could not send your tour request by email.');
@@ -176,7 +175,7 @@ describe('Book a Tour page', () => {
     fetchMock.mockRejectedValue(new Error('offline'));
     renderTour();
     fillRequired();
-    fireEvent.click(screen.getByRole('button', { name: 'Book a tour' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send tour request' }));
 
     const alert = await screen.findByTestId('tour-smtp-failure');
     expect(within(alert).getByRole('link', { name: phone })).toBeInTheDocument();

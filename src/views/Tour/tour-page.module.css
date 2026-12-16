@@ -103,7 +103,9 @@
 .tour-select:focus,
 .tour-textarea:focus,
 .tour-choice input:focus,
-.tour-button:focus {
+.tour-button:focus,
+.tour-confirm:focus,
+.tour-confirm-edit:focus {
   outline: 3px solid var(--primary-blue);
   outline-offset: 2px;
 }
@@ -191,9 +193,139 @@
   text-decoration: underline;
 }
 
+.tour-confirm-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  overflow: auto;
+}
+
+.tour-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 41, 55, 0.55);
+}
+
+.tour-confirm {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  width: min(100%, 32rem);
+  margin: auto;
+  padding: var(--spacing-xl) var(--spacing-md);
+  border: 3px solid var(--primary-blue);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  color: var(--text-dark);
+  box-shadow: var(--shadow-lg);
+}
+
+.tour-confirm-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin: 0;
+}
+
+.tour-confirm-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: var(--spacing-md);
+  border: 2px solid var(--medium-gray);
+  border-radius: var(--radius-md);
+  background: var(--cloud-white);
+}
+
+.tour-confirm-label {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--primary-blue);
+}
+
+.tour-confirm-value {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  color: var(--text-dark);
+}
+
+.tour-confirm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.tour-confirm-edit {
+  min-height: 44px;
+  padding: 1rem 2rem;
+  border: 2px solid var(--primary-blue);
+  border-radius: var(--radius-full);
+  background: var(--white);
+  color: var(--primary-blue);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.tour-confirm-edit:hover {
+  background: var(--cloud-white);
+}
+
+.tour-confirm-actions .tour-button,
+.tour-confirm-edit {
+  width: 100%;
+  margin-top: 0;
+}
+
+.tour-confirm-edit:disabled,
+.tour-confirm-actions .tour-button:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.tour-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (min-width: 768px) {
   .tour-card {
     padding: var(--spacing-xl) var(--spacing-2xl);
+  }
+
+  .tour-confirm {
+    padding: var(--spacing-xl);
+  }
+
+  .tour-confirm-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .tour-confirm-actions .tour-button,
+  .tour-confirm-edit {
+    width: auto;
   }
 }
 
