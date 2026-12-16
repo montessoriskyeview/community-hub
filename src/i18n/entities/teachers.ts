@@ -1,6 +1,6 @@
 import Ally from '../../resources/images/teachers/ally.webp';
 import Hannah from '../../resources/images/teachers/hannah.webp';
-import Kimi from '../../resources/images/teachers/Kimi.webp';
+import Kimi from '../../resources/images/teachers/kimi.webp';
 import Verna from '../../resources/images/teachers/verna.webp';
 
 
