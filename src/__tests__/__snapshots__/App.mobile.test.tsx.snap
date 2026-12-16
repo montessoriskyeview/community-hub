@@ -168,9 +168,12 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               >
                 <img
                   alt="Children gathered on the lawn with a guide in front of the Skye Canyon campus"
+                  decoding="async"
                   fetchpriority="high"
                   height="1536"
+                  sizes="(max-width: 768px) calc(100vw - 118px), (max-width: 799px) calc(100vw - 230px), 570px"
                   src="test-file-stub"
+                  srcset="test-file-stub 294w, test-file-stub 588w, test-file-stub 882w, test-file-stub 1176w, test-file-stub 1536w, test-file-stub 2048w"
                   style="display: block; width: 100%; height: auto; max-height: 420px; border-radius: var(--radius-md); object-fit: cover;"
                   width="2048"
                 />

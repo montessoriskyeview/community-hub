@@ -7,7 +7,6 @@ import { HorizontalScroll } from '../components/shared/HorizontalScroll';
 import { Typography } from '../components/shared/Typography';
 import EmailAddress from '../components/shared/EmailAddress';
 import { PhoneContact } from '../components/shared/PhoneContact';
-import campusPhoto from '../resources/images/location/IMG_6887.webp';
 import {
   ageBands,
   area,
@@ -19,6 +18,26 @@ import {
   scheduleRows,
   taxSentence,
 } from '../config/publicCopy';
+import campusPhoto294 from '../resources/images/location/variants/IMG_6887-294.webp';
+import campusPhoto588 from '../resources/images/location/variants/IMG_6887-588.webp';
+import campusPhoto882 from '../resources/images/location/variants/IMG_6887-882.webp';
+import campusPhoto1176 from '../resources/images/location/variants/IMG_6887-1176.webp';
+import campusPhoto1536 from '../resources/images/location/variants/IMG_6887-1536.webp';
+import campusPhoto2048 from '../resources/images/location/variants/IMG_6887-2048.webp';
+
+const campusPhotoSrcSet = [
+  `${campusPhoto294} 294w`,
+  `${campusPhoto588} 588w`,
+  `${campusPhoto882} 882w`,
+  `${campusPhoto1176} 1176w`,
+  `${campusPhoto1536} 1536w`,
+  `${campusPhoto2048} 2048w`,
+].join(', ');
+
+// Below 768px the card insets total 118px. Above that the photo is 570px wide,
+// except a narrow band just under 800px where the column has not reached its max.
+const campusPhotoSizes =
+  '(max-width: 768px) calc(100vw - 118px), (max-width: 799px) calc(100vw - 230px), 570px';
 
 const cardStyle = {
   textAlign: 'left' as const,
@@ -38,11 +57,14 @@ export const Home = () => {
     <CanvasView>
       <ContentContainer variant="card" spacing="lg" style={cardStyle}>
         <img
-          src={campusPhoto}
+          srcSet={campusPhotoSrcSet}
+          sizes={campusPhotoSizes}
+          src={campusPhoto588}
           alt="Children gathered on the lawn with a guide in front of the Skye Canyon campus"
           width={2048}
           height={1536}
           fetchPriority="high"
+          decoding="async"
           style={{
             display: 'block',
             width: '100%',

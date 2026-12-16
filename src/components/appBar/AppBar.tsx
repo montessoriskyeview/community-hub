@@ -15,7 +15,7 @@ import {
   PRIMARY_NAVIGATION_ITEMS,
 } from '../../i18n/site/navigation';
 import { organizationName } from '../../config/publicCopy';
-import logo from '../../resources/images/location/logo_192.jpg';
+import logo from '../../resources/images/location/logo_192.webp';
 
 const drawerWidth = 240;
 
