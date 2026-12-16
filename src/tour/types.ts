@@ -5,7 +5,7 @@ export type TourChildCount = (typeof TOUR_CHILD_COUNTS)[number];
 export const TOUR_PROGRAMS = [
   'Part-time',
   'Full-time',
-  'Flexible',
+  'Drop-in',
   'Not sure',
 ] as const;
 

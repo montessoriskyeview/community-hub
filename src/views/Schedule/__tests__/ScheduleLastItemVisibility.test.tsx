@@ -20,7 +20,9 @@ describe('Schedule last row stays visible', () => {
     ['part-time', withRouter(PartTimeLanding)],
   ])('%s shows the flexible row and contribution sentence', (_name, View) => {
     render(<View />);
-    expect(screen.getByText('Families who need other hours')).toBeInTheDocument();
+    expect(
+      screen.getByText('Occasional visits, arranged with Hannah')
+    ).toBeInTheDocument();
     expect(screen.getAllByText(contributionSentence).length).toBeGreaterThan(0);
     expect(screen.getByText(flexibleHoursLine)).toBeInTheDocument();
   });

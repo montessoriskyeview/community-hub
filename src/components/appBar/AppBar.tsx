@@ -8,10 +8,12 @@ import { useState, useRef, useEffect } from 'react';
 import { DrawerContent } from './DrawerContent';
 import { Button } from '@mui/material';
 import { Link } from 'react-router-dom';
+import { FormActionButton } from '../shared/FormActionButton';
 import {
   BOOK_TOUR_ITEM,
   PRIMARY_NAVIGATION_ITEMS,
 } from '../../i18n/site/navigation';
+import logo from '../../resources/images/location/logo_192.jpg';
 
 const drawerWidth = 240;
 
@@ -106,7 +108,7 @@ export const AppBar = () => {
             }}
           >
             <img
-              src={`${process.env.PUBLIC_URL}/logo192.png`}
+              src={logo}
               alt=""
               width={32}
               height={32}
@@ -135,14 +137,9 @@ export const AppBar = () => {
               {item.text}
             </Button>
           ))}
-          <Button
-            component={Link}
-            to={BOOK_TOUR_ITEM.path}
-            variant="contained"
-            sx={{ minHeight: 44 }}
-          >
+          <FormActionButton to={BOOK_TOUR_ITEM.path}>
             {BOOK_TOUR_ITEM.text}
-          </Button>
+          </FormActionButton>
         </Box>
         <IconButton
           ref={menuButtonRef}

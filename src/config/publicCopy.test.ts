@@ -19,6 +19,8 @@ const removedFromPublicExport = [
   '$400',
   '$850',
   '$587.50',
+  '/hour',
+  'in lieu',
   'Venmo',
   '@MSVABC',
   'venmo.com',
@@ -48,23 +50,24 @@ describe('publicCopy', () => {
     expect(partTimeSchedule.schedule).toBe('Mon–Thu, 9:00–1:00');
     expect(fullTimeSchedule.donation).toBe('$1,100 per child/month');
     expect(fullTimeSchedule.schedule).toBe('Mon–Fri, 8:00–4:00');
-    expect(flexibleSchedule.donation).toBe('Talk with Hannah');
+    expect(flexibleSchedule.name).toBe('Drop-in');
+    expect(flexibleSchedule.donation).toBe('Hourly suggested donation');
     expect(flexibleSchedule.schedule).toBe(
-      'Other hours by arrangement with Hannah'
+      'When full-time or part-time is not the fit'
     );
-    expect(flexibleSchedule.donation.toLowerCase()).toContain(
-      'talk with hannah'
-    );
+    expect(flexibleSchedule.donation).not.toMatch(/\$/);
   });
 
-  it('locks the contribution sentence, including the per-family buyout', () => {
+  it('keeps the contribution sentence free of an hourly amount', () => {
     expect(contributionSentence).toBe(
-      'Every family contributes 20 hours per semester (September–May) in approved ways — teaching time counts hour for hour — or $25/hour in lieu ($500 per family per semester if fully bought out).'
+      'Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.'
     );
-    expect(contributionSentence).toContain('$500 per family');
+    expect(contributionSentence).not.toMatch(/\$|hour|buyout/i);
     expect(publicCopy.contributionHoursPerSemester).toBe(20);
-    expect(publicCopy.contributionInLieuDollarsPerHour).toBe(25);
-    expect(publicCopy.contributionBuyoutDollarsPerFamilyPerSemester).toBe(500);
+    expect(publicCopy).not.toHaveProperty('contributionInLieuDollarsPerHour');
+    expect(publicCopy).not.toHaveProperty(
+      'contributionBuyoutDollarsPerFamilyPerSemester'
+    );
   });
 
   it('locks the pending tax sentence', () => {
@@ -114,6 +117,7 @@ describe('publicCopy', () => {
     removedFromPublicExport.forEach(forbidden => {
       expect(publicExport).not.toContain(forbidden);
     });
+    expect(publicExport).not.toMatch(/\$25(?!\d)/);
     expect(publicExport).not.toMatch(/\$5(?!00)/);
     expect(publicExport).not.toMatch(/\$3(?!\d)/);
   });
@@ -130,9 +134,11 @@ describe('donationPolicy public surface', () => {
       contributionSentence
     );
     expect(donationPolicy.familyParticipation.hoursPerSemester).toBe(20);
-    expect(donationPolicy.familyParticipation.inLieuDonationPerHour).toBe(25);
-    expect(donationPolicy.familyParticipation.buyoutPerFamilyPerSemester).toBe(
-      500
+    expect(donationPolicy.familyParticipation).not.toHaveProperty(
+      'inLieuDonationPerHour'
+    );
+    expect(donationPolicy.familyParticipation).not.toHaveProperty(
+      'buyoutPerFamilyPerSemester'
     );
     expect(donationPolicy.programs.partTime.monthlySuggestedDonation).toBe(
       partTimeSchedule.donation
@@ -170,6 +176,7 @@ describe('donationPolicy public surface', () => {
       expect(policyExport).not.toContain(forbidden);
     });
     expect(policyExport).not.toContain('$8');
+    expect(policyExport).not.toMatch(/\$25(?!\d)/);
     expect(policyExport).not.toMatch(/\$3(?!\d)/);
   });
 });

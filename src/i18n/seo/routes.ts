@@ -41,7 +41,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   schedule: {
     title: 'Schedule & Contribution | Montessori Skye View',
     description:
-      'Part-time, full-time, and flexible schedules for preschool-aged through 8th grade. Suggested donations and the family contribution.',
+      'Part-time, full-time, and drop-in visits for preschool-aged through 8th grade. Suggested donations and the family contribution.',
     keywords:
       'Montessori Skye View schedule, family contribution, homeschool co-op Las Vegas, preschool through 8th grade',
     url: '/schedule',
@@ -61,6 +61,14 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     keywords:
       'Montessori cooperative philosophy, child-centered learning, outdoor education philosophy, parent cooperative method',
     url: '/philosophy',
+  },
+  tour: {
+    title: 'Book a Tour | Montessori Skye View',
+    description:
+      'Book a tour of the Montessori homeschool co-op in Skye Canyon. Preschool-aged through 8th grade. Families can join midyear.',
+    keywords:
+      'book a tour Montessori Skye View, homeschool co-op tour Las Vegas, Skye Canyon campus tour',
+    url: '/tour',
   },
   contact: {
     title: 'Contact Us | Montessori Skye View Las Vegas',

@@ -1,8 +1,6 @@
 import { coopLinks } from '../components/shared/resourceUtils';
 import {
-  contributionBuyoutDollarsPerFamilyPerSemester,
   contributionHoursPerSemester,
-  contributionInLieuDollarsPerHour,
   contributionSentence,
   flexibleSchedule,
   fullTimeSchedule,
@@ -24,8 +22,6 @@ export const donationPolicy = {
   statusBanner,
   familyParticipation: {
     hoursPerSemester: contributionHoursPerSemester,
-    inLieuDonationPerHour: contributionInLieuDollarsPerHour,
-    buyoutPerFamilyPerSemester: contributionBuyoutDollarsPerFamilyPerSemester,
     sentence: contributionSentence,
   },
   programs: {

@@ -1,7 +1,7 @@
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
+import EmailAddress from '../components/shared/EmailAddress';
 import { Typography } from '../components/shared/Typography';
-import { email } from '../config/publicCopy';
 
 const FamilyBusinessPartners = () => {
   return (
@@ -21,7 +21,7 @@ const FamilyBusinessPartners = () => {
           Support Montessori Skye View
         </Typography>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-          Interested in supporting Montessori Skye View? Email Hannah at {email}.
+          Interested in supporting Montessori Skye View? Email Hannah at <EmailAddress />.
         </Typography>
       </ContentContainer>
     </CanvasView>

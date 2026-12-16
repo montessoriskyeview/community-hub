@@ -1,7 +1,7 @@
-/** Desired route. Wave 3 mounts this and redirects the legacy path. */
+/** Public tour request route. */
 export const TOUR_ROUTE = '/tour';
 
-/** Legacy path. Wave 3 redirects this to TOUR_ROUTE. */
+/** Legacy path. Redirects to TOUR_ROUTE. */
 export const TOUR_LEGACY_ROUTE = '/book-a-tour';
 
 export const TOUR_ENDPOINT = '/.netlify/functions/tour';

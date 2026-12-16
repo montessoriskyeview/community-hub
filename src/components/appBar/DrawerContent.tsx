@@ -26,6 +26,7 @@ import { OverridableComponent } from '@mui/material/OverridableComponent';
 import { SvgIconTypeMap } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { formActionStateForPath } from '../shared/formAction';
 import {
   NAVIGATION_ITEMS,
 } from '../../i18n/site/navigation';
@@ -168,6 +169,7 @@ export const DrawerContent = ({
               role="menuitem"
               component={Link}
               to={path}
+              state={formActionStateForPath(path)}
               onClick={handleItemClick}
             >
               <ListItemIcon aria-hidden="true">
@@ -230,6 +232,7 @@ export const DrawerContent = ({
                       role="menuitem"
                       component={Link}
                       to={path}
+                      state={formActionStateForPath(path)}
                       onClick={handleItemClick}
                       sx={{
                         pl: 4,

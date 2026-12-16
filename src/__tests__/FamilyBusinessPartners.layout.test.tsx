@@ -3,6 +3,8 @@ import { screen } from '@testing-library/react';
 
 import exampleSponsorRecords from '../data/sponsors.example.json';
 import { ISponsor } from '../types/sponsor';
+import { createEmailLink } from '../components/shared/contactUtils';
+import { email } from '../config/publicCopy';
 import { render } from '../utils/testUtils';
 
 const exampleSponsor = exampleSponsorRecords[0] as ISponsor;
@@ -32,11 +34,24 @@ describe('Family Business Partners layout with listings', () => {
   test('asks supporters to email Hannah and does not show empty tiers', () => {
     renderWithRouter(<FamilyBusinessPartners />);
 
+    const ask =
+      'Interested in supporting Montessori Skye View? Email Hannah at nwlvmontessori@gmail.com.';
     expect(
-      screen.getByText(
-        'Interested in supporting Montessori Skye View? Email Hannah at nwlvmontessori@gmail.com.'
-      )
+      screen.getByText((_, node) => {
+        const element = node as HTMLElement | null;
+        if (!element) {
+          return false;
+        }
+        const childrenMatch = Array.from(element.children).some(
+          child => child.textContent === ask
+        );
+        return element.textContent === ask && !childrenMatch;
+      })
     ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: email })).toHaveAttribute(
+      'href',
+      createEmailLink()
+    );
     expect(screen.queryByRole('link', { name: /become a sponsor/i })).not.toBeInTheDocument();
     expect(
       screen.queryByRole('heading', { name: exampleSponsor.businessName })

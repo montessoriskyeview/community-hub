@@ -78,7 +78,9 @@ export const PhoneContact = ({
       style={{
         display: 'flex',
         alignItems: 'center',
-        gap: 'var(--spacing-sm)',
+        justifyContent: 'center',
+        width: '100%',
+        textAlign: 'center',
       }}
     >
       <Typography
@@ -86,6 +88,9 @@ export const PhoneContact = ({
         style={{
           color: 'inherit',
           fontWeight: 600,
+          margin: 0,
+          textAlign: 'center',
+          width: '100%',
         }}
       >
         {children || '📞 Call Us'}

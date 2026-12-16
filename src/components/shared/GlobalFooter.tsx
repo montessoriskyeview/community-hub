@@ -14,8 +14,9 @@ import {
   PRIMARY_NAVIGATION_ITEMS,
 } from '../../i18n/site/navigation';
 import { Typography } from './Typography';
+import EmailAddress from './EmailAddress';
 import { EMAIL, PHONE_FORMATTED, createEmailLink, createPhoneLink } from './contactUtils';
-import { area, email, privacySentence } from '../../config/publicCopy';
+import { area, privacySentence } from '../../config/publicCopy';
 
 export const GlobalFooter = () => {
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -89,7 +90,7 @@ export const GlobalFooter = () => {
         </Box>
 
         <Typography variant="body1" sx={{ lineHeight: 1.5 }}>
-          Interested in supporting Montessori Skye View? Email Hannah at {email}.
+          Interested in supporting Montessori Skye View? Email Hannah at <EmailAddress />.
         </Typography>
 
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>

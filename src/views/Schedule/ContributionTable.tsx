@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
-import { Button } from '@mui/material';
-import { Link as RouterLink } from 'react-router-dom';
 import { ContentContainer } from '../../components/shared/ContentContainer';
+import { FormActionButton } from '../../components/shared/FormActionButton';
 import { Typography } from '../../components/shared/Typography';
 import {
   contributionSentence,
@@ -72,14 +71,12 @@ export const ContributionTable = () => {
       <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
         {taxSentence}
       </Typography>
-      <Button
-        component={RouterLink}
+      <FormActionButton
         to="/tour"
-        variant="contained"
-        sx={{ minHeight: 44, padding: '16px 32px', marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}
+        sx={{ padding: '16px 32px', marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}
       >
         Book a tour
-      </Button>
+      </FormActionButton>
     </>
   );
 };

@@ -1,12 +1,9 @@
-import { useRouteError, Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Box, Container, Typography, Button } from '@mui/material';
 import { Home as HomeIcon } from '@mui/icons-material';
 import { errorPageContent } from '../i18n/pages/error';
 
 export function ErrorPage() {
-  const error = useRouteError();
-  console.error(error);
-
   return (
     <Container maxWidth="md" sx={{ py: 8, textAlign: 'center' }}>
       <Box

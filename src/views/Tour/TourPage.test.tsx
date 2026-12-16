@@ -78,7 +78,7 @@ describe('Book a Tour page', () => {
     expect(page.getByRole('option', { name: '6+' })).toBeInTheDocument();
     expect(page.getByLabelText('Part-time')).toBeInTheDocument();
     expect(page.getByLabelText('Full-time')).toBeInTheDocument();
-    expect(page.getByLabelText('Flexible')).toBeInTheDocument();
+    expect(page.getByLabelText('Drop-in')).toBeInTheDocument();
     expect(page.getByLabelText('Not sure')).toBeInTheDocument();
     expect(page.queryByText(TOUR_CONFIRMATION_SENTENCE)).not.toBeInTheDocument();
     const pageText = screen.getByTestId('tour-page').textContent ?? '';
@@ -163,7 +163,7 @@ describe('Book a Tour page', () => {
     );
     expect(within(alert).getByRole('link', { name: email })).toHaveAttribute(
       'href',
-      `mailto:${email}`
+      expect.stringMatching(new RegExp(`^mailto:${email}`))
     );
     expect(screen.queryByText(TOUR_CONFIRMATION_SENTENCE)).not.toBeInTheDocument();
     expect(tourForm().getByLabelText(/Your name/i)).toHaveValue('Ada Lovelace');

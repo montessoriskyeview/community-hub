@@ -1,5 +1,6 @@
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
 import { CanvasView } from '../../components/shared/Canvas/CanvasView';
+import EmailAddress from '../../components/shared/EmailAddress';
 import {
   area,
   email,
@@ -169,11 +170,7 @@ const TourPage = () => {
                 <a className={styles['tour-contact-link']} href={telHref(phone)}>
                   {phone}
                 </a>{' '}
-                or{' '}
-                <a className={styles['tour-contact-link']} href={`mailto:${email}`}>
-                  {email}
-                </a>
-                .
+                or <EmailAddress />.
               </p>
             </div>
           ) : (
@@ -207,14 +204,7 @@ const TourPage = () => {
                     >
                       {smtpFailure.phone}
                     </a>{' '}
-                    or email{' '}
-                    <a
-                      className={styles['tour-contact-link']}
-                      href={`mailto:${smtpFailure.email}`}
-                    >
-                      {smtpFailure.email}
-                    </a>
-                    .
+                    or email <EmailAddress address={smtpFailure.email} />.
                   </p>
                 </div>
               )}
@@ -429,7 +419,7 @@ const TourPage = () => {
           )}
           <noscript>
             <p>
-              Call or text Hannah at {phone} or email {email}.
+              Call or text Hannah at {phone} or email <EmailAddress />.
             </p>
           </noscript>
         </div>

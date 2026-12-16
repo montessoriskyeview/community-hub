@@ -1,6 +1,5 @@
-import { Button } from '@mui/material';
-import { Link as RouterLink } from 'react-router-dom';
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
+import { FormActionButton } from '../components/shared/FormActionButton';
 import { CollapseContainer } from '../components/shared/CollapseContainer';
 import { Typography } from '../components/shared/Typography';
 import { ContentContainer } from '../components/shared/ContentContainer';
@@ -68,7 +67,7 @@ export const FaqView = () => {
       <CollapseContainer
         title="What are the schedules?"
         content={answer(
-          'Part-time is Monday through Thursday, 9:00–1:00, $750 per child/month. Full-time is Monday through Friday, 8:00–4:00, $1,100 per child/month. Other hours are by arrangement with Hannah.'
+          'Part-time is Monday through Thursday, 9:00–1:00, $750 per child/month. Full-time is Monday through Friday, 8:00–4:00, $1,100 per child/month. Drop-in visits are for families who are not choosing one of those schedules. The suggested donation is hourly, and Hannah shares the current amount.'
         )}
         spacing="lg"
       />
@@ -108,14 +107,12 @@ export const FaqView = () => {
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
           A tour is how you see the campus and meet Hannah.
         </Typography>
-        <Button
-          component={RouterLink}
+        <FormActionButton
           to="/tour"
-          variant="contained"
-          sx={{ minHeight: 44, padding: '16px 32px', marginTop: 'var(--spacing-lg)' }}
+          sx={{ padding: '16px 32px', marginTop: 'var(--spacing-lg)' }}
         >
           Book a tour
-        </Button>
+        </FormActionButton>
       </ContentContainer>
     </CanvasView>
   );

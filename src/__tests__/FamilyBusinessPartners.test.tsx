@@ -8,6 +8,8 @@ import sponsorSchema from '../data/sponsors.schema.json';
 import { SPONSORS, getSponsorsByTier } from '../data/sponsors';
 import { FOOTER_SECONDARY_NAVIGATION_ITEMS } from '../i18n/site/navigation';
 import { ISponsor } from '../types/sponsor';
+import { createEmailLink } from '../components/shared/contactUtils';
+import { email } from '../config/publicCopy';
 import { render } from '../utils/testUtils';
 import FamilyBusinessPartners from '../views/FamilyBusinessPartners';
 
@@ -24,11 +26,24 @@ describe('Montessori Family Business Partners', () => {
         name: 'Support Montessori Skye View',
       })
     ).toBeInTheDocument();
+    const ask =
+      'Interested in supporting Montessori Skye View? Email Hannah at nwlvmontessori@gmail.com.';
     expect(
-      screen.getByText(
-        'Interested in supporting Montessori Skye View? Email Hannah at nwlvmontessori@gmail.com.'
-      )
+      screen.getByText((_, node) => {
+        const element = node as HTMLElement | null;
+        if (!element) {
+          return false;
+        }
+        const childrenMatch = Array.from(element.children).some(
+          child => child.textContent === ask
+        );
+        return element.textContent === ask && !childrenMatch;
+      })
     ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: email })).toHaveAttribute(
+      'href',
+      createEmailLink()
+    );
     expect(screen.queryByText(/become our first/i)).not.toBeInTheDocument();
   });
 

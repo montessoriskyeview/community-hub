@@ -56,10 +56,10 @@ export const fullTimeSchedule = {
 
 export const flexibleSchedule = {
   id: 'flexible',
-  name: 'Flexible',
-  schedule: 'Other hours by arrangement with Hannah',
-  donation: 'Talk with Hannah',
-  bestFor: 'Families who need other hours',
+  name: 'Drop-in',
+  schedule: 'When full-time or part-time is not the fit',
+  donation: 'Hourly suggested donation',
+  bestFor: 'Occasional visits, arranged with Hannah',
 } as const;
 
 export const scheduleRows = [
@@ -70,12 +70,8 @@ export const scheduleRows = [
 
 export const contributionHoursPerSemester = 20;
 
-export const contributionInLieuDollarsPerHour = 25;
-
-export const contributionBuyoutDollarsPerFamilyPerSemester = 500;
-
 export const contributionSentence =
-  'Every family contributes 20 hours per semester (September–May) in approved ways — teaching time counts hour for hour — or $25/hour in lieu ($500 per family per semester if fully bought out).';
+  'Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.';
 
 export const workedExamples = [
   { label: 'one part-time child', amount: '$750' },
@@ -92,7 +88,7 @@ export const hannahQuestionsLine =
   'Questions about membership, sibling/military discounts, lunch, or payment details? Hannah will walk through them with you.';
 
 export const flexibleHoursLine =
-  "Need different hours? We have flexible options for parents who need other accommodations — talk with Hannah and we'll see what works for your family.";
+  'Drop-in visits are for families who are not choosing a full-time or part-time schedule. The suggested donation is hourly. Hannah can share the current amount.';
 
 export const director = {
   name: 'Hannah Olsen',
@@ -117,8 +113,6 @@ export const publicCopy = {
   flexibleSchedule,
   scheduleRows,
   contributionHoursPerSemester,
-  contributionInLieuDollarsPerHour,
-  contributionBuyoutDollarsPerFamilyPerSemester,
   contributionSentence,
   workedExamples,
   workedExamplesSentence,

@@ -11,6 +11,12 @@
     status = 200
     force = true
 
+  ## Legacy tour URL. Must sit above the SPA fallback.
+  [[redirects]]
+    from = "/book-a-tour"
+    to = "/tour"
+    status = 301
+
   ## Redirect for Single Page Applications like create-react-app.
   [[redirects]]
     from = "/*"

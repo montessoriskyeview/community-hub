@@ -14,7 +14,7 @@ export const tourFieldMessages = {
   emailMissing: 'Add an email address so we can confirm your tour.',
   emailInvalid: 'That email address does not look complete.',
   childCount: 'Choose how many children you want to enroll (1 through 6+).',
-  programInterest: 'Choose Part-time, Full-time, Flexible, or Not sure.',
+  programInterest: 'Choose Part-time, Full-time, Drop-in, or Not sure.',
   tooLong: 'Please shorten that answer.',
 } as const;
 

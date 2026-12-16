@@ -23,7 +23,7 @@ describe('MobileHeroCTA', () => {
       'href',
       '/tour'
     );
-    expect(screen.getByRole('link', { name: 'Call/text Hannah' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Call/text' })).toHaveAttribute(
       'href',
       'tel:+1234567890'
     );

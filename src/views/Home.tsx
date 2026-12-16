@@ -2,14 +2,15 @@ import { Link as RouterLink } from 'react-router-dom';
 import { Button } from '@mui/material';
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
+import { FormActionButton } from '../components/shared/FormActionButton';
 import { Typography } from '../components/shared/Typography';
+import EmailAddress from '../components/shared/EmailAddress';
 import { PhoneContact } from '../components/shared/PhoneContact';
-import campusPhoto from '../resources/images/location/property5.jpg';
+import campusPhoto from '../resources/images/location/IMG_6887.webp';
 import {
   ageBands,
   area,
   contributionSentence,
-  email,
   flexibleHoursLine,
   organizationName,
   privacySentence,
@@ -37,7 +38,7 @@ export const Home = () => {
       <ContentContainer variant="card" spacing="lg" style={cardStyle}>
         <img
           src={campusPhoto}
-          alt="A learning room opening onto a covered outdoor patio on the Skye Canyon campus"
+          alt="Children gathered on the lawn with a guide in front of the Skye Canyon campus"
           style={{ width: '100%', borderRadius: 'var(--radius-md)', objectFit: 'cover', maxHeight: 420 }}
         />
         <Typography variant="h1" sx={{ fontSize: 'var(--text-4xl)', fontWeight: 700, marginTop: 'var(--spacing-lg)' }}>
@@ -50,9 +51,9 @@ export const Home = () => {
           A small, in-person learning community where homeschool moms teach, children learn hands-on and outdoors, and families grow together. Bring your kids, share your gifts, and let us coordinate the schedule.
         </Typography>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 'var(--spacing-lg)' }}>
-          <Button component={RouterLink} to="/tour" variant="contained" sx={buttonSx}>
+          <FormActionButton to="/tour" sx={buttonSx}>
             Book a tour
-          </Button>
+          </FormActionButton>
           <Button component={RouterLink} to="/teach" variant="outlined" sx={buttonSx}>
             Teach with us
           </Button>
@@ -61,7 +62,7 @@ export const Home = () => {
           {statusBanner}
         </Typography>
         <Typography variant="body2" sx={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}>
-          Small mixed-age community · Director Hannah Olsen, mother of four · Contribution always required — teaching time counts, or $25/hour in lieu · Exact address shared with tour families for privacy.
+          Small mixed-age community · Director Hannah Olsen, mother of four · Families contribute with time, supplies, or a financial contribution · Exact address shared with tour families for privacy.
         </Typography>
       </ContentContainer>
 
@@ -70,14 +71,14 @@ export const Home = () => {
           Is this your family?
         </Typography>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-          You homeschool in Nevada. You can contribute 20 hours a semester or the buyout. We welcome preschool-aged through 8th grade. A tour is the next step.
+          You homeschool in Nevada. We welcome preschool-aged through 8th grade. A tour is the next step.
         </Typography>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
           {contributionSentence}
         </Typography>
-        <Button component={RouterLink} to="/tour" variant="contained" sx={{ ...buttonSx, marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}>
+        <FormActionButton to="/tour" sx={{ ...buttonSx, marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}>
           Book a tour
-        </Button>
+        </FormActionButton>
       </ContentContainer>
 
       <ContentContainer variant="card" spacing="lg" style={cardStyle}>
@@ -201,13 +202,13 @@ export const Home = () => {
           {privacySentence}
         </Typography>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 'var(--spacing-lg)' }}>
-          <Button component={RouterLink} to="/tour" variant="contained" sx={buttonSx}>
+          <FormActionButton to="/tour" sx={buttonSx}>
             Book a tour
-          </Button>
-          <PhoneContact variant="button">Call/text Hannah</PhoneContact>
+          </FormActionButton>
+          <PhoneContact variant="button">Call/text</PhoneContact>
         </div>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-          Email Hannah at {email}.
+          Email Hannah at <EmailAddress />.
         </Typography>
       </ContentContainer>
 

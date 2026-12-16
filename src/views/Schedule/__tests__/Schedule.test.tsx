@@ -24,12 +24,12 @@ describe('Schedule Component', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('Part-time')).toBeInTheDocument();
     expect(screen.getByText('Full-time')).toBeInTheDocument();
-    expect(screen.getByText('Flexible')).toBeInTheDocument();
+    expect(screen.getByText('Drop-in')).toBeInTheDocument();
     expect(screen.getByText('Mon–Thu, 9:00–1:00')).toBeInTheDocument();
     expect(screen.getByText('Mon–Fri, 8:00–4:00')).toBeInTheDocument();
     expect(screen.getByText('$750 per child/month')).toBeInTheDocument();
     expect(screen.getByText('$1,100 per child/month')).toBeInTheDocument();
-    expect(screen.getByText('Talk with Hannah')).toBeInTheDocument();
+    expect(screen.getByText('Hourly suggested donation')).toBeInTheDocument();
     expect(screen.getAllByText(contributionSentence).length).toBeGreaterThan(0);
     expect(screen.getByText(workedExamplesSentence)).toBeInTheDocument();
     expect(screen.getByText(hannahQuestionsLine)).toBeInTheDocument();
@@ -40,6 +40,8 @@ describe('Schedule Component', () => {
   test('does not publish removed prices, dates, or Venmo', () => {
     render(<ScheduleWithRouter />);
     const text = document.body.textContent || '';
+    expect(text).not.toMatch(/\$25/);
+    expect(text).not.toMatch(/\/hour/);
     expect(text).not.toMatch(/\$400/);
     expect(text).not.toMatch(/\$850/);
     expect(text).not.toMatch(/\$587\.50/);

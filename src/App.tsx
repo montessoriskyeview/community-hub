@@ -10,16 +10,19 @@ import {
   BrowserRouter,
   Routes,
   Route,
+  Navigate,
   useLocation,
 } from 'react-router-dom';
 
 import { SEO } from './components/shared/SEO';
 import { ConsentBanner } from './components/shared/ConsentBanner';
+import { FormActionScroll } from './components/shared/FormActionScroll';
 import { GlobalFooter } from './components/shared/GlobalFooter';
 import { ROUTE_SEO_CONFIGS } from './i18n/seo/routes';
 import { ErrorPage } from './views/ErrorView';
 import { useQueryParams } from './hooks/useQueryParams';
 import { performanceOptimizer, trackPageView } from './utils/performance';
+import { TOUR_LEGACY_ROUTE, TOUR_ROUTE } from './tour/copy';
 
 // Lazy load components for better performance during peak hours
 const Home = React.lazy(() =>
@@ -144,6 +147,7 @@ const TeachRecord = React.lazy(() =>
     default: module.TeachRecord,
   }))
 );
+const TourPage = React.lazy(() => import('./views/Tour/TourPage'));
 
 const defaultRobots = (): string => {
   const host = window.location.hostname;
@@ -257,6 +261,9 @@ const SEOUpdater: React.FC = () => {
         keywords: '',
         url: 'chess',
       };
+      break;
+    case '/tour':
+      seoConfig = ROUTE_SEO_CONFIGS.tour;
       break;
     case '/teach':
       seoConfig = {
@@ -481,6 +488,7 @@ function App() {
         <BrowserRouter>
           <QueryParamHandler />
           <SEOUpdater />
+          <FormActionScroll />
           <main id="main-content" role="main">
             <Suspense fallback={<LoadingSpinner />}>
               <Routes>
@@ -527,6 +535,11 @@ function App() {
                 <Route path="/teach/record" element={<TeachRecord />} />
                 <Route path="/teach/review" element={<TeachReview />} />
                 <Route path="/teach/storage" element={<TeachStorage />} />
+                <Route path={TOUR_ROUTE} element={<TourPage />} />
+                <Route
+                  path={TOUR_LEGACY_ROUTE}
+                  element={<Navigate to={TOUR_ROUTE} replace />}
+                />
                 <Route path="*" element={<ErrorPage />} />
               </Routes>
             </Suspense>

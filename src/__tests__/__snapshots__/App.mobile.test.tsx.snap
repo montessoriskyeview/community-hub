@@ -39,7 +39,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               variant="card"
             >
               <img
-                alt="A learning room opening onto a covered outdoor patio on the Skye Canyon campus"
+                alt="Children gathered on the lawn with a guide in front of the Skye Canyon campus"
                 src="test-file-stub"
                 style="width: 100%; border-radius: var(--radius-md); object-fit: cover; max-height: 420px;"
               />
@@ -62,7 +62,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 style="display: flex; flex-wrap: wrap; gap: 16px;"
               >
                 <a
-                  class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-ylfitl-MuiButtonBase-root-MuiButton-root"
+                  class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1w3g4y5-MuiButtonBase-root-MuiButton-root"
                   href="/tour"
                   tabindex="0"
                 >
@@ -112,10 +112,10 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               <p
                 class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
               >
-                Every family contributes 20 hours per semester (September–May) in approved ways — teaching time counts hour for hour — or $25/hour in lieu ($500 per family per semester if fully bought out).
+                Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
               </p>
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-31nbmn-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1b7d21o-MuiButtonBase-root-MuiButton-root"
                 href="/tour"
                 tabindex="0"
               >
@@ -164,21 +164,6 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               >
                 Preschool · Kindergarten · Lower Elementary · Upper Elementary · Middle School
                 . Preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade.
-              </p>
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
-              >
-                Farm Animal Time: hands-on time with farm animals as part of campus life.
-              </p>
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-1550fks-MuiTypography-root"
-              >
-                Community Giveaway: a community sharing program through Skye View; ask Hannah for current details.
-              </p>
-              <p
-                class="MuiTypography-root MuiTypography-body1 css-1550fks-MuiTypography-root"
-              >
-                Spanish: Spanish enrichment is part of the learning experience; ask Hannah how it fits each age band.
               </p>
             </div>
             <div
@@ -277,17 +262,17 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                       <td
                         style="padding: 16px;"
                       >
-                        Every family contributes 20 hours per semester (September–May) in approved ways — teaching time counts hour for hour — or $25/hour in lieu ($500 per family per semester if fully bought out).
+                        Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
                       </td>
                       <td
                         style="padding: 16px;"
                       >
-                        Every family contributes 20 hours per semester (September–May) in approved ways — teaching time counts hour for hour — or $25/hour in lieu ($500 per family per semester if fully bought out).
+                        Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
                       </td>
                       <td
                         style="padding: 16px;"
                       >
-                        Every family contributes 20 hours per semester (September–May) in approved ways — teaching time counts hour for hour — or $25/hour in lieu ($500 per family per semester if fully bought out).
+                        Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
                       </td>
                     </tr>
                     <tr>
@@ -400,7 +385,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               <p
                 class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
               >
-                Every family contributes 20 hours per semester (September–May) in approved ways — teaching time counts hour for hour — or $25/hour in lieu ($500 per family per semester if fully bought out).
+                Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
               </p>
               <p
                 class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
@@ -447,7 +432,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 style="display: flex; flex-wrap: wrap; gap: 16px;"
               >
                 <a
-                  class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-ylfitl-MuiButtonBase-root-MuiButton-root"
+                  class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1w3g4y5-MuiButtonBase-root-MuiButton-root"
                   href="/tour"
                   tabindex="0"
                 >
@@ -462,13 +447,13 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                   href="tel:7605340671"
                 >
                   <div
-                    style="display: flex; align-items: center; gap: var(--spacing-sm);"
+                    style="display: flex; align-items: center; justify-content: center; width: 100%; text-align: center;"
                   >
                     <p
                       class="MuiTypography-root MuiTypography-body1 css-1sr4956-MuiTypography-root"
-                      style="font-weight: 600;"
+                      style="font-weight: 600; margin: 0px; text-align: center; width: 100%;"
                     >
-                      Call/text Hannah
+                      Call/text
                     </p>
                   </div>
                 </a>
@@ -477,17 +462,48 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
               >
                 Email Hannah at 
-                nwlvmontessori@gmail.com
+                <a
+                  class="email-address"
+                  href="mailto:nwlvmontessori@gmail.com?subject=Inquiry%20from%20Skye%20View%20Website"
+                >
+                  nwlvmontessori@gmail.com
+                </a>
                 .
+              </p>
+            </div>
+            <div
+              class="MuiBox-root css-12recp6"
+              spacing="lg"
+              style="text-align: left; box-shadow: var(--shadow-lg);"
+              variant="card"
+            >
+              <p
+                class="MuiTypography-root MuiTypography-body1 css-fcfu6v-MuiTypography-root"
+              >
+                Farm Animal Time: hands-on time with farm animals as part of campus life.
+              </p>
+              <p
+                class="MuiTypography-root MuiTypography-body1 css-1550fks-MuiTypography-root"
+              >
+                Community Giveaway: a community sharing program through Skye View; ask Hannah for current details.
+              </p>
+              <p
+                class="MuiTypography-root MuiTypography-body1 css-1550fks-MuiTypography-root"
+              >
+                Spanish: Spanish enrichment is part of the learning experience; ask Hannah how it fits each age band.
               </p>
             </div>
           </div>
         </div>
+        <style>
+          @media (min-width: 900px) { .mobile-hero-cta { display: none !important; } }
+        </style>
         <div
-          style="position: fixed; left: 0px; right: 0px; bottom: 0px; z-index: 1500; display: flex; gap: 12px; padding: 12px 16px; border-top: 1px solid #D1D5DB;"
+          class="mobile-hero-cta"
+          style="position: fixed; left: 0px; right: 0px; bottom: 0px; z-index: 1500; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 16px; border-top: 1px solid #D1D5DB;"
         >
           <a
-            class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-rpjqde-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-vzwozw-MuiButtonBase-root-MuiButton-root"
             href="/tour"
             tabindex="0"
           >
@@ -498,17 +514,17 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
           </a>
           <a
             aria-label="Call Skye View"
-            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1tkt8k9-MuiTypography-root-MuiLink-root"
+            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1hpp8b7-MuiTypography-root-MuiLink-root"
             href="tel:7605340671"
           >
             <div
-              style="display: flex; align-items: center; gap: var(--spacing-sm);"
+              style="display: flex; align-items: center; justify-content: center; width: 100%; text-align: center;"
             >
               <p
                 class="MuiTypography-root MuiTypography-body1 css-1sr4956-MuiTypography-root"
-                style="font-weight: 600;"
+                style="font-weight: 600; margin: 0px; text-align: center; width: 100%;"
               >
-                Call/text Hannah
+                Call/text
               </p>
             </div>
           </a>
@@ -751,7 +767,12 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
           class="MuiTypography-root MuiTypography-body1 css-fcfu6v-MuiTypography-root"
         >
           Interested in supporting Montessori Skye View? Email Hannah at 
-          nwlvmontessori@gmail.com
+          <a
+            class="email-address"
+            href="mailto:nwlvmontessori@gmail.com?subject=Inquiry%20from%20Skye%20View%20Website"
+          >
+            nwlvmontessori@gmail.com
+          </a>
           .
         </p>
         <div
