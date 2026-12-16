@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Netlify sets CI, and react-scripts then fails the production build on ESLint warnings.
+CI=true npm run build

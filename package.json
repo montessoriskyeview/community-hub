@@ -43,7 +43,8 @@
     "test:mobile": "react-scripts test --testPathPattern=mobile --watchAll=false",
     "test:analytics": "react-scripts test --testPathPattern='(analytics|conversion-tracking|analytics-environment)' --watchAll=false",
     "test:analytics-blocking": "node scripts/test-analytics-blocking.js",
-    "test:production-analytics": "node scripts/test-production-analytics.js"
+    "test:production-analytics": "node scripts/test-production-analytics.js",
+    "prepare": "husky install"
   },
   "eslintConfig": {
     "extends": [

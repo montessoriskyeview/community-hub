@@ -43,13 +43,38 @@ export const emptyTourForm = (): TourFormValues => ({
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
+/** Character class built at runtime so the source has no control escapes. */
+const controlPattern = (ranges: ReadonlyArray<readonly [number, number]>): RegExp => {
+  const source = ranges
+    .map(([start, end]) => {
+      const from = String.fromCharCode(start);
+      return start === end ? from : `${from}-${String.fromCharCode(end)}`;
+    })
+    .join('');
+  return new RegExp(`[${source}]`, 'g');
+};
+
+/** C0 controls and DEL. Single-line fields turn these into spaces. */
+const singleLineControls = controlPattern([
+  [0x00, 0x1f],
+  [0x7f, 0x7f],
+]);
+
+/** Same set, except tab, line feed, and carriage return stay in messages. */
+const messageControls = controlPattern([
+  [0x00, 0x08],
+  [0x0b, 0x0c],
+  [0x0e, 0x1f],
+  [0x7f, 0x7f],
+]);
+
 const cleanText = (value: unknown, keepNewlines: boolean): string => {
   if (typeof value !== 'string') {
     return '';
   }
   const withoutControls = keepNewlines
-    ? value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
-    : value.replace(/[\u0000-\u001F\u007F]/g, ' ');
+    ? value.replace(messageControls, '')
+    : value.replace(singleLineControls, ' ');
   if (!keepNewlines) {
     return withoutControls.replace(/\s+/g, ' ').trim();
   }

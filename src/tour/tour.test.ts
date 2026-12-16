@@ -118,6 +118,23 @@ describe('tour validation', () => {
     expect(JSON.stringify(parsed.value)).not.toContain('456 Example Road');
     expect(JSON.stringify(parsed.value)).not.toContain('LATITUDE-LEAK');
   });
+
+  it('strips control characters and keeps message line breaks', () => {
+    expect(
+      parseTourSubmission({
+        ...validBody,
+        parentName: 'Ada\u0000Lovelace',
+        message: 'Line one\u0000\r\n\n\nLine two\u000b',
+      })
+    ).toEqual({
+      ok: true,
+      value: {
+        ...validBody,
+        parentName: 'Ada Lovelace',
+        message: 'Line one\n\nLine two',
+      },
+    });
+  });
 });
 
 describe('tour emails', () => {
@@ -201,16 +218,14 @@ describe('tour emails', () => {
 
     let step = 0;
     const replies = ['220 ready', ...commands.map(() => '250 ok')];
-    replies.forEach((reply, index) => {
+    const steps = replies.map(reply => {
       const next = nextSmtpWrite(reply, commands, step);
-      expect(next.error).toBeUndefined();
       step = next.step;
-      if (index === replies.length - 1) {
-        expect(next.done).toBe(true);
-        return;
-      }
-      expect(next.write).toBe(commands[index]);
+      return next;
     });
+    expect(steps.map(next => next.error)).toEqual(replies.map(() => undefined));
+    expect(steps.slice(0, -1).map(next => next.write)).toEqual(commands);
+    expect(steps[steps.length - 1]).toEqual({ step: commands.length, done: true });
   });
 });
 

@@ -90,7 +90,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               <p
                 class="MuiTypography-root MuiTypography-body2 css-1oyom7t-MuiTypography-root"
               >
-                Small mixed-age community · Director Hannah Olsen, mother of four · Contribution always required — teaching time counts, or $25/hour in lieu · Exact address shared with tour families for privacy.
+                Small mixed-age community · Director Hannah Olsen, mother of four · Families contribute with time, supplies, or a financial contribution · Exact address shared with tour families for privacy.
               </p>
             </div>
             <div
@@ -107,7 +107,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               <p
                 class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
               >
-                You homeschool in Nevada. You can contribute 20 hours a semester or the buyout. We welcome preschool-aged through 8th grade. A tour is the next step.
+                You homeschool in Nevada. We welcome preschool-aged through 8th grade. A tour is the next step.
               </p>
               <p
                 class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
@@ -144,7 +144,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               <p
                 class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
               >
-                Need different hours? We have flexible options for parents who need other accommodations — talk with Hannah and we'll see what works for your family.
+                Drop-in visits are for families who are not choosing a full-time or part-time schedule. The suggested donation is hourly. Hannah can share the current amount.
               </p>
             </div>
             <div
@@ -201,7 +201,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                       <th
                         style="padding: 16px;"
                       >
-                        Flexible
+                        Drop-in
                       </th>
                     </tr>
                   </thead>
@@ -226,7 +226,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                       <td
                         style="padding: 16px;"
                       >
-                        Other hours by arrangement with Hannah
+                        When full-time or part-time is not the fit
                       </td>
                     </tr>
                     <tr>
@@ -249,7 +249,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                       <td
                         style="padding: 16px;"
                       >
-                        Talk with Hannah
+                        Hourly suggested donation
                       </td>
                     </tr>
                     <tr>
@@ -295,7 +295,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                       <td
                         style="padding: 16px;"
                       >
-                        Families who need other hours
+                        Occasional visits, arranged with Hannah
                       </td>
                     </tr>
                   </tbody>
@@ -552,7 +552,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 class="MuiBox-root css-n88plx"
               >
                 <a
-                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1dd9tcc-MuiTypography-root-MuiLink-root"
+                  class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineNone css-1r02se1-MuiTypography-root-MuiLink-root"
                   href="https://docs.google.com/forms/d/e/1FAIpQLSfz0zCi_IRXouepiK9PAX8CzCqHXcbxzq6nmYY4VyfePsVBnw/viewform"
                   rel="noopener noreferrer"
                   target="_blank"
@@ -572,7 +572,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                       />
                     </svg>
                     <p
-                      class="MuiTypography-root MuiTypography-body1 css-s2v3d5-MuiTypography-root"
+                      class="MuiTypography-root MuiTypography-body1 css-atjnt9-MuiTypography-root"
                     >
                       Montessori Skye View enrollment
                     </p>
