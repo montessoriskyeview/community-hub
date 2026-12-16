@@ -21,11 +21,12 @@ import { FormActionScroll } from './components/shared/FormActionScroll';
 import { GlobalFooter } from './components/shared/GlobalFooter';
 import { MobileHeroCTA } from './components/shared/MobileHeroCTA';
 import { StatusBanner } from './components/shared/StatusBanner';
+import AnalyticsRouteTracker from './components/shared/AnalyticsRouteTracker';
 import { ROUTE_SEO_CONFIGS } from './i18n/seo/routes';
 import { ErrorPage } from './views/ErrorView';
 import { Home } from './views/Home';
 import { useQueryParams } from './hooks/useQueryParams';
-import { performanceOptimizer, trackPageView } from './utils/performance';
+import { performanceOptimizer } from './utils/performance';
 import { TOUR_LEGACY_ROUTE, TOUR_ROUTE } from './tour/copy';
 import './site-frame.css';
 
@@ -558,7 +559,6 @@ function App() {
   useEffect(() => {
     const initializePerformance = async () => {
       await performanceOptimizer.initialize();
-      trackPageView();
     };
 
     initializePerformance();
@@ -599,6 +599,7 @@ function App() {
         <BrowserRouter>
           <QueryParamHandler />
           <SEOUpdater />
+          <AnalyticsRouteTracker />
           <FormActionScroll />
           <SiteFrame>
           <main id="main-content" role="main">

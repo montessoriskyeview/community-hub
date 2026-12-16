@@ -68,14 +68,27 @@ function validateHtmlFile(filePath) {
     }
   });
 
-  // Check script URLs
-  Object.entries(EXPECTED_CONFIG.scriptUrls).forEach(([key, expectedUrl]) => {
-    if (!content.includes(expectedUrl)) {
-      errors.push(`❌ Missing script URL: ${expectedUrl} (${key})`);
-    } else {
-      console.log(`✅ Found script URL: ${expectedUrl} (${key})`);
-    }
-  });
+  // One gtag.js download. Google Ads is a second destination, not a second file.
+  if (!content.includes(EXPECTED_CONFIG.scriptUrls.analytics)) {
+    errors.push(`❌ Missing script URL: ${EXPECTED_CONFIG.scriptUrls.analytics} (analytics)`);
+  } else {
+    console.log(`✅ Found shared script URL: ${EXPECTED_CONFIG.scriptUrls.analytics}`);
+  }
+  if (content.includes(EXPECTED_CONFIG.scriptUrls.ads)) {
+    errors.push(`❌ Google Ads is loaded as a second gtag.js file: ${EXPECTED_CONFIG.scriptUrls.ads}`);
+  } else {
+    console.log('✅ Google Ads reuses the GA4 gtag.js installation');
+  }
+  if (!content.includes('requestIdleCallback') || !content.includes('setTimeout')) {
+    errors.push('❌ Missing idle scheduling with a setTimeout fallback');
+  } else {
+    console.log('✅ Analytics download is scheduled with requestIdleCallback and setTimeout');
+  }
+  if (!content.includes('HOME_MIN_DELAY_MS')) {
+    errors.push('❌ Missing homepage delay before the analytics download');
+  } else {
+    console.log('✅ Homepage delays the analytics library');
+  }
 
   // Check consent defaults
   Object.entries(EXPECTED_CONFIG.consentDefaults).forEach(([key, expectedValue]) => {

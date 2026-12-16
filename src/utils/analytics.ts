@@ -7,6 +7,8 @@
  * - Uses real analytics only in production
  */
 
+import { buildPageViewParams } from './googleTag';
+
 // ============================================================================
 // ENVIRONMENT DETECTION
 // ============================================================================
@@ -54,8 +56,7 @@ class MockAnalytics {
   trackPageView(pageTitle?: string, pageLocation?: string) {
     const event: IAnalyticsEvent = {
       event: 'page_view',
-      page_title: pageTitle || document.title,
-      page_location: pageLocation || window.location.href,
+      ...buildPageViewParams(pageTitle, pageLocation),
     };
     this.events.push(event);
     console.log('[MOCK ANALYTICS] Page view tracked:', event);
@@ -105,8 +106,7 @@ class DevelopmentAnalytics {
   trackPageView(pageTitle?: string, pageLocation?: string) {
     console.log('[DEV ANALYTICS] Page view would be tracked:', {
       event: 'page_view',
-      page_title: pageTitle || document.title,
-      page_location: pageLocation || window.location.href,
+      ...buildPageViewParams(pageTitle, pageLocation),
     });
   }
 
@@ -130,42 +130,39 @@ class DevelopmentAnalytics {
 // ============================================================================
 
 class ProductionAnalytics {
-  trackEvent(eventName: string, parameters?: Record<string, any>) {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', eventName, parameters);
-    } else {
-      console.warn('[PROD ANALYTICS] gtag not available for event:', eventName);
+  /**
+   * Push onto dataLayer. If the library has not replaced the stub yet,
+   * the command waits there and flushes in order when gtag.js starts.
+   */
+  private send(...args: any[]) {
+    const win = window as Window & {
+      dataLayer?: any[];
+      gtag?: (...args: any[]) => void;
+    };
+    win.dataLayer = win.dataLayer || [];
+    if (typeof win.gtag !== 'function') {
+      const queue = win.dataLayer;
+      win.gtag = function gtag() {
+        queue.push(arguments);
+      };
     }
+    win.gtag(...args);
+  }
+
+  trackEvent(eventName: string, parameters?: Record<string, any>) {
+    this.send('event', eventName, parameters);
   }
 
   trackPageView(pageTitle?: string, pageLocation?: string) {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('event', 'page_view', {
-        page_title: pageTitle || document.title,
-        page_location: pageLocation || window.location.href,
-      });
-    } else {
-      console.warn('[PROD ANALYTICS] gtag not available for page view');
-    }
+    this.send('event', 'page_view', buildPageViewParams(pageTitle, pageLocation));
   }
 
   config(measurementId: string, config?: any) {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('config', measurementId, config);
-    } else {
-      console.warn(
-        '[PROD ANALYTICS] gtag not available for config:',
-        measurementId
-      );
-    }
+    this.send('config', measurementId, config);
   }
 
   consent(command: string, defaults: any) {
-    if (typeof window !== 'undefined' && (window as any).gtag) {
-      (window as any).gtag('consent', command, defaults);
-    } else {
-      console.warn('[PROD ANALYTICS] gtag not available for consent update');
-    }
+    this.send('consent', command, defaults);
   }
 }
 

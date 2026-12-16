@@ -351,46 +351,126 @@
       
       console.log('🔒 Analytics disabled in development environment');
     } else {
-      // Only load analytics in production
+      // Only load analytics in production.
+      // One gtag.js serves GA4 (G-0FTM2V6DK7) and Google Ads (AW-16665018583).
+      // Keep these delays aligned with src/utils/googleTag.ts.
+      var HOME_MIN_DELAY_MS = 3000;
+      var HOME_IDLE_TIMEOUT_MS = 2000;
+      var ROUTE_IDLE_TIMEOUT_MS = 1500;
+
       console.log('📊 Analytics enabled in production environment');
-      
-      // Initialize dataLayer immediately
+
+      window.__msvGoogleTagScheduled = true;
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      
-      // Load Google Analytics script dynamically
-      var gaScript = document.createElement('script');
-      gaScript.async = true;
-      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7';
-      
-      // Wait for script to load before calling gtag functions
-      gaScript.onload = function() {
-        console.log('📊 Google Analytics script loaded successfully');
-        
-        // Now that the script is loaded, we can safely call gtag functions
-        gtag('js', new Date());
+      window.gtag = gtag;
 
-        // Set default consent mode
-        gtag('consent', 'default', {
-          'analytics_storage': 'denied',
-          'ad_storage': 'denied',
-          'ad_user_data': 'denied',
-          'ad_personalization': 'denied'
-        });
+      // Consent default is queued before config and before the library
+      // downloads. Storage stays denied until the visitor updates it.
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied'
+      });
+      // Re-apply a choice this browser already saved before the landing
+      // page view is queued. Missing storage keeps the denied default.
+      try {
+        var storedConsentRaw = window.localStorage.getItem('consent_state');
+        if (storedConsentRaw) {
+          var storedConsent = JSON.parse(storedConsentRaw);
+          if (storedConsent && typeof storedConsent === 'object') {
+            gtag('consent', 'update', {
+              'analytics_storage': storedConsent.analytics ? 'granted' : 'denied',
+              'ad_storage': storedConsent.ads ? 'granted' : 'denied',
+              'ad_user_data': storedConsent.marketing ? 'granted' : 'denied',
+              'ad_personalization': storedConsent.marketing ? 'granted' : 'denied'
+            });
+          }
+        }
+      } catch (ignoreStoredConsent) {}
+      gtag('js', new Date());
+      gtag('config', 'G-0FTM2V6DK7', {
+        'send_page_view': false,
+        'anonymize_ip': true
+      });
+      gtag('config', 'AW-16665018583', {
+        'send_page_view': false
+      });
 
-        gtag('config', 'G-0FTM2V6DK7');
-        gtag('config', 'AW-16665018583');
-        
-        console.log('📊 Google Analytics initialized successfully');
+      // Queue the landing view now, with the URL that was opened, so a
+      // fast exit still has a hit waiting when the library starts.
+      var landingPageView = {
+        page_title: document.title,
+        page_location: window.location.href,
+        page_path: window.location.pathname + window.location.search
       };
-      
-      // Handle script loading errors
-      gaScript.onerror = function() {
-        console.error('❌ Failed to load Google Analytics script');
-      };
-      
-      // Add script to head
-      document.head.appendChild(gaScript);
+      window.__msvLandingPageView = landingPageView;
+      window.__msvLandingPageViewQueued = true;
+      gtag('event', 'page_view', landingPageView);
+
+      function loadGoogleTag() {
+        if (window.__msvGoogleTagRequested || document.getElementById('msv-google-tag')) {
+          window.__msvGoogleTagRequested = true;
+          return;
+        }
+        window.__msvGoogleTagRequested = true;
+        var gaScript = document.createElement('script');
+        gaScript.id = 'msv-google-tag';
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7';
+        gaScript.setAttribute('fetchpriority', 'low');
+        gaScript.onload = function() {
+          console.log('📊 Google Analytics script loaded successfully');
+        };
+        gaScript.onerror = function() {
+          console.error('❌ Failed to load Google Analytics script');
+          window.__msvGoogleTagRequested = false;
+          if (gaScript.parentNode) {
+            gaScript.parentNode.removeChild(gaScript);
+          }
+        };
+        document.head.appendChild(gaScript);
+      }
+
+      function runWhenIdle(work, timeoutMs) {
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(work, { timeout: timeoutMs });
+        } else {
+          window.setTimeout(work, timeoutMs);
+        }
+      }
+
+      function scheduleGoogleTag() {
+        var isHome = window.location.pathname === '/' || window.location.pathname === '';
+        var minDelayMs = isHome ? HOME_MIN_DELAY_MS : 0;
+        var idleTimeoutMs = isHome ? HOME_IDLE_TIMEOUT_MS : ROUTE_IDLE_TIMEOUT_MS;
+
+        function arm() {
+          if (minDelayMs > 0) {
+            // Homepage: let the first view paint before downloading
+            // ~360 KiB of tag code. Interactions below skip this wait.
+            window.setTimeout(function() {
+              runWhenIdle(loadGoogleTag, idleTimeoutMs);
+            }, minDelayMs);
+          } else {
+            runWhenIdle(loadGoogleTag, idleTimeoutMs);
+          }
+        }
+
+        if (document.readyState === 'complete') {
+          arm();
+        } else {
+          window.addEventListener('load', arm);
+        }
+
+        // A click or keypress should not wait out the homepage delay.
+        // The conversion is already queued on dataLayer.
+        window.addEventListener('pointerdown', loadGoogleTag, { once: true, capture: true, passive: true });
+        window.addEventListener('keydown', loadGoogleTag, { once: true, capture: true });
+      }
+
+      scheduleGoogleTag();
     }
   </script>
 </head>

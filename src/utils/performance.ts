@@ -9,6 +9,7 @@ import {
   updateConsent as updateAnalyticsConsent,
   trackWebVitals,
 } from './analytics';
+import { isAnalyticsHost, scheduleSharedGoogleTag } from './googleTag';
 
 // Performance monitoring
 export interface IPerformanceMetrics {
@@ -182,49 +183,7 @@ export class GoogleAnalyticsLoader {
     this.config = config;
   }
 
-  /**
-   * Helper method to load a single Google Analytics script
-   */
-  private loadAnalyticsScript(measurementId: string): Promise<void> {
-    return new Promise((resolve, reject) => {
-      // In test or development environment, don't actually load scripts
-      if (
-        process.env.NODE_ENV === 'test' ||
-        process.env.NODE_ENV === 'development'
-      ) {
-        console.log(
-          `[ANALYTICS] Would load script for measurement ID: ${measurementId}`
-        );
-        resolve();
-        return;
-      }
-
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-      script.onload = () => {
-        this.configureAnalytics(measurementId);
-        resolve();
-      };
-      script.onerror = reject;
-      document.head.appendChild(script);
-    });
-  }
-
-  /**
-   * Helper method to configure Google Analytics for a measurement ID
-   */
-  private configureAnalytics(measurementId: string): void {
-    // Use the new analytics utility for configuration
-    trackAnalyticsEvent('config', {
-      measurementId,
-      anonymize_ip: this.config.anonymizeIp ?? false,
-      debug_mode: this.config.debugMode ?? false,
-      page_view_timeout: this.config.pageViewTimeout ?? 5000,
-    });
-  }
-
-  public async load(): Promise<void> {
+  public load(): Promise<void> {
     if (this.isLoaded) {
       return Promise.resolve();
     }
@@ -233,59 +192,31 @@ export class GoogleAnalyticsLoader {
       return this.loadPromise;
     }
 
-    this.loadPromise = new Promise(async (resolve, reject) => {
-      try {
-        // Check if gtag is already loaded from static HTML
-        if (typeof window !== 'undefined' && (window as any).gtag) {
-          console.log('Google Analytics already loaded from static HTML');
-          this.isLoaded = true;
-          resolve();
-          return;
-        }
-
-        // In test or development environment, skip actual loading
-        if (
-          process.env.NODE_ENV === 'test' ||
-          process.env.NODE_ENV === 'development'
-        ) {
-          console.log(
-            '[ANALYTICS] Skipping actual script loading in test/development environment'
-          );
-          this.isLoaded = true;
-          resolve();
-          return;
-        }
-
-        // Initialize dataLayer
-        (window as any).dataLayer = (window as any).dataLayer || [];
-
-        // Create gtag function
-        (window as any).gtag = function () {
-          (window as any).dataLayer.push(arguments);
-        };
-        // Set initial timestamp
-        (window as any).gtag('js', new Date());
-
-        // Load both Google Analytics scripts in parallel
-        const loadPromises = [
-          this.loadAnalyticsScript(this.config.measurementId),
-          this.loadAnalyticsScript(this.config.analyticsMeasurementId),
-          this.config.secondaryAnalyticsMeasurementId
-            ? this.loadAnalyticsScript(
-                this.config.secondaryAnalyticsMeasurementId
-              )
-            : Promise.resolve(),
-        ];
-
-        await Promise.all(loadPromises);
-
-        this.isLoaded = true;
-        resolve();
-      } catch (error) {
-        reject(error);
+    const skipForEnvironment =
+      process.env.NODE_ENV === 'test' ||
+      process.env.NODE_ENV === 'development';
+    const skipForHost = !isAnalyticsHost(window.location.hostname);
+    if (skipForEnvironment || skipForHost) {
+      if (skipForEnvironment) {
+        console.log(
+          '[ANALYTICS] Skipping actual script loading in test/development environment'
+        );
       }
-    });
+      this.isLoaded = true;
+      this.loadPromise = Promise.resolve();
+      return this.loadPromise;
+    }
 
+    // One gtag.js file configures both the GA4 property and the Google
+    // Ads account. index.html already schedules that download in
+    // production; this is the fallback and does not add a second file.
+    scheduleSharedGoogleTag({
+      ga4Id: this.config.analyticsMeasurementId,
+      adsId: this.config.measurementId,
+      anonymizeIp: this.config.anonymizeIp ?? true,
+    });
+    this.isLoaded = true;
+    this.loadPromise = Promise.resolve();
     return this.loadPromise;
   }
 

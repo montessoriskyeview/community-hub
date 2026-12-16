@@ -72,6 +72,7 @@ describe('Analytics Environment Tests', () => {
         event: 'page_view',
         page_title: 'Test Page',
         page_location: 'https://example.com/test',
+        page_path: '/test',
       });
     });
 
@@ -156,6 +157,7 @@ describe('Analytics Environment Tests', () => {
         event: 'page_view',
         page_title: 'Test Page',
         page_location: expect.any(String),
+        page_path: expect.any(String),
       });
     });
 

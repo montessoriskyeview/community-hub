@@ -101,9 +101,43 @@ describe('HTML File Content Validation Tests', () => {
   });
 
   describe('Google Analytics Configuration', () => {
-    it('should contain correct measurement ID configurations', () => {
-      expect(htmlContent).toContain("gtag('config', 'G-0FTM2V6DK7');");
-      expect(htmlContent).toContain("gtag('config', 'AW-16665018583');");
+    it('should configure both destinations on one tag without automatic page views', () => {
+      expect(htmlContent).toContain("gtag('config', 'G-0FTM2V6DK7', {");
+      expect(htmlContent).toContain("gtag('config', 'AW-16665018583', {");
+      expect(htmlContent).toContain("'send_page_view': false");
+      expect(htmlContent).not.toContain(
+        'https://www.googletagmanager.com/gtag/js?id=AW-16665018583'
+      );
+    });
+
+    it('should queue consent before the library download', () => {
+      const consentAt = htmlContent.indexOf("gtag('consent', 'default'");
+      const configAt = htmlContent.indexOf("gtag('config', 'G-0FTM2V6DK7'");
+      const appendAt = htmlContent.indexOf('document.head.appendChild(gaScript)');
+      expect(consentAt).toBeGreaterThan(-1);
+      expect(consentAt).toBeLessThan(configAt);
+      expect(configAt).toBeLessThan(appendAt);
+    });
+
+    it('should defer the homepage download until after load and idle', () => {
+      expect(htmlContent).toContain('var HOME_MIN_DELAY_MS = 3000');
+      expect(htmlContent).toContain('var HOME_IDLE_TIMEOUT_MS = 2000');
+      expect(htmlContent).toContain('var ROUTE_IDLE_TIMEOUT_MS = 1500');
+      expect(htmlContent).toContain('window.requestIdleCallback');
+      expect(htmlContent).toContain('window.setTimeout(work, timeoutMs)');
+      expect(htmlContent).toContain(
+        "window.location.pathname === '/' || window.location.pathname === ''"
+      );
+      expect(htmlContent).toContain("window.addEventListener('load', arm)");
+      expect(htmlContent).toContain(
+        "window.addEventListener('pointerdown', loadGoogleTag"
+      );
+    });
+
+    it('should queue the landing page view before the library loads', () => {
+      expect(htmlContent).toContain("gtag('event', 'page_view', landingPageView)");
+      expect(htmlContent).toContain('page_location: window.location.href');
+      expect(htmlContent).toContain('window.__msvLandingPageViewQueued = true');
     });
   });
 
