@@ -12,19 +12,15 @@ export interface EnrollmentPeriod {
 
 export type EnrollmentSlot = EnrollmentPeriod | null;
 
-// Keep 4 explicit slots so swapping in new enrollment periods is easy.
-// Any slot can be set to null when it is not in use.
-const slot1: EnrollmentSlot = {
-  id: 'summer-2026',
-  title: '2026 Summer camp',
-  href: 'https://forms.gle/BW3jYyWHsSKa58C58',
-  isActive: false,
-  availableInEnrollment: true,
-};
+// The Google Form itself is not editable from this repository.
+// Its published title is still "Skye View Homeschool Pod Enrollment Application"
+// and one choice is still "Part-time (M-TR, 11:30-3:30)".
+// Those strings are not repeated on the site. The title below is the public name.
+const slot1: EnrollmentSlot = null;
 
 const slot2: EnrollmentSlot = {
   id: 'fall-2026',
-  title: '2026 Fall registration',
+  title: 'Montessori Skye View enrollment',
   href: 'https://docs.google.com/forms/d/e/1FAIpQLSfz0zCi_IRXouepiK9PAX8CzCqHXcbxzq6nmYY4VyfePsVBnw/viewform',
   isActive: true,
   availableInEnrollment: true,

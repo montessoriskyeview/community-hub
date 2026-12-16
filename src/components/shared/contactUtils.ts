@@ -1,5 +1,5 @@
 /**
- * Contact utilities for Montessori Skye View Community Hub
+ * Contact utilities for Montessori Skye View
  *
  * This file contains shared contact information and utility functions
  * to ensure consistency across all components that handle contact interactions.
@@ -17,7 +17,7 @@ export const EMAIL_SUBJECT = 'Inquiry from Skye View Website';
 export const INCLUDE_BODY = false;
 export const EMAIL_BODY = `Hello,
 
-I'm interested in learning more about Skye View Community Hub.
+I'm interested in learning more about Montessori Skye View.
 
 Please provide me with information about:
 - Tour availability

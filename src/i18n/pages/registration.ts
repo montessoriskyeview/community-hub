@@ -1,20 +1,18 @@
-import { donationPolicy } from '../../config/donationPolicy';
+import { ageDescription, statusBanner } from '../../config/publicCopy';
 
 export const registrationPageContent = {
-  heroTitle: '📝 Co-op Registration & Membership',
-  heroDescription:
-    'Co-op membership forms and suggested donation commitments are currently accepted through the individual forms found in the sections below. We make the registration process simple and straightforward for families.',
-  currentEnrollmentTitlePrefix: '📝',
+  heroTitle: 'Registration',
+  heroDescription: statusBanner,
+  currentEnrollmentTitlePrefix: 'Enrollment',
   currentEnrollmentItems: [
-    'Starting September 3rd',
-    `${donationPolicy.enrollment.earlyDonation} Early membership donation`,
-    'Sibling discount and military discount available',
+    `Openings for ${ageDescription}. Kindergarten is its own program. Middle school runs through 8th grade.`,
+    'Book a tour to see the campus and meet Hannah.',
   ],
-  registerHereLabel: 'Register here',
-  processTitle: '🎯 Co-op Membership Process',
+  registerHereLabel: 'Enrollment form',
+  processTitle: 'How families join',
   processDescription:
-    'Our co-op membership process is designed to be family-friendly and efficient. We work closely with each family to ensure a smooth transition into our cooperative community.',
-  joinTitle: '🌟 Ready to Join Our Cooperative?',
+    'Tell us about your family, then book a tour. Hannah replies and walks through the suggested donation and family contribution with you.',
+  joinTitle: 'Ready to visit?',
   joinDescription:
-    "We're excited to welcome your family to the Skye View Community Hub cooperative! Contact us today to begin registration and secure your child's spot in our nurturing learning environment.",
+    'Families can join midyear. A tour is the next step.',
 };

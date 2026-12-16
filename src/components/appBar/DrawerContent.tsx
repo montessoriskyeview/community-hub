@@ -11,7 +11,6 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Collapse from '@mui/material/Collapse';
-import HomeIcon from '@mui/icons-material/Home';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
 import ScheduleIcon from '@mui/icons-material/Schedule';
 import LightbulbIcon from '@mui/icons-material/Lightbulb';
@@ -21,13 +20,8 @@ import QuestionIcon from '@mui/icons-material/QuestionAnswer';
 import AccessibilityIcon from '@mui/icons-material/Accessibility';
 import ArticleIcon from '@mui/icons-material/Article';
 import PolicyIcon from '@mui/icons-material/Policy';
-import PeopleIcon from '@mui/icons-material/People';
 import SchoolIcon from '@mui/icons-material/School';
 import GroupIcon from '@mui/icons-material/Group';
-import PetsIcon from '@mui/icons-material/Pets';
-import VolunteerActivismIcon from '@mui/icons-material/VolunteerActivism';
-import FavoriteIcon from '@mui/icons-material/Favorite';
-import BusinessCenterIcon from '@mui/icons-material/BusinessCenter';
 import { OverridableComponent } from '@mui/material/OverridableComponent';
 import { SvgIconTypeMap } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
@@ -287,22 +281,16 @@ export const NAVBAR_ITEMS: NavbarItem[] = [
     text: item.text,
     path: item.path,
     Icon: {
-      home: HomeIcon,
-      parentsResources: PeopleIcon,
-      registration: RegistrationIcon,
-      parentInvolvement: PeopleIcon,
+      programs: SchoolIcon,
       schedule: ScheduleIcon,
-      farmAnimalTime: PetsIcon,
-      giveaway: VolunteerActivismIcon,
-      donations: FavoriteIcon,
-      familyBusinessPartners: BusinessCenterIcon,
-      location: LocationOnIcon,
-      enrollments: SchoolIcon,
+      teach: SchoolIcon,
       teachers: GroupIcon,
       faq: QuestionIcon,
-      philosophy: LightbulbIcon,
-      accessibility: AccessibilityIcon,
+      tour: LocationOnIcon,
+      registration: RegistrationIcon,
       nonDiscriminationPolicy: PolicyIcon,
+      accessibility: AccessibilityIcon,
+      philosophy: LightbulbIcon,
       blog: ArticleIcon,
       contact: PhoneIcon,
     }[item.key],

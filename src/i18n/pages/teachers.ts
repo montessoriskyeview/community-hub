@@ -1,7 +1,7 @@
 export const teachersPageContent = {
   heroTitle: '👩‍🏫 Meet Our Teachers',
   heroDescription:
-    "Get to know the dedicated educators who guide your child's learning journey at Skye View Community Hub. Our passionate teachers bring years of experience and a deep commitment to child-centered learning.",
+    'Hannah Olsen is Director and a mother of four.',
   photoAltSuffix: 'photo',
   montessoriDifferenceTitle: '🌟 The Cooperative Difference',
   montessoriDifferenceDescription:

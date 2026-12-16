@@ -8,7 +8,7 @@ export const blogPosts: IBlogPost[] = [
     excerpt:
       'Discover how child-centered principles create confident, independent learners who develop a lifelong love of education through hands-on experiences and natural curiosity.',
     content: `
-      <p>At Skye View Community Hub, we believe that every child possesses an innate desire to learn and explore the world around them. This child-centered approach recognizes this natural curiosity and creates an environment where children can follow their interests while developing essential life skills.</p>
+      <p>At Montessori Skye View, we believe that every child possesses an innate desire to learn and explore the world around them. This child-centered approach recognizes this natural curiosity and creates an environment where children can follow their interests while developing essential life skills.</p>
       
       <h2>What Makes Child-Led Learning Different?</h2>
       <p>Traditional education often follows a one-size-fits-all approach, where all children learn the same material at the same time. Child-centered education, however, respects each child's unique developmental timeline and learning style. Here's what sets it apart:</p>
@@ -36,7 +36,7 @@ export const blogPosts: IBlogPost[] = [
         "The goal of early childhood education should be to activate the child's own natural desire to learn."
       </blockquote>
       
-      <h2>Real Results in Our Community Hub</h2>
+      <h2>Real Results in Our Montessori Skye View</h2>
       <p>Parents often ask us, "How do I know this approach is working for my child?" The answer lies in the observable changes we see in our students:</p>
       
       <ul>
@@ -72,7 +72,7 @@ export const blogPosts: IBlogPost[] = [
     excerpt:
       "Explore how our outdoor-focused curriculum enhances children's development, creativity, and connection to the natural world through hands-on nature experiences.",
     content: `
-      <p>At Skye View Community Hub, we believe that nature is not just a backdrop for learning—it's an essential teacher. Our beautiful campus is designed to bring children into daily contact with the natural world, where they can learn through direct experience and develop a deep appreciation for the environment.</p>
+      <p>At Montessori Skye View, we believe that nature is not just a backdrop for learning—it's an essential teacher. Our beautiful campus is designed to bring children into daily contact with the natural world, where they can learn through direct experience and develop a deep appreciation for the environment.</p>
       
       <h2>The Science Behind Outdoor Learning</h2>
       <p>Research consistently shows that children who spend time outdoors experience numerous benefits:</p>
@@ -245,9 +245,9 @@ export const blogPosts: IBlogPost[] = [
     title:
       'Early Childhood Education in Las Vegas: Why Child-Centered Learning Leads the Way',
     excerpt:
-      'Discover how Skye View Community Hub provides the highest quality early childhood education in Las Vegas, combining proven child-centered methods with our unique outdoor learning environment.',
+      'Discover how Montessori Skye View provides the highest quality early childhood education in Las Vegas, combining proven child-centered methods with our unique outdoor learning environment.',
     content: `
-      <p>When it comes to early childhood education in Las Vegas, parents have many options to choose from. But what sets Skye View Community Hub apart is our commitment to providing not just education, but a complete developmental experience that prepares children for lifelong success.</p>
+      <p>When it comes to early childhood education in Las Vegas, parents have many options to choose from. But what sets Montessori Skye View apart is our commitment to providing not just education, but a complete developmental experience that prepares children for lifelong success.</p>
       
       <h2>What Makes Early Childhood Education So Critical?</h2>
       <p>The first five years of a child's life are the most important for brain development. During this period, children's brains form more than 1 million new neural connections every second. The quality of early childhood education directly impacts:</p>
@@ -341,7 +341,7 @@ export const blogPosts: IBlogPost[] = [
         <li>Learn about our enrollment process</li>
       </ul>
       
-      <p>Contact us today to discover how Skye View Community Hub can provide your child with the highest quality early childhood education in Las Vegas.</p>
+      <p>Contact us today to discover how Montessori Skye View can provide your child with the highest quality early childhood education in Las Vegas.</p>
     `,
     author: {
       name: 'Sarah Johnson',
@@ -355,7 +355,7 @@ export const blogPosts: IBlogPost[] = [
       'Child-Led Learning',
       'Las Vegas Preschool',
       'Child Development',
-      'Learning Center',
+      'Montessori Skye View',
     ],
     category: 'Early Childhood Education',
     slug: 'early-childhood-education-las-vegas-montessori',
@@ -374,10 +374,8 @@ export const blogPosts: IBlogPost[] = [
       <p>When evaluating preschool options in Las Vegas, consider these essential factors:</p>
       
       <ul>
-        <li><strong>Accreditation and Licensing:</strong> Proper state licensing and early childhood accreditation</li>
-        <li><strong>Qualified Teachers:</strong> Experienced guides with early childhood education training</li>
-        <li><strong>Low Student-Teacher Ratios:</strong> Individual attention and personalized learning</li>
-        <li><strong>Comprehensive Curriculum:</strong> Well-rounded development including academics, social skills, and physical activity</li>
+        <li><strong>Hands-on learning:</strong> Children learn by doing, indoors and outdoors</li>
+        <li><strong>Family participation:</strong> Homeschool families share the work of the community</li>
         <li><strong>Safe Environment:</strong> Clean, secure facilities with proper safety protocols</li>
         <li><strong>Parent Communication:</strong> Regular updates and opportunities for involvement</li>
       </ul>
@@ -435,7 +433,7 @@ export const blogPosts: IBlogPost[] = [
         <li>Limited outdoor time and nature connection</li>
       </ul>
       
-      <h3>Skye View Community Hub</h3>
+      <h3>Montessori Skye View</h3>
       <ul>
         <li>Child-led learning with hands-on materials</li>
         <li>Individual attention with low student-teacher ratios</li>
@@ -486,7 +484,7 @@ export const blogPosts: IBlogPost[] = [
     readTime: 10,
     tags: [
       'Las Vegas Preschool',
-      'Learning Center',
+      'Montessori Skye View',
       'Preschool Guide',
       'Child Development',
       'Early Childhood Education',
@@ -502,7 +500,7 @@ export const blogPosts: IBlogPost[] = [
     excerpt:
       "Explore the benefits of full-time and part-time preschool programs at Skye View. Learn how to choose the right schedule for your child's development and your family's needs.",
     content: `
-      <p>One of the most important decisions parents face when choosing a preschool is whether to enroll their child in a full-time or part-time program. At Skye View Community Hub, we offer both options to meet the diverse needs of Las Vegas families. Understanding the benefits of each can help you make the best choice for your child and family.</p>
+      <p>One of the most important decisions parents face when choosing a preschool is whether to enroll their child in a full-time or part-time program. At Montessori Skye View, we offer both options to meet the diverse needs of Las Vegas families. Understanding the benefits of each can help you make the best choice for your child and family.</p>
       
       <h2>Understanding Preschool Program Options</h2>
       <p>Before diving into the differences, let's clarify what we mean by full-time and part-time preschool:</p>
@@ -651,7 +649,7 @@ export const blogPosts: IBlogPost[] = [
         <li>Discuss flexible options and transition plans</li>
       </ul>
       
-      <p>Contact Skye View Community Hub today to discover the perfect preschool program for your child and family.</p>
+      <p>Contact Montessori Skye View today to discover the perfect preschool program for your child and family.</p>
     `,
     author: {
       name: 'Michael Chen',

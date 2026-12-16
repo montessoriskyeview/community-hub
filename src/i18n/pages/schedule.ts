@@ -1,33 +1,28 @@
+import {
+  contributionSentence,
+  flexibleHoursLine,
+  fullTimeSchedule,
+  hannahQuestionsLine,
+  partTimeSchedule,
+  statusBanner,
+  taxSentence,
+  workedExamplesSentence,
+} from '../../config/publicCopy';
+
 export const schedulePageContent = {
-  title: 'Co-op Programs',
-  intro:
-    'We believe time can be used more effectively and efficiently for learners in the cooperative classroom and offer a shortened core learning day as well as a full-time co-op track. Our full-day program is offered from 8:00 am to 4:00 pm, with our core learning day taking place between the hours of 9:00 am - 1:00 pm.',
-  chooseProgramTitle: 'Choose Your Co-op Program',
-  fullTimeProgramTitle: 'Full-Time Co-op Program',
-  fullTimeProgramHours: '8:00 AM - 4:00 PM',
-  fullTimeProgramDescription:
-    'Complete Montessori co-op experience with extended learning time, enriched curriculum, and comprehensive care. Perfect for working families who need reliable, extended hours.',
-  fullTimeProgramScheduleTitle: 'Daily Schedule',
-  fullTimeProgramScheduleFooter:
-    'This flexible framework can be tailored to different age groups and learning objectives.',
-  partTimeProgramTitle: 'Part-Time Co-op Program',
-  partTimeProgramHours: '9:00 AM - 1:00 PM',
-  partTimeProgramDescription:
-    'Perfect balance of quality Montessori cooperative education and family time. Focused learning during core hours while maintaining precious afternoon time.',
-  partTimeProgramScheduleTitle: 'Daily Schedule',
-  partTimeProgramScheduleFooter:
-    'Core learning hours focused on essential Montessori activities and foundational skills.',
-  learnMoreLabel: 'Learn More',
-  fullTimeLearnMorePath: '/schedule/full-time',
-  partTimeLearnMorePath: '/schedule/part-time',
-  enrollTitle: 'Join the Co-op Today',
-  yearlyScheduleTitle: '2025-2026 Co-op Learning Year',
-  weeklyScheduleTitle: 'Weekly schedule',
-  weeklyScheduleItems: [
-    'Full time: Monday through Friday - 8am to 4pm',
-    'Part time: Monday through Thursday - 9am to 1pm',
-  ],
-  flexibleSectionTitle: 'Want different hours? 📱',
-  flexibleSectionDescription:
-    'We understand every family has unique scheduling needs. Contact us to discuss flexible arrangements that work for your family.',
+  title: 'Schedule & Contribution',
+  intro: statusBanner,
+  fullTimeProgramTitle: fullTimeSchedule.name,
+  fullTimeProgramHours: fullTimeSchedule.schedule,
+  fullTimeProgramDescription: fullTimeSchedule.bestFor,
+  fullTimeDonation: fullTimeSchedule.donation,
+  partTimeProgramTitle: partTimeSchedule.name,
+  partTimeProgramHours: partTimeSchedule.schedule,
+  partTimeProgramDescription: partTimeSchedule.bestFor,
+  partTimeDonation: partTimeSchedule.donation,
+  contributionSentence,
+  workedExamplesSentence,
+  hannahQuestionsLine,
+  flexibleHoursLine,
+  taxSentence,
 };

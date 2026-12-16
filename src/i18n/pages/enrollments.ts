@@ -1,16 +1,16 @@
+import { statusBanner } from '../../config/publicCopy';
+
 export const enrollmentsPageContent = {
-  heroTitle: '📚 Co-op Membership Opportunities',
-  heroDescription:
-    "Welcome to the Skye View Community Hub cooperative! Explore our membership options and secure your child's spot in our nurturing learning environment.",
-  currentlyOpenLabel: 'Currently Open',
-  registerNowLabel: 'Register Now',
-  notAvailableLabel: 'Not Available',
-  emptySlotTitle: 'Membership Opening Coming Soon',
-  emptySlotDescription:
-    'This slot is reserved for the next membership period. Please check back soon.',
-  allPeriodsTitle: 'All Membership Periods',
+  heroTitle: 'Enrollment',
+  heroDescription: statusBanner,
+  currentlyOpenLabel: 'Open',
+  registerNowLabel: 'Enrollment form',
+  notAvailableLabel: 'Not available',
+  emptySlotTitle: 'Ask Hannah',
+  emptySlotDescription: 'Ask Hannah for current enrollment details.',
+  allPeriodsTitle: 'Enrollment form',
   questionsTitle: 'Questions?',
   questionsDescription:
-    "We're here to help! Contact us with any questions about co-op membership, our programs, or our approach to learning.",
+    'Ask Hannah about the suggested donation, the family contribution, or how a program fits your child.',
   contactUsLabel: 'Contact Us',
 };

@@ -8,7 +8,7 @@ export const reviewContent = {
   formUrl:
     'https://docs.google.com/forms/d/e/1FAIpQLSejkM6MFDbpgpMmvVobw3bYoNNKLIRh0sBFqSjkD9DUsSQMqg/viewform?embedded=true',
   formFrameTitle: 'Skye View Review Form',
-  formAriaLabel: 'Review form for Skye View Community Hub',
+  formAriaLabel: 'Review form for Montessori Skye View',
   formLoadingLabel: 'Loading…',
   thanksTitle: '🙏 Thank You for Your Feedback',
   thanksDescription:

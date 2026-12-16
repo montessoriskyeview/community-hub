@@ -15,6 +15,7 @@ import {
 } from '../../i18n/site/navigation';
 import { Typography } from './Typography';
 import { EMAIL, PHONE_FORMATTED, createEmailLink, createPhoneLink } from './contactUtils';
+import { area, email, privacySentence } from '../../config/publicCopy';
 
 export const GlobalFooter = () => {
   const [isContactOpen, setIsContactOpen] = useState(false);
@@ -87,6 +88,10 @@ export const GlobalFooter = () => {
           </Stack>
         </Box>
 
+        <Typography variant="body1" sx={{ lineHeight: 1.5 }}>
+          Interested in supporting Montessori Skye View? Email Hannah at {email}.
+        </Typography>
+
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
           <Button
             ref={contactButtonRef}
@@ -139,8 +144,8 @@ export const GlobalFooter = () => {
       >
         <DialogTitle id="location-modal-title">Location Info</DialogTitle>
         <DialogContent>
-          <Typography variant="body1" sx={{ pt: 1 }}>
-            Contact us for location information.
+          <Typography variant="body1" sx={{ pt: 1, lineHeight: 1.5 }}>
+            {area} {privacySentence}
           </Typography>
         </DialogContent>
         <DialogActions>

@@ -11,9 +11,9 @@ export interface TeacherProfile {
 export const TEACHER_PROFILES: TeacherProfile[] = [
   {
     name: 'Mrs. Ally',
-    title: 'Pre-K Guide',
+    title: 'Guide',
     image: Ally,
-    bio: "I'm Mrs. Ally! Born and raised in Las Vegas attended arbor view high school! Currently 29 years old. I attended BYUi for early childhood special education, Served as a missionary for the church of Jesus Christ of Latter-day Saints in Boston Massachusetts. Married and I have 4 young, energetic and amazing kids. We love baseball LETS GO DODGERS!!!! All my kids are involved in sports. We love being outside in nature.  I’ve served 2 years in primary with the children in our church. I’ve have been a nanny for many years. Kids bring so much joy into our lives and I just hope I can bring joy into their daily life as well./nI do tend to lean towards a very healthy lifestyle, high protein and exercising with my kids in our garage gym! But do love a Coke Zero!",
+    bio: "I'm Mrs. Ally! Born and raised in Las Vegas attended arbor view high school! Currently 29 years old. I attended BYUi for early childhood special education, Served as a missionary for the church of Jesus Christ of Latter-day Saints in Boston Massachusetts. Married and I have 4 young, energetic and amazing kids. We love baseball LETS GO DODGERS!!!! All my kids are involved in sports. We love being outside in nature.  I’ve served 2 years in primary with the children in our church. I’ve have been a nanny for many years. Kids bring so much joy into our lives and I just hope I can bring joy into their daily life as well.\n\nI do tend to lean towards a very healthy lifestyle, high protein and exercising with my kids in our garage gym! But do love a Coke Zero!",
   },
   {
     name: 'Mrs. Hannah',

@@ -17,13 +17,13 @@ interface SEOProps {
 }
 
 export const SEO: React.FC<SEOProps> = ({
-  title = 'Montessori Skye View Community Hub | Homeschool Co-op Las Vegas',
-  description = 'A Las Vegas homeschool cooperative where families come together to educate, support, and grow. Contribution is required. The hub also offers Farm Animal Time and a resident giveaway.',
-  keywords = 'community hub Las Vegas, Montessori parent cooperative, homeschool co-op Las Vegas, Farm Animal Time, community giveaway Las Vegas, Skye View',
+  title = 'Montessori Skye View | Homeschool co-op in Skye Canyon',
+  description = 'Montessori homeschool co-op in Skye Canyon. Preschool-aged through 8th grade. Private campus in Northwest Las Vegas (89149).',
+  keywords = 'Montessori Skye View, homeschool co-op Las Vegas, Skye Canyon, preschool through 8th grade',
   image = '/og-image.png',
   url = 'https://montessoriskyeview.com/',
   type = 'website',
-  author = 'Montessori Skye View Community Hub',
+  author = 'Montessori Skye View',
   publishedTime,
   modifiedTime,
   section,

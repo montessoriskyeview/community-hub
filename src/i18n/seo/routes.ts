@@ -15,41 +15,41 @@ interface RouteSEOConfig {
 export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   home: {
     title:
-      'Montessori Skye View Community Hub | Homeschool Co-op Las Vegas',
+      'Montessori Skye View | Homeschool Co-op Las Vegas',
     description:
-      'A Las Vegas homeschool cooperative where families come together to educate, support, and grow. Contribution is required. The hub also offers Farm Animal Time and a resident giveaway.',
+      'Montessori homeschool co-op in Skye Canyon. Preschool-aged through 8th grade. Private campus in Northwest Las Vegas (89149).',
     keywords:
-      'community hub Las Vegas, Montessori parent cooperative, homeschool co-op Las Vegas, Farm Animal Time, community giveaway Las Vegas, Skye View',
+      'homeschool co-op Las Vegas, Montessori parent cooperative, homeschool co-op Las Vegas, Farm Animal Time, community giveaway Las Vegas, Skye View',
     url: '/',
   },
   location: {
-    title: 'Location | Montessori Skye View Community Hub Las Vegas',
+    title: 'Location | Montessori Skye View Las Vegas',
     description:
-      'Learn how our Las Vegas community hub and parent cooperative coordinate learning locations and on-site community programs.',
+      'Private campus in Skye Canyon, Northwest Las Vegas (89149). For our children\'s privacy and safety, we share our exact campus address with families when we schedule a tour. Reach out to Hannah and she\'ll take care of you.',
     keywords:
-      'community hub location Las Vegas, Skye Canyon cooperative, Montessori co-op location, Las Vegas community programs',
+      'homeschool co-op location Las Vegas, Skye Canyon cooperative, Montessori co-op location, Las Vegas community programs',
     url: '/location',
   },
   donations: {
-    title: 'Donate | Montessori Skye View Community Hub Las Vegas',
+    title: 'Family contribution | Montessori Skye View',
     description:
-      'Donate to the Montessori Skye View Community Hub on Venmo at @MSVABC. 501(c)(3) status is in progress and soon to be finalized with the IRS.',
+      'Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.',
     keywords:
-      'donate Montessori Skye View, community hub donation Las Vegas, Venmo MSVABC, nonprofit community support',
+      'Montessori Skye View family contribution, suggested donation, homeschool co-op Las Vegas',
     url: '/donations',
   },
   schedule: {
-    title: 'Co-op Programs & Schedule | Montessori Skye View Community Hub',
+    title: 'Schedule & Contribution | Montessori Skye View',
     description:
-      'Explore full-time and part-time Montessori co-op program tracks for Pre-K through 5th grade homeschool families in Las Vegas.',
+      'Part-time, full-time, and flexible schedules for preschool-aged through 8th grade. Suggested donations and the family contribution.',
     keywords:
-      'Montessori co-op schedule, homeschool cooperative programs, Pre-K co-op Las Vegas, flexible learning schedules',
+      'Montessori Skye View schedule, family contribution, homeschool co-op Las Vegas, preschool through 8th grade',
     url: '/schedule',
   },
   registration: {
-    title: 'Co-op Membership & Registration | Montessori Skye View Community Hub',
+    title: 'Co-op Membership & Registration | Montessori Skye View',
     description:
-      "Join our Montessori homeschool parent cooperative. Simple co-op membership registration for Pre-K through 5th grade families.",
+      'Registration for preschool-aged through 8th grade. Families can join midyear. Book a tour to see the campus and meet Hannah.',
     keywords:
       'Montessori co-op registration Las Vegas, parent cooperative membership, homeschool co-op enrollment, Las Vegas Montessori co-op',
     url: '/registration',
@@ -63,48 +63,48 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/philosophy',
   },
   contact: {
-    title: 'Contact Us | Montessori Skye View Community Hub Las Vegas',
+    title: 'Contact Us | Montessori Skye View Las Vegas',
     description:
-      'Get in touch with our Las Vegas community hub. Ask about the homeschool co-op, Farm Animal Time, or the community giveaway.',
+      'Get in touch with our Las Vegas homeschool co-op. Ask about the homeschool co-op, Farm Animal Time, or the community giveaway.',
     keywords:
-      'contact community hub Las Vegas, Montessori co-op contact, Farm Animal Time Las Vegas, giveaway pickup Las Vegas',
+      'contact homeschool co-op Las Vegas, Montessori co-op contact, Farm Animal Time Las Vegas, giveaway pickup Las Vegas',
     url: '/contact',
   },
   faq: {
-    title: 'Frequently Asked Questions | Montessori Skye View Community Hub',
+    title: 'Frequently Asked Questions | Montessori Skye View',
     description:
-      'Find answers about our community hub, Montessori parent cooperative, suggested donations, and how contribution is required.',
+      'Find answers about our homeschool co-op, Montessori parent cooperative, suggested donations, and how contribution is required.',
     keywords:
-      'community hub FAQ, parent cooperative questions, Montessori co-op FAQ, Las Vegas homeschool co-op FAQ',
+      'homeschool co-op FAQ, parent cooperative questions, Montessori co-op FAQ, Las Vegas homeschool co-op FAQ',
     url: '/faq',
   },
   accessibility: {
-    title: 'Accessibility Statement | Montessori Skye View Community Hub',
+    title: 'Accessibility Statement | Montessori Skye View',
     description:
       'Our commitment to accessibility and inclusive design. Learn about our efforts to make our website accessible to all users.',
     keywords:
-      'accessibility, inclusive design, WCAG compliance, community hub accessibility, Las Vegas Montessori accessibility',
+      'accessibility, inclusive design, WCAG compliance, homeschool co-op accessibility, Las Vegas Montessori accessibility',
     url: '/accessibility',
   },
   nonDiscriminationPolicy: {
     title:
-      'Notice of Nondiscriminatory Policy as to Students | Montessori Skye View Learning Center',
+      'Notice of Nondiscriminatory Policy as to Students | Montessori Skye View Montessori Skye View',
     description:
-      'Read Montessori Skye View Learning Center notice of nondiscriminatory policy as to students, including race, color, national origin, and ethnic origin protections.',
+      'Read Montessori Skye View Montessori Skye View notice of nondiscriminatory policy as to students, including race, color, national origin, and ethnic origin protections.',
     keywords:
       'nondiscrimination policy, IRS private school notice, Montessori equal opportunity admissions, race color national ethnic origin policy',
     url: '/non-discrimination-policy',
   },
   review: {
-    title: 'Share Your Experience | Montessori Skye View Community Hub',
+    title: 'Share Your Experience | Montessori Skye View',
     description:
-      'Share your experience with our community hub and parent cooperative. Your feedback helps other Las Vegas families.',
+      'Share your experience with our homeschool co-op and parent cooperative. Your feedback helps other Las Vegas families.',
     keywords:
-      'community hub reviews Las Vegas, Montessori Skye View feedback, parent cooperative testimonials',
+      'homeschool co-op reviews Las Vegas, Montessori Skye View feedback, parent cooperative testimonials',
     url: '/review',
   },
   parents: {
-    title: 'Parent Resources | Montessori Skye View Community Hub',
+    title: 'Parent Resources | Montessori Skye View',
     description:
       'Access important documents, forms, and resources for co-op member families. Handbooks, agreements, and communication guidelines.',
     keywords:
@@ -112,7 +112,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/parents',
   },
   staffResources: {
-    title: 'Staff Resources | Montessori Skye View Community Hub',
+    title: 'Staff Resources | Montessori Skye View',
     description:
       'Confidential staff resources and materials. Access to curriculum guidelines, assessment forms, and professional development materials.',
     keywords:
@@ -121,7 +121,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   },
   fullTimeLanding: {
     title:
-      'Full-Time Co-op Program | 8AM-4PM Daily | Montessori Skye View Community Hub',
+      'Full-Time Co-op Program | 8AM-4PM Daily | Montessori Skye View',
     description:
       'Give your child the complete Montessori co-op experience with our full-time program. Extended hours 8AM-4PM with enriched curriculum and outdoor learning.',
     keywords:
@@ -130,7 +130,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   },
   partTimeLanding: {
     title:
-      'Part-Time Co-op Program | 9AM-1PM Daily | Montessori Skye View Community Hub',
+      'Part-Time Co-op Program | 9AM-1PM Daily | Montessori Skye View',
     description:
       'Join our part-time Montessori co-op program. Core learning hours 9AM-1PM with focused academics, outdoor activities, and family balance.',
     keywords:
@@ -138,16 +138,16 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/schedule/part-time',
   },
   farmAnimalTime: {
-    title: 'Farm Animal Time | Drop-In Visits | Montessori Skye View Community Hub',
+    title: 'Farm Animal Time | Drop-In Visits | Montessori Skye View',
     description:
       'Drop-in Farm Animal Time for kids in Las Vegas. Suggested donation per child; supervising adults sign a responsibility document and are not charged.',
     keywords:
-      'Farm Animal Time Las Vegas, farm animals kids drop-in, community hub animals, suggested donation per child',
+      'Farm Animal Time Las Vegas, farm animals kids drop-in, homeschool co-op animals, suggested donation per child',
     url: '/farm-animal-time',
   },
   giveaway: {
     title:
-      'Community Giveaway & Donation Pickup | Montessori Skye View Community Hub',
+      'Community Giveaway & Donation Pickup | Montessori Skye View',
     description:
       'Las Vegas residents can pick up donated goods on site. Present a DL or passport with a Las Vegas address. Household pickup and storage-fee shelf options available.',
     keywords:
@@ -155,7 +155,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/giveaway',
   },
   teach: {
-    title: 'Teach with the co-op | Montessori Skye View Community Hub',
+    title: 'Teach with the co-op | Montessori Skye View',
     description:
       'Sign up for preschool, elementary, kindergarten, or structured free time. Half-hour blocks from 9:00 to 4:00, with family contribution hours.',
     keywords:
@@ -164,7 +164,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   },
   familyBusinessPartners: {
     title:
-      'Montessori Family Business Partners | Skye View Community Hub',
+      'Support Montessori Skye View',
     description:
       'Meet family-owned businesses and community partners acknowledged for supporting the Skye View Montessori cooperative in Las Vegas.',
     keywords:

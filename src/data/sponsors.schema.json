@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://montessoriskyeview.com/schemas/sponsors.schema.json",
   "title": "Montessori Family Business Partners",
-  "description": "Sponsor acknowledgement records displayed by the Skye View Community Hub website.",
+  "description": "Sponsor acknowledgement records displayed by the Montessori Skye View website.",
   "type": "array",
   "items": {
     "$ref": "#/$defs/sponsor"

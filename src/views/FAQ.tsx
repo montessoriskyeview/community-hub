@@ -1,9 +1,23 @@
+import { Button } from '@mui/material';
+import { Link as RouterLink } from 'react-router-dom';
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { CollapseContainer } from '../components/shared/CollapseContainer';
-import { SchoolList } from '../components/shared/ListText';
 import { Typography } from '../components/shared/Typography';
 import { ContentContainer } from '../components/shared/ContentContainer';
-import { donationPolicy } from '../config/donationPolicy';
+import {
+  area,
+  contributionSentence,
+  flexibleHoursLine,
+  hannahQuestionsLine,
+  privacySentence,
+  statusBanner,
+  taxSentence,
+  workedExamplesSentence,
+} from '../config/publicCopy';
+
+const answer = (text: string) => (
+  <Typography sx={{ lineHeight: 1.5 }}>{text}</Typography>
+);
 
 export const FaqView = () => {
   return (
@@ -12,136 +26,39 @@ export const FaqView = () => {
         variant="card"
         spacing="lg"
         style={{
-          textAlign: 'center',
+          textAlign: 'left',
           background: 'var(--white)',
           color: 'var(--text-dark)',
           border: '3px solid var(--primary-yellow)',
           boxShadow: 'var(--shadow-lg)',
         }}
       >
-        <Typography
-          variant="h2"
-          sx={{
-            color: 'var(--text-dark)',
-            marginBottom: 'var(--spacing-lg)',
-            fontWeight: 700,
-            fontSize: 'var(--text-4xl)',
-          }}
-        >
-          ❓ Frequently Asked Questions
+        <Typography variant="h1" sx={{ fontSize: 'var(--text-4xl)', fontWeight: 700 }}>
+          Frequently asked questions
         </Typography>
-        <Typography
-          variant="body1"
-          sx={{
-            color: 'var(--text-dark)',
-            fontSize: 'var(--text-lg)',
-            lineHeight: 'var(--leading-loose)',
-            fontWeight: 500,
-          }}
-        >
-          Find answers to common questions about our parent cooperative.
-          Contribution is required.
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {statusBanner}
         </Typography>
       </ContentContainer>
 
       <CollapseContainer
-        title="🤝 What does it mean that this is a parent cooperative?"
-        content={
-          <>
-            <Typography sx={{ marginBottom: 'var(--spacing-md)' }}>
-              A homeschool cooperative is a community of families who come
-              together to educate, support, and grow — together. Families share
-              the joy and responsibility of learning. Contribution is required.
-            </Typography>
-            <SchoolList
-              items={[
-                'Contribution is required each month — this is not optional',
-                'That contribution can be classroom activities, maintenance, or administrative support',
-                'Parents help make decisions about curriculum, policies, and operations',
-                'Families share responsibility for creating and maintaining our learning environment',
-                'This collaborative model keeps suggested donation levels lower while building stronger community connections',
-                'Families who cannot contribute should consider traditional private schools instead',
-              ]}
-            />
-          </>
-        }
+        title="Who is this for?"
+        content={answer(
+          'Families who homeschool in Nevada. We welcome preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. A tour is the next step.'
+        )}
         spacing="lg"
       />
 
       <CollapseContainer
-        title="📋 What does it mean that contribution is required?"
+        title="What does a family contribute?"
         content={
           <>
-            <Typography sx={{ marginBottom: 'var(--spacing-md)' }}>
-              <strong>IMPORTANT:</strong> Contribution is required. How you
-              contribute is flexible, and every family contributes each month
-              to keep the cooperative going.
+            {answer(contributionSentence)}
+            <Typography sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+              {workedExamplesSentence}
             </Typography>
-            <SchoolList
-              items={[
-                'Complete monthly Parent Contribution Form specifying how you will help',
-                'Choose from: Time (teaching/volunteering), Resources (funds/materials), or Other contributions',
-                'Minimum 20 hours of volunteer work per semester (40 hours per year)',
-                'Participate in monthly member meetings and decision-making',
-                'Help with classroom activities, events, maintenance, or administration',
-                `Alternative: Suggested donation of $${donationPolicy.familyParticipation.inLieuDonationPerHour}/hour in lieu of volunteer work (limited availability)`,
-                'Families who do not contribute will be asked to leave the cooperative',
-              ]}
-            />
-          </>
-        }
-        spacing="lg"
-      />
-
-      <CollapseContainer
-        title="🏠 How does the homeschool cooperative model work?"
-        content={
-          <>
-            <Typography sx={{ marginBottom: 'var(--spacing-md)' }}>
-              We operate as a homeschool cooperative, which means parents are
-              legally homeschooling their children while participating in our
-              collaborative learning community.
-            </Typography>
-            <SchoolList
-              items={[
-                'Parents file homeschool documentation with Nevada state (we provide guidance)',
-                'Children attend our cooperative program 2-5 days per week depending on track',
-                'Parents supplement at home and participate actively in the cooperative',
-                'Families share teaching responsibilities, administrative tasks, and facility maintenance',
-                'We offer drop-off options with stipulations, but this is NOT a traditional drop-off program — contribution is required. Contact us for clarification',
-                'We provide curriculum, materials, and professional guidance',
-                'Parents contribute their skills, time, and expertise to benefit all children',
-              ]}
-            />
-          </>
-        }
-        spacing="lg"
-      />
-
-      <CollapseContainer
-        title="❗ Is this program right for my family?"
-        content={
-          <>
-            <Typography sx={{ marginBottom: 'var(--spacing-md)' }}>
-              Our cooperative model works best for families who want to be
-              actively involved in their child's education. Please consider
-              these requirements carefully:
-            </Typography>
-            <SchoolList
-              items={[
-                "✅ You want to be an active partner in your child's education",
-                '✅ You can commit time or donations each month for volunteer work or contributions',
-                "✅ You're comfortable with homeschooling legal requirements",
-                '✅ You want to build community with other engaged families',
-                '✅ You can attend monthly meetings and participate in decisions',
-                '❌ You want a full traditional drop-off school with no family contribution',
-                '❌ Contribution is required each month, and you are unable to make that commitment',
-                '❌ You want minimal parent involvement in school operations',
-              ]}
-            />
-            <Typography sx={{ marginTop: 'var(--spacing-md)' }}>
-              If you answered "❌" to any items, a traditional private school
-              may be a better fit for your family.
+            <Typography sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+              {hannahQuestionsLine}
             </Typography>
           </>
         }
@@ -149,146 +66,28 @@ export const FaqView = () => {
       />
 
       <CollapseContainer
-        title="💚 How does cooperative membership reduce donation requirements?"
-        content={
-          <>
-            <Typography sx={{ marginBottom: 'var(--spacing-md)' }}>
-              Our cooperative model can reduce the suggested donation level
-              compared to
-              traditional private schools because families share the work and
-              responsibilities.
-            </Typography>
-            <SchoolList
-              items={[
-                'Lower suggested donations because parents provide labor and expertise',
-                'Shared operational support for materials, supplies, and facility maintenance',
-                'Parent volunteers reduce need for paid staff in many areas',
-                'Families contribute skills (teaching, maintenance, administration) instead of replacing those contributions with cash',
-                'Group purchasing power for educational materials and supplies',
-                'Community fundraising and resource sharing',
-                "Every hour you volunteer can reduce your family's donation requirement",
-              ]}
-            />
-          </>
-        }
+        title="What are the schedules?"
+        content={answer(
+          'Part-time is Monday through Thursday, 9:00–1:00, $750 per child/month. Full-time is Monday through Friday, 8:00–4:00, $1,100 per child/month. Other hours are by arrangement with Hannah.'
+        )}
         spacing="lg"
       />
 
       <CollapseContainer
-        title="🎓 What if I don't have teaching experience?"
-        content={
-          'No teaching experience required! We provide training and match families with opportunities that fit their skills and comfort level. You might help with art projects, garden maintenance, snack coordination, administrative tasks, or simply assist in the classroom. Every family has something valuable to contribute, and we help you find the best way to participate.'
-        }
+        title="Can hours be different?"
+        content={answer(flexibleHoursLine)}
         spacing="lg"
       />
 
       <CollapseContainer
-        title="⏰ What if I work full-time?"
-        content={
-          <>
-            <Typography sx={{ marginBottom: 'var(--spacing-md)' }}>
-              We understand that many parents work full-time, and we offer
-              flexible ways to contribute. Contribution is required:
-            </Typography>
-            <SchoolList
-              items={[
-                'Evening and weekend volunteer opportunities available',
-                'Take-home projects that can be done on your schedule',
-                'Administrative tasks that can be done remotely',
-                'Contribute resources or materials instead of time',
-                'Partner with other families to share responsibilities',
-                `Limited option for a $${donationPolicy.familyParticipation.inLieuDonationPerHour}/hour suggested donation in lieu of volunteer work`,
-                'Contribution is required',
-              ]}
-            />
-          </>
-        }
+        title="Where are you?"
+        content={answer(`${area} ${privacySentence}`)}
         spacing="lg"
       />
 
       <CollapseContainer
-        title="👔 Is there an enforced dress code?"
-        content={
-          <SchoolList
-            items={[
-              'Appropriate attire for movement: Clothes should allow for participation in physical activities without restrictions.',
-              'Safe footwear: Shoes should be secure and appropriate for the environment (no flip flops, high heels, etc.).',
-              'Minimize distractions: Avoid clothing with offensive language, symbols, or overly revealing clothing.',
-            ]}
-          />
-        }
-        spacing="lg"
-      />
-      <CollapseContainer
-        title="🍎 Is lunch provided or should my child bring their own?"
-        content={
-          `Learners can bring a healthy lunch from home or choose our nutritious cooperative meal option for a ${donationPolicy.meals.suggestedDonationPerDay} per-day suggested donation. We understand that forgetting a lunch happens, and our program ensures your child has a healthy option available each day they're at the co-op. Lunch options include ham, cheese and crackers or a peanut butter and jelly sandwich along with fresh fruit (apple, banana, orange) and vegetables (carrot sticks, cucumber).`
-        }
-        spacing="lg"
-      />
-      <CollapseContainer
-        title={'🏠 What does "Chez Nous" mean?'}
-        content={
-          'Chez Nous (pronounced shay new) means "our house/our place" in French!'
-        }
-        spacing="lg"
-      />
-      <CollapseContainer
-        title="📚 What kind of curriculum is available?"
-        content={`We offer quality curriculum that meets Nevada state standards for each student's grade level, taught by their instructor in the classroom.`}
-        spacing="lg"
-      />
-      <CollapseContainer
-        title="🏫 How does this compare to traditional schools or regular homeschooling?"
-        content={
-          <>
-            <Typography sx={{ marginBottom: 'var(--spacing-md)' }}>
-              We operate as a homeschool cooperative, which is different from
-              both traditional schools and solo homeschooling:
-            </Typography>
-            <SchoolList
-              items={[
-                '<strong>vs. Traditional Schools:</strong> Contribution is required. Families share teaching, administrative, and maintenance responsibilities.',
-                '<strong>vs. Solo Homeschooling:</strong> You get community support, professional guidance, and shared resources while maintaining homeschool flexibility.',
-                '<strong>vs. Private Schools:</strong> Lower suggested donation levels because parents provide labor and expertise instead of replacing all services with cash contributions.',
-                'Legally, your child is homeschooled in Nevada - we provide documentation and guidance for state requirements.',
-                'Small class sizes (around 15 students) with mixed ages, like a one-room schoolhouse.',
-                'Curriculum and schedule tailored to each class with parent input and involvement.',
-              ]}
-            />
-          </>
-        }
-        spacing="lg"
-      />
-      <CollapseContainer
-        title={'🤝 What is your policy on "bad behavior"?'}
-        content={
-          'Our approach focuses on teaching children consequences for their actions and emphasizes a strong, clear boundary along with guidance and responsibility for their actions. Parents are notified of unacceptable behavior, and repeated issues may lead to removal from the program.'
-        }
-        spacing="lg"
-      />
-      <CollapseContainer
-        title="💳 What if we need to withdraw? How are donations handled?"
-        content={
-          <>
-            <Typography>
-              If a learner's co-op membership is ended for any reason, the
-              following donation policy will apply:
-            </Typography>
-            <SchoolList
-              items={[
-                "Donations support the cooperative's educational mission and are generally considered non-refundable once allocated to program operations.",
-                "Any request for a donation adjustment must be submitted in writing to the cooperative administration within 30 days of the learner's last day of attendance.",
-                'Donation adjustments may be evaluated case-by-case based on timing and operational commitments.',
-                'The cooperative reserves the right to make exceptions to this policy in certain circumstances, such as in cases of extended illness or family emergencies.',
-              ]}
-            />
-            <Typography>
-              Please contact the cooperative administration for any
-              questions regarding this policy or the membership process.
-            </Typography>
-          </>
-        }
+        title="Are contributions tax-deductible?"
+        content={answer(taxSentence)}
         spacing="lg"
       />
 
@@ -296,35 +95,27 @@ export const FaqView = () => {
         variant="card"
         spacing="lg"
         style={{
-          textAlign: 'center',
+          textAlign: 'left',
           background: 'var(--white)',
           color: 'var(--text-dark)',
-          border: '3px solid var(--secondary-purple)',
+          border: '3px solid var(--primary-blue)',
           boxShadow: 'var(--shadow-lg)',
         }}
       >
-        <Typography
-          variant="h3"
-          sx={{
-            color: 'var(--text-dark)',
-            marginBottom: 'var(--spacing-lg)',
-            fontWeight: 700,
-          }}
-        >
-          📞 Still Have Questions?
+        <Typography variant="h2" sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}>
+          Book a tour
         </Typography>
-        <Typography
-          variant="body1"
-          sx={{
-            color: 'var(--text-dark)',
-            fontSize: 'var(--text-lg)',
-            lineHeight: 'var(--leading-loose)',
-            fontWeight: 500,
-          }}
-        >
-          We're here to help! Contact us directly and we'll be happy to answer
-          any additional questions you may have about our cooperative program.
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          A tour is how you see the campus and meet Hannah.
         </Typography>
+        <Button
+          component={RouterLink}
+          to="/tour"
+          variant="contained"
+          sx={{ minHeight: 44, padding: '16px 32px', marginTop: 'var(--spacing-lg)' }}
+        >
+          Book a tour
+        </Button>
       </ContentContainer>
     </CanvasView>
   );

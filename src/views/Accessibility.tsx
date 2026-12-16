@@ -37,7 +37,7 @@ export const Accessibility = () => {
             fontWeight: 500,
           }}
         >
-          Skye View Community Hub is committed to ensuring digital
+          Montessori Skye View is committed to ensuring digital
           accessibility for people with disabilities.
         </Typography>
       </ContentContainer>

@@ -1,20 +1,14 @@
 export type NavigationItemKey =
-  | 'home'
-  | 'parentsResources'
-  | 'registration'
-  | 'parentInvolvement'
+  | 'programs'
   | 'schedule'
-  | 'farmAnimalTime'
-  | 'giveaway'
-  | 'donations'
-  | 'familyBusinessPartners'
-  | 'location'
-  | 'enrollments'
+  | 'teach'
   | 'teachers'
   | 'faq'
-  | 'philosophy'
-  | 'accessibility'
+  | 'tour'
+  | 'registration'
   | 'nonDiscriminationPolicy'
+  | 'accessibility'
+  | 'philosophy'
   | 'blog'
   | 'contact';
 
@@ -25,36 +19,32 @@ export interface NavigationItemContent {
   isInCollapseMenu?: boolean;
 }
 
+export const BOOK_TOUR_ITEM: NavigationItemContent = {
+  key: 'tour',
+  text: 'Book a Tour',
+  path: '/tour',
+};
+
 export const PRIMARY_NAVIGATION_ITEMS: NavigationItemContent[] = [
   {
-    key: 'home',
-    text: 'Home',
-    path: '/',
+    key: 'programs',
+    text: 'Programs',
+    path: '/#programs',
   },
   {
     key: 'schedule',
-    text: 'Co-op Programs',
+    text: 'Schedule & Contribution',
     path: '/schedule',
   },
   {
-    key: 'farmAnimalTime',
-    text: 'Farm Animal Time',
-    path: '/farm-animal-time',
+    key: 'teach',
+    text: 'Teach With Us',
+    path: '/teach',
   },
   {
-    key: 'giveaway',
-    text: 'Community Giveaway',
-    path: '/giveaway',
-  },
-  {
-    key: 'donations',
-    text: 'Donate',
-    path: '/donations',
-  },
-  {
-    key: 'registration',
-    text: 'Co-op Registration',
-    path: '/registration',
+    key: 'teachers',
+    text: 'Meet Hannah',
+    path: '/teachers',
   },
   {
     key: 'faq',
@@ -65,34 +55,14 @@ export const PRIMARY_NAVIGATION_ITEMS: NavigationItemContent[] = [
 
 export const FOOTER_SECONDARY_NAVIGATION_ITEMS: NavigationItemContent[] = [
   {
-    key: 'familyBusinessPartners',
-    text: 'Family Business Partners',
-    path: '/family-business-partners',
+    key: 'registration',
+    text: 'Registration',
+    path: '/registration',
   },
   {
-    key: 'parentInvolvement',
-    text: 'Parent Involvement',
-    path: '/parent-involvement',
-  },
-  {
-    key: 'parentsResources',
-    text: 'Parents Resources',
-    path: '/parents',
-  },
-  {
-    key: 'enrollments',
-    text: 'Co-op Membership',
-    path: '/enrollments',
-  },
-  {
-    key: 'teachers',
-    text: 'Teachers',
-    path: '/teachers',
-  },
-  {
-    key: 'philosophy',
-    text: 'Philosophy',
-    path: '/philosophy',
+    key: 'nonDiscriminationPolicy',
+    text: 'Non-Discrimination Policy',
+    path: '/non-discrimination-policy',
   },
   {
     key: 'accessibility',
@@ -100,9 +70,9 @@ export const FOOTER_SECONDARY_NAVIGATION_ITEMS: NavigationItemContent[] = [
     path: '/accessibility',
   },
   {
-    key: 'nonDiscriminationPolicy',
-    text: 'Non-Discrimination Policy',
-    path: '/non-discrimination-policy',
+    key: 'philosophy',
+    text: 'Philosophy',
+    path: '/philosophy',
   },
   {
     key: 'blog',
@@ -118,6 +88,7 @@ export const FOOTER_SECONDARY_NAVIGATION_ITEMS: NavigationItemContent[] = [
 
 export const NAVIGATION_ITEMS: NavigationItemContent[] = [
   ...PRIMARY_NAVIGATION_ITEMS,
+  BOOK_TOUR_ITEM,
   ...FOOTER_SECONDARY_NAVIGATION_ITEMS.map(item => ({
     ...item,
     isInCollapseMenu: true,

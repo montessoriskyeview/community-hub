@@ -1,317 +1,226 @@
 import { Link as RouterLink } from 'react-router-dom';
-import { Link as MuiLink } from '@mui/material';
-import { InfoText } from '../components/shared/InfoText';
+import { Button } from '@mui/material';
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { Typography } from '../components/shared/Typography';
-import { Box } from '../components/shared/Box';
-import { nonDiscriminationPolicy } from '../config/nonDiscriminationPolicy';
-import SponsorDirectory from '../components/family-business-partners/SponsorDirectory';
-import { hasSponsors } from '../data/sponsors';
+import { PhoneContact } from '../components/shared/PhoneContact';
+import campusPhoto from '../resources/images/location/property5.jpg';
+import {
+  ageBands,
+  area,
+  contributionSentence,
+  email,
+  flexibleHoursLine,
+  organizationName,
+  privacySentence,
+  scheduleRows,
+  statusBanner,
+  taxSentence,
+} from '../config/publicCopy';
+
+const cardStyle = {
+  textAlign: 'left' as const,
+  background: 'var(--white)',
+  color: 'var(--text-dark)',
+  border: '3px solid var(--primary-blue)',
+  boxShadow: 'var(--shadow-lg)',
+};
+
+const buttonSx = {
+  minHeight: 44,
+  padding: '16px 32px',
+};
 
 export const Home = () => {
-  const showSponsors = hasSponsors();
-
   return (
     <CanvasView>
-      {/* Main H1 - Primary keyword focus */}
-      <InfoText
-        title="Skye View Community Hub"
-        subTitle="Homeschool Co-op · Farm Animal Time · Community Giveaway"
-        subTitleVariant="h2"
-        text={
-          <>
-            <Typography
-              variant="body1"
-              component="p"
-              color="white"
-              sx={{
-                fontSize: 'var(--text-lg)',
-                lineHeight: 'var(--leading-loose)',
-                marginBottom: 0,
-              }}
-            >
-              A homeschool cooperative is a community of families who come
-              together to educate, support, and grow — together.
-            </Typography>
-            <Typography
-              variant="body1"
-              component="p"
-              color="white"
-              sx={{
-                fontSize: 'var(--text-lg)',
-                lineHeight: 'var(--leading-loose)',
-                marginBottom: 0,
-              }}
-            >
-              In a co-op, families:
-            </Typography>
-            <ul
-              style={{
-                margin: 0,
-                paddingLeft: '1.5rem',
-                color: 'white',
-                textAlign: 'left',
-                alignSelf: 'center',
-                width: '100%',
-                maxWidth: '36rem',
-                minWidth: 0,
-                boxSizing: 'border-box',
-              }}
-            >
-              {[
-                'Share the joy and responsibility of learning',
-                'Build meaningful relationships and community',
-                'Pool talent, time, and resources together',
-              ].map(item => (
-                <Typography
-                  key={item}
-                  component="li"
-                  variant="body1"
-                  color="white"
-                  sx={{
-                    fontSize: 'var(--text-lg)',
-                    lineHeight: 'var(--leading-loose)',
-                    marginBottom: 'var(--spacing-sm)',
-                  }}
-                >
-                  {item}
-                </Typography>
-              ))}
-            </ul>
-            <Typography
-              variant="body1"
-              component="p"
-              color="white"
-              sx={{
-                fontSize: 'var(--text-lg)',
-                lineHeight: 'var(--leading-loose)',
-                marginBottom: 0,
-              }}
-            >
-              More than a learning space, it&apos;s a supportive community
-              where families lean on one another, kids thrive, and education
-              is a shared journey. Contribution is required.
-            </Typography>
-            <Typography
-              variant="body1"
-              component="p"
-              color="white"
-              sx={{
-                fontSize: 'var(--text-lg)',
-                lineHeight: 'var(--leading-loose)',
-                marginBottom: 0,
-              }}
-            >
-              Skye View is that community in Las Vegas. Our first program is a
-              homeschool parent cooperative for Pre-K through 5th grade,
-              alongside Farm Animal Time drop-in visits and a resident
-              giveaway swap.
-            </Typography>
-          </>
-        }
-        titleVariant="h1"
-        spacing="lg"
-        containerVariant="hero"
-      />
-
-      {/* H2 Section - Hub programs */}
-      <ContentContainer
-        variant="card"
-        spacing="lg"
-        style={{
-          textAlign: 'center',
-          background: 'var(--white)',
-          border: '3px solid var(--primary-green)',
-          boxShadow: 'var(--shadow-lg)',
-        }}
-      >
-        <Typography
-          variant="h2"
-          component="h2"
-          sx={{
-            color: 'var(--text-dark)',
-            marginBottom: 'var(--spacing-lg)',
-            fontWeight: 700,
-            fontSize: { xs: 'var(--text-2xl)', md: 'var(--text-3xl)' },
-          }}
-        >
-          Explore Hub Programs
-        </Typography>
-        <Typography
-          variant="body1"
-          sx={{
-            color: 'var(--text-dark)',
-            fontSize: 'var(--text-lg)',
-            lineHeight: 'var(--leading-relaxed)',
-            marginBottom: 'var(--spacing-xl)',
-          }}
-        >
-          Beyond the homeschool co-op, visit Farm Animal Time drop-in hours or
-          the Community Giveaway for Las Vegas residents.
-        </Typography>
-        <Box
-          sx={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 2,
-            justifyContent: 'center',
-          }}
-        >
-          <MuiLink
-            component={RouterLink}
-            to="/schedule"
-            sx={{
-              color: 'var(--primary-blue)',
-              fontWeight: 700,
-              fontSize: 'var(--text-lg)',
-              textDecoration: 'underline',
-              minHeight: 44,
-              display: 'inline-flex',
-              alignItems: 'center',
-            }}
-          >
-            Co-op Programs
-          </MuiLink>
-          <MuiLink
-            component={RouterLink}
-            to="/farm-animal-time"
-            sx={{
-              color: 'var(--primary-blue)',
-              fontWeight: 700,
-              fontSize: 'var(--text-lg)',
-              textDecoration: 'underline',
-              minHeight: 44,
-              display: 'inline-flex',
-              alignItems: 'center',
-            }}
-          >
-            Farm Animal Time
-          </MuiLink>
-          <MuiLink
-            component={RouterLink}
-            to="/giveaway"
-            sx={{
-              color: 'var(--primary-blue)',
-              fontWeight: 700,
-              fontSize: 'var(--text-lg)',
-              textDecoration: 'underline',
-              minHeight: 44,
-              display: 'inline-flex',
-              alignItems: 'center',
-            }}
-          >
-            Community Giveaway
-          </MuiLink>
-        </Box>
-      </ContentContainer>
-
-      <ContentContainer
-        variant="card"
-        spacing="lg"
-        style={{
-          textAlign: 'center',
-          background: 'var(--white)',
-          border: '3px solid var(--secondary-purple)',
-          boxShadow: 'var(--shadow-lg)',
-        }}
-      >
-        {showSponsors && (
-          <SponsorDirectory
-            showDetails={false}
-            includeEmptyTiers={false}
-            headingIdPrefix="home-partner"
-          />
-        )}
-        <Typography
-          variant="h2"
-          component="h2"
-          sx={{
-            color: 'var(--text-dark)',
-            marginTop: showSponsors ? 'var(--spacing-2xl)' : 0,
-            marginBottom: 'var(--spacing-lg)',
-            fontWeight: 700,
-            fontSize: { xs: 'var(--text-2xl)', md: 'var(--text-3xl)' },
-          }}
-        >
-          Montessori Family Business Partners
-        </Typography>
-        <Typography
-          variant="body1"
-          sx={{
-            color: 'var(--text-dark)',
-            fontSize: 'var(--text-lg)',
-            lineHeight: 'var(--leading-relaxed)',
-            marginBottom: 'var(--spacing-lg)',
-          }}
-        >
-          We are proud to recognize family-owned businesses within our
-          Montessori community, along with community partners who support our
-          cooperative.
-        </Typography>
-        <MuiLink
-          component={RouterLink}
-          to="/family-business-partners"
-          sx={{
-            color: 'var(--primary-blue)',
-            fontWeight: 700,
-            fontSize: 'var(--text-lg)',
-            textDecoration: 'underline',
-            minHeight: 44,
-            display: 'inline-flex',
-            alignItems: 'center',
-            marginBottom: 'var(--spacing-xl)',
-          }}
-        >
-          Learn about Family Business Partners
-        </MuiLink>
-        <SponsorDirectory
-          showDetails={false}
-          includePopulatedTiers={!showSponsors}
-          headingIdPrefix={showSponsors ? 'home-partner-cta' : 'home-partner'}
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <img
+          src={campusPhoto}
+          alt="A learning room opening onto a covered outdoor patio on the Skye Canyon campus"
+          style={{ width: '100%', borderRadius: 'var(--radius-md)', objectFit: 'cover', maxHeight: 420 }}
         />
+        <Typography variant="h1" sx={{ fontSize: 'var(--text-4xl)', fontWeight: 700, marginTop: 'var(--spacing-lg)' }}>
+          Montessori homeschool co-op in Skye Canyon
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}>
+          Preschool-aged through 8th grade · Openings at every age · Northwest Las Vegas (89149)
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          A small, in-person learning community where homeschool moms teach, children learn hands-on and outdoors, and families grow together. Bring your kids, share your gifts, and let us coordinate the schedule.
+        </Typography>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 'var(--spacing-lg)' }}>
+          <Button component={RouterLink} to="/tour" variant="contained" sx={buttonSx}>
+            Book a tour
+          </Button>
+          <Button component={RouterLink} to="/teach" variant="outlined" sx={buttonSx}>
+            Teach with us
+          </Button>
+        </div>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {statusBanner}
+        </Typography>
+        <Typography variant="body2" sx={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}>
+          Small mixed-age community · Director Hannah Olsen, mother of four · Contribution always required — teaching time counts, or $25/hour in lieu · Exact address shared with tour families for privacy.
+        </Typography>
       </ContentContainer>
 
-      <ContentContainer
-        component="section"
-        aria-labelledby="home-nondiscrimination-notice-title"
-        variant="card"
-        spacing="lg"
-        style={{
-          textAlign: 'left',
-          background: 'var(--white)',
-          color: 'var(--text-dark)',
-          border: '3px solid var(--primary-blue)',
-          boxShadow: 'var(--shadow-lg)',
-        }}
-      >
-        <Typography
-          id="home-nondiscrimination-notice-title"
-          variant="h2"
-          component="h2"
-          sx={{
-            color: 'var(--text-dark)',
-            marginBottom: 'var(--spacing-lg)',
-            fontWeight: 700,
-            fontSize: { xs: 'var(--text-2xl)', md: 'var(--text-3xl)' },
-          }}
-        >
-          {nonDiscriminationPolicy.noticeTitle}
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="h2" sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}>
+          Is this your family?
         </Typography>
-        {nonDiscriminationPolicy.fullStatement.map(statement => (
-          <Typography
-            key={statement}
-            variant="body1"
-            sx={{
-              color: 'var(--text-dark)',
-              fontSize: 'var(--text-lg)',
-              lineHeight: 'var(--leading-loose)',
-              marginBottom: 'var(--spacing-md)',
-            }}
-          >
-            {statement}
-          </Typography>
-        ))}
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          You homeschool in Nevada. You can contribute 20 hours a semester or the buyout. We welcome preschool-aged through 8th grade. A tour is the next step.
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {contributionSentence}
+        </Typography>
+        <Button component={RouterLink} to="/tour" variant="contained" sx={{ ...buttonSx, marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}>
+          Book a tour
+        </Button>
+      </ContentContainer>
+
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="h2" sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}>
+          A day at Skye View
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          Children learn hands-on and outdoors in a small mixed-age community. Homeschool moms teach, and we coordinate the schedule.
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {flexibleHoursLine}
+        </Typography>
+      </ContentContainer>
+
+      <ContentContainer id="programs" variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="h2" sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}>
+          Programs by age
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {ageBands.join(' · ')}. Preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade.
+        </Typography>
+      </ContentContainer>
+
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="h2" sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}>
+          Donation and contribution
+        </Typography>
+        <div style={{ overflowX: 'auto', marginTop: 'var(--spacing-lg)' }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+            <thead>
+              <tr>
+                <th style={{ padding: '16px' }} />
+                {scheduleRows.map(row => (
+                  <th key={row.id} style={{ padding: '16px' }}>{row.name}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" style={{ padding: '16px' }}>Schedule</th>
+                {scheduleRows.map(row => (
+                  <td key={row.id} style={{ padding: '16px' }}>{row.schedule}</td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row" style={{ padding: '16px' }}>Donation</th>
+                {scheduleRows.map(row => (
+                  <td key={row.id} style={{ padding: '16px' }}>{row.donation}</td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row" style={{ padding: '16px' }}>Contribution</th>
+                {scheduleRows.map(row => (
+                  <td key={row.id} style={{ padding: '16px' }}>{contributionSentence}</td>
+                ))}
+              </tr>
+              <tr>
+                <th scope="row" style={{ padding: '16px' }}>Best for</th>
+                {scheduleRows.map(row => (
+                  <td key={row.id} style={{ padding: '16px' }}>{row.bestFor}</td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {taxSentence}
+        </Typography>
+        <Button component={RouterLink} to="/schedule" variant="outlined" sx={{ ...buttonSx, marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}>
+          Schedule & Contribution
+        </Button>
+      </ContentContainer>
+
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="h2" sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}>
+          Meet Hannah
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          Hannah Olsen is Director and a mother of four.
+        </Typography>
+        <Button component={RouterLink} to="/teachers" variant="outlined" sx={{ ...buttonSx, marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}>
+          Meet Hannah
+        </Button>
+      </ContentContainer>
+
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="h2" sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}>
+          Teach with us
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          Teach with us, mama — bring your kids. Teaching time counts toward the family contribution.
+        </Typography>
+        <Button component={RouterLink} to="/teach" variant="contained" sx={{ ...buttonSx, marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}>
+          Teach with us
+        </Button>
+      </ContentContainer>
+
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="h2" sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}>
+          Top questions
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {contributionSentence}
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {area} {privacySentence}
+        </Typography>
+        <Button component={RouterLink} to="/faq" variant="outlined" sx={{ ...buttonSx, marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}>
+          FAQ
+        </Button>
+      </ContentContainer>
+
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="h2" sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}>
+          Tour and contact
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {organizationName}. {area}
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {privacySentence}
+        </Typography>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 'var(--spacing-lg)' }}>
+          <Button component={RouterLink} to="/tour" variant="contained" sx={buttonSx}>
+            Book a tour
+          </Button>
+          <PhoneContact variant="button">Call/text Hannah</PhoneContact>
+        </div>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          Email Hannah at {email}.
+        </Typography>
+      </ContentContainer>
+
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="body1" sx={{ lineHeight: 1.5 }}>
+          Farm Animal Time: hands-on time with farm animals as part of campus life.
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}>
+          Community Giveaway: a community sharing program through Skye View; ask Hannah for current details.
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}>
+          Spanish: Spanish enrichment is part of the learning experience; ask Hannah how it fits each age band.
+        </Typography>
       </ContentContainer>
     </CanvasView>
   );

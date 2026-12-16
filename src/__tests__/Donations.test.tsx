@@ -1,13 +1,12 @@
 import { MemoryRouter } from 'react-router-dom';
 import { screen } from '@testing-library/react';
 
-import { donationPolicy } from '../config/donationPolicy';
-import { PRIMARY_NAVIGATION_ITEMS } from '../i18n/site/navigation';
+import { taxSentence } from '../config/publicCopy';
 import { render } from '../utils/testUtils';
 import { Donations } from '../views/Donations';
 
 describe('Donations page', () => {
-  test('offers a Venmo donation to @MSVABC and the 501(c)(3) footnote', () => {
+  test('points families to the schedule and the pending tax sentence', () => {
     render(
       <MemoryRouter>
         <Donations />
@@ -15,30 +14,13 @@ describe('Donations page', () => {
     );
 
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Donate' })
+      screen.getByRole('heading', { level: 1, name: 'Family contribution' })
     ).toBeInTheDocument();
+    expect(screen.getByText(taxSentence)).toBeInTheDocument();
     expect(
-      screen.getByRole('link', {
-        name: 'Donate on Venmo to @MSVABC (opens in a new tab)',
-      })
-    ).toHaveAttribute('href', donationPolicy.giving.url);
-    expect(screen.getByText('@MSVABC')).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        'Montessori Skye View is a 501(c)(3) in progress, soon to be finalized with the IRS.'
-      )
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'View co-op programs' })
+      screen.getByRole('link', { name: 'View Schedule & Contribution' })
     ).toHaveAttribute('href', '/schedule');
-  });
-
-  test('registers Donate in the primary navigation', () => {
-    expect(PRIMARY_NAVIGATION_ITEMS).toContainEqual(
-      expect.objectContaining({
-        text: 'Donate',
-        path: '/donations',
-      })
-    );
+    expect(document.body.textContent).not.toMatch(/Venmo/);
+    expect(document.body.textContent).not.toMatch(/currently tax-deductible/);
   });
 });

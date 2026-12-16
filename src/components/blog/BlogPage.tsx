@@ -16,7 +16,7 @@ const BlogPage: React.FC = () => {
   // Update document title for SEO
   useEffect(() => {
     document.title =
-      'Learning Insights & Resources | Skye View Community Hub';
+      'Learning Insights & Resources | Montessori Skye View';
   }, []);
 
   return (

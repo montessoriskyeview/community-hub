@@ -41,7 +41,7 @@ export const NonDiscriminationPolicy = () => {
             marginBottom: 'var(--spacing-md)',
           }}
         >
-          The statement below is Montessori Skye View Learning Center&apos;s
+          The statement below is Montessori Skye View&apos;s
           nondiscriminatory policy as to students.
         </Typography>
         {nonDiscriminationPolicy.fullStatement.map(statement => (

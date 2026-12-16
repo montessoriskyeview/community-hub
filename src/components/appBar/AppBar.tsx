@@ -6,8 +6,12 @@ import IconButton from '@mui/material/IconButton';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useState, useRef, useEffect } from 'react';
 import { DrawerContent } from './DrawerContent';
-import { EnrollmentButtons } from '../shared/EnrollmentButtons';
+import { Button } from '@mui/material';
 import { Link } from 'react-router-dom';
+import {
+  BOOK_TOUR_ITEM,
+  PRIMARY_NAVIGATION_ITEMS,
+} from '../../i18n/site/navigation';
 
 const drawerWidth = 240;
 
@@ -80,7 +84,66 @@ export const AppBar = () => {
       role="banner"
       aria-label="Main navigation"
     >
-      <Toolbar>
+      <Toolbar sx={{ gap: 1 }}>
+        <Box
+          component="div"
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            minHeight: 56,
+            flexGrow: 1,
+            minWidth: 0,
+          }}
+        >
+          <Link
+            to="/"
+            style={{
+              textDecoration: 'none',
+              color: 'inherit',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+            }}
+          >
+            <img
+              src={`${process.env.PUBLIC_URL}/logo192.png`}
+              alt=""
+              width={32}
+              height={32}
+            />
+            <Typography
+              variant="h6"
+              component="span"
+              sx={{ fontWeight: 700, color: 'var(--text-dark)' }}
+            >
+              Montessori Skye View
+            </Typography>
+          </Link>
+        </Box>
+        <Box
+          component="nav"
+          aria-label="Main"
+          sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1 }}
+        >
+          {PRIMARY_NAVIGATION_ITEMS.map(item => (
+            <Button
+              key={item.key}
+              component={Link}
+              to={item.path}
+              sx={{ minHeight: 44, color: 'var(--text-dark)' }}
+            >
+              {item.text}
+            </Button>
+          ))}
+          <Button
+            component={Link}
+            to={BOOK_TOUR_ITEM.path}
+            variant="contained"
+            sx={{ minHeight: 44 }}
+          >
+            {BOOK_TOUR_ITEM.text}
+          </Button>
+        </Box>
         <IconButton
           ref={menuButtonRef}
           color="inherit"
@@ -89,11 +152,13 @@ export const AppBar = () => {
           aria-controls="navigation-drawer"
           aria-haspopup="true"
           onClick={handleDrawerOpen}
-          edge="start"
+          edge="end"
           sx={{
-            mr: 2,
+            display: { xs: 'inline-flex', md: 'none' },
+            minWidth: 44,
+            minHeight: 44,
             ...(drawerOpen && { display: 'none' }),
-            color: 'var(--text-dark)', // Ensure proper contrast for icon
+            color: 'var(--text-dark)',
             '&:hover': {
               backgroundColor: 'var(--light-gray)',
             },
@@ -101,67 +166,6 @@ export const AppBar = () => {
         >
           <MenuIcon />
         </IconButton>
-        <Box
-          component="div"
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            width: '100%',
-            justifyContent: 'space-between',
-            minHeight: { xs: 56, md: 64 },
-            px: { xs: 1, md: 2 },
-            flexDirection: { xs: 'column', md: 'row' },
-            gap: { xs: 1, md: 0 },
-          }}
-        >
-          <Typography
-            variant="h6"
-            noWrap
-            component="h1"
-            color="text" // Use theme text color for proper contrast
-            sx={{
-              flexGrow: 1,
-              fontWeight: 700,
-              textAlign: { xs: 'center', md: 'left' },
-              mb: { xs: 0, md: 0 }, // Remove bottom margin on mobile
-              display: 'flex',
-              alignItems: 'center', // Center vertically
-              justifyContent: { xs: 'center', md: 'flex-start' },
-              minHeight: { xs: 56, md: 'auto' }, // Match toolbar height on mobile
-            }}
-          >
-            <Link
-              to="/"
-              style={{
-                textDecoration: 'none',
-                color: 'inherit',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'inherit',
-                outline: 'none',
-              }}
-              onFocus={e => {
-                e.target.style.outline = 'none';
-              }}
-              onBlur={e => {
-                e.target.style.outline = 'none';
-              }}
-            >
-              Skye View
-            </Link>
-          </Typography>
-          <Box
-            component="div"
-            sx={{
-              display: { xs: 'none', md: 'block' }, // Hide on mobile, show on desktop
-            }}
-          >
-            <EnrollmentButtons
-              variant="primary"
-              maxButtons={2} // Limit to 2 buttons in the app bar
-            />
-          </Box>
-        </Box>
         <DrawerContent
           open={drawerOpen}
           handleDrawerClose={handleDrawerClose}

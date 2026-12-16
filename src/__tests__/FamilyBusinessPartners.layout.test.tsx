@@ -29,32 +29,32 @@ const renderWithRouter = (element: React.ReactElement) =>
   render(<MemoryRouter>{element}</MemoryRouter>);
 
 describe('Family Business Partners layout with listings', () => {
-  test('places sponsor listings above the page CTA', () => {
+  test('asks supporters to email Hannah and does not show empty tiers', () => {
     renderWithRouter(<FamilyBusinessPartners />);
 
-    const listing = screen.getByRole('heading', {
-      name: exampleSponsor.businessName,
-    });
-    const cta = screen.getAllByRole('link', { name: /become a sponsor/i })[0];
-
     expect(
-      listing.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING
-    ).toBeTruthy();
+      screen.getByText(
+        'Interested in supporting Montessori Skye View? Email Hannah at nwlvmontessori@gmail.com.'
+      )
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /become a sponsor/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: exampleSponsor.businessName })
+    ).not.toBeInTheDocument();
   });
 
-  test('places homepage listings above the featured partner CTA', () => {
+  test('keeps sponsor listings off the homepage', () => {
     renderWithRouter(<Home />);
 
-    const listing = screen.getByRole('heading', {
-      name: exampleSponsor.businessName,
-    });
-    const cta = screen.getByRole('link', {
-      name: /learn about family business partners/i,
-    });
-
     expect(
-      listing.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING
-    ).toBeTruthy();
+      screen.queryByRole('heading', { name: exampleSponsor.businessName })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Montessori homeschool co-op in Skye Canyon',
+      })
+    ).toBeInTheDocument();
   });
 
   test('keeps empty-tier CTAs after listings in the reusable directory', () => {

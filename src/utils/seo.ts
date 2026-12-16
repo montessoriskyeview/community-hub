@@ -1,5 +1,12 @@
-// SEO Utility Functions for Montessori Skye View Community Hub
+// SEO helpers. Public strings match src/config/publicCopy.ts.
 import { PHONE_INTERNATIONAL } from '../components/shared/contactUtils';
+import {
+  ageDescription,
+  area,
+  email,
+  organizationName,
+  privacySentence,
+} from '../config/publicCopy';
 
 export interface ISEOMetadata {
   title: string;
@@ -26,11 +33,11 @@ export interface IStructuredData {
 
 // Default SEO metadata for the site
 export const defaultSEO: ISEOMetadata = {
-  title: 'Montessori Skye View Community Hub | Homeschool Co-op Las Vegas',
+  title: 'Montessori Skye View | Homeschool co-op in Skye Canyon',
   description:
-    'A Las Vegas homeschool cooperative where families come together to educate, support, and grow. Contribution is required. The hub also offers Farm Animal Time and a resident giveaway.',
+    'Montessori homeschool co-op in Skye Canyon. Preschool-aged through 8th grade. Private campus in Northwest Las Vegas (89149).',
   keywords:
-    'community hub Las Vegas, Montessori parent cooperative, Farm Animal Time, community giveaway, homeschool co-op Las Vegas',
+    'Montessori Skye View, homeschool co-op Las Vegas, Skye Canyon, preschool through 8th grade',
   ogType: 'website',
   twitterCard: 'summary_large_image',
 };
@@ -91,7 +98,7 @@ const updateOpenGraph = (metadata: ISEOMetadata) => {
       property: 'og:image:alt',
       content:
         metadata.ogImageAlt ||
-        "Montessori Skye View Community Hub - Don't compromise on education",
+        'Montessori Skye View — homeschool co-op in Skye Canyon',
     },
     { property: 'og:image:type', content: 'image/png' },
     {
@@ -172,15 +179,15 @@ export const generateBlogPostStructuredData = (post: any): IStructuredData => {
     dateModified: post.publishDate,
     publisher: {
       '@type': 'Organization',
-      name: 'Montessori Skye View Community Hub',
+      name: organizationName,
       logo: {
         '@type': 'ImageObject',
-        url: 'https://skyviewlearning.com/logo.png',
+        url: 'https://montessoriskyeview.com/logo192.png',
       },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://skyviewlearning.com/blog/${post.slug}`,
+      '@id': `https://montessoriskyeview.com/blog/${post.slug}`,
     },
     image: post.featuredImage
       ? {
@@ -196,29 +203,25 @@ export const generateOrganizationStructuredData = (): IStructuredData => {
   return {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
-    name: 'Montessori Skye View Community Hub',
-    description:
-      'Las Vegas community hub with a Montessori homeschool parent cooperative, Farm Animal Time, and community giveaway programs.',
-    url: 'https://skyviewlearning.com',
-    logo: 'https://skyviewlearning.com/logo.png',
+    name: organizationName,
+    description: `${area} ${privacySentence}`,
+    url: 'https://montessoriskyeview.com',
+    logo: 'https://montessoriskyeview.com/logo192.png',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Las Vegas',
       addressRegion: 'NV',
+      postalCode: '89149',
       addressCountry: 'US',
     },
     telephone: PHONE_INTERNATIONAL,
-    email: 'info@skyviewlearning.com',
-    sameAs: [
-      'https://www.facebook.com/skyviewlearning',
-      'https://www.instagram.com/skyviewlearning',
-    ],
+    email,
     areaServed: {
       '@type': 'City',
       name: 'Las Vegas',
     },
     serviceType: 'Montessori Education',
-    ageRange: '3-11 years',
+    ageRange: ageDescription,
   };
 };
 
