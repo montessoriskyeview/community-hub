@@ -8,5 +8,8 @@ Disallow: /teach/storage
 # Sitemap location
 Sitemap: https://montessoriskyeview.com/sitemap.xml
 
+# Agentic Resource Discovery manifest (ARD)
+Agentmap: https://montessoriskyeview.com/ard.json
+
 # Crawl-delay for respectful crawling
 # Crawl-delay: 1

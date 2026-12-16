@@ -17,11 +17,41 @@
     to = "/tour"
     status = 301
 
+  ## Keep the ARD well-known path on JSON. The SPA fallback would otherwise
+  ## return index.html, which fails the agentic-browsing audit.
+  [[redirects]]
+    from = "/.well-known/ard.json"
+    to = "/ard.json"
+    status = 200
+    force = true
+
   ## Redirect for Single Page Applications like create-react-app.
   [[redirects]]
     from = "/*"
     to = "/index.html"
     status = 200
+
+[[headers]]
+  for = "/ard.json"
+  [headers.values]
+    Content-Type = "application/ai-catalog+json; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/.well-known/ard.json"
+  [headers.values]
+    Content-Type = "application/ai-catalog+json; charset=utf-8"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+
+[[headers]]
+  for = "/agents/*"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
 
   ## (optional) Settings for Netlify Dev
   ## https://github.com/netlify/cli/blob/main/docs/netlify-dev.md#project-detection

@@ -1,0 +1,78 @@
+{
+  "specVersion": "0.91",
+  "host": {
+    "displayName": "Montessori Skye View",
+    "identifier": "https://montessoriskyeview.com/",
+    "documentationUrl": "https://montessoriskyeview.com/llms.txt",
+    "logoUrl": "https://montessoriskyeview.com/logo192.png"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:montessoriskyeview.com:guide:dropoff",
+      "displayName": "Drop-off experience",
+      "type": "application/agent-skills+md",
+      "url": "https://montessoriskyeview.com/agents/dropoff.md",
+      "description": "Campus day at the Skye Canyon homeschool co-op: part-time, full-time, and drop-in hours, suggested donations, and how families bring children.",
+      "capabilities": ["DropoffExperience"],
+      "tags": ["drop-off", "dropoff", "schedule", "full-time", "part-time", "drop-in"],
+      "updatedAt": "2026-12-16T15:30:00Z",
+      "representativeQueries": [
+        "What is drop-off like at Montessori Skye View?",
+        "Can I bring my child for the full day in Skye Canyon?",
+        "What are part-time, full-time, and drop-in hours?",
+        "What is the suggested donation for full-time?",
+        "What does a campus day look like from preschool through 8th grade?"
+      ]
+    },
+    {
+      "identifier": "urn:air:montessoriskyeview.com:guide:teach",
+      "displayName": "Mother-teacher network",
+      "type": "application/agent-skills+md",
+      "url": "https://montessoriskyeview.com/agents/teach.md",
+      "description": "Homeschool moms teach at Montessori Skye View. Sign up to teach, bring your kids, and join the substitute rotation Hannah screens.",
+      "capabilities": ["TeachSignup", "MotherTeacherNetwork"],
+      "tags": ["teach", "mother-teacher", "substitute", "volunteer", "signup"],
+      "updatedAt": "2026-12-16T15:30:00Z",
+      "representativeQueries": [
+        "How do I sign up to teach at Montessori Skye View?",
+        "Can homeschool moms teach and bring their kids?",
+        "What is the mother-teacher network?",
+        "How are substitute teachers screened?",
+        "Do teaching hours count toward the family contribution?"
+      ]
+    },
+    {
+      "identifier": "urn:air:montessoriskyeview.com:guide:visit",
+      "displayName": "Book a tour, enrollment, and contact",
+      "type": "application/agent-skills+md",
+      "url": "https://montessoriskyeview.com/agents/visit.md",
+      "description": "Book a tour, open the enrollment form, and reach Hannah Olsen by phone or email. Families can join midyear.",
+      "capabilities": ["BookTour", "Enrollment", "Contact"],
+      "tags": ["tour", "enrollment", "registration", "contact", "phone"],
+      "updatedAt": "2026-12-16T15:30:00Z",
+      "representativeQueries": [
+        "How do I book a tour of Montessori Skye View?",
+        "How do I enroll my child?",
+        "What is the phone number and email for the co-op?",
+        "Who is the director I should contact?",
+        "Can our family join midyear?"
+      ]
+    },
+    {
+      "identifier": "urn:air:montessoriskyeview.com:guide:overview",
+      "displayName": "Site overview",
+      "type": "application/agent-skills+md",
+      "url": "https://montessoriskyeview.com/agents/overview.md",
+      "description": "Overview of the Montessori Skye View public site, excluding the blog, and still leading with drop-off, teaching, and the visit.",
+      "capabilities": ["SiteOverview"],
+      "tags": ["overview", "homeschool-co-op", "skye-canyon", "las-vegas"],
+      "updatedAt": "2026-12-16T15:30:00Z",
+      "representativeQueries": [
+        "What is Montessori Skye View?",
+        "Give me an overview of the Skye Canyon homeschool co-op",
+        "Which pages explain the campus without the blog?",
+        "What programs does the co-op offer?"
+      ]
+    }
+  ]
+}
