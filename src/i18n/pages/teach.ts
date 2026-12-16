@@ -18,7 +18,7 @@ export const teachPageContent = {
     'Substitute moms enroll their own children too — part-time enrollment is fine — so your kids learn alongside the children you teach.',
   heroExperience: 'Preferred professional or homeschool teaching experience.',
   heroContribution:
-    'Teaching time counts toward the family contribution. Paid or drop-off opportunities are possibilities only, discussed with us, never guaranteed.',
+    'Teaching time counts toward the family contribution. Paid or drop-off opportunities are possibilities depending on experience and contribution.',
   heroReply:
     "Tell us you're interested and we'll reply within 48 hours to schedule a short screening chat. Already screened? We'll reach out within 24 hours.",
   screeningTitle: 'Tell us you are interested',
