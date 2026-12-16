@@ -645,11 +645,17 @@ describe('teach recruiting copy', () => {
       'Your request has been sent to Hannah. She will reach out to you within 48 hours.'
     );
     expect(teachPageContent.heroContribution).toContain('family contribution');
+    expect(teachPageContent.vettingHeading).toBe('How we vet substitute teachers.');
+    expect(teachPageContent.vettingParagraph).toBe(
+      'Every first-time volunteer starts with a short screening chat with Hannah, our Director. Your first few classes are supervised, so you are never thrown in alone — and neither are our kids. Volunteers who have homeschooled their own children are vetted through screening and supervised classes; a background check is required for everyone else. Hannah replies within 48 hours, and within 24 hours when a next-day teaching need comes up for already-screened volunteers.'
+    );
+    expect(teachPageContent.vettingParagraph).toContain('supervised');
+    expect(teachPageContent.vettingHeading).not.toMatch(/no background check/i);
+    expect(teachPageContent.vettingParagraph).not.toMatch(/no background check/i);
     const copy = JSON.stringify(teachPageContent);
     expect(copy.toLowerCase()).not.toContain('confirmed when you sign up');
     expect(copy).not.toContain('1/2-hour');
     expect(copy).not.toContain('1/2 hour');
-    expect(copy.toLowerCase()).not.toContain('background check');
     expect(copy.toLowerCase()).not.toContain('tuition');
     expect(copy.toLowerCase()).not.toContain('billing');
     expect(copy.toLowerCase()).not.toContain('pricing');

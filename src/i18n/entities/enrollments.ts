@@ -12,10 +12,10 @@ export interface EnrollmentPeriod {
 
 export type EnrollmentSlot = EnrollmentPeriod | null;
 
-// The Google Form itself is not editable from this repository.
-// Its published title is still "Skye View Homeschool Pod Enrollment Application"
-// and one choice is still "Part-time (M-TR, 11:30-3:30)".
-// Those strings are not repeated on the site. The title below is the public name.
+// The Google Form is hosted outside this repository, so its published title
+// and choices cannot be edited here. Public pages call it the Montessori Skye
+// View enrollment form and list the age bands and schedules from publicCopy.
+// Do not repeat an older form title or an older schedule block on the site.
 const slot1: EnrollmentSlot = null;
 
 const slot2: EnrollmentSlot = {

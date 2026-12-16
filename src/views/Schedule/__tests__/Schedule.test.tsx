@@ -34,6 +34,10 @@ describe('Schedule Component', () => {
     expect(screen.getByText(workedExamplesSentence)).toBeInTheDocument();
     expect(screen.getByText(hannahQuestionsLine)).toBeInTheDocument();
     expect(screen.getByText(flexibleHoursLine)).toBeInTheDocument();
+    expect(screen.getByText(/Need different hours\?/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/flexible options for parents who need other accommodations/)
+    ).toBeInTheDocument();
     expect(screen.getByText(taxSentence)).toBeInTheDocument();
     expect(
       screen.getByText(/Scroll sideways to see Part-time, Full-time, and Drop-in/)

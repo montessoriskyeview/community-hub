@@ -22,6 +22,9 @@ export const teachPageContent = {
   heroReply:
     "Tell us you're interested and Hannah will reply within 48 hours to schedule a short screening chat. Already screened? We'll reach out within 24 hours.",
   screeningTitle: 'Tell us you are interested',
+  vettingHeading: 'How we vet substitute teachers.',
+  vettingParagraph:
+    'Every first-time volunteer starts with a short screening chat with Hannah, our Director. Your first few classes are supervised, so you are never thrown in alone — and neither are our kids. Volunteers who have homeschooled their own children are vetted through screening and supervised classes; a background check is required for everyone else. Hannah replies within 48 hours, and within 24 hours when a next-day teaching need comes up for already-screened volunteers.',
   nameLabel: 'Your name',
   phoneLabel: 'Phone',
   emailLabel: 'Email',

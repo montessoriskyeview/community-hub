@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import {
   CssBaseline,
   ThemeProvider,
@@ -14,21 +14,22 @@ import {
   useLocation,
 } from 'react-router-dom';
 
+import { AppBar } from './components/appBar/AppBar';
 import { SEO } from './components/shared/SEO';
 import { ConsentBanner } from './components/shared/ConsentBanner';
 import { FormActionScroll } from './components/shared/FormActionScroll';
 import { GlobalFooter } from './components/shared/GlobalFooter';
+import { MobileHeroCTA } from './components/shared/MobileHeroCTA';
+import { StatusBanner } from './components/shared/StatusBanner';
 import { ROUTE_SEO_CONFIGS } from './i18n/seo/routes';
-import { getBlogPostBySlug } from './data/blogPosts';
 import { ErrorPage } from './views/ErrorView';
+import { Home } from './views/Home';
 import { useQueryParams } from './hooks/useQueryParams';
 import { performanceOptimizer, trackPageView } from './utils/performance';
 import { TOUR_LEGACY_ROUTE, TOUR_ROUTE } from './tour/copy';
+import './site-frame.css';
 
-// Lazy load components for better performance during peak hours
-const Home = React.lazy(() =>
-  import('./views/Home').then(module => ({ default: module.Home }))
-);
+// Other routes stay in their own chunks. Home is part of the first script.
 const ParentInvolvement = React.lazy(() =>
   import('./views/ParentInvolvement').then(module => ({
     default: module.ParentInvolvement,
@@ -192,15 +193,96 @@ const QueryParamHandler: React.FC = () => {
   return null;
 };
 
+interface IBlogArticleSeo {
+  title: string;
+  description: string;
+  keywords?: string;
+  image?: string;
+  url: string;
+  type?: 'article';
+  author?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  section?: string;
+  tags?: string[];
+  noindex?: boolean;
+}
+
 // Component to handle SEO updates based on current route
 const SEOUpdater: React.FC = () => {
   const location = useLocation();
-
   const path = location.pathname;
+  const isBlogArticle = path.startsWith('/blog/') && path !== '/blog/';
+  const [blogSeo, setBlogSeo] = useState<IBlogArticleSeo | null>(null);
+
+  useEffect(() => {
+    if (!isBlogArticle) {
+      setBlogSeo(null);
+      return undefined;
+    }
+
+    let cancelled = false;
+    setBlogSeo(null);
+    const slug = path.slice('/blog/'.length);
+
+    import('./data/blogPosts').then(({ getBlogPostBySlug }) => {
+      if (cancelled) {
+        return;
+      }
+      const post = getBlogPostBySlug(slug);
+      if (!post) {
+        setBlogSeo({
+          title: 'Blog Post Not Found | Montessori Skye View',
+          description: 'That article is not on the Montessori Skye View blog.',
+          url: path,
+          noindex: true,
+        });
+        return;
+      }
+      setBlogSeo({
+        title: `${post.title} | Montessori Skye View`,
+        description: post.excerpt,
+        keywords: post.tags.join(', '),
+        image: post.featuredImage,
+        url: `/blog/${post.slug}`,
+        type: 'article',
+        author: post.author.name,
+        publishedTime: post.publishDate,
+        modifiedTime: post.publishDate,
+        section: post.category,
+        tags: post.tags,
+      });
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isBlogArticle, path]);
+
+  if (isBlogArticle && !blogSeo) {
+    return null;
+  }
+
   let seoConfig;
   let noindex = false;
 
-  switch (path) {
+  if (isBlogArticle && blogSeo) {
+    noindex = Boolean(blogSeo.noindex);
+    seoConfig = {
+      title: blogSeo.title,
+      description: blogSeo.description,
+      keywords: blogSeo.keywords,
+      image: blogSeo.image,
+      url: blogSeo.url,
+      type: blogSeo.type,
+      author: blogSeo.author,
+      publishedTime: blogSeo.publishedTime,
+      modifiedTime: blogSeo.modifiedTime,
+      section: blogSeo.section,
+      tags: blogSeo.tags,
+    };
+  } else {
+    switch (path) {
     case '/':
       seoConfig = ROUTE_SEO_CONFIGS.home;
       break;
@@ -321,33 +403,8 @@ const SEOUpdater: React.FC = () => {
       };
       break;
     default:
-      if (path.startsWith('/blog/')) {
-        const post = getBlogPostBySlug(path.slice('/blog/'.length));
-        if (post) {
-          seoConfig = {
-            title: `${post.title} | Montessori Skye View`,
-            description: post.excerpt,
-            keywords: post.tags.join(', '),
-            image: post.featuredImage,
-            url: `/blog/${post.slug}`,
-            type: 'article' as const,
-            author: post.author.name,
-            publishedTime: post.publishDate,
-            modifiedTime: post.publishDate,
-            section: post.category,
-            tags: post.tags,
-          };
-        } else {
-          noindex = true;
-          seoConfig = {
-            title: 'Blog Post Not Found | Montessori Skye View',
-            description: 'That article is not on the Montessori Skye View blog.',
-            url: path,
-          };
-        }
-        break;
-      }
       seoConfig = ROUTE_SEO_CONFIGS.home;
+    }
   }
 
   const isPrivatePractice =
@@ -364,16 +421,22 @@ const SEOUpdater: React.FC = () => {
   );
 };
 
-const AppChrome: React.FC = () => {
+const SiteFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname } = useLocation();
   if (pathname === '/chess') {
-    return null;
+    return <>{children}</>;
   }
 
   return (
     <>
-      <GlobalFooter />
-      <ConsentBanner />
+      <AppBar />
+      <div className="site-frame">
+        <StatusBanner />
+        {children}
+        <GlobalFooter />
+        <ConsentBanner />
+      </div>
+      <MobileHeroCTA />
     </>
   );
 };
@@ -537,6 +600,7 @@ function App() {
           <QueryParamHandler />
           <SEOUpdater />
           <FormActionScroll />
+          <SiteFrame>
           <main id="main-content" role="main">
             <Suspense fallback={<LoadingSpinner />}>
               <Routes>
@@ -593,7 +657,7 @@ function App() {
               </Routes>
             </Suspense>
           </main>
-          <AppChrome />
+          </SiteFrame>
           {/* <PerformanceDashboard /> */}
           {/* <CSSPerformanceMonitor /> */}
         </BrowserRouter>

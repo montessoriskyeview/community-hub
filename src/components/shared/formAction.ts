@@ -23,15 +23,56 @@ export const isFormActionState = (state: unknown): state is FormActionState =>
       (state as { scrollToForm?: unknown }).scrollToForm === true
   );
 
+const prefersReducedMotion = (): boolean =>
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export const scrollBehavior = (): ScrollBehavior =>
+  prefersReducedMotion() ? 'auto' : 'smooth';
+
 /** Scroll the page to the top. Smooth unless the user prefers reduced motion. */
 export const scrollToPageTop = (): void => {
-  const reduceMotion =
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   window.scrollTo({
     top: 0,
     left: 0,
-    behavior: reduceMotion ? 'auto' : 'smooth',
+    behavior: scrollBehavior(),
   });
 };
+
+/** Scroll a hash target into view, under the fixed header. */
+export const scrollToHash = (hash: string): boolean => {
+  const id = decodeURIComponent(hash.replace(/^#/, ''));
+  if (!id || typeof document === 'undefined') {
+    return false;
+  }
+  const target = document.getElementById(id);
+  if (!target) {
+    return false;
+  }
+  target.scrollIntoView({ block: 'start', behavior: scrollBehavior() });
+  return true;
+};
+
+/**
+ * Programs is an in-page anchor. A second tap while that hash is already
+ * current still needs to move the section up under the header.
+ */
+export const handleInPageHashClick =
+  (path: string) =>
+  (event: { preventDefault: () => void }): void => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const hashIndex = path.indexOf('#');
+    if (hashIndex === -1) {
+      return;
+    }
+    const pathname = path.slice(0, hashIndex) || '/';
+    const hash = path.slice(hashIndex);
+    if (window.location.pathname !== pathname || window.location.hash !== hash) {
+      return;
+    }
+    if (scrollToHash(hash)) {
+      event.preventDefault();
+    }
+  };

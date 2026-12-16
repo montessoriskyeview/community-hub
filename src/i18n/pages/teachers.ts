@@ -2,6 +2,9 @@ export const teachersPageContent = {
   heroTitle: '👩‍🏫 Meet Our Teachers',
   heroDescription:
     'Hannah Olsen is Director and a mother of four.',
+  safetyTitle: 'Who is with your children?',
+  safetyDescription:
+    'Hannah Olsen, our Director and a mother of four, screens every volunteer teacher personally. New volunteers teach their first few classes supervised.',
   photoAltSuffix: 'photo',
   montessoriDifferenceTitle: '🌟 The Cooperative Difference',
   montessoriDifferenceDescription:

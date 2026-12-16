@@ -25,5 +25,9 @@ describe('Schedule last row stays visible', () => {
     ).toBeInTheDocument();
     expect(screen.getAllByText(contributionSentence).length).toBeGreaterThan(0);
     expect(screen.getByText(flexibleHoursLine)).toBeInTheDocument();
+    expect(screen.getByText(/Need different hours\?/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/flexible options for parents who need other accommodations/)
+    ).toBeInTheDocument();
   });
 });

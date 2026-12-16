@@ -9,7 +9,6 @@ import {
   organizationName,
   phone,
   privacySentence,
-  statusBanner,
 } from '../../config/publicCopy';
 import { trackEvent } from '../../utils/analytics';
 import { TOUR_SUBMIT_EVENT, tourSubmitParams } from '../../tour/analytics';
@@ -192,7 +191,6 @@ const TourPage = () => {
             Book a tour
           </h1>
           <p className={styles['tour-reply']}>{TOUR_REPLY}</p>
-          <p className={styles['tour-copy']}>{statusBanner}</p>
           <p className={styles['tour-copy']}>{TOUR_PAPERWORK}</p>
           <div className={styles['tour-location']} data-testid="tour-location">
             <p className={styles['tour-copy']}>{area}</p>

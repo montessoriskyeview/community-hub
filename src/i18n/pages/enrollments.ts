@@ -1,8 +1,7 @@
-import { statusBanner } from '../../config/publicCopy';
-
 export const enrollmentsPageContent = {
   heroTitle: 'Enrollment',
-  heroDescription: statusBanner,
+  heroDescription:
+    'The enrollment form is a separate step from booking a tour.',
   currentlyOpenLabel: 'Open',
   registerNowLabel: 'Enrollment form',
   notAvailableLabel: 'Not available',

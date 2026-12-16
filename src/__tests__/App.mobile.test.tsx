@@ -2,6 +2,7 @@ import React from 'react';
 import { screen, fireEvent } from '@testing-library/react';
 import { render } from '../utils/testUtils';
 import App from '../App';
+import { statusBanner } from '../config/publicCopy';
 
 // Mock the 3D components that might cause issues in tests
 jest.mock('@react-three/fiber', () => ({
@@ -54,6 +55,26 @@ describe('App Component - Mobile Experience', () => {
   });
 
   describe('Mobile Navigation', () => {
+    test('header reaches schedule, teach, FAQ, and tour, with one status banner', async () => {
+      await renderApp(<App />);
+
+      expect(screen.getByRole('banner')).toBeInTheDocument();
+      expect(screen.getByRole('status')).toHaveTextContent(statusBanner);
+      expect(
+        screen.getAllByRole('link', { name: 'Schedule & Contribution', hidden: true }).length
+      ).toBeGreaterThan(0);
+      expect(
+        screen.getAllByRole('link', { name: 'Teach With Us', hidden: true }).length
+      ).toBeGreaterThan(0);
+      expect(
+        screen.getAllByRole('link', { name: 'FAQ', hidden: true }).length
+      ).toBeGreaterThan(0);
+      expect(
+        screen.getAllByRole('link', { name: 'Book a Tour', hidden: true }).length
+      ).toBeGreaterThan(0);
+      expect(screen.getAllByRole('status')).toHaveLength(1);
+    });
+
     test('navigation elements are present and accessible', async () => {
       await renderApp(<App />);
 

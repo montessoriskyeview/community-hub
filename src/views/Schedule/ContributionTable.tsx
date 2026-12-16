@@ -5,6 +5,7 @@ import { HorizontalScroll } from '../../components/shared/HorizontalScroll';
 import { Typography } from '../../components/shared/Typography';
 import {
   contributionSentence,
+  flexibleHoursChartNote,
   flexibleHoursLine,
   hannahQuestionsLine,
   scheduleRows,
@@ -60,6 +61,9 @@ export const ContributionTable = () => {
           </tbody>
         </table>
       </HorizontalScroll>
+      <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+        <strong>Need different hours?</strong>{flexibleHoursChartNote.slice('Need different hours?'.length)}
+      </Typography>
       <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
         {workedExamplesSentence}
       </Typography>

@@ -6,11 +6,11 @@ import { ContentContainer } from '../components/shared/ContentContainer';
 import {
   area,
   contributionSentence,
-  flexibleHoursLine,
+  flexibleHoursFaqAnswer,
   hannahQuestionsLine,
   privacySentence,
-  statusBanner,
   taxSentence,
+  vettingFaqAnswer,
   workedExamplesSentence,
 } from '../config/publicCopy';
 
@@ -35,9 +35,6 @@ export const FaqView = () => {
         <Typography variant="h1" sx={{ fontSize: 'var(--text-4xl)', fontWeight: 700 }}>
           Frequently asked questions
         </Typography>
-        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-          {statusBanner}
-        </Typography>
       </ContentContainer>
 
       <CollapseContainer
@@ -45,6 +42,12 @@ export const FaqView = () => {
         content={answer(
           'Families who homeschool in Nevada. We welcome preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. A tour is the next step.'
         )}
+        spacing="lg"
+      />
+
+      <CollapseContainer
+        title="Who teaches my child, and how are they vetted?"
+        content={answer(vettingFaqAnswer)}
         spacing="lg"
       />
 
@@ -74,7 +77,7 @@ export const FaqView = () => {
 
       <CollapseContainer
         title="Can hours be different?"
-        content={answer(flexibleHoursLine)}
+        content={answer(flexibleHoursFaqAnswer)}
         spacing="lg"
       />
 

@@ -24,6 +24,8 @@ const Harness = () => (
           <>
             <FormActionButton to="/tour">Book a tour</FormActionButton>
             <Link to="/faq">FAQ</Link>
+            <Link to="/#marker">Programs</Link>
+            <div id="marker">Programs section</div>
           </>
         }
       />
@@ -68,13 +70,26 @@ describe('Form action buttons', () => {
     expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'smooth' });
   });
 
-  test('leaves ordinary links at the current scroll position', async () => {
+  test('scrolls ordinary links to the top of the next page', async () => {
     const scrollTo = jest.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
     render(<Harness />);
 
     await userEvent.click(screen.getByRole('link', { name: 'FAQ' }));
 
     expect(await screen.findByRole('heading', { name: 'Questions' })).toBeInTheDocument();
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'smooth' });
+  });
+
+  test('scrolls a hash target into view', async () => {
+    const scrollIntoView = jest.fn();
+    window.HTMLElement.prototype.scrollIntoView = scrollIntoView;
+    const scrollTo = jest.spyOn(window, 'scrollTo').mockImplementation(() => undefined);
+    render(<Harness />);
+
+    await userEvent.click(screen.getByRole('link', { name: 'Programs' }));
+
+    expect(screen.getByText('Programs section')).toBeInTheDocument();
+    expect(scrollIntoView).toHaveBeenCalled();
     expect(scrollTo).not.toHaveBeenCalled();
   });
 

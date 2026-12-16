@@ -1,35 +1,38 @@
-import { Link } from '@mui/material';
+import { Button } from '@mui/material';
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { PrivacyNotice } from '../components/shared/PrivacyNotice';
-import { SchoolList } from '../components/shared/ListText';
-import { getNextActiveEnrollmentPeriod } from '../i18n/entities/enrollments';
-import { CollapseContainer } from '../components/shared/CollapseContainer';
+import { FormActionButton } from '../components/shared/FormActionButton';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { Typography } from '../components/shared/Typography';
+import { getNextActiveEnrollmentPeriod } from '../i18n/entities/enrollments';
 import { registrationPageContent } from '../i18n/pages/registration';
 import { nonDiscriminationPolicy } from '../config/nonDiscriminationPolicy';
+
+const cardStyle = {
+  textAlign: 'left' as const,
+  background: 'var(--white)',
+  color: 'var(--text-dark)',
+  border: '3px solid var(--primary-blue)',
+  boxShadow: 'var(--shadow-lg)',
+};
+
+const buttonSx = {
+  minHeight: 44,
+  padding: '16px 32px',
+  alignSelf: 'flex-start' as const,
+  marginTop: 'var(--spacing-lg)',
+};
 
 export const Registration = () => {
   const currentEnrollmentPeriod = getNextActiveEnrollmentPeriod();
 
   return (
     <CanvasView>
-      <ContentContainer
-        variant="card"
-        spacing="lg"
-        style={{
-          textAlign: 'center',
-          background: 'var(--white)',
-          color: 'var(--text-dark)',
-          border: '3px solid var(--primary-blue)',
-          boxShadow: 'var(--shadow-lg)',
-        }}
-      >
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
         <Typography
-          variant="h2"
+          variant="h1"
           sx={{
             color: 'var(--text-dark)',
-            marginBottom: 'var(--spacing-lg)',
             fontWeight: 700,
             fontSize: 'var(--text-4xl)',
           }}
@@ -40,139 +43,83 @@ export const Registration = () => {
           variant="body1"
           sx={{
             color: 'var(--text-dark)',
-            fontSize: 'var(--text-lg)',
-            lineHeight: 'var(--leading-loose)',
-            fontWeight: 500,
+            fontSize: '1rem',
+            lineHeight: 1.5,
+            marginTop: 'var(--spacing-lg)',
           }}
         >
           {registrationPageContent.heroDescription}
         </Typography>
+        <FormActionButton to="/tour" sx={buttonSx}>
+          Book a tour
+        </FormActionButton>
       </ContentContainer>
 
-      <CollapseContainer
-        title={`${registrationPageContent.currentEnrollmentTitlePrefix} ${currentEnrollmentPeriod.title}`}
-        content={
-          <div>
-          <SchoolList
-            items={[
-              ...registrationPageContent.currentEnrollmentItems,
-              <Link
-                variant="body1"
-                sx={{
-                  cursor: 'pointer',
-                  color: 'var(--primary-blue)',
-                  textDecoration: 'none',
-                  fontWeight: 600,
-                  padding: 'var(--spacing-sm) var(--spacing-md)',
-                  borderRadius: 'var(--radius-sm)',
-                  transition: 'all 0.3s ease',
-                  backgroundColor: 'var(--light-gray)',
-                  display: 'inline-block',
-                  '&:hover': {
-                    backgroundColor: 'var(--primary-blue)',
-                    color: 'var(--white)',
-                    transform: 'translateY(-2px) scale(1.02)',
-                  },
-                }}
-                href={currentEnrollmentPeriod.href}
-              >
-                {registrationPageContent.registerHereLabel}
-              </Link>,
-            ]}
-          />
-          <PrivacyNotice />
-          </div>
-        }
-        spacing="lg"
-      />
-
-      <ContentContainer
-        variant="card"
-        spacing="lg"
-        style={{
-          textAlign: 'center',
-          background: 'var(--white)',
-          color: 'var(--text-dark)',
-          border: '3px solid var(--primary-green)',
-          boxShadow: 'var(--shadow-lg)',
-        }}
-      >
-        <Typography
-          variant="h3"
-          sx={{
-            color: 'var(--text-dark)',
-            marginBottom: 'var(--spacing-lg)',
-            fontWeight: 700,
-          }}
-        >
-          {registrationPageContent.processTitle}
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="h2" sx={{ fontWeight: 700, fontSize: 'var(--text-2xl)' }}>
+          {registrationPageContent.enrollmentTitle}
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {registrationPageContent.ageLine}
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {registrationPageContent.ageBandsLabel}: {registrationPageContent.ageBands}
         </Typography>
         <Typography
-          variant="body1"
-          sx={{
-            color: 'var(--text-dark)',
-            fontSize: 'var(--text-lg)',
-            lineHeight: 'var(--leading-loose)',
-            fontWeight: 500,
-          }}
+          variant="h3"
+          sx={{ marginTop: 'var(--spacing-lg)', fontWeight: 700, fontSize: 'var(--text-xl)' }}
         >
+          {registrationPageContent.scheduleLabel}
+        </Typography>
+        <ul style={{ margin: '24px 0 0', paddingLeft: '1.25rem', lineHeight: 1.5 }}>
+          {registrationPageContent.schedules.map(schedule => (
+            <li key={schedule} style={{ marginTop: '16px' }}>
+              {schedule}
+            </li>
+          ))}
+        </ul>
+        <Typography
+          id="enrollment-form-note"
+          variant="body1"
+          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5, fontWeight: 600 }}
+        >
+          {registrationPageContent.googleSignInWarning}
+        </Typography>
+        <Button
+          component="a"
+          href={currentEnrollmentPeriod.href}
+          variant="outlined"
+          aria-describedby="enrollment-form-note"
+          sx={buttonSx}
+        >
+          {registrationPageContent.registerHereLabel}
+        </Button>
+        <PrivacyNotice />
+      </ContentContainer>
+
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="h2" sx={{ fontWeight: 700, fontSize: 'var(--text-2xl)' }}>
+          {registrationPageContent.processTitle}
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
           {registrationPageContent.processDescription}
         </Typography>
       </ContentContainer>
 
-      <ContentContainer
-        variant="card"
-        spacing="lg"
-        style={{
-          textAlign: 'center',
-          background: 'var(--white)',
-          color: 'var(--text-dark)',
-          border: '3px solid var(--secondary-purple)',
-          boxShadow: 'var(--shadow-lg)',
-        }}
-      >
-        <Typography
-          variant="h3"
-          sx={{
-            color: 'var(--text-dark)',
-            marginBottom: 'var(--spacing-lg)',
-            fontWeight: 700,
-          }}
-        >
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="h2" sx={{ fontWeight: 700, fontSize: 'var(--text-2xl)' }}>
           {registrationPageContent.joinTitle}
         </Typography>
-        <Typography
-          variant="body1"
-          sx={{
-            color: 'var(--text-dark)',
-            fontSize: 'var(--text-lg)',
-            lineHeight: 'var(--leading-loose)',
-            fontWeight: 500,
-          }}
-        >
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
           {registrationPageContent.joinDescription}
         </Typography>
+        <FormActionButton to="/tour" sx={buttonSx}>
+          Book a tour
+        </FormActionButton>
       </ContentContainer>
 
-      <ContentContainer
-        variant="card"
-        spacing="lg"
-        style={{
-          textAlign: 'left',
-          background: 'var(--white)',
-          color: 'var(--text-dark)',
-          border: '3px solid var(--primary-blue)',
-          boxShadow: 'var(--shadow-lg)',
-        }}
-      >
-        <Typography
-          variant="h3"
-          sx={{
-            color: 'var(--text-dark)',
-            marginBottom: 'var(--spacing-lg)',
-            fontWeight: 700,
-          }}
-        >
+      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+        <Typography variant="h2" sx={{ fontWeight: 700, fontSize: 'var(--text-2xl)' }}>
           {nonDiscriminationPolicy.noticeTitle}
         </Typography>
         {nonDiscriminationPolicy.fullStatement.map(statement => (
@@ -181,9 +128,9 @@ export const Registration = () => {
             variant="body1"
             sx={{
               color: 'var(--text-dark)',
-              fontSize: 'var(--text-lg)',
-              lineHeight: 'var(--leading-loose)',
-              marginBottom: 'var(--spacing-md)',
+              fontSize: '1rem',
+              lineHeight: 1.5,
+              marginTop: 'var(--spacing-lg)',
             }}
           >
             {statement}

@@ -1,0 +1,9 @@
+.site-frame {
+  padding-top: 56px;
+}
+
+@media (min-width: 600px) {
+  .site-frame {
+    padding-top: 64px;
+  }
+}

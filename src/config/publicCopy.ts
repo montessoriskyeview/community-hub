@@ -20,7 +20,7 @@ export const taxSentence =
   'Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.';
 
 export const statusBanner =
-  'Now welcoming families — openings at all ages, preschool-aged through 8th grade. Families can join midyear. Book a tour to see the campus and meet Hannah.';
+  'Now welcoming families - openings at every age band, preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus and meet Hannah.';
 
 /** No youngest numeric age. Do not render "ages 3–12" or similar. */
 export const ageDescription = 'preschool-aged through 8th grade';
@@ -90,6 +90,15 @@ export const hannahQuestionsLine =
 export const flexibleHoursLine =
   'Drop-in visits are for families who are not choosing a full-time or part-time schedule. The suggested donation is hourly. Hannah can share the current amount.';
 
+export const flexibleHoursChartNote =
+  'Need different hours? We have flexible options for parents who need other accommodations. Talk with Hannah and we will see what works for your family.';
+
+export const flexibleHoursFaqAnswer =
+  'Yes. Beyond part-time (Mon–Thu, 9:00–1:00), full-time (Mon–Fri, 8:00–4:00), and drop-in, we offer flexible hours for parents who need other accommodations. Talk with Hannah about what your family needs.';
+
+export const vettingFaqAnswer =
+  'Substitute teachers are mostly homeschool moms from our own community, coordinated by Hannah. Everyone starts with a screening chat with Hannah and teaches their first few classes supervised. A background check is required unless the volunteer has homeschooled her own children, in which case screening plus supervised classes is our vetting path. Questions? Ask Hannah on your tour — she will walk you through it.';
+
 export const director = {
   name: 'Hannah Olsen',
   role: 'Director',
@@ -118,5 +127,8 @@ export const publicCopy = {
   workedExamplesSentence,
   hannahQuestionsLine,
   flexibleHoursLine,
+  flexibleHoursChartNote,
+  flexibleHoursFaqAnswer,
+  vettingFaqAnswer,
   director,
 } as const;

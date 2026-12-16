@@ -36,19 +36,24 @@ export const HorizontalScroll = ({ children }: IHorizontalScrollProps) => {
     };
   }, []);
 
-  const scrollMore = () => {
+  const atTableEnd = overflows && atEnd;
+
+  const scrollTable = () => {
     const el = scrollerRef.current;
     if (!el) {
       return;
     }
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior = reduce ? 'auto' : 'smooth';
+    if (atTableEnd) {
+      el.scrollTo({ left: 0, behavior });
+      return;
+    }
     el.scrollBy({
       left: Math.max(220, Math.round(el.clientWidth * 0.7)),
-      behavior: reduce ? 'auto' : 'smooth',
+      behavior,
     });
   };
-
-  const showMore = !overflows || !atEnd;
 
   return (
     <div className={styles['scroll-frame']}>
@@ -57,11 +62,12 @@ export const HorizontalScroll = ({ children }: IHorizontalScrollProps) => {
           <span aria-hidden="true">↔ </span>
           Scroll sideways to see Part-time, Full-time, and Drop-in.
         </p>
-        {showMore && (
-          <button type="button" className={styles['scroll-more']} onClick={scrollMore}>
+        <button type="button" className={styles['scroll-more']} onClick={scrollTable}>
+          <span className={styles['scroll-more-label']}>{atTableEnd ? 'Back' : 'Scroll the table'}</span>
+          <span className={`${styles['scroll-more-label']} ${styles['scroll-more-label-reserve']}`} aria-hidden="true">
             Scroll the table
-          </button>
-        )}
+          </span>
+        </button>
       </div>
       <div className={styles['scroll-viewport']}>
         <div

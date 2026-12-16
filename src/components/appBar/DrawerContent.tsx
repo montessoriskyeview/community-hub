@@ -27,9 +27,11 @@ import { OverridableComponent } from '@mui/material/OverridableComponent';
 import { SvgIconTypeMap } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { formActionStateForPath } from '../shared/formAction';
+import { FormActionButton } from '../shared/FormActionButton';
+import { formActionStateForPath, handleInPageHashClick } from '../shared/formAction';
 import {
   NAVIGATION_ITEMS,
+  NavigationItemKey,
 } from '../../i18n/site/navigation';
 
 export const DRAWER_WIDTH = 240;
@@ -160,24 +162,32 @@ export const DrawerContent = ({
         }}
       >
         {/* Main navigation items */}
-        {mainItems.map(({ text, Icon, path }, index) => (
+        {mainItems.map(({ key, text, Icon, path }, index) => (
           <ListItem
             key={text}
             disablePadding
             ref={index === 0 ? firstMenuItemRef : undefined}
+            onClick={handleItemClick}
           >
-            <ListItemButton
-              role="menuitem"
-              component={Link}
-              to={path}
-              state={formActionStateForPath(path)}
-              onClick={handleItemClick}
-            >
-              <ListItemIcon aria-hidden="true">
-                <Icon />
-              </ListItemIcon>
-              <ListItemText primary={text} sx={{ color: 'var(--text-dark)' }} />
-            </ListItemButton>
+            {key === 'tour' ? (
+              <FormActionButton to={path} sx={{ width: '100%', mx: 2, my: 1 }}>
+                {text}
+              </FormActionButton>
+            ) : (
+              <ListItemButton
+                role="menuitem"
+                component={Link}
+                to={path}
+                state={formActionStateForPath(path)}
+                onClick={handleInPageHashClick(path)}
+                sx={{ minHeight: 44 }}
+              >
+                <ListItemIcon aria-hidden="true">
+                  <Icon />
+                </ListItemIcon>
+                <ListItemText primary={text} sx={{ color: 'var(--text-dark)' }} />
+              </ListItemButton>
+            )}
           </ListItem>
         ))}
 
@@ -272,6 +282,7 @@ const DrawerHeader = styled('div')(({ theme }) => ({
 }));
 
 interface NavbarItem {
+  key: NavigationItemKey;
   text: string;
   path: string;
   Icon: OverridableComponent<SvgIconTypeMap<{}, 'svg'>> & {
@@ -282,6 +293,7 @@ interface NavbarItem {
 
 export const NAVBAR_ITEMS: NavbarItem[] = [
   ...NAVIGATION_ITEMS.map(item => ({
+    key: item.key,
     text: item.text,
     path: item.path,
     Icon: {

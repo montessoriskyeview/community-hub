@@ -71,11 +71,11 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/tour',
   },
   contact: {
-    title: 'Contact Us | Montessori Skye View Las Vegas',
+    title: 'Contact Hannah Olsen | Montessori Skye View',
     description:
-      'Get in touch with our Las Vegas homeschool co-op. Ask about the homeschool co-op, Farm Animal Time, or the community giveaway.',
+      'Hannah Olsen, Director. Skye Canyon, Northwest Las Vegas (89149). The exact campus address is shared privately when a tour is scheduled.',
     keywords:
-      'contact homeschool co-op Las Vegas, Montessori co-op contact, Farm Animal Time Las Vegas, giveaway pickup Las Vegas',
+      'contact Montessori Skye View, Hannah Olsen, Skye Canyon homeschool co-op',
     url: '/contact',
   },
   faq: {
@@ -154,20 +154,16 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/schedule/part-time',
   },
   farmAnimalTime: {
-    title: 'Farm Animal Time | Drop-In Visits | Montessori Skye View',
-    description:
-      'Drop-in Farm Animal Time for kids in Las Vegas. Suggested donation per child; supervising adults sign a responsibility document and are not charged.',
-    keywords:
-      'Farm Animal Time Las Vegas, farm animals kids drop-in, homeschool co-op animals, suggested donation per child',
+    title: 'Farm Animal Time | Montessori Skye View',
+    description: 'Hands-on time with farm animals as part of campus life.',
+    keywords: 'Farm Animal Time, Montessori Skye View',
     url: '/farm-animal-time',
   },
   giveaway: {
-    title:
-      'Community Giveaway & Donation Pickup | Montessori Skye View',
+    title: 'Community Giveaway | Montessori Skye View',
     description:
-      'Las Vegas residents can pick up donated goods on site. Present a DL or passport with a Las Vegas address. Household pickup and storage-fee shelf options available.',
-    keywords:
-      'community giveaway Las Vegas, donation pickup Las Vegas, storage-fee thrift, resident giveaway swap',
+      'A community sharing program through Skye View. Ask Hannah for current details.',
+    keywords: 'Community Giveaway, Montessori Skye View',
     url: '/giveaway',
   },
   teach: {
@@ -179,12 +175,10 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/teach',
   },
   familyBusinessPartners: {
-    title:
-      'Support Montessori Skye View',
+    title: 'Support Montessori Skye View',
     description:
-      'Meet family-owned businesses and community partners acknowledged for supporting the Skye View Montessori cooperative in Las Vegas.',
-    keywords:
-      'Montessori family businesses Las Vegas, community partners, cooperative sponsors, Skye View supporters',
+      'Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. Interested in supporting Montessori Skye View? Email Hannah at nwlvmontessori@gmail.com.',
+    keywords: 'support Montessori Skye View, family contribution',
     url: '/family-business-partners',
   },
 };

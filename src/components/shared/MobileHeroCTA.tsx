@@ -6,7 +6,7 @@ export const MobileHeroCTA = () => {
   useEffect(() => {
     const query = window.matchMedia?.('(max-width: 899px)');
     const apply = () => {
-      document.body.style.paddingBottom = !query || query.matches ? '96px' : '';
+      document.body.style.paddingBottom = !query || query.matches ? '128px' : '';
     };
     apply();
     query?.addEventListener('change', apply);
@@ -19,7 +19,15 @@ export const MobileHeroCTA = () => {
   return (
     <>
       <style>
-        {`@media (min-width: 900px) { .mobile-hero-cta { display: none !important; } }`}
+        {`@media (min-width: 900px) { .mobile-hero-cta { display: none !important; } }
+@media (max-width: 899px) {
+  body:has(input:focus) .mobile-hero-cta,
+  body:has(textarea:focus) .mobile-hero-cta,
+  body:has(select:focus) .mobile-hero-cta {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}`}
       </style>
       <div
         className="mobile-hero-cta"
@@ -28,11 +36,11 @@ export const MobileHeroCTA = () => {
           left: 0,
           right: 0,
           bottom: 0,
-          zIndex: 1500,
+          zIndex: 1200,
           display: 'grid',
           gridTemplateColumns: '1fr 1fr',
           gap: 12,
-          padding: '12px 16px',
+          padding: '12px 16px calc(12px + env(safe-area-inset-bottom))',
           background: 'var(--white)',
           borderTop: '1px solid #D1D5DB',
         }}

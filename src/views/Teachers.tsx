@@ -6,6 +6,24 @@ import { Typography } from '../components/shared/Typography';
 import { TEACHER_PROFILES, TeacherProfile } from '../i18n/entities/teachers';
 import { teachersPageContent } from '../i18n/pages/teachers';
 
+const badgeLabels = (teacher: TeacherProfile): string[] => {
+  const extra = teacher.extra;
+  if (!extra) {
+    return [];
+  }
+  const labels: string[] = [];
+  if (extra.certifications) {
+    labels.push('Certifications');
+  }
+  if (extra.firstAid) {
+    labels.push('First aid training');
+  }
+  if (extra.professionalEducator) {
+    labels.push('5+ years as a professional educator');
+  }
+  return labels;
+};
+
 export const Teachers = () => {
   const renderTeacherCard = (teacher: TeacherProfile) => (
     <Card
@@ -69,6 +87,38 @@ export const Teachers = () => {
           {teacher.title}
         </Typography>
 
+        {badgeLabels(teacher).length > 0 && (
+          <Box
+            component="ul"
+            sx={{
+              listStyle: 'disc',
+              textAlign: 'left',
+              color: 'var(--text-dark)',
+              margin: '0 auto var(--spacing-lg)',
+              paddingLeft: '1.5rem',
+              width: 'fit-content',
+              maxWidth: '100%',
+            }}
+          >
+            {badgeLabels(teacher).map(label => (
+              <Typography
+                key={label}
+                component="li"
+                variant="body1"
+                sx={{
+                  color: 'var(--text-dark)',
+                  fontSize: 'var(--text-base)',
+                  lineHeight: 1.5,
+                  fontWeight: 600,
+                  marginBottom: 0,
+                }}
+              >
+                {label}
+              </Typography>
+            ))}
+          </Box>
+        )}
+
         <Box
           component="div"
           style={{ flexGrow: 1, display: 'flex', alignItems: 'center' }}
@@ -128,9 +178,43 @@ export const Teachers = () => {
         </Typography>
       </ContentContainer>
 
+      <ContentContainer
+        variant="card"
+        spacing="lg"
+        style={{
+          textAlign: 'center',
+          background: 'var(--white)',
+          color: 'var(--text-dark)',
+          border: '3px solid var(--primary-blue)',
+          boxShadow: 'var(--shadow-lg)',
+        }}
+      >
+        <Typography
+          variant="h2"
+          sx={{
+            color: 'var(--text-dark)',
+            marginBottom: 'var(--spacing-lg)',
+            fontWeight: 700,
+          }}
+        >
+          {teachersPageContent.safetyTitle}
+        </Typography>
+        <Typography
+          variant="body1"
+          sx={{
+            color: 'var(--text-dark)',
+            fontSize: 'var(--text-lg)',
+            lineHeight: 'var(--leading-loose)',
+            fontWeight: 500,
+          }}
+        >
+          {teachersPageContent.safetyDescription}
+        </Typography>
+      </ContentContainer>
+
       <ContentContainer variant="default" spacing="lg">
         <Grid container spacing={4}>
-          {TEACHER_PROFILES.map(teacher => (
+          {TEACHER_PROFILES.filter(teacher => !teacher.hidden).map(teacher => (
             <Grid item xs={12} lg={6} key={teacher.name}>
               {renderTeacherCard(teacher)}
             </Grid>

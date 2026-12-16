@@ -12,11 +12,11 @@ import {
   ageBands,
   area,
   contributionSentence,
+  flexibleHoursChartNote,
   flexibleHoursLine,
   organizationName,
   privacySentence,
   scheduleRows,
-  statusBanner,
   taxSentence,
 } from '../config/publicCopy';
 
@@ -40,7 +40,18 @@ export const Home = () => {
         <img
           src={campusPhoto}
           alt="Children gathered on the lawn with a guide in front of the Skye Canyon campus"
-          style={{ width: '100%', borderRadius: 'var(--radius-md)', objectFit: 'cover', maxHeight: 420 }}
+          width={2048}
+          height={1536}
+          fetchPriority="high"
+          style={{
+            display: 'block',
+            width: '100%',
+            height: 'auto',
+            maxHeight: 420,
+            aspectRatio: '2048 / 1536',
+            borderRadius: 'var(--radius-md)',
+            objectFit: 'cover',
+          }}
         />
         <Typography variant="h1" sx={{ fontSize: 'var(--text-4xl)', fontWeight: 700, marginTop: 'var(--spacing-lg)' }}>
           Montessori homeschool co-op in Skye Canyon
@@ -59,10 +70,7 @@ export const Home = () => {
             Teach with us
           </Button>
         </div>
-        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-          {statusBanner}
-        </Typography>
-        <Typography variant="body2" sx={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}>
+        <Typography variant="body2" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
           Small mixed-age community · Director Hannah Olsen, mother of four · Families contribute with time, supplies, or a financial contribution · Exact address shared with tour families for privacy.
         </Typography>
       </ContentContainer>
@@ -94,7 +102,12 @@ export const Home = () => {
         </Typography>
       </ContentContainer>
 
-      <ContentContainer id="programs" variant="card" spacing="lg" style={cardStyle}>
+      <ContentContainer
+        id="programs"
+        variant="card"
+        spacing="lg"
+        style={{ ...cardStyle, scrollMarginTop: '5rem' }}
+      >
         <Typography variant="h2" sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}>
           Programs by age
         </Typography>
@@ -146,6 +159,9 @@ export const Home = () => {
             </tbody>
             </table>
           </HorizontalScroll>
+          <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+            <strong>Need different hours?</strong>{flexibleHoursChartNote.slice('Need different hours?'.length)}
+          </Typography>
         </div>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
           {taxSentence}

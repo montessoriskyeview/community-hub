@@ -9,10 +9,12 @@ import { DrawerContent } from './DrawerContent';
 import { Button } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { FormActionButton } from '../shared/FormActionButton';
+import { handleInPageHashClick } from '../shared/formAction';
 import {
   BOOK_TOUR_ITEM,
   PRIMARY_NAVIGATION_ITEMS,
 } from '../../i18n/site/navigation';
+import { organizationName } from '../../config/publicCopy';
 import logo from '../../resources/images/location/logo_192.jpg';
 
 const drawerWidth = 240;
@@ -116,9 +118,15 @@ export const AppBar = () => {
             <Typography
               variant="h6"
               component="span"
-              sx={{ fontWeight: 700, color: 'var(--text-dark)' }}
+              sx={{
+                fontWeight: 700,
+                color: 'var(--text-dark)',
+                fontSize: { xs: '1rem', sm: '1.25rem' },
+                lineHeight: 1.2,
+                whiteSpace: 'nowrap',
+              }}
             >
-              Montessori Skye View
+              {organizationName}
             </Typography>
           </Link>
         </Box>
@@ -132,6 +140,7 @@ export const AppBar = () => {
               key={item.key}
               component={Link}
               to={item.path}
+              onClick={handleInPageHashClick(item.path)}
               sx={{ minHeight: 44, color: 'var(--text-dark)' }}
             >
               {item.text}
@@ -152,6 +161,7 @@ export const AppBar = () => {
           edge="end"
           sx={{
             display: { xs: 'inline-flex', md: 'none' },
+            flexShrink: 0,
             minWidth: 44,
             minHeight: 44,
             ...(drawerOpen && { display: 'none' }),

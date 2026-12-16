@@ -10,9 +10,12 @@ import {
 } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import {
+  BOOK_TOUR_ITEM,
   FOOTER_SECONDARY_NAVIGATION_ITEMS,
   PRIMARY_NAVIGATION_ITEMS,
 } from '../../i18n/site/navigation';
+import { FormActionButton } from './FormActionButton';
+import { handleInPageHashClick } from './formAction';
 import { Typography } from './Typography';
 import EmailAddress from './EmailAddress';
 import { EMAIL, PHONE_FORMATTED, createEmailLink, createPhoneLink } from './contactUtils';
@@ -61,12 +64,16 @@ export const GlobalFooter = () => {
                 key={item.key}
                 component={RouterLink}
                 to={item.path}
+                onClick={handleInPageHashClick(item.path)}
                 variant="outlined"
                 sx={{ minHeight: 44 }}
               >
                 {item.text}
               </Button>
             ))}
+            <FormActionButton to={BOOK_TOUR_ITEM.path}>
+              {BOOK_TOUR_ITEM.text}
+            </FormActionButton>
           </Stack>
         </Box>
 
@@ -80,6 +87,7 @@ export const GlobalFooter = () => {
                 key={item.key}
                 component={RouterLink}
                 to={item.path}
+                onClick={handleInPageHashClick(item.path)}
                 variant="text"
                 sx={{ minHeight: 44 }}
               >

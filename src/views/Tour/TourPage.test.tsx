@@ -5,7 +5,6 @@ import {
   email,
   phone,
   privacySentence,
-  statusBanner,
 } from '../../config/publicCopy';
 import { privacyFormNotice } from '../../config/privacyPolicy';
 import { clearMockAnalytics, getMockAnalytics } from '../../utils/analytics';
@@ -82,7 +81,6 @@ describe('Book a Tour page', () => {
     renderTour();
     expect(screen.getByRole('heading', { level: 1, name: 'Book a tour' })).toBeInTheDocument();
     expect(screen.getByText(TOUR_REPLY)).toBeInTheDocument();
-    expect(screen.getByText(statusBanner)).toBeInTheDocument();
     expect(screen.getByText(TOUR_PAPERWORK)).toBeInTheDocument();
     expect(screen.getByText(TOUR_CONSENT)).toBeInTheDocument();
     expect(screen.getAllByText(privacyFormNotice).length).toBeGreaterThan(0);

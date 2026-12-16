@@ -1,6 +1,4 @@
 import { Box, Container } from '@mui/material';
-import { ContactInfo } from '../ContactInfo';
-import { MobileHeroCTA } from '../MobileHeroCTA';
 import { useState } from 'react';
 
 export const CanvasView = ({
@@ -16,7 +14,7 @@ export const CanvasView = ({
       sx={{
         position: 'relative',
         minHeight: '100vh',
-        overflow: 'auto',
+        overflow: 'visible',
         display: 'flex',
         flexDirection: 'column',
       }}
@@ -76,7 +74,7 @@ export const CanvasView = ({
           zIndex: 1,
           pt: 0,
           px: { xs: 0, md: 5 }, // Reduced horizontal padding for mobile
-          pb: { xs: 10, md: 8 }, // Extra bottom padding on mobile for sticky CTA
+          pb: { xs: 16, md: 8 }, // Extra bottom padding on mobile for sticky CTA
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
@@ -106,33 +104,6 @@ export const CanvasView = ({
         </div>
       </Container>
 
-      {/* Mobile Hero CTA - positioned independently outside main container */}
-      <MobileHeroCTA />
-
-      {/* Footer Container */}
-      <Box
-        component="div"
-        sx={{
-          position: 'relative',
-          zIndex: 0, // Changed from 1 to 0 to ensure it's below MobileHeroCTA
-          width: '100%',
-          display: 'flex',
-          justifyContent: 'center',
-          padding: { xs: 3, md: 5 }, // Increased padding
-          paddingBottom: { xs: 12, md: 5 }, // Extra bottom padding on mobile for sticky CTA
-          marginTop: 'auto',
-        }}
-      >
-        <Box
-          component="div"
-          sx={{
-            maxWidth: '800px',
-            width: '100%',
-          }}
-        >
-          <ContactInfo />
-        </Box>
-      </Box>
     </Box>
   );
 };

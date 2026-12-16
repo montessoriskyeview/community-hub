@@ -79,6 +79,9 @@
 }
 
 .scroll-more {
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
   align-self: flex-start;
   min-height: 44px;
   padding: 16px 32px;
@@ -98,6 +101,14 @@
   background: var(--light-gray);
   outline: 3px solid var(--primary-blue);
   outline-offset: 2px;
+}
+
+.scroll-more-label {
+  grid-area: 1 / 1;
+}
+
+.scroll-more-label-reserve {
+  visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
