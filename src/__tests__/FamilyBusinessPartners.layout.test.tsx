@@ -7,11 +7,14 @@ import { createEmailLink } from '../components/shared/contactUtils';
 import { email } from '../config/publicCopy';
 import { render } from '../utils/testUtils';
 
+import SponsorDirectory from '../components/family-business-partners/SponsorDirectory';
+import { Home } from '../views/Home';
+import FamilyBusinessPartners from '../views/FamilyBusinessPartners';
+
 const exampleSponsor = exampleSponsorRecords[0] as ISponsor;
 
 jest.mock('../data/sponsors', () => {
   const records = require('../data/sponsors.example.json');
-  const example = records[0];
 
   return {
     SPONSORS: records,
@@ -23,29 +26,18 @@ jest.mock('../data/sponsors', () => {
   };
 });
 
-import SponsorDirectory from '../components/family-business-partners/SponsorDirectory';
-import { Home } from '../views/Home';
-import FamilyBusinessPartners from '../views/FamilyBusinessPartners';
-
 const renderWithRouter = (element: React.ReactElement) =>
   render(<MemoryRouter>{element}</MemoryRouter>);
 
 describe('Family Business Partners layout with listings', () => {
-  test('asks supporters to email Hannah and does not show empty tiers', () => {
+  test('asks supporters to email us and does not show empty tiers', () => {
     renderWithRouter(<FamilyBusinessPartners />);
 
     const ask =
-      'Interested in supporting Montessori Skye View? Email Hannah at nwlvmontessori@gmail.com.';
+      'Interested in supporting Montessori Skye View? Email us at nwlvmontessori@gmail.com.';
     expect(
-      screen.getByText((_, node) => {
-        const element = node as HTMLElement | null;
-        if (!element) {
-          return false;
-        }
-        const childrenMatch = Array.from(element.children).some(
-          child => child.textContent === ask
-        );
-        return element.textContent === ask && !childrenMatch;
+      screen.getByText((_, element) => element?.textContent === ask, {
+        selector: 'p',
       })
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: email })).toHaveAttribute(

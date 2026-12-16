@@ -9,7 +9,7 @@ import {
 export const registrationPageContent = {
   heroTitle: 'Registration',
   heroDescription:
-    'Book a tour to see the campus and meet Hannah. The enrollment form is a separate step.',
+    'Book a tour to see the campus. The enrollment form is a separate step.',
   googleSignInWarning:
     'The enrollment form opens in Google Forms and requires a Google sign-in.',
   ageLine: `Openings for ${ageDescription}. ${kindergartenIsOwnProgram} ${middleSchoolThroughEighth}`,
@@ -23,7 +23,7 @@ export const registrationPageContent = {
   registerHereLabel: 'Enrollment form',
   processTitle: 'How families join',
   processDescription:
-    'Tell us about your family, then book a tour. Hannah replies and walks through the suggested donation and family contribution with you.',
+    'Tell us about your family, then book a tour. We\'ll walk through the suggested donation and family contribution with you.',
   joinTitle: 'Ready to visit?',
   joinDescription: 'Families can join midyear. A tour is the next step.',
 };

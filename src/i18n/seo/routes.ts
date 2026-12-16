@@ -25,7 +25,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   location: {
     title: 'Location | Montessori Skye View Las Vegas',
     description:
-      'Private campus in Skye Canyon, Northwest Las Vegas (89149). For our children\'s privacy and safety, we share our exact campus address with families when we schedule a tour. Reach out to Hannah and she\'ll take care of you.',
+      'Private campus in Skye Canyon, Northwest Las Vegas (89149). For our children\'s privacy and safety, we\'ll share the exact campus address when we schedule your tour.',
     keywords:
       'homeschool co-op location Las Vegas, Skye Canyon cooperative, Montessori co-op location, Las Vegas community programs',
     url: '/location',
@@ -49,7 +49,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   registration: {
     title: 'Co-op Membership & Registration | Montessori Skye View',
     description:
-      'Registration for preschool-aged through 8th grade. Families can join midyear. Book a tour to see the campus and meet Hannah.',
+      'Registration for preschool-aged through 8th grade. Families can join midyear. Book a tour to see the campus.',
     keywords:
       'Montessori co-op registration Las Vegas, parent cooperative membership, homeschool co-op enrollment, Las Vegas Montessori co-op',
     url: '/registration',
@@ -162,7 +162,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   giveaway: {
     title: 'Community Giveaway | Montessori Skye View',
     description:
-      'A community sharing program through Skye View. Ask Hannah for current details.',
+      'A community sharing program through Skye View. Ask us for current details.',
     keywords: 'Community Giveaway, Montessori Skye View',
     url: '/giveaway',
   },
@@ -177,7 +177,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   familyBusinessPartners: {
     title: 'Support Montessori Skye View',
     description:
-      'Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. Interested in supporting Montessori Skye View? Email Hannah at nwlvmontessori@gmail.com.',
+      'Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. Interested in supporting Montessori Skye View? Email us at nwlvmontessori@gmail.com.',
     keywords: 'support Montessori Skye View, family contribution',
     url: '/family-business-partners',
   },

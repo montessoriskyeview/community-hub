@@ -34,7 +34,7 @@ export const blogPosts: IBlogPost[] = [
       <p>Geography matters in this valley. A program that looks ideal on a website can be a long drive from Skye Canyon. Starting with Northwest Las Vegas, 89149, and Skye Canyon keeps the daily drive inside the decision. We share the exact campus address when we schedule a tour, for the children's privacy and safety.</p>
 
       <h2>How the day is offered</h2>
-      <p>Part-time is Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month, for families who want core learning and afternoons at home. Full-time is Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month, for families who need a longer day. Drop-in visits are arranged with Hannah at an hourly suggested donation. The <a href="/schedule">schedule and contribution</a> page is the reference.</p>
+      <p>Part-time is Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month, for families who want core learning and afternoons at home. Full-time is Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month, for families who need a longer day. Drop-in visits are arranged ahead of time at an hourly suggested donation. The <a href="/schedule">schedule and contribution</a> page is the reference.</p>
 
       <p>Every family contributes with time, resources, or a financial contribution. Teaching time is one way to do that. If you have a subject you can share with elementary or middle school students, start at <a href="/teach">teach with us</a>. Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. Families can join midyear, including after a traditional school year has already started.</p>
 
@@ -51,7 +51,7 @@ export const blogPosts: IBlogPost[] = [
         <li>Can a sibling in another age band be on the same campus the same day?</li>
       </ul>
 
-      <p>If you are still comparing structures, read <a href="/blog/montessori-vs-traditional-school-las-vegas">Montessori vs traditional school</a>. For the visit itself, use <a href="/blog/how-to-choose-a-montessori-homeschool-co-op-las-vegas">how to choose a Montessori homeschool co-op in Las Vegas</a>. Then <a href="/tour">book a tour</a> and tell Hannah which age band you need to see.</p>
+      <p>If you are still comparing structures, read <a href="/blog/montessori-vs-traditional-school-las-vegas">Montessori vs traditional school</a>. For the visit itself, use <a href="/blog/how-to-choose-a-montessori-homeschool-co-op-las-vegas">how to choose a Montessori homeschool co-op in Las Vegas</a>. Then <a href="/tour">book a tour</a> and tell us which age band you need to see.</p>
     `,
     author: {
       name: 'Hannah Olsen',
@@ -114,7 +114,7 @@ export const blogPosts: IBlogPost[] = [
       <p>Research that compares the two approaches is uneven, because families who seek Montessori are not a random sample and programs vary in how closely they follow the method. The useful summary is this: the label matters less than the morning you observe. If you want a checklist for that visit, use <a href="/blog/how-to-choose-a-montessori-homeschool-co-op-las-vegas">how to choose a Montessori homeschool co-op in Las Vegas</a>.</p>
 
       <h2>How the week is shaped here</h2>
-      <p>Part-time runs Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month. Full-time runs Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month. Drop-in visits use an hourly suggested donation arranged with Hannah. Details live on the <a href="/schedule">schedule and contribution</a> page.</p>
+      <p>Part-time runs Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month. Full-time runs Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month. Drop-in visits use an hourly suggested donation arranged ahead of time. Details live on the <a href="/schedule">schedule and contribution</a> page.</p>
 
       <p>Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. Families can join midyear. The exact address is shared when a tour is scheduled.</p>
 
@@ -123,7 +123,7 @@ export const blogPosts: IBlogPost[] = [
       </blockquote>
 
       <h2>See one morning before you decide</h2>
-      <p>Read the <a href="/philosophy">philosophy</a>, then come during work time. If elementary or middle school is the real question, continue with <a href="/blog/montessori-elementary-middle-school-northwest-las-vegas">Montessori elementary and middle school in Northwest Las Vegas</a>. <a href="/tour">Book a tour</a> when you want Hannah to walk the campus with you.</p>
+      <p>Read the <a href="/philosophy">philosophy</a>, then come during work time. If elementary or middle school is the real question, continue with <a href="/blog/montessori-elementary-middle-school-northwest-las-vegas">Montessori elementary and middle school in Northwest Las Vegas</a>. <a href="/tour">Book a tour</a> when you want to walk the campus.</p>
     `,
     author: {
       name: 'Hannah Olsen',
@@ -174,7 +174,7 @@ export const blogPosts: IBlogPost[] = [
       </ul>
 
       <h2>Schedules, suggested donation, and where we are</h2>
-      <p>Skye View keeps three rhythms. Part-time is Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month. It suits core learning and family afternoons. Full-time is Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month. It suits an extended day. Drop-in visits are for families who are not choosing either of those schedules. The suggested donation is hourly, and Hannah shares the current amount.</p>
+      <p>Skye View keeps three rhythms. Part-time is Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month. It suits core learning and family afternoons. Full-time is Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month. It suits an extended day. Drop-in visits are for families who are not choosing either of those schedules. The suggested donation is hourly, and we will share the current amount on a tour.</p>
 
       <p>Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. The exact campus address is shared when we schedule a tour, for the children's privacy and safety. Openings are at every stage from preschool-aged through 8th grade, and families can join midyear. Kindergarten is its own program, and middle school runs through 8th grade.</p>
 
@@ -191,7 +191,7 @@ export const blogPosts: IBlogPost[] = [
       </ol>
 
       <blockquote>
-        "The clearest answer is a morning you can see. Bring the two or three things your family cannot compromise on, and ask Hannah to show you those."
+        "The clearest answer is a morning you can see. Bring the two or three things your family cannot compromise on, and ask us to show you those."
       </blockquote>
 
       <h2>A simple way to decide</h2>
@@ -199,7 +199,7 @@ export const blogPosts: IBlogPost[] = [
 
       <p>If you are also weighing a conventional classroom, read <a href="/blog/montessori-vs-traditional-school-las-vegas">Montessori vs traditional school</a> next. If your older child is the one you are placing, start with <a href="/blog/montessori-elementary-middle-school-northwest-las-vegas">Montessori elementary and middle school in Northwest Las Vegas</a>.</p>
 
-      <p>When you are ready to see the campus, <a href="/tour">book a tour</a> and meet Hannah. If you want to teach, <a href="/teach">teach with us</a> and bring your kids. Questions about the week are welcome on the <a href="/faq">FAQ</a> and through the <a href="/contact">contact page</a>.</p>
+      <p>When you are ready to see the campus, <a href="/tour">book a tour</a>. If you want to teach, <a href="/teach">teach with us</a> and bring your kids. Questions about the week are welcome on the <a href="/faq">FAQ</a> and through the <a href="/contact">contact page</a>.</p>
     `,
     author: {
       name: 'Hannah Olsen',

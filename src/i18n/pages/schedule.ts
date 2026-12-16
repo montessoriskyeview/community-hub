@@ -2,7 +2,7 @@ import {
   contributionSentence,
   flexibleHoursLine,
   fullTimeSchedule,
-  hannahQuestionsLine,
+  questionsLine,
   partTimeSchedule,
   statusBanner,
   taxSentence,
@@ -22,7 +22,7 @@ export const schedulePageContent = {
   partTimeDonation: partTimeSchedule.donation,
   contributionSentence,
   workedExamplesSentence,
-  hannahQuestionsLine,
+  questionsLine,
   flexibleHoursLine,
   taxSentence,
 };

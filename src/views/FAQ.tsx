@@ -7,7 +7,7 @@ import {
   area,
   contributionSentence,
   flexibleHoursFaqAnswer,
-  hannahQuestionsLine,
+  questionsLine,
   privacySentence,
   taxSentence,
   vettingFaqAnswer,
@@ -60,7 +60,7 @@ export const FaqView = () => {
               {workedExamplesSentence}
             </Typography>
             <Typography sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-              {hannahQuestionsLine}
+              {questionsLine}
             </Typography>
           </>
         }
@@ -70,7 +70,7 @@ export const FaqView = () => {
       <CollapseContainer
         title="What are the schedules?"
         content={answer(
-          'Part-time is Monday through Thursday, 9:00–1:00, $750 per child/month. Full-time is Monday through Friday, 8:00–4:00, $1,100 per child/month. Drop-in visits are for families who are not choosing one of those schedules. The suggested donation is hourly, and Hannah shares the current amount.'
+          'Part-time is Monday through Thursday, 9:00–1:00, $750 per child/month. Full-time is Monday through Friday, 8:00–4:00, $1,100 per child/month. Drop-in visits are for families who are not choosing one of those schedules. The suggested donation is hourly, and we\'ll share the current amount on a tour.'
         )}
         spacing="lg"
       />
@@ -108,7 +108,7 @@ export const FaqView = () => {
           Book a tour
         </Typography>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-          A tour is how you see the campus and meet Hannah.
+          A tour is how you see the campus.
         </Typography>
         <FormActionButton
           to="/tour"

@@ -18,23 +18,23 @@ export const teachPageContent = {
     'Substitute moms enroll their own children too — part-time enrollment is fine — so your kids learn alongside the children you teach.',
   heroExperience: 'Preferred professional or homeschool teaching experience.',
   heroContribution:
-    'Teaching time counts toward the family contribution. Paid or drop-off opportunities are possibilities only, discussed with Hannah, never guaranteed.',
+    'Teaching time counts toward the family contribution. Paid or drop-off opportunities are possibilities only, discussed with us, never guaranteed.',
   heroReply:
-    "Tell us you're interested and Hannah will reply within 48 hours to schedule a short screening chat. Already screened? We'll reach out within 24 hours.",
+    "Tell us you're interested and we'll reply within 48 hours to schedule a short screening chat. Already screened? We'll reach out within 24 hours.",
   screeningTitle: 'Tell us you are interested',
   vettingHeading: 'How we vet substitute teachers.',
   vettingParagraph:
-    'Every first-time volunteer starts with a short screening chat with Hannah, our Director. Your first few classes are supervised, so you are never thrown in alone — and neither are our kids. Volunteers who have homeschooled their own children are vetted through screening and supervised classes; a background check is required for everyone else. Hannah replies within 48 hours, and within 24 hours when a next-day teaching need comes up for already-screened volunteers.',
+    'Every first-time volunteer starts with a short screening chat with Hannah, our Director. Your first few classes are supervised, so you are never thrown in alone — and neither are our kids. Volunteers who have homeschooled their own children are vetted through screening and supervised classes; a background check is required for everyone else. We reply within 48 hours, and within 24 hours when a next-day teaching need comes up for already-screened volunteers.',
   nameLabel: 'Your name',
   phoneLabel: 'Phone',
   emailLabel: 'Email',
   experienceLabel: 'Teaching experience',
   agesLegend: 'Ages you would teach',
   availabilityLabel: 'When you are available',
-  submitInterest: 'Send to Hannah',
+  submitInterest: 'Send request',
   interestSentTitle: 'Request sent',
   interestSentBody:
-    'Your request has been sent to Hannah. She will reach out to you within 48 hours.',
+    'Your request has been sent. We will reach out to you within 48 hours.',
   interestSentClose: 'Close',
   emailHelp: 'Saved on this device and filled in next time.',
   previousWeek: 'Previous week',

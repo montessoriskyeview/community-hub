@@ -78,7 +78,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             href="/teachers"
             tabindex="0"
           >
-            Meet Hannah
+            Teachers
             <span
               class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
             />
@@ -137,7 +137,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
         role="status"
         style="margin: 0px; padding: 24px; font-size: 1rem; line-height: 1.5; text-align: left;"
       >
-        Now welcoming families - openings at every age band, preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus and meet Hannah.
+        Now welcoming families - openings at every age band, preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.
       </p>
       <main
         id="main-content"
@@ -270,7 +270,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
                 >
-                  Drop-in visits are for families who are not choosing a full-time or part-time schedule. The suggested donation is hourly. Hannah can share the current amount.
+                  Drop-in visits are for families who are not choosing a full-time or part-time schedule. The suggested donation is hourly. We'll share the current amount on a tour.
                 </p>
               </div>
               <div
@@ -465,7 +465,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                                 <td
                                   style="padding: 16px;"
                                 >
-                                  Occasional visits, arranged with Hannah
+                                  Occasional visits, arranged ahead of time
                                 </td>
                               </tr>
                             </tbody>
@@ -480,7 +480,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                     <strong>
                       Need different hours?
                     </strong>
-                     We have flexible options for parents who need other accommodations. Talk with Hannah and we will see what works for your family.
+                     We have flexible options for parents who need other accommodations. We'll walk through that on a tour and see what works for your family.
                   </p>
                 </div>
                 <p
@@ -520,7 +520,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                   href="/teachers"
                   tabindex="0"
                 >
-                  Meet Hannah
+                  Our teachers
                   <span
                     class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
                   />
@@ -574,7 +574,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 >
                   Private campus in Skye Canyon, Northwest Las Vegas (89149).
                    
-                  For our children's privacy and safety, we share our exact campus address with families when we schedule a tour. Reach out to Hannah and she'll take care of you.
+                  For our children's privacy and safety, we'll share the exact campus address when we schedule your tour.
                 </p>
                 <a
                   class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-74higz-MuiButtonBase-root-MuiButton-root"
@@ -608,7 +608,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
                 >
-                  For our children's privacy and safety, we share our exact campus address with families when we schedule a tour. Reach out to Hannah and she'll take care of you.
+                  For our children's privacy and safety, we'll share the exact campus address when we schedule your tour.
                 </p>
                 <div
                   style="display: flex; flex-wrap: wrap; gap: 16px;"
@@ -643,7 +643,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
                 >
-                  Email Hannah at 
+                  Email us at 
                   <a
                     class="email-address"
                     href="mailto:nwlvmontessori@gmail.com?subject=Inquiry%20from%20Skye%20View%20Website"
@@ -667,12 +667,12 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-1550fks-MuiTypography-root"
                 >
-                  Community Giveaway: a community sharing program through Skye View; ask Hannah for current details.
+                  Community Giveaway: a community sharing program through Skye View; ask us for current details.
                 </p>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-1550fks-MuiTypography-root"
                 >
-                  Spanish: Spanish enrichment is part of the learning experience; ask Hannah how it fits each age band.
+                  Spanish: Spanish enrichment is part of the learning experience; ask us how it fits each age band.
                 </p>
               </div>
             </div>
@@ -733,7 +733,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 href="/teachers"
                 tabindex="0"
               >
-                Meet Hannah
+                Teachers
                 <span
                   class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
                 />
@@ -847,7 +847,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
           <p
             class="MuiTypography-root MuiTypography-body1 css-fcfu6v-MuiTypography-root"
           >
-            Interested in supporting Montessori Skye View? Email Hannah at 
+            Interested in supporting Montessori Skye View? Email us at 
             <a
               class="email-address"
               href="mailto:nwlvmontessori@gmail.com?subject=Inquiry%20from%20Skye%20View%20Website"

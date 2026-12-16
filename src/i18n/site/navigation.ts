@@ -44,7 +44,7 @@ export const PRIMARY_NAVIGATION_ITEMS: NavigationItemContent[] = [
   },
   {
     key: 'teachers',
-    text: 'Meet Hannah',
+    text: 'Teachers',
     path: '/teachers',
   },
   {

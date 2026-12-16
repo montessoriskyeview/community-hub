@@ -43,7 +43,7 @@ describe('publicCopy', () => {
 
   it('locks the status banner', () => {
     expect(statusBanner).toBe(
-      'Now welcoming families - openings at every age band, preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus and meet Hannah.'
+      'Now welcoming families - openings at every age band, preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.'
     );
     expect(publicCopy.statusBanner).toBe(statusBanner);
   });
@@ -119,15 +119,15 @@ describe('publicCopy', () => {
 
   it('locks flexible hours apart from drop-in', () => {
     expect(flexibleHoursLine).toBe(
-      'Drop-in visits are for families who are not choosing a full-time or part-time schedule. The suggested donation is hourly. Hannah can share the current amount.'
+      'Drop-in visits are for families who are not choosing a full-time or part-time schedule. The suggested donation is hourly. We\'ll share the current amount on a tour.'
     );
     expect(publicCopy.flexibleHoursLine).toBe(flexibleHoursLine);
     expect(flexibleHoursChartNote).toBe(
-      'Need different hours? We have flexible options for parents who need other accommodations. Talk with Hannah and we will see what works for your family.'
+      'Need different hours? We have flexible options for parents who need other accommodations. We\'ll walk through that on a tour and see what works for your family.'
     );
     expect(publicCopy.flexibleHoursChartNote).toBe(flexibleHoursChartNote);
     expect(flexibleHoursFaqAnswer).toBe(
-      'Yes. Beyond part-time (Mon–Thu, 9:00–1:00), full-time (Mon–Fri, 8:00–4:00), and drop-in, we offer flexible hours for parents who need other accommodations. Talk with Hannah about what your family needs.'
+      'Yes. Beyond part-time (Mon–Thu, 9:00–1:00), full-time (Mon–Fri, 8:00–4:00), and drop-in, we offer flexible hours for parents who need other accommodations. We\'ll walk through what your family needs on a tour.'
     );
     expect(publicCopy.flexibleHoursFaqAnswer).toBe(flexibleHoursFaqAnswer);
     expect(director).toEqual({
@@ -142,7 +142,7 @@ describe('publicCopy', () => {
 
   it('locks the vetting answer used on the FAQ', () => {
     expect(vettingFaqAnswer).toBe(
-      'Substitute teachers are mostly homeschool moms from our own community, coordinated by Hannah. Everyone starts with a screening chat with Hannah and teaches their first few classes supervised. A background check is required unless the volunteer has homeschooled her own children, in which case screening plus supervised classes is our vetting path. Questions? Ask Hannah on your tour — she will walk you through it.'
+      'Substitute teachers are mostly homeschool moms from our own community, and Hannah screens every new volunteer. The first few classes are supervised. A background check is required unless the volunteer has homeschooled her own children, in which case screening plus supervised classes is our vetting path. Questions? We\'ll walk you through it on a tour.'
     );
     expect(publicCopy.vettingFaqAnswer).toBe(vettingFaqAnswer);
     expect(vettingFaqAnswer).not.toMatch(/tuition|\bfees?\b|billing|pricing|refund|\$100/i);

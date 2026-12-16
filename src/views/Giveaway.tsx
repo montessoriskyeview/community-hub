@@ -20,7 +20,7 @@ export const Giveaway = () => {
           Community Giveaway
         </Typography>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-          A community sharing program through Skye View; ask Hannah for current details.
+          A community sharing program through Skye View; ask us for current details.
         </Typography>
       </ContentContainer>
     </CanvasView>

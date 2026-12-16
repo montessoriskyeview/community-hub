@@ -21,7 +21,7 @@ describe('Schedule last row stays visible', () => {
   ])('%s shows the flexible row and contribution sentence', (_name, View) => {
     render(<View />);
     expect(
-      screen.getByText('Occasional visits, arranged with Hannah')
+      screen.getByText('Occasional visits, arranged ahead of time')
     ).toBeInTheDocument();
     expect(screen.getAllByText(contributionSentence).length).toBeGreaterThan(0);
     expect(screen.getByText(flexibleHoursLine)).toBeInTheDocument();

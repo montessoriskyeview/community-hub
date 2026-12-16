@@ -642,12 +642,12 @@ describe('teach recruiting copy', () => {
     expect(teachPageContent.heroReply).toContain('within 48 hours');
     expect(teachPageContent.heroReply).toContain('within 24 hours');
     expect(teachPageContent.interestSentBody).toBe(
-      'Your request has been sent to Hannah. She will reach out to you within 48 hours.'
+      'Your request has been sent. We will reach out to you within 48 hours.'
     );
     expect(teachPageContent.heroContribution).toContain('family contribution');
     expect(teachPageContent.vettingHeading).toBe('How we vet substitute teachers.');
     expect(teachPageContent.vettingParagraph).toBe(
-      'Every first-time volunteer starts with a short screening chat with Hannah, our Director. Your first few classes are supervised, so you are never thrown in alone — and neither are our kids. Volunteers who have homeschooled their own children are vetted through screening and supervised classes; a background check is required for everyone else. Hannah replies within 48 hours, and within 24 hours when a next-day teaching need comes up for already-screened volunteers.'
+      'Every first-time volunteer starts with a short screening chat with Hannah, our Director. Your first few classes are supervised, so you are never thrown in alone — and neither are our kids. Volunteers who have homeschooled their own children are vetted through screening and supervised classes; a background check is required for everyone else. We reply within 48 hours, and within 24 hours when a next-day teaching need comes up for already-screened volunteers.'
     );
     expect(teachPageContent.vettingParagraph).toContain('supervised');
     expect(teachPageContent.vettingHeading).not.toMatch(/no background check/i);

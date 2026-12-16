@@ -9,8 +9,8 @@ import {
 } from './types';
 
 export const tourFieldMessages = {
-  parentName: 'Add your name so Hannah knows who to call.',
-  phone: 'Add a phone number with an area code so Hannah can reach you.',
+  parentName: 'Add your name so we know who to call.',
+  phone: 'Add a phone number with an area code so we can reach you.',
   emailMissing: 'Add an email address so we can confirm your tour.',
   emailInvalid: 'That email address does not look complete.',
   childCount: 'Choose how many children you want to enroll (1 through 6+).',

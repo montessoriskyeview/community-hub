@@ -17,7 +17,7 @@ const renderWithRouter = (element: React.ReactElement) =>
   render(<MemoryRouter>{element}</MemoryRouter>);
 
 describe('Montessori Family Business Partners', () => {
-  test('asks supporters to email Hannah instead of showing empty tiers', () => {
+  test('asks supporters to email us instead of showing empty tiers', () => {
     renderWithRouter(<FamilyBusinessPartners />);
 
     expect(
@@ -27,17 +27,10 @@ describe('Montessori Family Business Partners', () => {
       })
     ).toBeInTheDocument();
     const ask =
-      'Interested in supporting Montessori Skye View? Email Hannah at nwlvmontessori@gmail.com.';
+      'Interested in supporting Montessori Skye View? Email us at nwlvmontessori@gmail.com.';
     expect(
-      screen.getByText((_, node) => {
-        const element = node as HTMLElement | null;
-        if (!element) {
-          return false;
-        }
-        const childrenMatch = Array.from(element.children).some(
-          child => child.textContent === ask
-        );
-        return element.textContent === ask && !childrenMatch;
+      screen.getByText((_, element) => element?.textContent === ask, {
+        selector: 'p',
       })
     ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: email })).toHaveAttribute(

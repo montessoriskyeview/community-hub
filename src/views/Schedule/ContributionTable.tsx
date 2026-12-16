@@ -7,7 +7,7 @@ import {
   contributionSentence,
   flexibleHoursChartNote,
   flexibleHoursLine,
-  hannahQuestionsLine,
+  questionsLine,
   scheduleRows,
   taxSentence,
   workedExamplesSentence,
@@ -68,7 +68,7 @@ export const ContributionTable = () => {
         {workedExamplesSentence}
       </Typography>
       <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-        {hannahQuestionsLine}
+        {questionsLine}
       </Typography>
       <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
         {flexibleHoursLine}

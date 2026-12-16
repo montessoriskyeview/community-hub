@@ -98,7 +98,7 @@ export const GlobalFooter = () => {
         </Box>
 
         <Typography variant="body1" sx={{ lineHeight: 1.5 }}>
-          Interested in supporting Montessori Skye View? Email Hannah at <EmailAddress />.
+          Interested in supporting Montessori Skye View? Email us at <EmailAddress />.
         </Typography>
 
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>

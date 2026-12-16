@@ -4,7 +4,7 @@ import { Schedule } from '../index';
 import {
   contributionSentence,
   flexibleHoursLine,
-  hannahQuestionsLine,
+  questionsLine,
   taxSentence,
   workedExamplesSentence,
 } from '../../../config/publicCopy';
@@ -32,7 +32,7 @@ describe('Schedule Component', () => {
     expect(screen.getByText('Hourly suggested donation')).toBeInTheDocument();
     expect(screen.getAllByText(contributionSentence).length).toBeGreaterThan(0);
     expect(screen.getByText(workedExamplesSentence)).toBeInTheDocument();
-    expect(screen.getByText(hannahQuestionsLine)).toBeInTheDocument();
+    expect(screen.getByText(questionsLine)).toBeInTheDocument();
     expect(screen.getByText(flexibleHoursLine)).toBeInTheDocument();
     expect(screen.getByText(/Need different hours\?/)).toBeInTheDocument();
     expect(

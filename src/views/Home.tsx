@@ -179,7 +179,7 @@ export const Home = () => {
           Hannah Olsen is Director and a mother of four.
         </Typography>
         <Button component={RouterLink} to="/teachers" variant="outlined" sx={{ ...buttonSx, marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}>
-          Meet Hannah
+          Our teachers
         </Button>
       </ContentContainer>
 
@@ -227,7 +227,7 @@ export const Home = () => {
           <PhoneContact variant="button">Call/text</PhoneContact>
         </div>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-          Email Hannah at <EmailAddress />.
+          Email us at <EmailAddress />.
         </Typography>
       </ContentContainer>
 
@@ -236,10 +236,10 @@ export const Home = () => {
           Farm Animal Time: hands-on time with farm animals as part of campus life.
         </Typography>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}>
-          Community Giveaway: a community sharing program through Skye View; ask Hannah for current details.
+          Community Giveaway: a community sharing program through Skye View; ask us for current details.
         </Typography>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}>
-          Spanish: Spanish enrichment is part of the learning experience; ask Hannah how it fits each age band.
+          Spanish: Spanish enrichment is part of the learning experience; ask us how it fits each age band.
         </Typography>
       </ContentContainer>
     </CanvasView>
