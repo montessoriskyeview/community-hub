@@ -1,5 +1,8 @@
 import Ally from '../../resources/images/teachers/ally.webp';
 import Hannah from '../../resources/images/teachers/hannah.webp';
+import Kimi from '../../resources/images/teachers/Kimi.webp';
+import Verna from '../../resources/images/teachers/verna.webp';
+
 
 export interface TeacherProfile {
   name: string;
@@ -34,7 +37,7 @@ export const TEACHER_PROFILES: TeacherProfile[] = [
   {
     name: 'Ms. Kimi',
     title: 'Teacher',
-    image: 'kimi',
+    image: Kimi,
     bio: 'Ms. Kimi is a dedicated educator with a passion for helping children learn and grow. She brings a wealth of experience and a caring approach to every student she teaches. [self description to be added soon!]',
     extra: {
       firstAid: true,
@@ -43,7 +46,7 @@ export const TEACHER_PROFILES: TeacherProfile[] = [
   {
     name: 'Ms. Verna',
     title: 'Teacher',
-    image: 'verna',
+    image: Verna,
     bio: 'Ms. Verna is a skilled teacher who loves to inspire young minds. She has a talent for making learning fun and engaging, and she is committed to the success of each child in her care. [self description to be added soon!]',
     extra: {
       professionalEducator: true,
