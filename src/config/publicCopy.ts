@@ -20,7 +20,7 @@ export const taxSentence =
   'Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.';
 
 export const statusBanner =
-  'Now welcoming families - openings at every age band, preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.';
+  'Now welcoming families - openings from preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.';
 
 /** No youngest numeric age. Do not render "ages 3–12" or similar. */
 export const ageDescription = 'preschool-aged through 8th grade';

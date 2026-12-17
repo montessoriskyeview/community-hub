@@ -123,7 +123,6 @@ export const AppBar = () => {
                 fontWeight: 700,
                 color: 'var(--text-dark)',
                 fontSize: { xs: '1rem', sm: '1.25rem' },
-                lineHeight: 1.2,
                 whiteSpace: 'nowrap',
                 marginBottom: 0
               }}

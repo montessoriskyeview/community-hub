@@ -43,7 +43,7 @@ describe('publicCopy', () => {
 
   it('locks the status banner', () => {
     expect(statusBanner).toBe(
-      'Now welcoming families - openings at every age band, preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.'
+      'Now welcoming families - openings from preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.'
     );
     expect(publicCopy.statusBanner).toBe(statusBanner);
   });

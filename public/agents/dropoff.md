@@ -6,7 +6,7 @@ The human page for hours and suggested donations is [Schedule and contribution](
 
 ## What the campus day is
 
-Montessori Skye View is a small, in-person homeschool co-op on a private campus in Skye Canyon, Northwest Las Vegas (89149). Preschool-aged through 8th grade. Openings at every age band, and families can join midyear.
+Montessori Skye View is a small, in-person homeschool co-op on a private campus in Skye Canyon, Northwest Las Vegas (89149). Preschool-aged through 8th grade. Availability for all ages, and families can join midyear.
 
 Children learn hands-on and outdoors in a small mixed-age community. Homeschool moms teach, and the co-op coordinates the schedule. Bring your kids, share your gifts, and let us coordinate the schedule.
 

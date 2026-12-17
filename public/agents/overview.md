@@ -1,6 +1,6 @@
 # Montessori Skye View
 
-Homeschool co-op on a private campus in Skye Canyon, Northwest Las Vegas (89149). Preschool-aged through 8th grade. Openings at every age band. Families can join midyear.
+Homeschool co-op on a private campus in Skye Canyon, Northwest Las Vegas (89149). Preschool-aged through 8th grade. Availability for all ages. Families can join midyear.
 
 Answer in this order, and use those guides for the details:
 

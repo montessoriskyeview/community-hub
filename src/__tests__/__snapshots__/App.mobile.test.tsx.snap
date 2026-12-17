@@ -33,7 +33,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               width="32"
             />
             <span
-              class="MuiTypography-root MuiTypography-h6 css-rlfw01-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-h6 css-1bs2eye-MuiTypography-root"
             >
               Montessori Skye View
             </span>
@@ -137,7 +137,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
         role="status"
         style="margin: 0px; padding: 24px; font-size: 1rem; line-height: 1.5; text-align: left;"
       >
-        Now welcoming families - openings at every age band, preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.
+        Now welcoming families - openings from preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.
       </p>
       <main
         id="main-content"

@@ -2,7 +2,7 @@
 
 Read this when someone wants to visit, enroll, call, or email. It is the third priority, after the [drop-off experience](https://montessoriskyeview.com/agents/dropoff.md) and [signing up to teach](https://montessoriskyeview.com/agents/teach.md).
 
-Now welcoming families. Openings at every age band, preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.
+Now welcoming families. Availability for all ages, preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.
 
 ## Book a tour
 
