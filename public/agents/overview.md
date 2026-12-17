@@ -47,7 +47,7 @@ Substitute teachers are mostly homeschool moms from the community. Sign up on [T
 - Call or text (760) 534-0671
 - Email nwlvmontessori@gmail.com
 
-For our children's privacy and safety, we'll share the exact campus address when we schedule your tour.
+For privacy, we'll share the exact campus address when we schedule your tour.
 
 ## Public pages
 

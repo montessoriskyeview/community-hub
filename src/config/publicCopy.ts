@@ -14,7 +14,7 @@ export const area =
   'Private campus in Skye Canyon, Northwest Las Vegas (89149).';
 
 export const privacySentence =
-  "For our children's privacy and safety, we'll share the exact campus address when we schedule your tour.";
+  "For privacy, we'll share the exact campus address when we schedule your tour.";
 
 export const taxSentence =
   'Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.';

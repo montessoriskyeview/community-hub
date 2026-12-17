@@ -31,7 +31,7 @@ On-screen confirmation, and the parent email, use: `We will reach out within 2 b
 
 If SMTP fails, do not fail silently: show Hannah’s phone `(760) 534-0671` and email `nwlvmontessori@gmail.com`.
 
-Include the privacy sentence near any location mention: `For our children's privacy and safety, we share our exact campus address with families when we schedule a tour. Reach out to Hannah and she'll take care of you.` Area-only is allowed. Never include the street address.
+Include the privacy sentence near any location mention: `For privacy, we share our exact campus address with families when we schedule a tour. Reach out to Hannah and she'll take care of you.` Area-only is allowed. Never include the street address.
 
 ## Email
 

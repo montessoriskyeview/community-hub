@@ -13,7 +13,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
     </a>
     <header
       aria-label="Main navigation"
-      class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed mui-fixed css-hngf2t-MuiPaper-root-MuiAppBar-root"
+      class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed mui-fixed css-1qrglpf-MuiPaper-root-MuiAppBar-root"
       role="banner"
     >
       <div
@@ -24,7 +24,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
         >
           <a
             href="/"
-            style="text-decoration: none; display: flex; align-items: center; gap: 8px;"
+            style="text-decoration: none; display: flex; align-items: bottom; gap: 8px;"
           >
             <img
               alt=""
@@ -33,7 +33,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               width="32"
             />
             <span
-              class="MuiTypography-root MuiTypography-h6 css-18v6hvi-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-h6 css-rlfw01-MuiTypography-root"
             >
               Montessori Skye View
             </span>
@@ -577,7 +577,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 >
                   Private campus in Skye Canyon, Northwest Las Vegas (89149).
                    
-                  For our children's privacy and safety, we'll share the exact campus address when we schedule your tour.
+                  For privacy, we'll share the exact campus address when we schedule your tour.
                 </p>
                 <a
                   class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-74higz-MuiButtonBase-root-MuiButton-root"
@@ -611,7 +611,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
                 >
-                  For our children's privacy and safety, we'll share the exact campus address when we schedule your tour.
+                  For privacy, we'll share the exact campus address when we schedule your tour.
                 </p>
                 <div
                   style="display: flex; flex-wrap: wrap; gap: 16px;"

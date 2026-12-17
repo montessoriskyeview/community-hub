@@ -23,7 +23,7 @@ Export constants (names can be clear TypeScript identifiers). Copy the sentences
 - Phone: `(760) 534-0671`
 - Email: `nwlvmontessori@gmail.com`
 - Area: `Private campus in Skye Canyon, Northwest Las Vegas (89149).`
-- Privacy sentence: `For our children's privacy and safety, we share our exact campus address with families when we schedule a tour. Reach out to Hannah and she'll take care of you.`
+- Privacy sentence: `For privacy, we share our exact campus address with families when we schedule a tour. Reach out to Hannah and she'll take care of you.`
 - Tax sentence: `Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.`
 - Status banner: `Now welcoming families — openings at all ages, preschool-aged through 8th grade. Families can join midyear. Book a tour to see the campus and meet Hannah.`
 - Who is served: preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. Age bands: Preschool, Kindergarten, Lower Elementary, Upper Elementary, Middle School. No youngest numeric age. No `ages 3–12`, no `ages 3–5`, no `3-11`.

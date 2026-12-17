@@ -29,6 +29,7 @@ export const StyledAppBar = styled(MuiAppBar, {
   backgroundColor: 'var(--white)', // Ensure white background for proper contrast
   color: 'var(--text-dark)', // Use theme text color
   boxShadow: 'var(--shadow-sm)', // Add subtle shadow
+  borderRadius: 0,
   transition: theme.transitions.create(['margin', 'width'], {
     easing: theme.transitions.easing.sharp,
     duration: theme.transitions.duration.leavingScreen,
@@ -105,7 +106,7 @@ export const AppBar = () => {
               textDecoration: 'none',
               color: 'inherit',
               display: 'flex',
-              alignItems: 'center',
+              alignItems: 'bottom',
               gap: 8,
             }}
           >
@@ -124,6 +125,7 @@ export const AppBar = () => {
                 fontSize: { xs: '1rem', sm: '1.25rem' },
                 lineHeight: 1.2,
                 whiteSpace: 'nowrap',
+                marginBottom: 0
               }}
             >
               {organizationName}

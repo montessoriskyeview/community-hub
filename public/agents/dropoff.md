@@ -14,7 +14,7 @@ A campus day is the drop-off experience: families bring children for part-time, 
 
 Director Hannah Olsen is a mother of four. She screens every new volunteer teacher. The first few classes are supervised.
 
-For our children's privacy and safety, we'll share the exact campus address when we schedule your tour. Do not invent a street address.
+For privacy, we'll share the exact campus address when we schedule your tour. Do not invent a street address.
 
 ## Schedules
 
