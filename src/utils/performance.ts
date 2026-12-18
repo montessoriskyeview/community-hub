@@ -362,7 +362,7 @@ export class PerformanceOptimizer {
     this.consentManager = new ConsentManager();
     this.analyticsLoader = new GoogleAnalyticsLoader({
       measurementId: 'AW-16665018583',
-      analyticsMeasurementId: 'G-0FTM2V6DK7',
+      analyticsMeasurementId: 'GTM-KM6MTHBR',
       // secondaryAnalyticsMeasurementId: 'G-EW5S4BY15P',
       anonymizeIp: true,
       debugMode: process.env.NODE_ENV === 'development',

@@ -32,7 +32,7 @@ I've created a comprehensive testing suite to ensure the existing analytics setu
 ## 🔧 What the Tests Protect
 
 ### 1. Measurement IDs
-- **Primary Analytics**: `G-0FTM2V6DK7`
+- **Primary Analytics**: `GTM-KM6MTHBR`
 - **Ads Tracking**: `AW-16665018583` 
 - **Secondary Analytics**: `G-EW5S4BY15P` (commented out but tracked)
 
@@ -66,7 +66,7 @@ I've created a comprehensive testing suite to ensure the existing analytics setu
 - `function gtag(){dataLayer.push(arguments);}`
 - `gtag('js', new Date());`
 - `gtag('consent', 'default', { ... })`
-- `gtag('config', 'G-0FTM2V6DK7');`
+- `gtag('config', 'GTM-KM6MTHBR');`
 - `gtag('config', 'AW-16665018583');`
 - `trackEvent('conversion', { ... })`
 

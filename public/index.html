@@ -356,7 +356,7 @@
       console.log('🔒 Analytics disabled in development environment');
     } else {
       // Only load analytics in production.
-      // One gtag.js serves GA4 (G-0FTM2V6DK7) and Google Ads (AW-16665018583).
+      // One gtag.js serves GA4 (GTM-KM6MTHBR) and Google Ads (AW-16665018583).
       // Keep these delays aligned with src/utils/googleTag.ts.
       var HOME_MIN_DELAY_MS = 3000;
       var HOME_IDLE_TIMEOUT_MS = 2000;
@@ -394,7 +394,7 @@
         }
       } catch (ignoreStoredConsent) {}
       gtag('js', new Date());
-      gtag('config', 'G-0FTM2V6DK7', {
+      gtag('config', 'GTM-KM6MTHBR', {
         'send_page_view': false,
         'anonymize_ip': true
       });
@@ -556,7 +556,7 @@
         var gaScript = document.createElement('script');
         gaScript.id = 'msv-google-tag';
         gaScript.async = true;
-        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7';
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=GTM-KM6MTHBR';
         gaScript.setAttribute('fetchpriority', 'low');
         gaScript.onload = function() {
           console.log('📊 Google Analytics script loaded successfully');

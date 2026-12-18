@@ -152,7 +152,7 @@ describe('production google tag bootstrap', () => {
     expect(commands[0][2].analytics_storage).toBe('denied');
     expect(commands[0][2].ad_storage).toBe('denied');
     expect(commands.filter(command => command[0] === 'config').map(command => command[1])).toEqual([
-      'G-0FTM2V6DK7',
+      'GTM-KM6MTHBR',
       'AW-16665018583',
     ]);
     expect(
@@ -180,7 +180,7 @@ describe('production google tag bootstrap', () => {
     bootstrap.idles[0].cb();
     expect(bootstrap.scripts).toHaveLength(1);
     expect(bootstrap.scripts[0].src).toBe(
-      'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7'
+      'https://www.googletagmanager.com/gtag/js?id=GTM-KM6MTHBR'
     );
     expect(bootstrap.scripts[0].async).toBe(true);
   });

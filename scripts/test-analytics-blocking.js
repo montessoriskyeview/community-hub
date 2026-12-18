@@ -68,7 +68,7 @@ function analyzeResponse(response) {
   const hasAnalyticsScriptTags = /<script[^>]*src[^>]*(?:google-analytics\.com|googletagmanager\.com|googlesyndication\.com)[^>]*>/i.test(data);
 
   // Check for analytics loading in production-only code
-  const hasProductionAnalyticsCode = data.includes('gaScript.src = \'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7\'');
+  const hasProductionAnalyticsCode = data.includes('gaScript.src = \'https://www.googletagmanager.com/gtag/js?id=GTM-KM6MTHBR\'');
   const hasAnalyticsDisabledMessage = data.includes('Analytics disabled in development environment');
   const hasAnalyticsEnabledMessage = data.includes('Analytics enabled in production environment');
 

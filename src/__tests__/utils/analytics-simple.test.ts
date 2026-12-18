@@ -31,8 +31,8 @@ describe('Analytics Core Configuration Tests', () => {
     });
 
     it('should maintain correct analytics measurement ID', () => {
-      const ANALYTICS_MEASUREMENT_ID = 'G-0FTM2V6DK7';
-      expect(ANALYTICS_MEASUREMENT_ID).toBe('G-0FTM2V6DK7');
+      const ANALYTICS_MEASUREMENT_ID = 'GTM-KM6MTHBR';
+      expect(ANALYTICS_MEASUREMENT_ID).toBe('GTM-KM6MTHBR');
     });
 
     it('should maintain correct secondary measurement ID', () => {
@@ -161,14 +161,14 @@ describe('Analytics Core Configuration Tests', () => {
     it('should maintain correct analytics configuration structure', () => {
       const ANALYTICS_CONFIG = {
         measurementId: 'AW-16665018583',
-        analyticsMeasurementId: 'G-0FTM2V6DK7',
+        analyticsMeasurementId: 'GTM-KM6MTHBR',
         anonymizeIp: true,
         debugMode: false,
         pageViewTimeout: 5000,
       };
 
       expect(ANALYTICS_CONFIG.measurementId).toBe('AW-16665018583');
-      expect(ANALYTICS_CONFIG.analyticsMeasurementId).toBe('G-0FTM2V6DK7');
+      expect(ANALYTICS_CONFIG.analyticsMeasurementId).toBe('GTM-KM6MTHBR');
       expect(ANALYTICS_CONFIG.anonymizeIp).toBe(true);
       expect(ANALYTICS_CONFIG.debugMode).toBe(false);
       expect(ANALYTICS_CONFIG.pageViewTimeout).toBe(5000);
@@ -176,13 +176,13 @@ describe('Analytics Core Configuration Tests', () => {
 
     it('should maintain correct script loading URLs', () => {
       const SCRIPT_URLS = {
-        analytics: 'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7',
+        analytics: 'https://www.googletagmanager.com/gtag/js?id=GTM-KM6MTHBR',
         ads: 'https://www.googletagmanager.com/gtag/js?id=AW-16665018583',
         secondary: 'https://www.googletagmanager.com/gtag/js?id=G-EW5S4BY15P',
       };
 
       expect(SCRIPT_URLS.analytics).toBe(
-        'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7'
+        'https://www.googletagmanager.com/gtag/js?id=GTM-KM6MTHBR'
       );
       expect(SCRIPT_URLS.ads).toBe(
         'https://www.googletagmanager.com/gtag/js?id=AW-16665018583'

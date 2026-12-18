@@ -1,7 +1,7 @@
 /**
  * One Google tag installation for GA4 and Google Ads.
  *
- * G-0FTM2V6DK7 is the GA4 property. AW-16665018583 is the Google Ads
+ * GTM-KM6MTHBR is the GA4 property. AW-16665018583 is the Google Ads
  * account that receives conversion labels. They are different products
  * and both stay configured. They share one gtag.js download.
  *
@@ -17,7 +17,7 @@
  * is not stored.
  */
 
-export const GA4_MEASUREMENT_ID = 'G-0FTM2V6DK7';
+export const GA4_MEASUREMENT_ID = 'GTM-KM6MTHBR';
 export const GOOGLE_ADS_ID = 'AW-16665018583';
 export const GOOGLE_TAG_SCRIPT_URL = `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`;
 
