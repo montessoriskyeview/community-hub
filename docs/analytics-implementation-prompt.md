@@ -7,9 +7,9 @@ Cost constraint: $0 recurring. No new analytics vendor, no Google Tag Manager, n
 
 ## Fix this before anything else
 
-The GA4 property is `G-0FTM2V6DK7`. Google Ads is `AW-16665018583`. They share one `https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7` download. Ads is a second `gtag('config', ...)`, not a second file.
+The GA4 property is `G-PY0XJZNFX5`. Google Ads is `AW-16665018583`. They share one `https://www.googletagmanager.com/gtag/js?id=G-PY0XJZNFX5` download. Ads is a second `gtag('config', ...)`, not a second file.
 
-`GTM-KM6MTHBR` is not the GA4 property. If that string is in `public/index.html`, `src/utils/googleTag.ts`, `src/utils/performance.ts`, tests, scripts, or docs, replace it with `G-0FTM2V6DK7` and keep the loader on `gtag/js`, not `gtm.js`. Do not add a Tag Manager container. Do not enable the commented-out property `G-EW5S4BY15P`.
+`GTM-KM6MTHBR` is not the GA4 property. If that string is in `public/index.html`, `src/utils/googleTag.ts`, `src/utils/performance.ts`, tests, scripts, or docs, replace it with `G-PY0XJZNFX5` and keep the loader on `gtag/js`, not `gtm.js`. Do not add a Tag Manager container. Do not enable the commented-out property `G-EW5S4BY15P`.
 
 Leave the unused slot label `AW-16665018583/J6ldCMiWifQaENeBwIo-` unused.
 
@@ -69,7 +69,7 @@ Never send a name, email address, phone number, message, street address, or refe
 
 ## Phase 1 — repair the base
 
-1. Restore `G-0FTM2V6DK7` and `gtag/js` everywhere the GTM id was substituted.
+1. Restore `G-PY0XJZNFX5` and `gtag/js` everywhere the GTM id was substituted.
 2. Host allow-list, as decided above. Keep the homepage delay (`HOME_MIN_DELAY_MS` 3000, then idle) and the pointer/keydown early load. Keep one script tag, id `msv-google-tag`.
 3. Consent persistence and the analytics-granted / ads-denied default. Update `src/components/shared/ConsentBanner.tsx`, `src/utils/performance.ts`, `public/index.html`, and `src/utils/googleTag.ts` together.
 4. Privacy sentence in `src/config/privacyPolicy.ts` only. That file is the source of truth for the privacy page.
@@ -114,7 +114,7 @@ Book a Tour. `FormActionButton` is the shared control (header, footer, drawer, h
 
 ## Phase 4 — do not trade away hits
 
-- Confirm in the HTML and in `loadGoogleTagScript` that the page inserts one `gtag/js?id=G-0FTM2V6DK7`. Extra requests that Google makes after the Ads config are expected. Do not remove the Ads config to chase them.
+- Confirm in the HTML and in `loadGoogleTagScript` that the page inserts one `gtag/js?id=G-PY0XJZNFX5`. Extra requests that Google makes after the Ads config are expected. Do not remove the Ads config to chase them.
 - Keep the homepage delay.
 - Optional: `trackWebVitals` in `src/utils/performance.ts` emits a `web_vitals` event on every layout-shift update, with Universal Analytics parameter names. Send one final sample per metric, or remove the calls. Do not do this before Phase 2.
 
@@ -130,7 +130,7 @@ Extend the existing Jest suites. Do not add a dependency.
 
 Cover:
 
-- Production script and `googleTag.ts` still configure `G-0FTM2V6DK7` and `AW-16665018583`, one `gtag/js` URL, `send_page_view: false`.
+- Production script and `googleTag.ts` still configure `G-PY0XJZNFX5` and `AW-16665018583`, one `gtag/js` URL, `send_page_view: false`.
 - `isAnalyticsHost('deploy-preview-1.netlify.app')` is false. `montessoriskyeview.com` and `www.montessoriskyeview.com` are true. Local hosts stay false.
 - Default consent is analytics granted, ads denied, and that command is queued before config and before `page_view`.
 - Essential Only sets `decided` and does not show the banner on the next read.
@@ -149,7 +149,7 @@ npm test -- --watchAll=false --testPathPattern='(google-tag|analytics-route-trac
 
 Localhost does not load the tag. Check a production build only on a host that is allow-listed, or temporarily point the allow-list at a preview host you will discard.
 
-- Tag Assistant: one Google tag, destination `G-0FTM2V6DK7`, Ads destination `AW-16665018583`. Consent default matches this prompt. One `page_view` on first load.
+- Tag Assistant: one Google tag, destination `G-PY0XJZNFX5`, Ads destination `AW-16665018583`. Consent default matches this prompt. One `page_view` on first load.
 - DebugView: route change adds one `page_view`. Tour validation failure adds nothing. A successful tour adds one `tour_submit` with count and program, and no name or email.
 - Phone, email, and enrollment: one GA4 event and one Ads `conversion` with the label above. Registration’s hit is sent before the document unloads.
 - A `*.netlify.app` host shows no `gtag/js` request.

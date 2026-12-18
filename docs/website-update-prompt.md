@@ -136,7 +136,7 @@ Hannah stays Director, mother of four, subject to not inventing credentials. Fix
 
 Titles and headings may use Skye Canyon homeschool co-op, Northwest Las Vegas Montessori, Centennial Hills homeschool, and 89149. The schedule landing title is neutral: “Schedule & Contribution,” not “Donate.” Group posts must not have to ask for donations; the page states the monthly amounts as the cost of participating.
 
-Track tour submits, teach-form submits, and call/text taps with the analytics already on the site: Google Analytics `G-0FTM2V6DK7` and Google Ads `AW-16665018583`. Do not add a new analytics vendor. Do not put the street address or coordinates in events.
+Track tour submits, teach-form submits, and call/text taps with the analytics already on the site: Google Analytics `G-PY0XJZNFX5` and Google Ads `AW-16665018583`. Do not add a new analytics vendor. Do not put the street address or coordinates in events.
 
 `src/utils/seo.ts` currently names Community Hub, points at skyviewlearning.com, and sets `ageRange` to 3–11. Fix that. Do not invent Facebook or Instagram URLs. If a sameAs URL is not already a confirmed Montessori Skye View profile, remove it.
 

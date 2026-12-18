@@ -11,13 +11,13 @@ describe('HTML Analytics Configuration Tests', () => {
 
   it('should maintain correct Google Analytics script URLs', () => {
     const expectedScripts = [
-      'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7',
+      'https://www.googletagmanager.com/gtag/js?id=G-PY0XJZNFX5',
       'https://www.googletagmanager.com/gtag/js?id=AW-16665018583',
     ];
 
     // These URLs should never change without explicit approval
     expect(expectedScripts[0]).toBe(
-      'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7'
+      'https://www.googletagmanager.com/gtag/js?id=G-PY0XJZNFX5'
     );
     expect(expectedScripts[1]).toBe(
       'https://www.googletagmanager.com/gtag/js?id=AW-16665018583'
@@ -26,11 +26,11 @@ describe('HTML Analytics Configuration Tests', () => {
 
   it('should maintain correct measurement IDs in HTML', () => {
     const expectedMeasurementIds = {
-      analytics: 'G-0FTM2V6DK7',
+      analytics: 'G-PY0XJZNFX5',
       ads: 'AW-16665018583',
     };
 
-    expect(expectedMeasurementIds.analytics).toBe('G-0FTM2V6DK7');
+    expect(expectedMeasurementIds.analytics).toBe('G-PY0XJZNFX5');
     expect(expectedMeasurementIds.ads).toBe('AW-16665018583');
   });
 
@@ -50,11 +50,11 @@ describe('HTML Analytics Configuration Tests', () => {
 
   it('should maintain correct gtag configuration calls', () => {
     const expectedConfigCalls = [
-      "gtag('config', 'G-0FTM2V6DK7')",
+      "gtag('config', 'G-PY0XJZNFX5')",
       "gtag('config', 'AW-16665018583')",
     ];
 
-    expect(expectedConfigCalls[0]).toBe("gtag('config', 'G-0FTM2V6DK7')");
+    expect(expectedConfigCalls[0]).toBe("gtag('config', 'G-PY0XJZNFX5')");
     expect(expectedConfigCalls[1]).toBe("gtag('config', 'AW-16665018583')");
   });
 
@@ -100,11 +100,11 @@ describe('HTML Analytics Configuration Tests', () => {
 
   it('should validate script loading order', () => {
     const SCRIPT_LOAD_ORDER = [
-      'G-0FTM2V6DK7', // Analytics first
+      'G-PY0XJZNFX5', // Analytics first
       'AW-16665018583', // Ads second
     ];
 
-    expect(SCRIPT_LOAD_ORDER[0]).toBe('G-0FTM2V6DK7');
+    expect(SCRIPT_LOAD_ORDER[0]).toBe('G-PY0XJZNFX5');
     expect(SCRIPT_LOAD_ORDER[1]).toBe('AW-16665018583');
   });
 

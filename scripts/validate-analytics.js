@@ -13,12 +13,12 @@ const path = require('path');
 // Expected analytics configuration
 const EXPECTED_CONFIG = {
   measurementIds: {
-    analytics: 'G-0FTM2V6DK7',
+    analytics: 'G-PY0XJZNFX5',
     ads: 'AW-16665018583',
     secondary: 'G-EW5S4BY15P', // Commented out but tracked
   },
   scriptUrls: {
-    analytics: 'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7',
+    analytics: 'https://www.googletagmanager.com/gtag/js?id=G-PY0XJZNFX5',
     ads: 'https://www.googletagmanager.com/gtag/js?id=AW-16665018583',
   },
   consentDefaults: {
@@ -108,7 +108,7 @@ function validateHtmlFile(filePath) {
     'function gtag(){dataLayer.push(arguments);}',
     "gtag('js', new Date())",
     "gtag('consent', 'default'",
-    "gtag('config', 'G-0FTM2V6DK7'",
+    "gtag('config', 'G-PY0XJZNFX5'",
     "gtag('config', 'AW-16665018583'",
   ];
 

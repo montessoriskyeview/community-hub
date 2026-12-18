@@ -61,7 +61,7 @@ describe('HTML File Content Validation Tests', () => {
 
     it('should contain correct Google Analytics script URL', () => {
       expect(htmlContent).toContain(
-        "gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7'"
+        "gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-PY0XJZNFX5'"
       );
     });
 
@@ -102,7 +102,7 @@ describe('HTML File Content Validation Tests', () => {
 
   describe('Google Analytics Configuration', () => {
     it('should configure both destinations on one tag without automatic page views', () => {
-      expect(htmlContent).toContain("gtag('config', 'G-0FTM2V6DK7', {");
+      expect(htmlContent).toContain("gtag('config', 'G-PY0XJZNFX5', {");
       expect(htmlContent).toContain("gtag('config', 'AW-16665018583', {");
       expect(htmlContent).toContain("'send_page_view': false");
       expect(htmlContent).not.toContain(
@@ -112,7 +112,7 @@ describe('HTML File Content Validation Tests', () => {
 
     it('should queue consent before the library download', () => {
       const consentAt = htmlContent.indexOf("gtag('consent', 'default'");
-      const configAt = htmlContent.indexOf("gtag('config', 'G-0FTM2V6DK7'");
+      const configAt = htmlContent.indexOf("gtag('config', 'G-PY0XJZNFX5'");
       const appendAt = htmlContent.indexOf('document.head.appendChild(gaScript)');
       expect(consentAt).toBeGreaterThan(-1);
       expect(consentAt).toBeLessThan(configAt);
@@ -169,7 +169,7 @@ describe('HTML File Content Validation Tests', () => {
   describe('Measurement ID Validation', () => {
     it('should contain exact measurement IDs', () => {
       const measurementIds = {
-        analytics: 'G-0FTM2V6DK7',
+        analytics: 'G-PY0XJZNFX5',
         ads: 'AW-16665018583',
       };
 
@@ -207,7 +207,7 @@ describe('HTML File Content Validation Tests', () => {
     it('should not contain static analytics script tags', () => {
       // Should not have static script tags that load analytics immediately
       expect(htmlContent).not.toContain(
-        '<script async src="https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7"></script>'
+        '<script async src="https://www.googletagmanager.com/gtag/js?id=G-PY0XJZNFX5"></script>'
       );
       expect(htmlContent).not.toContain(
         '<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16665018583"></script>'
@@ -215,7 +215,7 @@ describe('HTML File Content Validation Tests', () => {
     });
 
     it('should contain proper measurement ID references', () => {
-      const analyticsCount = (htmlContent.match(/G-0FTM2V6DK7/g) || []).length;
+      const analyticsCount = (htmlContent.match(/G-PY0XJZNFX5/g) || []).length;
       const adsCount = (htmlContent.match(/AW-16665018583/g) || []).length;
 
       // Should appear in the conditional script (at least once each)

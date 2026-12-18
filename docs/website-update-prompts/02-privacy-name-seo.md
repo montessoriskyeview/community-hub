@@ -58,7 +58,7 @@ The only tax sentence is the pending sentence in `publicCopy`. Do not claim lice
 
 ## Measurement
 
-Do not add an analytics vendor. Existing IDs stay: Google Analytics `G-0FTM2V6DK7` and Google Ads `AW-16665018583`. Do not put a street address or coordinates in events.
+Do not add an analytics vendor. Existing IDs stay: Google Analytics `G-PY0XJZNFX5` and Google Ads `AW-16665018583`. Do not put a street address or coordinates in events.
 
 ## Return
 
