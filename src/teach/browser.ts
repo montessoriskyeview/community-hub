@@ -2,6 +2,10 @@ const EMAIL_KEY = 'msv-teach-email';
 const NAME_KEY = 'msv-teach-name';
 const TOKEN_KEY = 'msv-teach-tokens';
 const ADMIN_KEY = 'msv-teach-admin';
+/** Confirmed screening. Exact key from the request-flow spec. */
+const SCREENED_KEY = 'screenedBefore';
+/** Last age group id chosen in the request flow. */
+const AGE_GROUP_KEY = 'lastAgeGroup';
 
 export interface CancelToken {
   token: string;
@@ -103,6 +107,35 @@ export const dropCancelToken = (claimId: string): void => {
     return;
   }
   box.setItem(TOKEN_KEY, JSON.stringify(tokens));
+};
+
+const readItem = (key: string): string | null => {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+const writeItem = (key: string, value: string): void => {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Storage can be unavailable or blocked.
+  }
+};
+
+/** True only when the stored flag is the string "true". */
+export const loadScreenedBefore = (): boolean => readItem(SCREENED_KEY) === 'true';
+
+export const saveScreenedBefore = (): void => {
+  writeItem(SCREENED_KEY, 'true');
+};
+
+export const loadLastAgeGroup = (): string | null => readItem(AGE_GROUP_KEY);
+
+export const saveLastAgeGroup = (ageGroup: string): void => {
+  writeItem(AGE_GROUP_KEY, ageGroup);
 };
 
 export const loadAdminSecret = (): string => {

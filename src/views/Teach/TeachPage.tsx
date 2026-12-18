@@ -1,5 +1,3 @@
-import { useState } from 'react';
-import { Button } from '@mui/material';
 import { CanvasView } from '../../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../../components/shared/ContentContainer';
 import { Typography } from '../../components/shared/Typography';
@@ -21,10 +19,6 @@ const paragraphSx = {
 };
 
 export const TeachPage = () => {
-  const [showHours, setShowHours] = useState(
-    () => typeof window !== 'undefined' && window.location.hash === '#hours'
-  );
-
   return (
     <CanvasView>
       <ContentContainer variant="card" spacing="lg" style={cardStyle}>
@@ -51,7 +45,7 @@ export const TeachPage = () => {
         </Typography>
       </ContentContainer>
 
-      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+      <ContentContainer id="teach-screening" variant="card" spacing="lg" style={cardStyle}>
         <TeachScreeningForm />
       </ContentContainer>
 
@@ -62,26 +56,7 @@ export const TeachPage = () => {
         <Typography variant="body1" sx={paragraphSx}>
           {teachPageContent.hoursNote}
         </Typography>
-        <Button
-          type="button"
-          variant="outlined"
-          aria-expanded={showHours}
-          aria-controls="teach-hours"
-          onClick={() => setShowHours(value => !value)}
-          sx={{
-            alignSelf: 'flex-start',
-            minHeight: 44,
-            marginTop: 'var(--spacing-md)',
-            padding: '16px 32px',
-          }}
-        >
-          {showHours ? teachPageContent.hoursHide : teachPageContent.hoursToggle}
-        </Button>
-        {showHours && (
-          <div id="teach-hours" style={{ marginTop: 'var(--spacing-lg)' }}>
-            <TeachBoard />
-          </div>
-        )}
+        <TeachBoard />
       </ContentContainer>
     </CanvasView>
   );

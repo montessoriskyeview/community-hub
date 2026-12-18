@@ -97,7 +97,12 @@ export const TeachScreeningForm = () => {
 
   return (
     <>
-      <Typography variant="h2" sx={{ fontSize: 'var(--text-2xl)', fontWeight: 700 }}>
+      <Typography
+        id="teach-screening-title"
+        variant="h2"
+        tabIndex={-1}
+        sx={{ fontSize: 'var(--text-2xl)', fontWeight: 700 }}
+      >
         {teachPageContent.screeningTitle}
       </Typography>
       <Typography
