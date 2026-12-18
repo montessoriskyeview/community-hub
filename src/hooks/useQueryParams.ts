@@ -1,5 +1,6 @@
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import { patchQueuedLandingPage } from '../utils/googleTag';
 import { PAGE_ROUTES } from '../utils/navigation';
 
 export const useQueryParams = () => {
@@ -17,6 +18,10 @@ export const useQueryParams = () => {
         searchParams.delete('p');
         const newSearch = searchParams.toString();
         const newUrl = newSearch ? `${targetRoute}?${newSearch}` : targetRoute;
+        patchQueuedLandingPage({
+          page_path: newUrl,
+          page_location: `${window.location.origin}${newUrl}`,
+        });
         navigate(newUrl, { replace: true });
       }
     }

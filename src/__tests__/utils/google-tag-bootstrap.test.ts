@@ -131,6 +131,16 @@ describe('production google tag bootstrap', () => {
     expect(html).toContain(`var ROUTE_IDLE_TIMEOUT_MS = ${ROUTE_IDLE_TIMEOUT_MS}`);
   });
 
+  it('does not install a tag on a Netlify preview host', () => {
+    const bootstrap = runBootstrap({
+      hostname: 'deploy-preview-1.netlify.app',
+      pathname: '/',
+    });
+    expect(bootstrap.scripts).toHaveLength(0);
+    expect(bootstrap.context.__msvGoogleTagScheduled).toBeUndefined();
+    expect(bootstrap.context.dataLayer).toBeUndefined();
+  });
+
   it('does not install a tag on localhost', () => {
     const bootstrap = runBootstrap({
       hostname: 'localhost',
@@ -149,10 +159,14 @@ describe('production google tag bootstrap', () => {
 
     const commands = bootstrap.commands();
     expect(commands[0][0]).toBe('consent');
-    expect(commands[0][2].analytics_storage).toBe('denied');
+    expect(commands[0][2].analytics_storage).toBe('granted');
     expect(commands[0][2].ad_storage).toBe('denied');
+    const configAt = commands.findIndex(command => command[0] === 'config');
+    const pageAt = commands.findIndex(command => command[1] === 'page_view');
+    expect(configAt).toBeGreaterThan(0);
+    expect(pageAt).toBeGreaterThan(configAt);
     expect(commands.filter(command => command[0] === 'config').map(command => command[1])).toEqual([
-      'GTM-KM6MTHBR',
+      'G-0FTM2V6DK7',
       'AW-16665018583',
     ]);
     expect(
@@ -180,7 +194,7 @@ describe('production google tag bootstrap', () => {
     bootstrap.idles[0].cb();
     expect(bootstrap.scripts).toHaveLength(1);
     expect(bootstrap.scripts[0].src).toBe(
-      'https://www.googletagmanager.com/gtag/js?id=GTM-KM6MTHBR'
+      'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7'
     );
     expect(bootstrap.scripts[0].async).toBe(true);
   });
@@ -268,7 +282,9 @@ describe('production google tag bootstrap', () => {
     expect(page).toMatchObject(
       collectAcquisition('', referrer, 'montessoriskyeview.com')
     );
+    expect(page.ai_source).toBe('chatgpt');
     expect(JSON.stringify(page)).not.toContain('child');
+    expect(JSON.stringify(page)).not.toContain('q=');
     expect(bootstrap.commands().find(command => command[0] === 'set')?.[1]).toEqual({
       campaign_source: 'chatgpt',
       campaign_medium: 'ai',

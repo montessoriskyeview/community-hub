@@ -1,9 +1,10 @@
 /**
  * One Google tag installation for GA4 and Google Ads.
  *
- * GTM-KM6MTHBR is the GA4 property. AW-16665018583 is the Google Ads
+ * G-0FTM2V6DK7 is the GA4 property. AW-16665018583 is the Google Ads
  * account that receives conversion labels. They are different products
  * and both stay configured. They share one gtag.js download.
+ * G-EW5S4BY15P stays unused. Do not add it as a second property.
  *
  * The homepage waits longer before that download. The first view has
  * little interaction data, and Lighthouse measures that URL. Commands
@@ -17,7 +18,7 @@
  * is not stored.
  */
 
-export const GA4_MEASUREMENT_ID = 'GTM-KM6MTHBR';
+export const GA4_MEASUREMENT_ID = 'G-0FTM2V6DK7';
 export const GOOGLE_ADS_ID = 'AW-16665018583';
 export const GOOGLE_TAG_SCRIPT_URL = `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`;
 
@@ -29,7 +30,7 @@ export const HOME_IDLE_TIMEOUT_MS = 2000;
 export const ROUTE_IDLE_TIMEOUT_MS = 1500;
 
 export const GOOGLE_TAG_CONSENT_DEFAULT = {
-  analytics_storage: 'denied',
+  analytics_storage: 'granted',
   ad_storage: 'denied',
   ad_user_data: 'denied',
   ad_personalization: 'denied',
@@ -113,6 +114,7 @@ export interface IMsvGoogleTagWindow extends Window {
   __msvGoogleTagRequested?: boolean;
   __msvLandingPageViewQueued?: boolean;
   __msvLandingPageView?: IPageViewParams;
+  __msvGoogleTagReady?: boolean;
   __msvGoogleTagAbort?: AbortController;
 }
 
@@ -126,13 +128,17 @@ export function isHomePath(pathname: string): boolean {
   return pathname === '/' || pathname === '';
 }
 
-/** Same host gate as public/index.html. Local builds do not download tags. */
+const ANALYTICS_HOSTS = new Set([
+  'montessoriskyeview.com',
+  'www.montessoriskyeview.com',
+]);
+
+/**
+ * Same host gate as public/index.html.
+ * Local, Netlify preview, and branch hosts do not download the tag.
+ */
 export function isAnalyticsHost(hostname: string): boolean {
-  return (
-    hostname !== 'localhost' &&
-    hostname !== '127.0.0.1' &&
-    hostname !== '0.0.0.0'
-  );
+  return ANALYTICS_HOSTS.has(hostname.toLowerCase());
 }
 
 export function googleTagSchedule(pathname: string): IGoogleTagSchedule {
@@ -347,8 +353,41 @@ function applyStoredConsent(gtag: (...args: any[]) => void): void {
       ad_personalization: stored.marketing ? 'granted' : 'denied',
     });
   } catch {
-    // Unreadable storage keeps the denied default.
+    // Unreadable storage keeps the default: analytics granted, ads denied.
   }
+}
+
+/**
+ * Update the landing hit while it is still sitting on dataLayer.
+ * Returns false once gtag.js has started, or when no landing hit exists.
+ * A title-only patch is ignored after the visitor has left that URL.
+ * Pass currentPath when the caller knows the route, such as the router
+ * location. Otherwise the live document URL is the visitor's location.
+ */
+export function patchQueuedLandingPage(
+  patch: Partial<Pick<IPageViewParams, 'page_title' | 'page_location' | 'page_path'>>,
+  currentPath?: string
+): boolean {
+  const win = window as unknown as IMsvGoogleTagWindow;
+  const landing = win.__msvLandingPageView;
+  if (!landing || win.__msvGoogleTagReady) {
+    return false;
+  }
+  const titleOnly =
+    patch.page_title !== undefined &&
+    patch.page_location === undefined &&
+    patch.page_path === undefined;
+  if (titleOnly) {
+    const visitorPath =
+      currentPath ?? `${win.location.pathname}${win.location.search}`;
+    if (landing.page_path && landing.page_path !== visitorPath) {
+      return false;
+    }
+  }
+  if (patch.page_title !== undefined) landing.page_title = patch.page_title;
+  if (patch.page_location !== undefined) landing.page_location = patch.page_location;
+  if (patch.page_path !== undefined) landing.page_path = patch.page_path;
+  return true;
 }
 
 function installGtagStub(win: IMsvGoogleTagWindow): void {
@@ -386,6 +425,9 @@ function loadGoogleTagScript(
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${ga4Id}`;
   script.setAttribute('fetchpriority', 'low');
+  script.onload = () => {
+    win.__msvGoogleTagReady = true;
+  };
   script.onerror = () => {
     win.__msvGoogleTagRequested = false;
     script.remove();

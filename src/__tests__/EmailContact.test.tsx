@@ -43,13 +43,15 @@ describe('EmailContact Component', () => {
     fireEvent.click(link);
 
     const events = mockAnalytics?.getEvents() || [];
-    expect(events).toHaveLength(1);
-    expect(events[0]).toEqual({
-      event: 'conversion',
-      send_to: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
-      value: 1.0,
-      currency: 'USD',
-    });
+    expect(events).toEqual([
+      { event: 'contact_click', method: 'email' },
+      {
+        event: 'conversion',
+        send_to: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
+        value: 1.0,
+        currency: 'USD',
+      },
+    ]);
   });
 
   test('has correct mailto href', () => {

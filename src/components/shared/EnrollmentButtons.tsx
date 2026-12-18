@@ -41,6 +41,8 @@ export const EnrollmentButtons = ({
           href={period.href}
           variant={variant}
           conversionId={period.conversionId}
+          itemId={period.id}
+          ctaLocation="enrollment"
         >
           {period.title}
         </EnrollmentButton>

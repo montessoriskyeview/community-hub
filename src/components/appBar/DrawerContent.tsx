@@ -170,7 +170,7 @@ export const DrawerContent = ({
             onClick={handleItemClick}
           >
             {key === 'tour' ? (
-              <FormActionButton to={path} sx={{ width: '100%', mx: 2, my: 1 }}>
+              <FormActionButton to={path} ctaLocation="drawer" sx={{ width: '100%', mx: 2, my: 1 }}>
                 {text}
               </FormActionButton>
             ) : (

@@ -147,7 +147,7 @@ export const AppBar = () => {
               {item.text}
             </Button>
           ))}
-          <FormActionButton to={BOOK_TOUR_ITEM.path}>
+          <FormActionButton to={BOOK_TOUR_ITEM.path} ctaLocation="header">
             {BOOK_TOUR_ITEM.text}
           </FormActionButton>
         </Box>

@@ -26,20 +26,19 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
   const [showBanner, setShowBanner] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [consent, setConsent] = useState<IConsentState>({
-    analytics: false,
+    analytics: true,
     ads: false,
     marketing: false,
   });
 
   useEffect(() => {
-    // Check if user has already made a choice
     const existingConsent = getConsent();
-    const hasConsent =
-      existingConsent.analytics ||
-      existingConsent.ads ||
-      existingConsent.marketing;
-
-    if (!hasConsent) {
+    setConsent({
+      analytics: existingConsent.analytics,
+      ads: existingConsent.ads,
+      marketing: existingConsent.marketing,
+    });
+    if (!existingConsent.decided) {
       setShowBanner(true);
     }
   }, []);
@@ -49,6 +48,7 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
       analytics: true,
       ads: true,
       marketing: true,
+      decided: true,
     };
     setConsent(newConsent);
     updateConsent(newConsent);
@@ -61,6 +61,7 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
       analytics: false,
       ads: false,
       marketing: false,
+      decided: true,
     };
     setConsent(newConsent);
     updateConsent(newConsent);
@@ -69,9 +70,11 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
   };
 
   const handleCustomConsent = () => {
-    updateConsent(consent);
+    const newConsent = { ...consent, decided: true };
+    setConsent(newConsent);
+    updateConsent(newConsent);
     setShowBanner(false);
-    onConsentUpdate?.(consent);
+    onConsentUpdate?.(newConsent);
   };
 
   const handleConsentChange =

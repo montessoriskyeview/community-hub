@@ -10,7 +10,7 @@ import {
   phone,
   privacySentence,
 } from '../../config/publicCopy';
-import { trackEvent } from '../../utils/analytics';
+import { trackEvent, trackFormStart, trackPhoneConversion } from '../../utils/analytics';
 import { TOUR_SUBMIT_EVENT, tourSubmitParams } from '../../tour/analytics';
 import { TourSubmitError, submitTourRequest } from '../../tour/api';
 import {
@@ -68,6 +68,15 @@ const TourPage = () => {
   const submitButtonRef = useRef<HTMLButtonElement>(null);
   const returnToSubmit = useRef(false);
   const fieldFocusRequest = useRef<TourFieldErrors | null>(null);
+  const formStarted = useRef(false);
+
+  const onFormFocus = () => {
+    if (formStarted.current) {
+      return;
+    }
+    formStarted.current = true;
+    trackFormStart('tour');
+  };
 
   useEffect(() => {
     const previous = document.title;
@@ -209,10 +218,14 @@ const TourPage = () => {
               <p className={styles['tour-copy']}>{TOUR_CONFIRMATION_SENTENCE}</p>
               <p className={styles['tour-copy']}>
                 Hannah can also be reached at{' '}
-                <a className={styles['tour-contact-link']} href={telHref(phone)}>
+                <a
+                  className={styles['tour-contact-link']}
+                  href={telHref(phone)}
+                  onClick={() => trackPhoneConversion('tour')}
+                >
                   {phone}
                 </a>{' '}
-                or <EmailAddress />.
+                or <EmailAddress ctaLocation="tour" />.
               </p>
             </div>
           ) : (
@@ -220,6 +233,7 @@ const TourPage = () => {
               className={styles['tour-form']}
               noValidate
               onSubmit={onSubmit}
+              onFocusCapture={onFormFocus}
               aria-describedby={errorMessages.length > 0 ? 'tour-errors' : undefined}
             >
               <h2 className={styles['tour-subheading']}>Request a tour</h2>
@@ -243,10 +257,11 @@ const TourPage = () => {
                     <a
                       className={styles['tour-contact-link']}
                       href={telHref(smtpFailure.phone)}
+                      onClick={() => trackPhoneConversion('tour')}
                     >
                       {smtpFailure.phone}
                     </a>{' '}
-                    or email <EmailAddress address={smtpFailure.email} />.
+                    or email <EmailAddress address={smtpFailure.email} ctaLocation="tour" />.
                   </p>
                 </div>
               )}
@@ -476,7 +491,7 @@ const TourPage = () => {
           )}
           <noscript>
             <p>
-              Call or text Hannah at {phone} or email <EmailAddress />.
+              Call or text Hannah at {phone} or email <EmailAddress ctaLocation="tour" />.
             </p>
           </noscript>
         </div>

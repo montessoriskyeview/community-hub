@@ -19,6 +19,7 @@ import { handleInPageHashClick } from './formAction';
 import { Typography } from './Typography';
 import EmailAddress from './EmailAddress';
 import { EMAIL, PHONE_FORMATTED, createEmailLink, createPhoneLink } from './contactUtils';
+import { trackEmailConversion, trackPhoneConversion } from '../../utils/analytics';
 import { area, privacySentence } from '../../config/publicCopy';
 
 export const GlobalFooter = () => {
@@ -71,7 +72,7 @@ export const GlobalFooter = () => {
                 {item.text}
               </Button>
             ))}
-            <FormActionButton to={BOOK_TOUR_ITEM.path}>
+            <FormActionButton to={BOOK_TOUR_ITEM.path} ctaLocation="footer">
               {BOOK_TOUR_ITEM.text}
             </FormActionButton>
           </Stack>
@@ -98,7 +99,7 @@ export const GlobalFooter = () => {
         </Box>
 
         <Typography variant="body1" sx={{ lineHeight: 1.5 }}>
-          Interested in supporting Montessori Skye View? Email us at <EmailAddress />.
+          Interested in supporting Montessori Skye View? Email us at <EmailAddress ctaLocation="footer" />.
         </Typography>
 
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
@@ -133,10 +134,18 @@ export const GlobalFooter = () => {
               Call, text, or email us and we can help with tours, program details, and
               registration questions.
             </Typography>
-            <Button href={createPhoneLink()} variant="contained">
+            <Button
+              href={createPhoneLink()}
+              variant="contained"
+              onClick={() => trackPhoneConversion('footer')}
+            >
               Call {PHONE_FORMATTED}
             </Button>
-            <Button href={createEmailLink()} variant="outlined">
+            <Button
+              href={createEmailLink()}
+              variant="outlined"
+              onClick={() => trackEmailConversion('footer')}
+            >
               Email {EMAIL}
             </Button>
           </Stack>

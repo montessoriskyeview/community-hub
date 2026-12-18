@@ -112,6 +112,7 @@ export const FaqView = () => {
         </Typography>
         <FormActionButton
           to="/tour"
+          ctaLocation="faq"
           sx={{ padding: '16px 32px', marginTop: 'var(--spacing-lg)' }}
         >
           Book a tour

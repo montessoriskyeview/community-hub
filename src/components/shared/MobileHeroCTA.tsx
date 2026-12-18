@@ -45,11 +45,12 @@ export const MobileHeroCTA = () => {
           borderTop: '1px solid #D1D5DB',
         }}
       >
-        <FormActionButton to="/tour" sx={{ width: '100%' }}>
+        <FormActionButton to="/tour" ctaLocation="mobile_bar" sx={{ width: '100%' }}>
           Book a tour
         </FormActionButton>
         <PhoneContact
           variant="button"
+          ctaLocation="mobile_bar"
           sx={{
             width: '100%',
             minWidth: 0,

@@ -119,6 +119,9 @@ describe('Book a Tour page', () => {
     expect(screen.getByText(tourFieldMessages.childCount)).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(
+      getMockAnalytics()?.getEvents().some(event => event.event === TOUR_SUBMIT_EVENT)
+    ).toBe(false);
     expect(screen.queryByText(TOUR_CONFIRMATION_SENTENCE)).not.toBeInTheDocument();
   });
 
@@ -236,6 +239,9 @@ describe('Book a Tour page', () => {
     expect(within(alert).getByRole('link', { name: phone })).toBeInTheDocument();
     expect(within(alert).getByRole('link', { name: email })).toBeInTheDocument();
     expect(screen.queryByText(TOUR_CONFIRMATION_SENTENCE)).not.toBeInTheDocument();
+    expect(
+      getMockAnalytics()?.getEvents().some(event => event.event === TOUR_SUBMIT_EVENT)
+    ).toBe(false);
   });
 
   it('keeps the confirmation open while the tour request is sending', async () => {

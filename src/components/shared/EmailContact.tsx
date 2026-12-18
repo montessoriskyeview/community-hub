@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, Typography } from '@mui/material';
-import { trackEvent } from '../../utils/performance';
+import { trackEmailConversion } from '../../utils/analytics';
 import { createEmailLink } from './contactUtils';
 
 interface IEmailContactProps {
@@ -8,24 +8,19 @@ interface IEmailContactProps {
   variant?: 'button' | 'link' | 'text';
   sx?: any;
   className?: string;
+  /** Where the link sits. The address is not sent. */
+  ctaLocation?: string;
 }
-
-const trackEmailConversion = () => {
-  trackEvent('conversion', {
-    send_to: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
-    value: 1.0,
-    currency: 'USD',
-  });
-};
 
 export const EmailContact = ({
   children,
   variant = 'link',
   sx = {},
   className,
+  ctaLocation,
 }: IEmailContactProps) => {
   const handleClick = () => {
-    trackEmailConversion();
+    trackEmailConversion(ctaLocation);
   };
 
   const baseStyles = {

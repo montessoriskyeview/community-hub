@@ -1,4 +1,4 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
 import {
   Alert,
   Box,
@@ -15,6 +15,7 @@ import { PrivacyNotice } from '../../components/shared/PrivacyNotice';
 import { Typography } from '../../components/shared/Typography';
 import { teachAgeOptions, teachPageContent } from '../../i18n/pages/teach';
 import { trackTeachFormSubmit } from '../../teach/analytics';
+import { trackFormStart } from '../../utils/analytics';
 import { submitScreening } from '../../teach/api';
 import { loadTeachEmail, loadTeachName, saveTeachEmail, saveTeachName } from '../../teach/browser';
 import { validateScreening } from '../../teach/model';
@@ -36,6 +37,15 @@ export const TeachScreeningForm = () => {
   const [emailError, setEmailError] = useState('');
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const formStarted = useRef(false);
+
+  const onFormFocus = () => {
+    if (formStarted.current) {
+      return;
+    }
+    formStarted.current = true;
+    trackFormStart('screening');
+  };
 
   const toggleAge = (id: string) => {
     setSelectedAges(current =>
@@ -137,6 +147,7 @@ export const TeachScreeningForm = () => {
         component="form"
         noValidate
         onSubmit={submit}
+        onFocusCapture={onFormFocus}
         sx={{
           display: 'flex',
           flexDirection: 'column',

@@ -9,6 +9,7 @@ import {
   EnrollmentSlot,
 } from '../i18n/entities/enrollments';
 import { enrollmentsPageContent } from '../i18n/pages/enrollments';
+import { trackEnrollmentSelect } from '../utils/analytics';
 import { nonDiscriminationPolicy } from '../config/nonDiscriminationPolicy';
 
 export const Enrollments = () => {
@@ -97,6 +98,14 @@ export const Enrollments = () => {
               }
             : {})}
           disabled={!enrollment?.availableInEnrollment || !enrollment?.href}
+          onClick={() => {
+            if (!enrollment?.availableInEnrollment || !enrollment.href || !enrollment.id) {
+              return;
+            }
+            trackEnrollmentSelect(enrollment.id, 'enrollments', {
+              conversionId: enrollment.conversionId,
+            });
+          }}
           sx={{
             backgroundColor: enrollment?.availableInEnrollment
               ? 'var(--primary-blue)'

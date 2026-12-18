@@ -85,7 +85,7 @@ export const Home = () => {
           A small, in-person learning community where homeschool moms teach, children learn hands-on and outdoors, and families grow together. Bring your kids, share your gifts, and let us coordinate the schedule.
         </Typography>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 'var(--spacing-lg)' }}>
-          <FormActionButton to="/tour" sx={buttonSx}>
+          <FormActionButton to="/tour" ctaLocation="home_hero" sx={buttonSx}>
             Book a tour
           </FormActionButton>
           <Button component={RouterLink} to="/teach" variant="outlined" sx={buttonSx}>
@@ -107,7 +107,7 @@ export const Home = () => {
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
           {contributionSentence}
         </Typography>
-        <FormActionButton to="/tour" sx={{ ...buttonSx, marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}>
+        <FormActionButton to="/tour" ctaLocation="home_fit" sx={{ ...buttonSx, marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}>
           Book a tour
         </FormActionButton>
       </ContentContainer>
@@ -243,13 +243,13 @@ export const Home = () => {
           {privacySentence}
         </Typography>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 'var(--spacing-lg)' }}>
-          <FormActionButton to="/tour" sx={buttonSx}>
+          <FormActionButton to="/tour" ctaLocation="home_contact" sx={buttonSx}>
             Book a tour
           </FormActionButton>
-          <PhoneContact variant="button">Call/text</PhoneContact>
+          <PhoneContact variant="button" ctaLocation="home">Call/text</PhoneContact>
         </div>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-          Email us at <EmailAddress />.
+          Email us at <EmailAddress ctaLocation="home" />.
         </Typography>
       </ContentContainer>
 

@@ -1,8 +1,7 @@
 import React from 'react';
 import { Link, Typography } from '@mui/material';
 import { School as SchoolIcon } from '@mui/icons-material';
-import { trackEvent } from '../../utils/performance';
-import { DEFAULT_CONVERSION_ID } from '../../i18n/entities/enrollments';
+import { trackEnrollmentSelect } from '../../utils/analytics';
 
 interface IEnrollmentButtonProps {
   href: string;
@@ -10,15 +9,10 @@ interface IEnrollmentButtonProps {
   variant?: 'primary' | 'secondary' | 'dark';
   sx?: any;
   conversionId?: string;
+  /** Period id, such as fall-2026. */
+  itemId?: string;
+  ctaLocation?: string;
 }
-
-const trackEnrollmentConversion = (
-  conversionId: string = DEFAULT_CONVERSION_ID
-) => {
-  trackEvent('conversion', {
-    send_to: conversionId,
-  });
-};
 
 export const EnrollmentButton = ({
   href,
@@ -26,6 +20,8 @@ export const EnrollmentButton = ({
   variant = 'primary',
   sx = {},
   conversionId,
+  itemId = 'enrollment',
+  ctaLocation = 'enrollment',
 }: IEnrollmentButtonProps) => {
   const baseStyles = {
     cursor: 'pointer',
@@ -100,7 +96,9 @@ export const EnrollmentButton = ({
       target="_blank"
       rel="noopener noreferrer"
       underline={variant === 'secondary' ? 'none' : 'always'}
-      onClick={() => trackEnrollmentConversion(conversionId)}
+      onClick={() =>
+        trackEnrollmentSelect(itemId, ctaLocation, { conversionId })
+      }
       sx={{
         ...baseStyles,
         ...variantStyles[variant],

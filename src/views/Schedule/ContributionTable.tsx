@@ -78,6 +78,7 @@ export const ContributionTable = () => {
       </Typography>
       <FormActionButton
         to="/tour"
+        ctaLocation="schedule"
         sx={{ padding: '16px 32px', marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}
       >
         Book a tour

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, Typography } from '@mui/material';
-import { trackEvent } from '../../utils/performance';
+import { trackPhoneConversion } from '../../utils/analytics';
 import { PHONE_LINK } from './contactUtils';
 
 interface IPhoneContactProps {
@@ -8,22 +8,19 @@ interface IPhoneContactProps {
   variant?: 'button' | 'link' | 'text';
   sx?: any;
   className?: string;
+  /** Where the link sits. The phone number is not sent. */
+  ctaLocation?: string;
 }
-
-const trackPhoneConversion = () => {
-  trackEvent('conversion', {
-    send_to: 'AW-16665018583/mY27CN7niPQaENeBwIo-',
-  });
-};
 
 export const PhoneContact = ({
   children,
   variant = 'link',
   sx = {},
   className,
+  ctaLocation,
 }: IPhoneContactProps) => {
   const handleClick = () => {
-    trackPhoneConversion();
+    trackPhoneConversion(ctaLocation);
   };
 
   const baseStyles = {

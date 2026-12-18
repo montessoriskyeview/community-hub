@@ -42,16 +42,17 @@ export const Contact = () => {
           {privacySentence}
         </Typography>
         <Typography variant="body1" sx={bodySx}>
-          <PhoneContact>{PHONE_FORMATTED}</PhoneContact>
+          <PhoneContact ctaLocation="contact">{PHONE_FORMATTED}</PhoneContact>
         </Typography>
         <Typography variant="body1" sx={bodySx}>
-          <EmailAddress />
+          <EmailAddress ctaLocation="contact" />
         </Typography>
         <Typography variant="body1" sx={bodySx}>
           {TOUR_CONFIRMATION_SENTENCE}
         </Typography>
         <FormActionButton
           to="/tour"
+          ctaLocation="contact"
           sx={{
             minHeight: 44,
             padding: '16px 32px',

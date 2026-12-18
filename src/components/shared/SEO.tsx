@@ -1,5 +1,6 @@
 import React from 'react';
 import { ROUTE_SEO_CONFIGS } from '../../i18n/seo/routes';
+import { patchQueuedLandingPage } from '../../utils/googleTag';
 
 interface SEOProps {
   title?: string;
@@ -40,6 +41,7 @@ export const SEO: React.FC<SEOProps> = ({
   React.useEffect(() => {
     // Update document title
     document.title = title;
+    patchQueuedLandingPage({ page_title: title });
 
     // Update meta tags
     const updateMetaTag = (name: string, content: string) => {

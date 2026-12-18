@@ -37,7 +37,7 @@ docs/
 **Purpose**: Validate that critical configuration values remain unchanged.
 
 **What it tests**:
-- Measurement IDs (`GTM-KM6MTHBR`, `AW-16665018583`, `G-EW5S4BY15P`)
+- Measurement IDs (`G-0FTM2V6DK7`, `AW-16665018583`, `G-EW5S4BY15P`)
 - Conversion tracking constants (email, phone, enrollment conversion IDs)
 - Consent management constants
 - Event tracking structures
@@ -77,7 +77,7 @@ it('should maintain correct email conversion ID', () => {
 **Example**:
 ```typescript
 it('should contain correct Google Analytics script URLs', () => {
-  expect(htmlContent).toContain('https://www.googletagmanager.com/gtag/js?id=GTM-KM6MTHBR');
+  expect(htmlContent).toContain('https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7');
   expect(htmlContent).toContain('https://www.googletagmanager.com/gtag/js?id=AW-16665018583');
 });
 ```
@@ -147,7 +147,7 @@ npm test
 node scripts/validate-analytics.js
 
 # Check specific files
-grep -n "GTM-KM6MTHBR" public/index.html
+grep -n "G-0FTM2V6DK7" public/index.html
 grep -n "AW-16665018583" src/utils/performance.ts
 grep -n "Z8tpCOHniPQaENeBwIo-" src/components/shared/EmailContact.tsx
 ```
@@ -155,7 +155,7 @@ grep -n "Z8tpCOHniPQaENeBwIo-" src/components/shared/EmailContact.tsx
 ## 📊 Expected Analytics Configuration
 
 ### Measurement IDs
-- **Analytics**: `GTM-KM6MTHBR`
+- **Analytics**: `G-0FTM2V6DK7`
 - **Ads**: `AW-16665018583`
 - **Secondary**: `G-EW5S4BY15P` (commented out but tracked)
 
@@ -166,7 +166,7 @@ grep -n "Z8tpCOHniPQaENeBwIo-" src/components/shared/EmailContact.tsx
 - **Slot-Specific Enrollment**: `AW-16665018583/J6ldCMiWifQaENeBwIo-`
 
 ### Script URLs
-- Analytics: `https://www.googletagmanager.com/gtag/js?id=GTM-KM6MTHBR`
+- Analytics: `https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7`
 - Ads: `https://www.googletagmanager.com/gtag/js?id=AW-16665018583`
 
 ### Consent Defaults
@@ -184,7 +184,7 @@ grep -n "Z8tpCOHniPQaENeBwIo-" src/components/shared/EmailContact.tsx
 - `function gtag(){dataLayer.push(arguments);}`
 - `gtag('js', new Date());`
 - `gtag('consent', 'default', { ... })`
-- `gtag('config', 'GTM-KM6MTHBR');`
+- `gtag('config', 'G-0FTM2V6DK7');`
 - `gtag('config', 'AW-16665018583');`
 
 ### Conversion Event Structures
@@ -331,7 +331,7 @@ npm run test:analytics -- --verbose
 DEBUG=analytics node scripts/validate-analytics.js
 
 # Check file contents
-cat public/index.html | grep -A 5 -B 5 "GTM-KM6MTHBR"
+cat public/index.html | grep -A 5 -B 5 "G-0FTM2V6DK7"
 cat src/components/shared/EmailContact.tsx | grep -A 3 -B 3 "Z8tpCOHniPQaENeBwIo-"
 ```
 

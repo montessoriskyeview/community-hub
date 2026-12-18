@@ -9,7 +9,12 @@ import {
   updateConsent as updateAnalyticsConsent,
   trackWebVitals,
 } from './analytics';
-import { isAnalyticsHost, scheduleSharedGoogleTag } from './googleTag';
+import {
+  GA4_MEASUREMENT_ID,
+  GOOGLE_ADS_ID,
+  isAnalyticsHost,
+  scheduleSharedGoogleTag,
+} from './googleTag';
 
 // Performance monitoring
 export interface IPerformanceMetrics {
@@ -25,6 +30,8 @@ export interface IConsentState {
   analytics: boolean;
   ads: boolean;
   marketing: boolean;
+  /** Present only after Accept, Essential Only, or a custom save. */
+  decided?: boolean;
 }
 
 // Google Analytics configuration
@@ -51,9 +58,53 @@ interface IAdLoadingConfig {
 export class PerformanceMonitor {
   private metrics: Partial<IPerformanceMetrics> = {};
   private observers: PerformanceObserver[] = [];
+  private samples: Partial<Record<string, number>> = {};
+  private sentMetrics = new Set<string>();
+  private clsTotal = 0;
 
   constructor() {
     this.initializeObservers();
+    this.flushWhenHidden();
+  }
+
+  /** One sample per metric, sent when that metric is final or the page hides. */
+  private flushWhenHidden() {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    const flush = () => this.flushSamples();
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        flush();
+      }
+    });
+  }
+
+  private remember(name: string, value: number, final = false) {
+    this.samples[name] = value;
+    if (final) {
+      this.sendSample(name);
+    }
+  }
+
+  private sendSample(name: string) {
+    if (this.sentMetrics.has(name)) {
+      return;
+    }
+    const value = this.samples[name];
+    if (typeof value !== 'number') {
+      return;
+    }
+    this.sentMetrics.add(name);
+    trackWebVitals(name, value);
+    if (process.env.NODE_ENV === 'development') {
+      console.log(`Web Vital: ${name} = ${value}`);
+    }
+  }
+
+  private flushSamples() {
+    Object.keys(this.samples).forEach(name => this.sendSample(name));
   }
 
   private initializeObservers() {
@@ -63,7 +114,7 @@ export class PerformanceMonitor {
         const entries = list.getEntries();
         const lastEntry = entries[entries.length - 1];
         this.metrics.lcp = lastEntry.startTime;
-        this.reportMetric('LCP', lastEntry.startTime);
+        this.remember('LCP', lastEntry.startTime);
       });
       lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
       this.observers.push(lcpObserver);
@@ -73,8 +124,9 @@ export class PerformanceMonitor {
         const entries = list.getEntries();
         entries.forEach(entry => {
           const fidEntry = entry as PerformanceEventTiming;
-          this.metrics.fid = fidEntry.processingStart - fidEntry.startTime;
-          this.reportMetric('FID', this.metrics.fid);
+          const fid = fidEntry.processingStart - fidEntry.startTime;
+          this.metrics.fid = fid;
+          this.remember('FID', fid, true);
         });
       });
       fidObserver.observe({ entryTypes: ['first-input'] });
@@ -82,28 +134,17 @@ export class PerformanceMonitor {
 
       // CLS (Cumulative Layout Shift)
       const clsObserver = new PerformanceObserver(list => {
-        let clsValue = 0;
         const entries = list.getEntries();
         entries.forEach((entry: any) => {
           if (!entry.hadRecentInput) {
-            clsValue += entry.value;
+            this.clsTotal += entry.value;
           }
         });
-        this.metrics.cls = clsValue;
-        this.reportMetric('CLS', clsValue);
+        this.metrics.cls = this.clsTotal;
+        this.remember('CLS', this.clsTotal);
       });
       clsObserver.observe({ entryTypes: ['layout-shift'] });
       this.observers.push(clsObserver);
-    }
-  }
-
-  private reportMetric(name: string, value: number) {
-    // Use the new analytics utility for Web Vitals tracking
-    trackWebVitals(name, value);
-
-    // Log to console in development
-    if (process.env.NODE_ENV === 'development') {
-      console.log(`Web Vital: ${name} = ${value}`);
     }
   }
 
@@ -122,7 +163,7 @@ export class PerformanceMonitor {
  */
 export class ConsentManager {
   private consentState: IConsentState = {
-    analytics: false,
+    analytics: true,
     ads: false,
     marketing: false,
   };
@@ -158,6 +199,15 @@ export class ConsentManager {
 
   public getConsent(): IConsentState {
     return { ...this.consentState };
+  }
+
+  /** Test helper. Drops a saved choice so the banner can be shown again. */
+  public clearDecisionForTests() {
+    this.consentState = {
+      analytics: true,
+      ads: false,
+      marketing: false,
+    };
   }
 
   private applyConsent() {
@@ -361,8 +411,8 @@ export class PerformanceOptimizer {
     this.monitor = new PerformanceMonitor();
     this.consentManager = new ConsentManager();
     this.analyticsLoader = new GoogleAnalyticsLoader({
-      measurementId: 'AW-16665018583',
-      analyticsMeasurementId: 'GTM-KM6MTHBR',
+      measurementId: GOOGLE_ADS_ID,
+      analyticsMeasurementId: GA4_MEASUREMENT_ID,
       // secondaryAnalyticsMeasurementId: 'G-EW5S4BY15P',
       anonymizeIp: true,
       debugMode: process.env.NODE_ENV === 'development',
@@ -390,9 +440,11 @@ export class PerformanceOptimizer {
   }
 
   public applyAnalyticsConsent(consent: IConsentState) {
-    // Use the new analytics utility for consent updates
     updateAnalyticsConsent('update', {
       analytics_storage: consent.analytics ? 'granted' : 'denied',
+      ad_storage: consent.ads ? 'granted' : 'denied',
+      ad_user_data: consent.marketing ? 'granted' : 'denied',
+      ad_personalization: consent.marketing ? 'granted' : 'denied',
     });
   }
 
@@ -452,4 +504,8 @@ export const updateConsent = (consent: Partial<IConsentState>) => {
 
 export const getConsent = (): IConsentState => {
   return performanceOptimizer.getConsentManager().getConsent();
+};
+
+export const clearConsentDecisionForTests = () => {
+  performanceOptimizer.getConsentManager().clearDecisionForTests();
 };

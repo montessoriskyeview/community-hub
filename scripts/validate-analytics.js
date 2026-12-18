@@ -13,16 +13,16 @@ const path = require('path');
 // Expected analytics configuration
 const EXPECTED_CONFIG = {
   measurementIds: {
-    analytics: 'GTM-KM6MTHBR',
+    analytics: 'G-0FTM2V6DK7',
     ads: 'AW-16665018583',
     secondary: 'G-EW5S4BY15P', // Commented out but tracked
   },
   scriptUrls: {
-    analytics: 'https://www.googletagmanager.com/gtag/js?id=GTM-KM6MTHBR',
+    analytics: 'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7',
     ads: 'https://www.googletagmanager.com/gtag/js?id=AW-16665018583',
   },
   consentDefaults: {
-    analytics_storage: 'denied',
+    analytics_storage: 'granted',
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
@@ -33,18 +33,21 @@ const EXPECTED_CONFIG = {
     email: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
     phone: 'AW-16665018583/mY27CN7niPQaENeBwIo-',
     default: 'AW-16665018583/vFD0CPHVzcgZENeBwIo-',
-    slotSpecific: 'AW-16665018583/J6ldCMiWifQaENeBwIo-',
   },
+  // Retired. Periods no longer carry this label, and it must not return to live code.
+  retiredSlotConversionId: 'AW-16665018583/J6ldCMiWifQaENeBwIo-',
+  analyticsHosts: ['montessoriskyeview.com', 'www.montessoriskyeview.com'],
 };
 
-// Files to validate
-const FILES_TO_CHECK = [
+const LIVE_FILES = [
   'public/index.html',
+  'src/utils/googleTag.ts',
   'src/utils/performance.ts',
+  'src/utils/analytics.ts',
   'src/components/shared/EmailContact.tsx',
   'src/components/shared/PhoneContact.tsx',
   'src/components/shared/EnrollmentButton.tsx',
-  'src/resources/enrollmentConfig.ts',
+  'src/i18n/entities/enrollments.ts',
 ];
 
 function validateHtmlFile(filePath) {
@@ -105,8 +108,8 @@ function validateHtmlFile(filePath) {
     'function gtag(){dataLayer.push(arguments);}',
     "gtag('js', new Date())",
     "gtag('consent', 'default'",
-    "gtag('config', 'GTM-KM6MTHBR')",
-    "gtag('config', 'AW-16665018583')",
+    "gtag('config', 'G-0FTM2V6DK7'",
+    "gtag('config', 'AW-16665018583'",
   ];
 
   criticalPatterns.forEach(pattern => {
@@ -120,6 +123,83 @@ function validateHtmlFile(filePath) {
   return {errors, warnings};
 }
 
+function validateGoogleTagFile(filePath) {
+  console.log(`\n🔍 Validating ${filePath}...`);
+
+  const content = fs.readFileSync(filePath, 'utf8');
+  let errors = [];
+  let warnings = [];
+
+  const requiredConstants = {
+    GA4_MEASUREMENT_ID: EXPECTED_CONFIG.measurementIds.analytics,
+    GOOGLE_ADS_ID: EXPECTED_CONFIG.measurementIds.ads,
+  };
+
+  Object.entries(requiredConstants).forEach(([name, expectedId]) => {
+    if (!content.includes(`${name} = '${expectedId}'`)) {
+      errors.push(`❌ Missing ${name} = '${expectedId}'`);
+    } else {
+      console.log(`✅ Found ${name}: ${expectedId}`);
+    }
+  });
+
+  if (!content.includes(EXPECTED_CONFIG.measurementIds.secondary)) {
+    warnings.push(
+      `⚠️  Unused measurement ID is not mentioned: ${EXPECTED_CONFIG.measurementIds.secondary}`
+    );
+  } else if (
+    content.includes(`= '${EXPECTED_CONFIG.measurementIds.secondary}'`)
+  ) {
+    errors.push(
+      `❌ Unused measurement ID is assigned: ${EXPECTED_CONFIG.measurementIds.secondary}`
+    );
+  } else {
+    console.log(
+      `✅ Unused measurement ID stays unassigned: ${EXPECTED_CONFIG.measurementIds.secondary}`
+    );
+  }
+
+  if (!content.includes('gtag/js?id=${GA4_MEASUREMENT_ID}')) {
+    errors.push('❌ Shared gtag.js URL is not built from the GA4 measurement ID');
+  } else {
+    console.log('✅ Shared gtag.js URL uses the GA4 measurement ID');
+  }
+  if (content.includes('gtag/js?id=${GOOGLE_ADS_ID}') || content.includes(EXPECTED_CONFIG.scriptUrls.ads)) {
+    errors.push('❌ Google Ads is a second gtag.js download');
+  } else {
+    console.log('✅ Google Ads is not a second gtag.js download');
+  }
+  if (!content.includes("gtag('config', adsId")) {
+    errors.push('❌ Google Ads config is missing');
+  } else {
+    console.log('✅ Google Ads stays configured on the shared tag');
+  }
+
+  Object.entries(EXPECTED_CONFIG.consentDefaults).forEach(([key, expectedValue]) => {
+    if (!content.includes(`${key}: '${expectedValue}'`)) {
+      errors.push(`❌ Missing consent default: ${key} = ${expectedValue}`);
+    } else {
+      console.log(`✅ Found consent default: ${key} = ${expectedValue}`);
+    }
+  });
+
+  EXPECTED_CONFIG.analyticsHosts.forEach(host => {
+    if (!content.includes(`'${host}'`)) {
+      errors.push(`❌ Missing analytics host: ${host}`);
+    } else {
+      console.log(`✅ Found analytics host: ${host}`);
+    }
+  });
+
+  if (!content.includes('function isAnalyticsHost')) {
+    errors.push('❌ Missing isAnalyticsHost');
+  } else {
+    console.log('✅ Found isAnalyticsHost');
+  }
+
+  return {errors, warnings};
+}
+
 function validatePerformanceFile(filePath) {
   console.log(`\n🔍 Validating ${filePath}...`);
 
@@ -127,16 +207,50 @@ function validatePerformanceFile(filePath) {
   let errors = [];
   let warnings = [];
 
-  // Check measurement IDs in TypeScript (including secondary)
-  Object.entries(EXPECTED_CONFIG.measurementIds).forEach(([key, expectedId]) => {
-    if (!content.includes(expectedId)) {
-      if (key === 'secondary') {
-        warnings.push(`⚠️  Secondary measurement ID not found in TypeScript: ${expectedId} (${key}) - may be commented out`);
-      } else {
-        errors.push(`❌ Missing measurement ID in TypeScript: ${expectedId} (${key})`);
-      }
+  // IDs live in googleTag.ts. This file should use those constants.
+  ['GA4_MEASUREMENT_ID', 'GOOGLE_ADS_ID', 'isAnalyticsHost', 'scheduleSharedGoogleTag'].forEach(name => {
+    if (!content.includes(name)) {
+      errors.push(`❌ Missing googleTag import usage: ${name}`);
     } else {
-      console.log(`✅ Found measurement ID in TypeScript: ${expectedId} (${key})`);
+      console.log(`✅ Uses googleTag export: ${name}`);
+    }
+  });
+  if (!content.includes("from './googleTag'")) {
+    errors.push("❌ performance.ts does not import from './googleTag'");
+  } else {
+    console.log("✅ performance.ts imports measurement IDs from googleTag.ts");
+  }
+
+  const secondaryId = EXPECTED_CONFIG.measurementIds.secondary;
+  const secondaryIsActive = content.split('\n').some(line => {
+    const trimmed = line.trim();
+    return (
+      trimmed.includes(secondaryId) &&
+      !trimmed.startsWith('//') &&
+      !trimmed.startsWith('*')
+    );
+  });
+  if (!content.includes(secondaryId)) {
+    warnings.push(
+      `⚠️  Secondary measurement ID not found in performance.ts: ${secondaryId} - may be commented out`
+    );
+  } else if (secondaryIsActive) {
+    errors.push(`❌ Secondary measurement ID is active in performance.ts: ${secondaryId}`);
+  } else {
+    console.log(`✅ Secondary measurement ID stays commented out: ${secondaryId}`);
+  }
+
+  const consentFields = [
+    'analytics_storage',
+    'ad_storage',
+    'ad_user_data',
+    'ad_personalization',
+  ];
+  consentFields.forEach(field => {
+    if (!content.includes(field)) {
+      errors.push(`❌ applyAnalyticsConsent is missing ${field}`);
+    } else {
+      console.log(`✅ Consent update includes ${field}`);
     }
   });
 
@@ -179,121 +293,90 @@ function validatePerformanceFile(filePath) {
   return {errors, warnings};
 }
 
-function validateEmailContactFile(filePath) {
+function validateAnalyticsHelpers(filePath) {
   console.log(`\n🔍 Validating ${filePath}...`);
 
   const content = fs.readFileSync(filePath, 'utf8');
   let errors = [];
   let warnings = [];
 
-  // Check email conversion ID
-  if (!content.includes(EXPECTED_CONFIG.conversionIds.email)) {
-    errors.push(`❌ Missing email conversion ID: ${EXPECTED_CONFIG.conversionIds.email}`);
+  const labels = {
+    EMAIL_CONVERSION_LABEL: EXPECTED_CONFIG.conversionIds.email,
+    PHONE_CONVERSION_LABEL: EXPECTED_CONFIG.conversionIds.phone,
+    ENROLLMENT_CONVERSION_LABEL: EXPECTED_CONFIG.conversionIds.default,
+  };
+
+  Object.entries(labels).forEach(([name, expectedId]) => {
+    if (!content.includes(`${name} = '${expectedId}'`)) {
+      errors.push(`❌ Missing ${name}: ${expectedId}`);
+    } else {
+      console.log(`✅ Found ${name}: ${expectedId}`);
+    }
+  });
+
+  [
+    'trackEmailConversion',
+    'trackPhoneConversion',
+    'trackEnrollmentConversion',
+    'trackEnrollmentSelect',
+  ].forEach(helper => {
+    if (!content.includes(`export const ${helper}`)) {
+      errors.push(`❌ Missing helper: ${helper}`);
+    } else {
+      console.log(`✅ Found helper: ${helper}`);
+    }
+  });
+
+  return {errors, warnings};
+}
+
+function validateHelperCaller(filePath, helperName) {
+  console.log(`\n🔍 Validating ${filePath}...`);
+
+  const content = fs.readFileSync(filePath, 'utf8');
+  let errors = [];
+  let warnings = [];
+
+  if (!content.includes(helperName)) {
+    errors.push(`❌ ${filePath} does not call ${helperName}`);
   } else {
-    console.log(`✅ Found email conversion ID: ${EXPECTED_CONFIG.conversionIds.email}`);
+    console.log(`✅ ${filePath} calls ${helperName}`);
   }
 
-  // Check for trackEvent import
-  if (!content.includes('trackEvent')) {
-    errors.push(`❌ Missing trackEvent import in EmailContact`);
+  if (!content.includes("from '../../utils/analytics'")) {
+    errors.push(`❌ ${filePath} does not import analytics helpers`);
   } else {
-    console.log(`✅ Found trackEvent import in EmailContact`);
+    console.log(`✅ ${filePath} imports analytics helpers`);
   }
 
-  // Check for conversion tracking function
-  if (!content.includes('trackEmailConversion')) {
-    errors.push(`❌ Missing trackEmailConversion function`);
-  } else {
-    console.log(`✅ Found trackEmailConversion function`);
+  if (content.includes(EXPECTED_CONFIG.retiredSlotConversionId)) {
+    errors.push(`❌ Retired slot conversion label is in ${filePath}`);
   }
 
   return {errors, warnings};
 }
 
-function validatePhoneContactFile(filePath) {
+function validateEnrollmentsFile(filePath) {
   console.log(`\n🔍 Validating ${filePath}...`);
 
   const content = fs.readFileSync(filePath, 'utf8');
   let errors = [];
   let warnings = [];
 
-  // Check phone conversion ID
-  if (!content.includes(EXPECTED_CONFIG.conversionIds.phone)) {
-    errors.push(`❌ Missing phone conversion ID: ${EXPECTED_CONFIG.conversionIds.phone}`);
-  } else {
-    console.log(`✅ Found phone conversion ID: ${EXPECTED_CONFIG.conversionIds.phone}`);
-  }
-
-  // Check for trackEvent import
-  if (!content.includes('trackEvent')) {
-    errors.push(`❌ Missing trackEvent import in PhoneContact`);
-  } else {
-    console.log(`✅ Found trackEvent import in PhoneContact`);
-  }
-
-  // Check for conversion tracking function
-  if (!content.includes('trackPhoneConversion')) {
-    errors.push(`❌ Missing trackPhoneConversion function`);
-  } else {
-    console.log(`✅ Found trackPhoneConversion function`);
-  }
-
-  return {errors, warnings};
-}
-
-function validateEnrollmentButtonFile(filePath) {
-  console.log(`\n🔍 Validating ${filePath}...`);
-
-  const content = fs.readFileSync(filePath, 'utf8');
-  let errors = [];
-  let warnings = [];
-
-  // Check for trackEvent import
-  if (!content.includes('trackEvent')) {
-    errors.push(`❌ Missing trackEvent import in EnrollmentButton`);
-  } else {
-    console.log(`✅ Found trackEvent import in EnrollmentButton`);
-  }
-
-  // Check for conversion tracking function
-  if (!content.includes('trackEnrollmentConversion')) {
-    errors.push(`❌ Missing trackEnrollmentConversion function`);
-  } else {
-    console.log(`✅ Found trackEnrollmentConversion function`);
-  }
-
-  // Check for DEFAULT_CONVERSION_ID import
-  if (!content.includes('DEFAULT_CONVERSION_ID')) {
-    errors.push(`❌ Missing DEFAULT_CONVERSION_ID import`);
-  } else {
-    console.log(`✅ Found DEFAULT_CONVERSION_ID import`);
-  }
-
-  return {errors, warnings};
-}
-
-function validateEnrollmentConfigFile(filePath) {
-  console.log(`\n🔍 Validating ${filePath}...`);
-
-  const content = fs.readFileSync(filePath, 'utf8');
-  let errors = [];
-  let warnings = [];
-
-  // Check default conversion ID
-  if (!content.includes(EXPECTED_CONFIG.conversionIds.default)) {
+  if (!content.includes(`DEFAULT_CONVERSION_ID = '${EXPECTED_CONFIG.conversionIds.default}'`)) {
     errors.push(`❌ Missing default conversion ID: ${EXPECTED_CONFIG.conversionIds.default}`);
   } else {
     console.log(`✅ Found default conversion ID: ${EXPECTED_CONFIG.conversionIds.default}`);
   }
 
-  // Check slot-specific conversion ID
-  if (!content.includes(EXPECTED_CONFIG.conversionIds.slotSpecific)) {
-    errors.push(`❌ Missing slot-specific conversion ID: ${EXPECTED_CONFIG.conversionIds.slotSpecific}`);
+  if (content.includes(EXPECTED_CONFIG.retiredSlotConversionId)) {
+    errors.push(
+      `❌ Retired slot conversion label must stay out of live enrollment config: ${EXPECTED_CONFIG.retiredSlotConversionId}`
+    );
   } else {
-    console.log(`✅ Found slot-specific conversion ID: ${EXPECTED_CONFIG.conversionIds.slotSpecific}`);
+    console.log('✅ Retired slot conversion label is not in the enrollment config');
   }
 
-  // Check for critical functions
   const criticalFunctions = [
     'getActiveEnrollmentPeriods',
     'getNextActiveEnrollmentPeriod',
@@ -311,6 +394,27 @@ function validateEnrollmentConfigFile(filePath) {
   return {errors, warnings};
 }
 
+function validateRetiredLabelAbsent() {
+  console.log('\n🔍 Checking live files for the retired slot conversion label...');
+  const errors = [];
+  const warnings = [];
+
+  LIVE_FILES.forEach(filePath => {
+    const content = fs.readFileSync(filePath, 'utf8');
+    if (content.includes(EXPECTED_CONFIG.retiredSlotConversionId)) {
+      errors.push(
+        `❌ Retired slot conversion label is in ${filePath}: ${EXPECTED_CONFIG.retiredSlotConversionId}`
+      );
+    }
+  });
+
+  if (errors.length === 0) {
+    console.log('✅ Retired slot conversion label is absent from live analytics code');
+  }
+
+  return {errors, warnings};
+}
+
 function main() {
   console.log('🚀 Analytics Setup Validation');
   console.log('=============================');
@@ -323,30 +427,46 @@ function main() {
   allErrors.push(...htmlResult.errors);
   allWarnings.push(...htmlResult.warnings);
 
-  // Validate performance file
+  const googleTagResult = validateGoogleTagFile('src/utils/googleTag.ts');
+  allErrors.push(...googleTagResult.errors);
+  allWarnings.push(...googleTagResult.warnings);
+
   const perfResult = validatePerformanceFile('src/utils/performance.ts');
   allErrors.push(...perfResult.errors);
   allWarnings.push(...perfResult.warnings);
 
-  // Validate email contact file
-  const emailResult = validateEmailContactFile('src/components/shared/EmailContact.tsx');
+  const helpersResult = validateAnalyticsHelpers('src/utils/analytics.ts');
+  allErrors.push(...helpersResult.errors);
+  allWarnings.push(...helpersResult.warnings);
+
+  const emailResult = validateHelperCaller(
+    'src/components/shared/EmailContact.tsx',
+    'trackEmailConversion'
+  );
   allErrors.push(...emailResult.errors);
   allWarnings.push(...emailResult.warnings);
 
-  // Validate phone contact file
-  const phoneResult = validatePhoneContactFile('src/components/shared/PhoneContact.tsx');
+  const phoneResult = validateHelperCaller(
+    'src/components/shared/PhoneContact.tsx',
+    'trackPhoneConversion'
+  );
   allErrors.push(...phoneResult.errors);
   allWarnings.push(...phoneResult.warnings);
 
-  // Validate enrollment button file
-  const enrollmentButtonResult = validateEnrollmentButtonFile('src/components/shared/EnrollmentButton.tsx');
+  const enrollmentButtonResult = validateHelperCaller(
+    'src/components/shared/EnrollmentButton.tsx',
+    'trackEnrollmentSelect'
+  );
   allErrors.push(...enrollmentButtonResult.errors);
   allWarnings.push(...enrollmentButtonResult.warnings);
 
-  // Validate enrollment config file
-  const enrollmentConfigResult = validateEnrollmentConfigFile('src/resources/enrollmentConfig.ts');
-  allErrors.push(...enrollmentConfigResult.errors);
-  allWarnings.push(...enrollmentConfigResult.warnings);
+  const enrollmentsResult = validateEnrollmentsFile('src/i18n/entities/enrollments.ts');
+  allErrors.push(...enrollmentsResult.errors);
+  allWarnings.push(...enrollmentsResult.warnings);
+
+  const retiredResult = validateRetiredLabelAbsent();
+  allErrors.push(...retiredResult.errors);
+  allWarnings.push(...retiredResult.warnings);
 
   // Summary
   console.log('\n📊 Validation Summary');
@@ -380,10 +500,11 @@ if (require.main === module) {
 
 module.exports = {
   validateHtmlFile,
+  validateGoogleTagFile,
   validatePerformanceFile,
-  validateEmailContactFile,
-  validatePhoneContactFile,
-  validateEnrollmentButtonFile,
-  validateEnrollmentConfigFile,
+  validateAnalyticsHelpers,
+  validateHelperCaller,
+  validateEnrollmentsFile,
+  validateRetiredLabelAbsent,
   EXPECTED_CONFIG,
 }; 

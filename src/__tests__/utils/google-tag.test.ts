@@ -34,6 +34,7 @@ describe('google tag schedule', () => {
     delete win.__msvGoogleTagRequested;
     delete win.__msvLandingPageView;
     delete win.__msvLandingPageViewQueued;
+    delete win.__msvGoogleTagReady;
     delete win.__msvGoogleTagAbort;
     delete win.gtag;
     win.dataLayer = [];
@@ -75,6 +76,8 @@ describe('google tag schedule', () => {
 
   it('keeps analytics off local hosts', () => {
     expect(isAnalyticsHost('montessoriskyeview.com')).toBe(true);
+    expect(isAnalyticsHost('www.montessoriskyeview.com')).toBe(true);
+    expect(isAnalyticsHost('deploy-preview-1.netlify.app')).toBe(false);
     expect(isAnalyticsHost('localhost')).toBe(false);
     expect(isAnalyticsHost('127.0.0.1')).toBe(false);
     expect(isAnalyticsHost('0.0.0.0')).toBe(false);
@@ -99,11 +102,17 @@ describe('google tag schedule', () => {
     expect(commands[0][0]).toBe('consent');
     expect(commands[0][1]).toBe('default');
     expect(commands[0][2]).toMatchObject({
-      analytics_storage: 'denied',
+      analytics_storage: 'granted',
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied',
     });
+    const configAt = commands.findIndex(command => command[0] === 'config');
+    const pageAt = commands.findIndex(
+      command => command[0] === 'event' && command[1] === 'page_view'
+    );
+    expect(configAt).toBeGreaterThan(0);
+    expect(pageAt).toBeGreaterThan(configAt);
     expect(commands.map(command => command[1])).toEqual(
       expect.arrayContaining([GA4_MEASUREMENT_ID, GOOGLE_ADS_ID])
     );
@@ -203,7 +212,7 @@ describe('google tag schedule', () => {
       command => command[0] === 'event' && command[1] === 'page_view'
     );
     expect(commands[0][1]).toBe('default');
-    expect(commands[0][2].analytics_storage).toBe('denied');
+    expect(commands[0][2].analytics_storage).toBe('granted');
     expect(commands[updateAt][2]).toMatchObject({
       analytics_storage: 'granted',
       ad_storage: 'denied',

@@ -90,24 +90,28 @@ describe('Analytics Environment Tests', () => {
       trackEmailConversion();
 
       const events = mockAnalytics?.getEvents() || [];
-      expect(events).toHaveLength(1);
-      expect(events[0]).toEqual({
-        event: 'conversion',
-        send_to: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
-        value: 1.0,
-        currency: 'USD',
-      });
+      expect(events).toEqual([
+        { event: 'contact_click', method: 'email' },
+        {
+          event: 'conversion',
+          send_to: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
+          value: 1.0,
+          currency: 'USD',
+        },
+      ]);
     });
 
     it('should track phone conversion correctly', () => {
       trackPhoneConversion();
 
       const events = mockAnalytics?.getEvents() || [];
-      expect(events).toHaveLength(1);
-      expect(events[0]).toEqual({
-        event: 'conversion',
-        send_to: 'AW-16665018583/mY27CN7niPQaENeBwIo-',
-      });
+      expect(events).toEqual([
+        { event: 'contact_click', method: 'phone' },
+        {
+          event: 'conversion',
+          send_to: 'AW-16665018583/mY27CN7niPQaENeBwIo-',
+        },
+      ]);
     });
 
     it('should track enrollment conversion with default ID', () => {

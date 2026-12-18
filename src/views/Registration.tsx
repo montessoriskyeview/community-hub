@@ -5,6 +5,7 @@ import { FormActionButton } from '../components/shared/FormActionButton';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { Typography } from '../components/shared/Typography';
 import { getNextActiveEnrollmentPeriod } from '../i18n/entities/enrollments';
+import { trackEnrollmentSelect } from '../utils/analytics';
 import { registrationPageContent } from '../i18n/pages/registration';
 import { nonDiscriminationPolicy } from '../config/nonDiscriminationPolicy';
 
@@ -25,6 +26,19 @@ const buttonSx = {
 
 export const Registration = () => {
   const currentEnrollmentPeriod = getNextActiveEnrollmentPeriod();
+  const enrollmentOpen = Boolean(
+    currentEnrollmentPeriod.availableInEnrollment && currentEnrollmentPeriod.href
+  );
+
+  const trackEnrollmentClick = () => {
+    if (!enrollmentOpen) {
+      return;
+    }
+    trackEnrollmentSelect(currentEnrollmentPeriod.id, 'registration', {
+      beacon: true,
+      conversionId: currentEnrollmentPeriod.conversionId,
+    });
+  };
 
   return (
     <CanvasView>
@@ -50,7 +64,7 @@ export const Registration = () => {
         >
           {registrationPageContent.heroDescription}
         </Typography>
-        <FormActionButton to="/tour" sx={buttonSx}>
+        <FormActionButton to="/tour" ctaLocation="registration" sx={buttonSx}>
           Book a tour
         </FormActionButton>
       </ContentContainer>
@@ -91,6 +105,7 @@ export const Registration = () => {
           variant="outlined"
           aria-describedby="enrollment-form-note"
           sx={buttonSx}
+          onClick={trackEnrollmentClick}
         >
           {registrationPageContent.registerHereLabel}
         </Button>
@@ -113,7 +128,7 @@ export const Registration = () => {
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
           {registrationPageContent.joinDescription}
         </Typography>
-        <FormActionButton to="/tour" sx={buttonSx}>
+        <FormActionButton to="/tour" ctaLocation="registration" sx={buttonSx}>
           Book a tour
         </FormActionButton>
       </ContentContainer>

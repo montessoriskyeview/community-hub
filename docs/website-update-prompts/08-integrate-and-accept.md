@@ -22,7 +22,7 @@ Read `docs/website-update-prompt.md` and the return notes from the other prompts
 
 ## Analytics
 
-Confirm tour submits, teach-form submits, and call/text taps call the existing Google Analytics `GTM-KM6MTHBR` and Google Ads `AW-16665018583` path. Do not add a vendor. Do not put a street address or coordinates in events.
+Confirm tour submits, teach-form submits, and call/text taps call the existing Google Analytics `G-0FTM2V6DK7` and Google Ads `AW-16665018583` path. Do not add a vendor. Do not put a street address or coordinates in events.
 
 ## Acceptance grep
 

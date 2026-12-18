@@ -314,6 +314,10 @@
     var isProduction = window.location.hostname !== 'localhost' && 
                       window.location.hostname !== '127.0.0.1' && 
                       window.location.hostname !== '0.0.0.0';
+    // The tag loads only on the public site. Previews and branch hosts stay off.
+    var analyticsHost = String(window.location.hostname || '').toLowerCase();
+    var isAnalyticsHost = analyticsHost === 'montessoriskyeview.com' ||
+                          analyticsHost === 'www.montessoriskyeview.com';
     
     // Update meta tags for development
     if (!isProduction) {
@@ -354,9 +358,9 @@
       }
       
       console.log('🔒 Analytics disabled in development environment');
-    } else {
-      // Only load analytics in production.
-      // One gtag.js serves GA4 (GTM-KM6MTHBR) and Google Ads (AW-16665018583).
+    } else if (isAnalyticsHost) {
+      // Only load analytics on the public site.
+      // One gtag.js serves GA4 (G-0FTM2V6DK7) and Google Ads (AW-16665018583).
       // Keep these delays aligned with src/utils/googleTag.ts.
       var HOME_MIN_DELAY_MS = 3000;
       var HOME_IDLE_TIMEOUT_MS = 2000;
@@ -370,15 +374,16 @@
       window.gtag = gtag;
 
       // Consent default is queued before config and before the library
-      // downloads. Storage stays denied until the visitor updates it.
+      // downloads. Analytics is on unless the visitor turns it off.
+      // Advertising storage stays denied until they accept.
       gtag('consent', 'default', {
-        'analytics_storage': 'denied',
+        'analytics_storage': 'granted',
         'ad_storage': 'denied',
         'ad_user_data': 'denied',
         'ad_personalization': 'denied'
       });
       // Re-apply a choice this browser already saved before the landing
-      // page view is queued. Missing storage keeps the denied default.
+      // page view is queued. Missing storage keeps analytics granted and ads denied.
       try {
         var storedConsentRaw = window.localStorage.getItem('consent_state');
         if (storedConsentRaw) {
@@ -394,7 +399,7 @@
         }
       } catch (ignoreStoredConsent) {}
       gtag('js', new Date());
-      gtag('config', 'GTM-KM6MTHBR', {
+      gtag('config', 'G-0FTM2V6DK7', {
         'send_page_view': false,
         'anonymize_ip': true
       });
@@ -556,9 +561,10 @@
         var gaScript = document.createElement('script');
         gaScript.id = 'msv-google-tag';
         gaScript.async = true;
-        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=GTM-KM6MTHBR';
+        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-0FTM2V6DK7';
         gaScript.setAttribute('fetchpriority', 'low');
         gaScript.onload = function() {
+          window.__msvGoogleTagReady = true;
           console.log('📊 Google Analytics script loaded successfully');
         };
         gaScript.onerror = function() {

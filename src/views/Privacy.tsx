@@ -3,6 +3,7 @@ import { ContentContainer } from '../components/shared/ContentContainer';
 import EmailAddress from '../components/shared/EmailAddress';
 import { Typography } from '../components/shared/Typography';
 import { PHONE_FORMATTED, createPhoneLink } from '../components/shared/contactUtils';
+import { trackPhoneConversion } from '../utils/analytics';
 import { privacyPolicy } from '../config/privacyPolicy';
 
 const cardStyle = {
@@ -55,11 +56,18 @@ export const Privacy = () => {
           {privacyPolicy.nothingElse}
         </Typography>
         <Typography variant="body1" sx={bodySx}>
+          {privacyPolicy.analytics}
+        </Typography>
+        <Typography variant="body1" sx={bodySx}>
           {privacyPolicy.contactLead}{' '}
-          <a className="email-address" href={createPhoneLink()}>
+          <a
+            className="email-address"
+            href={createPhoneLink()}
+            onClick={() => trackPhoneConversion('privacy')}
+          >
             {PHONE_FORMATTED}
           </a>{' '}
-          or <EmailAddress />.
+          or <EmailAddress ctaLocation="privacy" />.
         </Typography>
       </ContentContainer>
     </CanvasView>

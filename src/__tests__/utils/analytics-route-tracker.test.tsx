@@ -3,7 +3,13 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 
 import AnalyticsRouteTracker from '../../components/shared/AnalyticsRouteTracker';
+import { useQueryParams } from '../../hooks/useQueryParams';
 import { clearMockAnalytics, getMockAnalytics } from '../../utils/analytics';
+
+const QueryRedirect: React.FC = () => {
+  useQueryParams();
+  return <AnalyticsRouteTracker />;
+};
 
 const Jump: React.FC<{ to: string }> = ({ to }) => {
   const navigate = useNavigate();
@@ -110,5 +116,39 @@ describe('AnalyticsRouteTracker', () => {
     });
     expect(events[0]).not.toHaveProperty('page_referrer');
     expect(JSON.stringify(events[0])).not.toContain('q=');
+  });
+
+  it('rewrites a queued ?p= landing view instead of sending a second hit', () => {
+    const landing = {
+      page_title: 'Static title',
+      page_location: 'https://montessoriskyeview.com/?p=contact&utm_source=newsletter',
+      page_path: '/?p=contact&utm_source=newsletter',
+    };
+    (window as any).__msvLandingPageView = landing;
+    (window as any).__msvLandingPageViewQueued = true;
+
+    render(
+      <MemoryRouter initialEntries={['/?p=contact&utm_source=newsletter']}>
+        <QueryRedirect />
+      </MemoryRouter>
+    );
+
+    expect(getMockAnalytics()?.getEvents()).toHaveLength(0);
+    expect(landing.page_path).toBe('/contact?utm_source=newsletter');
+    expect(landing.page_location).toContain('/contact?utm_source=newsletter');
+    expect(landing.page_location).not.toContain('p=contact');
+  });
+
+  it('sends the replaced route as the only landing view when nothing was queued', () => {
+    render(
+      <MemoryRouter initialEntries={['/?p=contact']}>
+        <QueryRedirect />
+      </MemoryRouter>
+    );
+
+    const events = getMockAnalytics()?.getEvents() || [];
+    expect(events).toHaveLength(1);
+    expect(events[0].page_path).toBe('/contact');
+    expect(String(events[0].page_location)).not.toContain('p=');
   });
 });

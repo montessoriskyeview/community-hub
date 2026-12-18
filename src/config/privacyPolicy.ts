@@ -9,6 +9,8 @@ export const privacyPolicy = {
     'A tour request is used to reach you about that tour. A teaching note is used to reach you about teaching. A question is used to answer that question.',
   nothingElse: 'We do not use it for a different purpose, and we do not sell, rent, or trade it.',
   contactLead: 'To ask about information you already sent, call, text, or email us.',
+  analytics:
+    'The site uses Google Analytics to understand which pages families use and how they found the co-op, and advertising cookies stay off until accepted.',
 } as const;
 
 export const privacyFormNotice =

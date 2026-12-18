@@ -266,33 +266,87 @@ export const getAnalyticsEnvironment = () => {
 // CONVERSION TRACKING HELPERS
 // ============================================================================
 
+export const EMAIL_CONVERSION_LABEL = 'AW-16665018583/Z8tpCOHniPQaENeBwIo-';
+export const PHONE_CONVERSION_LABEL = 'AW-16665018583/mY27CN7niPQaENeBwIo-';
+export const ENROLLMENT_CONVERSION_LABEL = 'AW-16665018583/vFD0CPHVzcgZENeBwIo-';
+
+const beaconTransport = (beacon?: boolean) =>
+  beacon ? { transport_type: 'beacon' as const } : {};
+
 /**
- * Track email conversion
+ * Email click. One GA4 contact event and one Ads conversion.
+ * The address itself is never a parameter.
  */
-export const trackEmailConversion = () => {
+export const trackEmailConversion = (ctaLocation?: string) => {
+  trackEvent('contact_click', {
+    method: 'email',
+    ...(ctaLocation ? { cta_location: ctaLocation } : {}),
+  });
   trackEvent('conversion', {
-    send_to: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
+    send_to: EMAIL_CONVERSION_LABEL,
     value: 1.0,
     currency: 'USD',
   });
 };
 
 /**
- * Track phone conversion
+ * Phone click. One GA4 contact event and one Ads conversion.
+ * The number itself is never a parameter.
  */
-export const trackPhoneConversion = () => {
+export const trackPhoneConversion = (ctaLocation?: string) => {
+  trackEvent('contact_click', {
+    method: 'phone',
+    ...(ctaLocation ? { cta_location: ctaLocation } : {}),
+  });
   trackEvent('conversion', {
-    send_to: 'AW-16665018583/mY27CN7niPQaENeBwIo-',
+    send_to: PHONE_CONVERSION_LABEL,
   });
 };
 
 /**
- * Track enrollment conversion
+ * Enrollment Ads conversion. Prefer trackEnrollmentSelect for live clicks.
  */
-export const trackEnrollmentConversion = (conversionId?: string) => {
+export const trackEnrollmentConversion = (
+  conversionId?: string,
+  beacon?: boolean
+) => {
   trackEvent('conversion', {
-    send_to: conversionId || 'AW-16665018583/vFD0CPHVzcgZENeBwIo-',
+    send_to: conversionId || ENROLLMENT_CONVERSION_LABEL,
+    ...beaconTransport(beacon),
   });
+};
+
+/**
+ * Enrollment click. Intent only: the Google Form does not report completion.
+ * Same-tab navigations pass beacon so the hit survives unload.
+ */
+export const trackEnrollmentSelect = (
+  itemId: string,
+  ctaLocation: string,
+  options?: { conversionId?: string; beacon?: boolean }
+) => {
+  trackEvent('select_content', {
+    content_type: 'enrollment',
+    item_id: itemId,
+    cta_location: ctaLocation,
+    ...beaconTransport(options?.beacon),
+  });
+  trackEnrollmentConversion(options?.conversionId, options?.beacon);
+};
+
+/** In-site Book a Tour click. Not a lead. */
+export const trackBookTour = (ctaLocation: string) => {
+  trackEvent('select_content', {
+    content_type: 'cta',
+    cta_name: 'book_tour',
+    cta_location: ctaLocation,
+    destination: '/tour',
+  });
+};
+
+/** First focus on a form. Not a key event. Callers fire this once per view. */
+export const trackFormStart = (formName: string) => {
+  trackEvent('form_start', { form_name: formName });
 };
 
 // ============================================================================

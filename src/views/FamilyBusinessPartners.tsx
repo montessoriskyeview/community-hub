@@ -25,7 +25,7 @@ const FamilyBusinessPartners = () => {
           {taxSentence}
         </Typography>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-          Interested in supporting Montessori Skye View? Email us at <EmailAddress />.
+          Interested in supporting Montessori Skye View? Email us at <EmailAddress ctaLocation="family_business" />.
         </Typography>
       </ContentContainer>
     </CanvasView>

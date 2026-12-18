@@ -7,12 +7,20 @@
 
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { EmailContact } from '../../components/shared/EmailContact';
 import { PhoneContact } from '../../components/shared/PhoneContact';
 import { EnrollmentButton } from '../../components/shared/EnrollmentButton';
 import { EnrollmentButtons } from '../../components/shared/EnrollmentButtons';
+import EmailAddress from '../../components/shared/EmailAddress';
+import { GlobalFooter } from '../../components/shared/GlobalFooter';
+import { ConsentBanner } from '../../components/shared/ConsentBanner';
+import { Registration } from '../../views/Registration';
+import { Enrollments } from '../../views/Enrollments';
 import { getMockAnalytics, clearMockAnalytics } from '../../utils/analytics';
+import { clearConsentDecisionForTests } from '../../utils/performance';
 import { DEFAULT_CONVERSION_ID } from '../../i18n/entities/enrollments';
+import { email } from '../../config/publicCopy';
 
 describe('Conversion Tracking Tests', () => {
   let mockAnalytics: any;
@@ -40,13 +48,15 @@ describe('Conversion Tracking Tests', () => {
       fireEvent.click(link);
 
       const events = mockAnalytics?.getEvents() || [];
-      expect(events).toHaveLength(1);
-      expect(events[0]).toEqual({
-        event: 'conversion',
-        send_to: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
-        value: 1.0,
-        currency: 'USD',
-      });
+      expect(events).toEqual([
+        { event: 'contact_click', method: 'email' },
+        {
+          event: 'conversion',
+          send_to: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
+          value: 1.0,
+          currency: 'USD',
+        },
+      ]);
     });
 
     it('should track email conversion only once per click', () => {
@@ -59,19 +69,8 @@ describe('Conversion Tracking Tests', () => {
       fireEvent.click(link);
 
       const events = mockAnalytics?.getEvents() || [];
-      expect(events).toHaveLength(2);
-      expect(events[0]).toEqual({
-        event: 'conversion',
-        send_to: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
-        value: 1.0,
-        currency: 'USD',
-      });
-      expect(events[1]).toEqual({
-        event: 'conversion',
-        send_to: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
-        value: 1.0,
-        currency: 'USD',
-      });
+      expect(events.filter((event: { event: string }) => event.event === 'conversion')).toHaveLength(2);
+      expect(events.filter((event: { event: string }) => event.event === 'contact_click')).toHaveLength(2);
     });
 
     it('should maintain correct email conversion ID', () => {
@@ -90,11 +89,13 @@ describe('Conversion Tracking Tests', () => {
       fireEvent.click(link);
 
       const events = mockAnalytics?.getEvents() || [];
-      expect(events).toHaveLength(1);
-      expect(events[0]).toEqual({
-        event: 'conversion',
-        send_to: 'AW-16665018583/mY27CN7niPQaENeBwIo-',
-      });
+      expect(events).toEqual([
+        { event: 'contact_click', method: 'phone' },
+        {
+          event: 'conversion',
+          send_to: 'AW-16665018583/mY27CN7niPQaENeBwIo-',
+        },
+      ]);
     });
 
     it('should track phone conversion only once per click', () => {
@@ -107,15 +108,8 @@ describe('Conversion Tracking Tests', () => {
       fireEvent.click(link);
 
       const events = mockAnalytics?.getEvents() || [];
-      expect(events).toHaveLength(2);
-      expect(events[0]).toEqual({
-        event: 'conversion',
-        send_to: 'AW-16665018583/mY27CN7niPQaENeBwIo-',
-      });
-      expect(events[1]).toEqual({
-        event: 'conversion',
-        send_to: 'AW-16665018583/mY27CN7niPQaENeBwIo-',
-      });
+      expect(events.filter((event: { event: string }) => event.event === 'conversion')).toHaveLength(2);
+      expect(events.filter((event: { event: string }) => event.event === 'contact_click')).toHaveLength(2);
     });
 
     it('should maintain correct phone conversion ID', () => {
@@ -138,11 +132,18 @@ describe('Conversion Tracking Tests', () => {
       fireEvent.click(link);
 
       const events = mockAnalytics?.getEvents() || [];
-      expect(events).toHaveLength(1);
-      expect(events[0]).toEqual({
-        event: 'conversion',
-        send_to: DEFAULT_CONVERSION_ID,
-      });
+      expect(events).toEqual([
+        {
+          event: 'select_content',
+          content_type: 'enrollment',
+          item_id: 'enrollment',
+          cta_location: 'enrollment',
+        },
+        {
+          event: 'conversion',
+          send_to: DEFAULT_CONVERSION_ID,
+        },
+      ]);
     });
 
     it('should track enrollment conversion with custom conversion ID', () => {
@@ -160,11 +161,18 @@ describe('Conversion Tracking Tests', () => {
       fireEvent.click(link);
 
       const events = mockAnalytics?.getEvents() || [];
-      expect(events).toHaveLength(1);
-      expect(events[0]).toEqual({
-        event: 'conversion',
-        send_to: customConversionId,
-      });
+      expect(events).toEqual([
+        {
+          event: 'select_content',
+          content_type: 'enrollment',
+          item_id: 'enrollment',
+          cta_location: 'enrollment',
+        },
+        {
+          event: 'conversion',
+          send_to: customConversionId,
+        },
+      ]);
     });
 
     it('should track enrollment conversion only once per click', () => {
@@ -181,15 +189,8 @@ describe('Conversion Tracking Tests', () => {
       fireEvent.click(link);
 
       const events = mockAnalytics?.getEvents() || [];
-      expect(events).toHaveLength(2);
-      expect(events[0]).toEqual({
-        event: 'conversion',
-        send_to: DEFAULT_CONVERSION_ID,
-      });
-      expect(events[1]).toEqual({
-        event: 'conversion',
-        send_to: DEFAULT_CONVERSION_ID,
-      });
+      expect(events.filter((event: { event: string }) => event.event === 'conversion')).toHaveLength(2);
+      expect(events.filter((event: { event: string }) => event.event === 'select_content')).toHaveLength(2);
     });
 
     it('should maintain correct default conversion ID', () => {
@@ -211,13 +212,14 @@ describe('Conversion Tracking Tests', () => {
 
       // Should track conversion for each button
       const events = mockAnalytics?.getEvents() || [];
-      expect(events).toHaveLength(enrollmentLinks.length);
-
-      // Each event should be a conversion event
-      events.forEach((event: any) => {
-        expect(event.event).toBe('conversion');
+      const conversions = events.filter((event: { event: string }) => event.event === 'conversion');
+      expect(conversions).toHaveLength(enrollmentLinks.length);
+      conversions.forEach((event: { send_to?: string }) => {
         expect(event.send_to).toBeDefined();
       });
+      expect(events.filter((event: { event: string }) => event.event === 'select_content')).toHaveLength(
+        enrollmentLinks.length
+      );
     });
 
     it('should use correct conversion IDs for different enrollment periods', () => {
@@ -233,7 +235,9 @@ describe('Conversion Tracking Tests', () => {
 
       // Should have tracked events for each button
       const events = mockAnalytics?.getEvents() || [];
-      expect(events).toHaveLength(enrollmentLinks.length);
+      expect(events.filter((event: { event: string }) => event.event === 'conversion')).toHaveLength(
+        enrollmentLinks.length
+      );
     });
   });
 
@@ -343,7 +347,7 @@ describe('Conversion Tracking Tests', () => {
 
       // Verify all conversions were tracked
       const events = mockAnalytics?.getEvents() || [];
-      expect(events).toHaveLength(3);
+      expect(events).toHaveLength(6);
 
       expect(events).toContainEqual({
         event: 'conversion',
@@ -361,6 +365,130 @@ describe('Conversion Tracking Tests', () => {
         event: 'conversion',
         send_to: DEFAULT_CONVERSION_ID,
       });
+    });
+  });
+
+  describe('Live page clicks', () => {
+    it('tracks an email address click without sending the address', () => {
+      render(<EmailAddress ctaLocation="home" />);
+      fireEvent.click(screen.getByRole('link', { name: email }));
+
+      const events = mockAnalytics?.getEvents() || [];
+      expect(events).toEqual([
+        { event: 'contact_click', method: 'email', cta_location: 'home' },
+        {
+          event: 'conversion',
+          send_to: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
+          value: 1.0,
+          currency: 'USD',
+        },
+      ]);
+      expect(JSON.stringify(events)).not.toContain('@');
+    });
+
+    it('tracks the footer phone button without sending the number', () => {
+      render(
+        <MemoryRouter>
+          <GlobalFooter />
+        </MemoryRouter>
+      );
+      fireEvent.click(screen.getByRole('button', { name: 'Contact Us' }));
+      fireEvent.click(screen.getByRole('link', { name: /Call \(760\) 534-0671/ }));
+
+      const events = mockAnalytics?.getEvents() || [];
+      expect(events).toEqual([
+        { event: 'contact_click', method: 'phone', cta_location: 'footer' },
+        {
+          event: 'conversion',
+          send_to: 'AW-16665018583/mY27CN7niPQaENeBwIo-',
+        },
+      ]);
+      expect(JSON.stringify(events)).not.toContain('760');
+    });
+
+    it('sends one enrollment select and one Ads conversion from Registration', () => {
+      render(
+        <MemoryRouter>
+          <Registration />
+        </MemoryRouter>
+      );
+      fireEvent.click(screen.getByRole('link', { name: 'Enrollment form' }));
+
+      const events = mockAnalytics?.getEvents() || [];
+      expect(events).toEqual([
+        {
+          event: 'select_content',
+          content_type: 'enrollment',
+          item_id: 'fall-2026',
+          cta_location: 'registration',
+          transport_type: 'beacon',
+        },
+        {
+          event: 'conversion',
+          send_to: DEFAULT_CONVERSION_ID,
+          transport_type: 'beacon',
+        },
+      ]);
+    });
+
+    it('sends one enrollment select and one Ads conversion from an open Enrollments slot', () => {
+      render(
+        <MemoryRouter>
+          <Enrollments />
+        </MemoryRouter>
+      );
+      fireEvent.click(screen.getByRole('button', { name: 'Not available' }));
+      expect(mockAnalytics?.getEvents() || []).toHaveLength(0);
+
+      fireEvent.click(screen.getByRole('link', { name: 'Enrollment form' }));
+      const events = mockAnalytics?.getEvents() || [];
+      expect(events).toEqual([
+        {
+          event: 'select_content',
+          content_type: 'enrollment',
+          item_id: 'fall-2026',
+          cta_location: 'enrollments',
+        },
+        {
+          event: 'conversion',
+          send_to: DEFAULT_CONVERSION_ID,
+        },
+      ]);
+    });
+  });
+
+  describe('Consent choice', () => {
+    beforeEach(() => {
+      clearConsentDecisionForTests();
+      (window.localStorage.setItem as jest.Mock).mockClear();
+    });
+
+    it('keeps Essential Only so the banner stays hidden on the next read', () => {
+      const view = render(<ConsentBanner />);
+      expect(
+        screen.getByText(/we use cookies to improve your experience/i)
+      ).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Essential Only', hidden: true }));
+      expect(
+        screen.queryByText(/we use cookies to improve your experience/i)
+      ).not.toBeInTheDocument();
+
+      const saved = JSON.parse(
+        (window.localStorage.setItem as jest.Mock).mock.calls.at(-1)[1]
+      );
+      expect(saved).toMatchObject({
+        analytics: false,
+        ads: false,
+        marketing: false,
+        decided: true,
+      });
+
+      view.unmount();
+      render(<ConsentBanner />);
+      expect(
+        screen.queryByText(/we use cookies to improve your experience/i)
+      ).not.toBeInTheDocument();
     });
   });
 });
