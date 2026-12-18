@@ -8,8 +8,9 @@ Disallow: /teach/storage
 # Sitemap location
 Sitemap: https://montessoriskyeview.com/sitemap.xml
 
-# Agentic Resource Discovery manifest (ARD)
-Agentmap: https://montessoriskyeview.com/ard.json
+# Agentic Resource Discovery lives at /.well-known/ard.json and is linked
+# from the homepage. robots.txt only allows User-agent, Allow, Disallow,
+# and Sitemap. An Agentmap line is an unknown directive and fails Lighthouse.
 
 # Crawl-delay for respectful crawling
 # Crawl-delay: 1
