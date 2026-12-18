@@ -17,10 +17,7 @@ const loadNonCriticalCSS = () => {
     document.head.appendChild(link);
   };
 
-  // Load theme CSS
-  createStylesheetLink('/static/css/main.css');
-
-  // Load Roboto fonts
+  // Load Roboto fonts. The app stylesheet is injected by the production build.
   createStylesheetLink(
     'https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap'
   );

@@ -498,8 +498,14 @@ export const trackPageView = (pageTitle?: string, pageLocation?: string) => {
   trackAnalyticsPageView(pageTitle, pageLocation);
 };
 
+/** Fired in this tab after Accept, Essential Only, Acknowledge, or a custom save. */
+export const CONSENT_UPDATED_EVENT = 'community-hub:consent-updated';
+
 export const updateConsent = (consent: Partial<IConsentState>) => {
   performanceOptimizer.getConsentManager().updateConsent(consent);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(CONSENT_UPDATED_EVENT));
+  }
 };
 
 export const getConsent = (): IConsentState => {

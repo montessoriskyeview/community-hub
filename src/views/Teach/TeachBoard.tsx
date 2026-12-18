@@ -1,4 +1,5 @@
 import { FormEvent, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Alert,
   Button,
@@ -13,6 +14,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { PrivacyNotice } from '../../components/shared/PrivacyNotice';
 import { Typography } from '../../components/shared/Typography';
 import { teachPageContent } from '../../i18n/pages/teach';
+import { CONSENT_UPDATED_EVENT, getConsent, updateConsent } from '../../utils/performance';
 import { trackTeachFormSubmit } from '../../teach/analytics';
 import { cancelSignup, fetchBoard, submitSignup } from '../../teach/api';
 import {
@@ -38,6 +40,44 @@ import { ActivityBoardView, ActivityId, BoardView, SignupSlot } from '../../teac
 
 const cellKey = (date: string, start: string): string => `${date}|${start}`;
 
+/** Above the cookie notice (1400) and the mobile call bar (1200). */
+const REQUEST_LAYER_Z = 1500;
+const REQUEST_DIALOG_Z = 1600;
+
+const requestFabSx = {
+  position: 'fixed',
+  right: 16,
+  zIndex: REQUEST_LAYER_Z,
+  height: 44,
+  minHeight: 44,
+  maxHeight: 44,
+  paddingLeft: '32px',
+  paddingRight: '32px',
+  backgroundColor: 'var(--white)',
+  color: 'var(--primary-blue)',
+  border: '2px solid var(--primary-blue)',
+  borderRadius: '999px',
+  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.12)',
+  textTransform: 'none',
+  fontWeight: 600,
+  fontSize: '1rem',
+  lineHeight: 1.2,
+  '&.MuiFab-root': {
+    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.12)',
+  },
+  '&:hover': {
+    backgroundColor: 'var(--white)',
+    boxShadow: '0 12px 32px rgba(0, 0, 0, 0.15)',
+  },
+  '&.MuiFab-root:hover': {
+    boxShadow: '0 12px 32px rgba(0, 0, 0, 0.15)',
+  },
+  '&:focus-visible': {
+    outline: '3px solid var(--primary-blue)',
+    outlineOffset: '2px',
+  },
+};
+
 export const TeachBoard = ({ now }: { now?: Date }) => {
   const openedAt = useMemo(() => now ?? new Date(), [now]);
   const [week, setWeek] = useState<string | null>(() => defaultWeekStart(openedAt));
@@ -57,8 +97,16 @@ export const TeachBoard = ({ now }: { now?: Date }) => {
   const [loading, setLoading] = useState(false);
   const [reload, setReload] = useState(0);
   const [tokens, setTokens] = useState(loadCancelTokens);
+  const [needsConsent, setNeedsConsent] = useState(false);
+  const [consentDecided, setConsentDecided] = useState(() => Boolean(getConsent().decided));
 
   const identity = normalizeEmail(memberEmail);
+
+  useEffect(() => {
+    const syncConsent = () => setConsentDecided(Boolean(getConsent().decided));
+    window.addEventListener(CONSENT_UPDATED_EVENT, syncConsent);
+    return () => window.removeEventListener(CONSENT_UPDATED_EVENT, syncConsent);
+  }, []);
 
   useEffect(() => {
     if (!week) {
@@ -118,16 +166,34 @@ export const TeachBoard = ({ now }: { now?: Date }) => {
     setSelected([...selected, { date, start }]);
   };
 
-  const openConfirm = () => {
-    if (selected.length === 0) {
-      return;
-    }
+  const openRequestForm = () => {
     setDraftName(loadTeachName() || memberName);
     setDraftEmail(loadTeachEmail() || memberEmail);
     setFormError('');
     setEmailError('');
     setNotice('');
+    setNeedsConsent(false);
     setConfirming(true);
+  };
+
+  const openConfirm = () => {
+    if (selected.length === 0) {
+      return;
+    }
+    if (!getConsent().decided) {
+      setNeedsConsent(true);
+      return;
+    }
+    openRequestForm();
+  };
+
+  const chooseCookies = (acceptAll: boolean) => {
+    updateConsent(
+      acceptAll
+        ? { analytics: true, ads: true, marketing: true, decided: true }
+        : { analytics: false, ads: false, marketing: false, decided: true }
+    );
+    openRequestForm();
   };
 
   const closeConfirm = () => {
@@ -364,19 +430,65 @@ export const TeachBoard = ({ now }: { now?: Date }) => {
           {selectionError}
         </Alert>
       )}
-      {selected.length > 0 && !confirming && (
-        <Fab
-          variant="extended"
-          color="primary"
-          aria-label={teachPageContent.confirmSelection}
-          onClick={openConfirm}
-          sx={{ position: 'fixed', right: 16, bottom: 96, zIndex: 1500, minHeight: 44 }}
-        >
-          {teachPageContent.confirmSelection}
-        </Fab>
-      )}
+      {selected.length > 0 &&
+        !confirming &&
+        !needsConsent &&
+        createPortal(
+          <Fab
+            variant="extended"
+            color="inherit"
+            aria-label={teachPageContent.confirmSelection}
+            onClick={openConfirm}
+            sx={{
+              ...requestFabSx,
+              // The cookie card covers the lower right until a choice is saved.
+              bottom: consentDecided ? 96 : 220,
+            }}
+          >
+            {teachPageContent.confirmSelection}
+          </Fab>,
+          document.body
+        )}
 
-      <Dialog open={confirming} onClose={closeConfirm} fullWidth maxWidth="sm">
+      <Dialog
+        open={needsConsent}
+        onClose={() => setNeedsConsent(false)}
+        fullWidth
+        maxWidth="xs"
+        sx={{ zIndex: REQUEST_DIALOG_Z }}
+      >
+        <DialogTitle>{teachPageContent.cookieGateTitle}</DialogTitle>
+        <DialogContent>
+          <Typography variant="body1" sx={{ lineHeight: 1.5 }}>
+            {teachPageContent.cookieGateBody}
+          </Typography>
+        </DialogContent>
+        <DialogActions sx={{ padding: 2, gap: 1, flexWrap: 'wrap' }}>
+          <Button
+            type="button"
+            onClick={() => chooseCookies(false)}
+            sx={{ minHeight: 44, flex: '1 1 140px' }}
+          >
+            {teachPageContent.cookieAcknowledge}
+          </Button>
+          <Button
+            type="button"
+            variant="contained"
+            onClick={() => chooseCookies(true)}
+            sx={{ minHeight: 44, flex: '1 1 140px' }}
+          >
+            {teachPageContent.cookieAccept}
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Dialog
+        open={confirming}
+        onClose={closeConfirm}
+        fullWidth
+        maxWidth="sm"
+        sx={{ zIndex: REQUEST_DIALOG_Z }}
+      >
         <form onSubmit={submit} noValidate>
           <DialogTitle>{teachPageContent.nameFormTitle}</DialogTitle>
           <DialogContent>

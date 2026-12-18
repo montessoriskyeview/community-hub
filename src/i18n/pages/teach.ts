@@ -43,7 +43,12 @@ export const teachPageContent = {
   seasonClosed: 'Teaching hours for this season have ended.',
   selectPrompt:
     'Choose up to 8 half hours. An empty block is not confirmed when you select it. If we have not screened you, your request will be denied.',
-  confirmSelection: 'Send these hours',
+  confirmSelection: 'Request',
+  cookieGateTitle: 'One quick step',
+  cookieGateBody:
+    'Please accept cookies, or acknowledge this notice, before your request opens. Acknowledge keeps only what the site needs.',
+  cookieAccept: 'Accept cookies',
+  cookieAcknowledge: 'Acknowledge',
   tooManySlots: 'You can choose up to 8 half hours at a time.',
   gapWarning: 'These hours on the same day are not back to back.',
   nameFormTitle: 'Your name and email',

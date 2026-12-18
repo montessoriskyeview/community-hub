@@ -13,6 +13,7 @@ import { Info as InfoIcon } from '@mui/icons-material';
 import {
   updateConsent,
   getConsent,
+  CONSENT_UPDATED_EVENT,
   IConsentState,
 } from '../../utils/performance';
 
@@ -32,15 +33,19 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
   });
 
   useEffect(() => {
-    const existingConsent = getConsent();
-    setConsent({
-      analytics: existingConsent.analytics,
-      ads: existingConsent.ads,
-      marketing: existingConsent.marketing,
-    });
-    if (!existingConsent.decided) {
-      setShowBanner(true);
-    }
+    const syncConsent = () => {
+      const existingConsent = getConsent();
+      setConsent({
+        analytics: existingConsent.analytics,
+        ads: existingConsent.ads,
+        marketing: existingConsent.marketing,
+      });
+      setShowBanner(!existingConsent.decided);
+    };
+
+    syncConsent();
+    window.addEventListener(CONSENT_UPDATED_EVENT, syncConsent);
+    return () => window.removeEventListener(CONSENT_UPDATED_EVENT, syncConsent);
   }, []);
 
   const handleAcceptAll = () => {

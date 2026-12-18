@@ -206,11 +206,9 @@
     }
   </style>
 
-  <!-- Preload critical resources -->
-  <link rel="preload" href="%PUBLIC_URL%/static/js/bundle.js" as="script" />
-  <link rel="preload" href="%PUBLIC_URL%/static/css/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="%PUBLIC_URL%/static/css/main.css" /></noscript>
-  
+  <!-- The production build injects hashed /static/js and /static/css files.
+       bundle.js and main.css exist only on the dev server. Preloading them
+       in production hits the SPA fallback, which returns this HTML document. -->
   <!-- Preload critical fonts -->
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" /></noscript>

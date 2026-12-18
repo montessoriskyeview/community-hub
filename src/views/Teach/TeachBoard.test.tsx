@@ -5,6 +5,11 @@ import { fetchBoard } from '../../teach/api';
 import { ACTIVITIES } from '../../teach/config';
 import { presentBoard } from '../../teach/model';
 import { teachPageContent } from '../../i18n/pages/teach';
+import {
+  clearConsentDecisionForTests,
+  getConsent,
+  updateConsent,
+} from '../../utils/performance';
 import { TeachBoard } from './TeachBoard';
 
 jest.mock('../../teach/api', () => ({
@@ -28,6 +33,8 @@ const morningSlots = () => screen.getAllByRole('button', { name: /AM.+Request/ }
 describe('teaching enrollment picker', () => {
   beforeEach(() => {
     localStorage.clear();
+    clearConsentDecisionForTests();
+    updateConsent({ analytics: true, ads: false, marketing: false, decided: true });
     fetchBoardMock.mockImplementation(async (week: string) =>
       presentBoard(null, week, NOW, null, [])
     );
@@ -54,14 +61,14 @@ describe('teaching enrollment picker', () => {
     });
 
     fireEvent.click(morningSlots()[0]);
-    expect(screen.getByRole('button', { name: 'Send these hours' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Request' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: 'Kindergarten' }));
 
     expect(screen.getByRole('tab', { name: 'Kindergarten', selected: true })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: 'Preschool', selected: false })).toBeInTheDocument();
     expect(screen.getByText(/The director approves these based on what the week needs/)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Send these hours' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Request' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Selected/ })).not.toBeInTheDocument();
   });
 
@@ -95,9 +102,54 @@ describe('teaching enrollment picker', () => {
     expect(screen.getByText(teachPageContent.tooManySlots)).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /Selected/ })).toHaveLength(8);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Send these hours' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Request' }));
     const dialog = await screen.findByRole('dialog', { name: teachPageContent.nameFormTitle });
     expect(within(dialog).getByText(privacyFormNotice)).toBeInTheDocument();
     expect(within(dialog).getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
+  });
+
+  it('asks to accept cookies or acknowledge before the request form opens', async () => {
+    clearConsentDecisionForTests();
+    renderBoard();
+    await waitFor(() => {
+      expect(morningSlots()[0]).toBeEnabled();
+    });
+
+    fireEvent.click(morningSlots()[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'Request' }));
+
+    const gate = screen.getByRole('dialog', { name: teachPageContent.cookieGateTitle });
+    expect(within(gate).getByText(teachPageContent.cookieGateBody)).toBeInTheDocument();
+    expect(screen.queryByRole('dialog', { name: teachPageContent.nameFormTitle })).not.toBeInTheDocument();
+
+    fireEvent.click(within(gate).getByRole('button', { name: teachPageContent.cookieAcknowledge }));
+
+    expect(await screen.findByRole('dialog', { name: teachPageContent.nameFormTitle })).toBeInTheDocument();
+    expect(getConsent()).toMatchObject({
+      analytics: false,
+      ads: false,
+      marketing: false,
+      decided: true,
+    });
+  });
+
+  it('opens the request form after cookies are accepted', async () => {
+    clearConsentDecisionForTests();
+    renderBoard();
+    await waitFor(() => {
+      expect(morningSlots()[0]).toBeEnabled();
+    });
+
+    fireEvent.click(morningSlots()[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'Request' }));
+    fireEvent.click(screen.getByRole('button', { name: teachPageContent.cookieAccept }));
+
+    expect(await screen.findByRole('dialog', { name: teachPageContent.nameFormTitle })).toBeInTheDocument();
+    expect(getConsent()).toMatchObject({
+      analytics: true,
+      ads: true,
+      marketing: true,
+      decided: true,
+    });
   });
 });
