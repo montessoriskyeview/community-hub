@@ -227,10 +227,10 @@ describe('Analytics Core Configuration Tests', () => {
     });
 
     it('should maintain correct critical resources', () => {
-      const CRITICAL_RESOURCES = ['/logo192.png', '/og-image.png'];
+      const CRITICAL_RESOURCES = ['/logo_192.webp', '/og-image.webp'];
 
-      expect(CRITICAL_RESOURCES[0]).toBe('/logo192.png');
-      expect(CRITICAL_RESOURCES[1]).toBe('/og-image.png');
+      expect(CRITICAL_RESOURCES[0]).toBe('/logo_192.webp');
+      expect(CRITICAL_RESOURCES[1]).toBe('/og-image.webp');
     });
   });
 });

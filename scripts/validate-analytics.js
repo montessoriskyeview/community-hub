@@ -28,7 +28,7 @@ const EXPECTED_CONFIG = {
     ad_personalization: 'denied',
   },
   storageKey: 'consent_state',
-  criticalResources: ['/logo192.png', '/og-image.png'],
+  criticalResources: ['/logo_192.webp', '/og-image.webp'],
   conversionIds: {
     email: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
     phone: 'AW-16665018583/mY27CN7niPQaENeBwIo-',

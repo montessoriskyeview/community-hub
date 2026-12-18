@@ -450,7 +450,7 @@ export class PerformanceOptimizer {
 
   private preloadCriticalResources() {
     // Preload critical images
-    const criticalImages = ['/logo192.png', '/og-image.png'];
+    const criticalImages = ['/logo_192.webp', '/og-image.webp'];
 
     criticalImages.forEach(src => {
       this.resourcePreloader.preloadImage(src);

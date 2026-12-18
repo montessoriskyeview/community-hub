@@ -139,7 +139,7 @@ export const blogPosts: IBlogPost[] = [
     ],
     category: 'Parent Resources',
     slug: 'montessori-vs-traditional-school-las-vegas',
-    featuredImage: '/og-image.png',
+    featuredImage: '/og-image.webp',
   },
   {
     id: '7',

@@ -137,8 +137,8 @@ Critical resources are preloaded for optimal performance:
 ```typescript
 // Preload critical images
 const criticalImages = [
-  '/logo192.png',
-  '/og-image.png',
+  '/logo_192.webp',
+  '/og-image.webp',
 ];
 
 criticalImages.forEach(src => {

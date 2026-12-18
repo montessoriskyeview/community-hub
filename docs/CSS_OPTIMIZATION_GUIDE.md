@@ -100,8 +100,8 @@ const loadNonCriticalCSS = () => {
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" /></noscript>
 
 <!-- Preload critical images -->
-<link rel="preload" href="%PUBLIC_URL%/logo192.png" as="image" type="image/png" />
-<link rel="preload" href="%PUBLIC_URL%/og-image.png" as="image" type="image/png" />
+<link rel="preload" href="%PUBLIC_URL%/logo_192.webp" as="image" type="image/png" />
+<link rel="preload" href="%PUBLIC_URL%/og-image.webp" as="image" type="image/png" />
 ```
 
 **Performance Impact**:

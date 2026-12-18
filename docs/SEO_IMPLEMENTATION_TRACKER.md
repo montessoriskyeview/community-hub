@@ -50,7 +50,7 @@ This document tracks the implementation of comprehensive SEO strategies for the 
   - [x] Accessibility page metadata
 
 - [x] **Open Graph Image** - ✅ COMPLETED
-  - [x] Created og-image.png (1200x630px)
+  - [x] Created og-image.webp (1200x630px)
   - [x] Professional design with branding
   - [x] Test social media sharing
 

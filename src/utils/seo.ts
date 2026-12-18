@@ -108,7 +108,7 @@ const updateOpenGraph = (metadata: ISEOMetadata) => {
     {
       property: 'og:image',
       content:
-        metadata.ogImage || 'https://montessoriskyeview.com/og-image.png',
+        metadata.ogImage || 'https://montessoriskyeview.com/og-image.webp',
     },
     {
       property: 'og:logo',
@@ -182,7 +182,7 @@ export const generateBlogPostStructuredData = (post: any): IStructuredData => {
       name: organizationName,
       logo: {
         '@type': 'ImageObject',
-        url: 'https://montessoriskyeview.com/logo192.png',
+        url: 'https://montessoriskyeview.com/logo_192.webp',
       },
     },
     mainEntityOfPage: {
@@ -206,7 +206,7 @@ export const generateOrganizationStructuredData = (): IStructuredData => {
     name: organizationName,
     description: `${area} ${privacySentence}`,
     url: 'https://montessoriskyeview.com',
-    logo: 'https://montessoriskyeview.com/logo192.png',
+    logo: 'https://montessoriskyeview.com/logo_192.webp',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Las Vegas',

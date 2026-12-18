@@ -4,7 +4,7 @@
 
 **Status**: ✅ **COMPLETED** (July 2025)
 **Coverage**: All pages with dynamic metadata
-**Images**: ✅ og-image.png and og-image-icon.png implemented
+**Images**: ✅ og-image.webp and og-image-icon.png implemented
 
 ---
 
@@ -46,7 +46,7 @@
 <meta property="og:url" content="https://montessoriskyeview.com/" />
 <meta property="og:title" content="Montessori Skye View Learning Center..." />
 <meta property="og:description" content="Nurturing curious minds..." />
-<meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+<meta property="og:image" content="%PUBLIC_URL%/og-image.webp" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:site_name" content="Montessori Skye View Learning Center" />
@@ -55,7 +55,7 @@
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:title" content="Montessori Skye View Learning Center..." />
 <meta property="twitter:description" content="Nurturing curious minds..." />
-<meta property="twitter:image" content="%PUBLIC_URL%/og-image.png" />
+<meta property="twitter:image" content="%PUBLIC_URL%/og-image.webp" />
 ```
 
 ### Dynamic SEO Component
@@ -87,7 +87,7 @@ export const SEOConfigs = {
   "description": "A child-centered Montessori learning center...",
   "url": "https://montessoriskyeview.com/",
   "logo": "%PUBLIC_URL%/og-image-icon.png",
-  "image": "%PUBLIC_URL%/og-image.png",
+  "image": "%PUBLIC_URL%/og-image.webp",
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Las Vegas",
@@ -156,7 +156,7 @@ export const SEOConfigs = {
 ```
 Title: Montessori Skye View Learning Center | Child-Centered Education Las Vegas
 Description: Nurturing curious minds and joyful hearts in grades Pre-K through 5th. Child-centered Montessori education with outdoor learning focus in Las Vegas.
-Image: [og-image.png - House with heart and stars on light blue background]
+Image: [og-image.webp - House with heart and stars on light blue background]
 URL: https://montessoriskyeview.com/
 ```
 
@@ -164,7 +164,7 @@ URL: https://montessoriskyeview.com/
 ```
 Title: Montessori Skye View Learning Center | Child-Centered Education Las Vegas
 Description: Nurturing curious minds and joyful hearts in grades Pre-K through 5th. Child-centered Montessori education with outdoor learning focus in Las Vegas.
-Image: [og-image.png - Large image format]
+Image: [og-image.webp - Large image format]
 URL: https://montessoriskyeview.com/
 ```
 
@@ -172,7 +172,7 @@ URL: https://montessoriskyeview.com/
 
 ## 🎨 Image Specifications
 
-### og-image.png (Main Social Image)
+### og-image.webp (Main Social Image)
 - **Dimensions**: 1200x630 pixels
 - **Format**: PNG
 - **Content**: House icon with heart and stars, "Don't compromise on education" text
