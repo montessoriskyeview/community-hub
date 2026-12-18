@@ -19,6 +19,13 @@ import { trackFormStart } from '../../utils/analytics';
 import { submitScreening } from '../../teach/api';
 import { loadTeachEmail, loadTeachName, saveTeachEmail, saveTeachName } from '../../teach/browser';
 import { validateScreening } from '../../teach/model';
+import { ScreeningInput } from '../../teach/types';
+import {
+  createTeachTools,
+  TeachPrepareResult,
+  TeachSendResult,
+} from '../../webmcp/teachTools';
+import { useWebMcpTools } from '../../webmcp/useWebMcpTools';
 
 const fieldSx = {
   '& .MuiInputBase-root': {
@@ -37,6 +44,7 @@ export const TeachScreeningForm = () => {
   const [emailError, setEmailError] = useState('');
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [review, setReview] = useState<ScreeningInput | null>(null);
   const formStarted = useRef(false);
 
   const onFormFocus = () => {
@@ -51,7 +59,106 @@ export const TeachScreeningForm = () => {
     setSelectedAges(current =>
       current.includes(id) ? current.filter(item => item !== id) : [...current, id]
     );
+    setReview(null);
   };
+
+  const deliver = async (
+    prepared: ScreeningInput
+  ): Promise<TeachSendResult> => {
+    saveTeachName(prepared.name);
+    saveTeachEmail(prepared.email);
+    setName(prepared.name);
+    setEmail(prepared.email);
+    setLoading(true);
+    setError('');
+    setEmailError('');
+    try {
+      await submitScreening(prepared);
+      trackTeachFormSubmit('screening');
+      setSent(true);
+      setExperience('');
+      setSelectedAges([]);
+      setAvailability('');
+      setReview(null);
+      return { sent: true };
+    } catch (reason) {
+      setSent(false);
+      const message = reason instanceof Error ? reason.message : teachPageContent.serviceDown;
+      setError(message);
+      return { sent: false, error: message };
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const applyTeachInterest = (input: Record<string, unknown>): TeachPrepareResult => {
+    const read = (key: string): string => {
+      const value = input[key];
+      return typeof value === 'string' ? value : '';
+    };
+    const ageIds = Array.isArray(input.ages)
+      ? input.ages.filter(
+          (id): id is string =>
+            typeof id === 'string' && teachAgeOptions.some(option => option.id === id)
+        )
+      : [];
+    const nextName = read('name');
+    const nextPhone = read('phone');
+    const nextEmail = read('email');
+    const nextExperience = read('experience');
+    const nextAvailability = read('availability');
+    const ages = teachAgeOptions
+      .filter(option => ageIds.includes(option.id))
+      .map(option => option.label)
+      .join(', ');
+    setName(nextName);
+    setPhone(nextPhone);
+    setEmail(nextEmail);
+    setExperience(nextExperience);
+    setAvailability(nextAvailability);
+    setSelectedAges(ageIds);
+    const prepared = validateScreening({
+      name: nextName,
+      phone: nextPhone,
+      email: nextEmail,
+      experience: nextExperience,
+      ages,
+      availability: nextAvailability,
+    });
+    if (!prepared.ok) {
+      setReview(null);
+      setSent(false);
+      setError(prepared.error);
+      setEmailError(prepared.error.toLowerCase().includes('email') ? prepared.error : '');
+      return { status: 'invalid', error: prepared.error };
+    }
+    setError('');
+    setEmailError('');
+    setName(prepared.value.name);
+    setEmail(prepared.value.email);
+    setReview(prepared.value);
+    return { status: 'reviewing', ...prepared.value };
+  };
+
+  const sendTeachInterest = (): Promise<TeachSendResult> => {
+    if (!review || loading) {
+      return Promise.resolve({
+        sent: false,
+        error: review
+          ? 'A teaching interest is already being sent.'
+          : 'Review the teaching interest before sending it.',
+      });
+    }
+    return deliver(review);
+  };
+
+  useWebMcpTools(
+    createTeachTools({
+      apply: applyTeachInterest,
+      send: sendTeachInterest,
+      reviewVisible: Boolean(review) && !sent,
+    })
+  );
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -69,30 +176,12 @@ export const TeachScreeningForm = () => {
     });
     if (!prepared.ok) {
       setSent(false);
+      setReview(null);
       setError(prepared.error);
       setEmailError(prepared.error.toLowerCase().includes('email') ? prepared.error : '');
       return;
     }
-    saveTeachName(prepared.value.name);
-    saveTeachEmail(prepared.value.email);
-    setName(prepared.value.name);
-    setEmail(prepared.value.email);
-    setLoading(true);
-    setError('');
-    setEmailError('');
-    try {
-      await submitScreening(prepared.value);
-      trackTeachFormSubmit('screening');
-      setSent(true);
-      setExperience('');
-      setSelectedAges([]);
-      setAvailability('');
-    } catch (reason) {
-      setSent(false);
-      setError(reason instanceof Error ? reason.message : teachPageContent.serviceDown);
-    } finally {
-      setLoading(false);
-    }
+    await deliver(prepared.value);
   };
 
   return (
@@ -143,6 +232,13 @@ export const TeachScreeningForm = () => {
           </Button>
         </DialogActions>
       </Dialog>
+      {review && (
+        <div role="status" data-testid="teach-interest-review" style={{ marginTop: 'var(--spacing-lg)' }}>
+          <Typography variant="body1" sx={{ lineHeight: 1.5, color: 'var(--text-dark)' }}>
+            These details are ready to send. Nothing has been sent yet.
+          </Typography>
+        </div>
+      )}
       {error && (
         <Alert severity="warning" sx={{ marginTop: 'var(--spacing-md)' }}>
           {error}
@@ -164,7 +260,10 @@ export const TeachScreeningForm = () => {
           label={teachPageContent.nameLabel}
           name="name"
           value={name}
-          onChange={event => setName(event.target.value)}
+          onChange={event => {
+            setName(event.target.value);
+            setReview(null);
+          }}
           required
           fullWidth
           autoComplete="name"
@@ -175,7 +274,10 @@ export const TeachScreeningForm = () => {
           name="phone"
           type="tel"
           value={phone}
-          onChange={event => setPhone(event.target.value)}
+          onChange={event => {
+            setPhone(event.target.value);
+            setReview(null);
+          }}
           required
           fullWidth
           autoComplete="tel"
@@ -186,7 +288,10 @@ export const TeachScreeningForm = () => {
           name="email"
           type="email"
           value={email}
-          onChange={event => setEmail(event.target.value)}
+          onChange={event => {
+            setEmail(event.target.value);
+            setReview(null);
+          }}
           required
           fullWidth
           autoComplete="email"
@@ -198,7 +303,10 @@ export const TeachScreeningForm = () => {
           label={teachPageContent.experienceLabel}
           name="experience"
           value={experience}
-          onChange={event => setExperience(event.target.value)}
+          onChange={event => {
+            setExperience(event.target.value);
+            setReview(null);
+          }}
           required
           fullWidth
           multiline
@@ -241,7 +349,10 @@ export const TeachScreeningForm = () => {
           label={teachPageContent.availabilityLabel}
           name="availability"
           value={availability}
-          onChange={event => setAvailability(event.target.value)}
+          onChange={event => {
+            setAvailability(event.target.value);
+            setReview(null);
+          }}
           required
           fullWidth
           multiline

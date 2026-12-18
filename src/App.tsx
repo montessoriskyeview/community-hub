@@ -22,6 +22,7 @@ import { GlobalFooter } from './components/shared/GlobalFooter';
 import { MobileHeroCTA } from './components/shared/MobileHeroCTA';
 import { StatusBanner } from './components/shared/StatusBanner';
 import AnalyticsRouteTracker from './components/shared/AnalyticsRouteTracker';
+import WebMcpSiteTools from './webmcp/WebMcpSiteTools';
 import { ROUTE_SEO_CONFIGS } from './i18n/seo/routes';
 import { ErrorPage } from './views/ErrorView';
 import { Home } from './views/Home';
@@ -600,6 +601,7 @@ function App() {
           <QueryParamHandler />
           <SEOUpdater />
           <AnalyticsRouteTracker />
+          <WebMcpSiteTools />
           <FormActionScroll />
           <SiteFrame>
           <main id="main-content" role="main">

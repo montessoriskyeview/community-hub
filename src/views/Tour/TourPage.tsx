@@ -28,6 +28,8 @@ import {
   TourSubmission,
 } from '../../tour/types';
 import { emptyTourForm, parseTourSubmission } from '../../tour/validate';
+import { createTourTools, tourReviewResult, TourSendResult } from '../../webmcp/tourTools';
+import { useWebMcpTools } from '../../webmcp/useWebMcpTools';
 import styles from './tour-page.module.css';
 
 const FIELD_IDS: Record<keyof TourFieldErrors, string> = {
@@ -156,34 +158,92 @@ const TourPage = () => {
     setPending(null);
   };
 
-  const sendPending = () => {
+  const textValue = (input: Record<string, unknown>, key: keyof TourFormValues): string => {
+    const value = input[key];
+    return typeof value === 'string' ? value : '';
+  };
+
+  const applyTourRequest = (input: Record<string, unknown>) => {
+    const nextValues: TourFormValues = {
+      parentName: textValue(input, 'parentName'),
+      phone: textValue(input, 'phone'),
+      email: textValue(input, 'email'),
+      childCount: textValue(input, 'childCount'),
+      childAges: textValue(input, 'childAges'),
+      programInterest: textValue(input, 'programInterest'),
+      preferredTimes: textValue(input, 'preferredTimes'),
+      heardAbout: textValue(input, 'heardAbout'),
+      message: textValue(input, 'message'),
+    };
+    const parsed = parseTourSubmission(nextValues);
+    if (!parsed.ok) {
+      setValues(nextValues);
+      setErrors(parsed.fields);
+      setPending(null);
+      setSmtpFailure(null);
+      const fields = Object.fromEntries(
+        Object.entries(parsed.fields).filter((entry): entry is [string, string] =>
+          typeof entry[1] === 'string' && entry[1].length > 0
+        )
+      );
+      return { status: 'invalid' as const, fields };
+    }
+    setValues(parsed.value);
+    setErrors({});
+    setSmtpFailure(null);
+    setPending(parsed.value);
+    return tourReviewResult(parsed.value);
+  };
+
+  const sendPending = (): Promise<TourSendResult> => {
     if (!pending || submitting) {
-      return;
+      return Promise.resolve({
+        sent: false,
+        error: pending
+          ? 'A tour request is already being sent.'
+          : 'Review the tour request before sending it.',
+      });
     }
     const request = pending;
     setSubmitting(true);
-    submitTourRequest(request)
+    return submitTourRequest(request)
       .then(() => {
         trackEvent(TOUR_SUBMIT_EVENT, tourSubmitParams(request));
         setSubmitted(true);
         setPending(null);
+        return { sent: true as const };
       })
       .catch((reason: unknown) => {
         if (reason instanceof TourSubmitError && !reason.smtpFailed) {
           fieldFocusRequest.current = reason.fields;
           setErrors(reason.fields);
           setPending(null);
-          return;
+          const message = Object.values(reason.fields).find(
+            (item): item is string => typeof item === 'string' && item.length > 0
+          );
+          return {
+            sent: false as const,
+            error: message || 'Please fix the highlighted fields before booking your tour.',
+          };
         }
         const phoneNumber = reason instanceof TourSubmitError ? reason.phone : phone;
         const emailAddress = reason instanceof TourSubmitError ? reason.email : email;
         setSmtpFailure({ phone: phoneNumber, email: emailAddress });
         setPending(null);
+        return { sent: false as const, error: TOUR_SMTP_FAILURE_LEAD };
       })
       .finally(() => {
         setSubmitting(false);
       });
   };
+
+  useWebMcpTools(
+    createTourTools({
+      apply: applyTourRequest,
+      send: sendPending,
+      reviewVisible: Boolean(pending) && !submitted,
+    })
+  );
 
   const errorMessages = Object.values(errors).filter((item): item is string => Boolean(item));
   const inputClass = (invalid: boolean) =>
