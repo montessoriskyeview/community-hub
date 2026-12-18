@@ -6,6 +6,7 @@ import {
   ROUTE_IDLE_TIMEOUT_MS,
   googleTagSchedule,
   isAnalyticsHost,
+  collectAcquisition,
   scheduleSharedGoogleTag,
 } from '../../utils/googleTag';
 
@@ -212,6 +213,41 @@ describe('google tag schedule', () => {
     expect(updateAt).toBeGreaterThan(0);
     expect(updateAt).toBeLessThan(pageAt);
     (window.localStorage.getItem as jest.Mock).mockReset();
+  });
+
+  it('records where a visit came from without the referrer query', () => {
+    expect(
+      collectAcquisition('', 'https://chat.openai.com/c/1?q=secret+name', 'montessoriskyeview.com')
+    ).toEqual({
+      referrer_host: 'chat.openai.com',
+      page_referrer: 'https://chat.openai.com/',
+      ai_source: 'chatgpt',
+    });
+    expect(
+      collectAcquisition(
+        '?utm_source=newsletter&utm_medium=email',
+        'https://perplexity.ai/search?q=skye+canyon',
+        'www.montessoriskyeview.com'
+      )
+    ).toEqual({
+      utm_source: 'newsletter',
+      utm_medium: 'email',
+      referrer_host: 'perplexity.ai',
+      page_referrer: 'https://perplexity.ai/',
+      ai_source: 'perplexity',
+    });
+    expect(
+      collectAcquisition('?utm_source=parent%40example.com', 'https://google.com/search?q=coop', 'montessoriskyeview.com')
+    ).toEqual({
+      referrer_host: 'google.com',
+      page_referrer: 'https://google.com/',
+    });
+    expect(
+      collectAcquisition('', 'https://montessoriskyeview.com/tour', 'www.montessoriskyeview.com')
+    ).toEqual({});
+    expect(
+      collectAcquisition('?utm_source=openai', '', 'montessoriskyeview.com').ai_source
+    ).toBe('chatgpt');
   });
 
   it('does not queue a second landing view when initialization runs again', () => {

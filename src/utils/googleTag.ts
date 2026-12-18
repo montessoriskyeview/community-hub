@@ -9,6 +9,12 @@
  * little interaction data, and Lighthouse measures that URL. Commands
  * are queued on dataLayer immediately so the landing page view, UTMs,
  * and any conversion still flush in order once the library starts.
+ *
+ * The landing view also carries utm_source, utm_medium, utm_campaign,
+ * the referring hostname, and ai_source when the visit came from a known
+ * answer engine. GA4 already reads UTMs from the page URL. ai_source is
+ * the extra label. The referrer path and query are left off so a prompt
+ * is not stored.
  */
 
 export const GA4_MEASUREMENT_ID = 'G-0FTM2V6DK7';
@@ -38,7 +44,67 @@ export interface IPageViewParams {
   page_title: string;
   page_location: string;
   page_path: string;
+  /** Hostname only, so a referrer query (often an AI prompt) is never sent. */
+  page_referrer?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  referrer_host?: string;
+  ai_source?: string;
 }
+
+/**
+ * Answer engines we can recognize from a hostname or a deliberate utm_source.
+ * Keep this list aligned with the copy in public/index.html.
+ */
+export const AI_REFERRER_RULES: ReadonlyArray<{
+  source: string;
+  hosts: readonly string[];
+}> = [
+  { source: 'chatgpt', hosts: ['chatgpt.com', 'chat.openai.com'] },
+  { source: 'perplexity', hosts: ['perplexity.ai'] },
+  { source: 'claude', hosts: ['claude.ai'] },
+  { source: 'gemini', hosts: ['gemini.google.com', 'bard.google.com'] },
+  { source: 'copilot', hosts: ['copilot.microsoft.com', 'edgeservices.bing.com'] },
+  { source: 'grok', hosts: ['grok.com', 'grok.x.ai'] },
+  { source: 'deepseek', hosts: ['chat.deepseek.com', 'deepseek.com'] },
+  { source: 'meta_ai', hosts: ['meta.ai'] },
+  { source: 'mistral', hosts: ['chat.mistral.ai', 'mistral.ai'] },
+  { source: 'poe', hosts: ['poe.com'] },
+  { source: 'phind', hosts: ['phind.com'] },
+  { source: 'you', hosts: ['you.com'] },
+  { source: 'duckduckgo_ai', hosts: ['duck.ai'] },
+];
+
+/** utm_source values that mean the same thing as an AI referrer. */
+export const AI_UTM_SOURCES: Readonly<Record<string, string>> = {
+  chatgpt: 'chatgpt',
+  openai: 'chatgpt',
+  perplexity: 'perplexity',
+  claude: 'claude',
+  anthropic: 'claude',
+  gemini: 'gemini',
+  bard: 'gemini',
+  copilot: 'copilot',
+  grok: 'grok',
+  deepseek: 'deepseek',
+  meta_ai: 'meta_ai',
+  mistral: 'mistral',
+  poe: 'poe',
+  phind: 'phind',
+  'you.com': 'you',
+  'duck.ai': 'duckduckgo_ai',
+  ai: 'ai',
+};
+
+const ACQUISITION_STORAGE_KEY = 'msv_acquisition';
+const ACQUISITION_KEYS = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'referrer_host',
+  'ai_source',
+] as const;
 
 export interface IMsvGoogleTagWindow extends Window {
   dataLayer: any[];
@@ -109,7 +175,155 @@ export function buildPageViewParams(
       pageTitle || (typeof document !== 'undefined' ? document.title : ''),
     page_location: href,
     page_path: pagePath,
+    ...readStoredAcquisition(),
   };
+}
+
+function safeAcquisitionToken(value: string): string {
+  const trimmed = value.replace(/\+/g, ' ').trim();
+  let decoded = trimmed;
+  try {
+    decoded = decodeURIComponent(trimmed);
+  } catch {
+    decoded = trimmed;
+  }
+  const cleaned = decoded.trim().slice(0, 100);
+  if (!cleaned || cleaned.includes('@')) {
+    return '';
+  }
+  return cleaned;
+}
+
+function queryValue(search: string, name: string): string {
+  const query = search.charAt(0) === '?' ? search.slice(1) : search;
+  if (!query) {
+    return '';
+  }
+  const parts = query.split('&');
+  for (let index = 0; index < parts.length; index += 1) {
+    const pair = parts[index].split('=');
+    const key = safeAcquisitionToken(pair[0] || '');
+    if (key === name) {
+      return safeAcquisitionToken(pair.slice(1).join('='));
+    }
+  }
+  return '';
+}
+
+/** Hostname only. The path and query of a referrer can contain a prompt. */
+export function referrerHostname(referrer: string): string {
+  const match = /^https?:\/\/([^/?#]+)/i.exec(referrer.trim());
+  if (!match) {
+    return '';
+  }
+  return match[1].replace(/^www\./i, '').toLowerCase();
+}
+
+function hostMatches(hostname: string, suffix: string): boolean {
+  return hostname === suffix || hostname.endsWith(`.${suffix}`);
+}
+
+function isOwnHost(hostname: string, currentHostname: string): boolean {
+  const referrer = hostname.replace(/^www\./i, '').toLowerCase();
+  const current = currentHostname.replace(/^www\./i, '').toLowerCase();
+  return referrer === current || referrer === 'montessoriskyeview.com';
+}
+
+function aiSourceFromUtm(utmSource: string): string {
+  return AI_UTM_SOURCES[utmSource.toLowerCase()] || '';
+}
+
+function aiSourceFromHost(hostname: string): string {
+  const rule = AI_REFERRER_RULES.find(candidate =>
+    candidate.hosts.some(host => hostMatches(hostname, host))
+  );
+  return rule ? rule.source : '';
+}
+
+/**
+ * Landing-visit fields. UTMs come from the URL GA4 already uses.
+ * ai_source is set from a known utm_source, otherwise from the referrer host.
+ */
+export function collectAcquisition(
+  search: string,
+  referrer: string,
+  currentHostname: string
+): Pick<
+  IPageViewParams,
+  | 'utm_source'
+  | 'utm_medium'
+  | 'utm_campaign'
+  | 'referrer_host'
+  | 'ai_source'
+  | 'page_referrer'
+> {
+  const utmSource = queryValue(search, 'utm_source');
+  const utmMedium = queryValue(search, 'utm_medium');
+  const utmCampaign = queryValue(search, 'utm_campaign');
+  const extractedHost = referrerHostname(referrer);
+  const host =
+    extractedHost && !isOwnHost(extractedHost, currentHostname)
+      ? extractedHost
+      : '';
+  const aiSource = aiSourceFromUtm(utmSource) || (host ? aiSourceFromHost(host) : '');
+  return {
+    ...(utmSource ? { utm_source: utmSource } : {}),
+    ...(utmMedium ? { utm_medium: utmMedium } : {}),
+    ...(utmCampaign ? { utm_campaign: utmCampaign } : {}),
+    ...(host ? { referrer_host: host, page_referrer: `https://${host}/` } : {}),
+    ...(aiSource ? { ai_source: aiSource } : {}),
+  };
+}
+
+function readStoredAcquisition(): Pick<
+  IPageViewParams,
+  'utm_source' | 'utm_medium' | 'utm_campaign' | 'referrer_host' | 'ai_source'
+> {
+  try {
+    const raw = window.sessionStorage.getItem(ACQUISITION_STORAGE_KEY);
+    if (!raw) {
+      return {};
+    }
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const fields: Record<string, string> = {};
+    ACQUISITION_KEYS.forEach(key => {
+      const value = parsed[key];
+      if (typeof value !== 'string' || !value || value.length > 100 || value.includes('@')) {
+        return;
+      }
+      if (key === 'referrer_host' && !/^[a-z0-9.-]+$/.test(value)) {
+        return;
+      }
+      fields[key] = value;
+    });
+    return fields;
+  } catch {
+    return {};
+  }
+}
+
+function persistAcquisition(
+  fields: Pick<
+    IPageViewParams,
+    'utm_source' | 'utm_medium' | 'utm_campaign' | 'referrer_host' | 'ai_source'
+  >
+): void {
+  const stored: Record<string, string> = {};
+  ACQUISITION_KEYS.forEach(key => {
+    const value = fields[key];
+    if (value) {
+      stored[key] = value;
+    }
+  });
+  if (Object.keys(stored).length === 0) {
+    return;
+  }
+  try {
+    // This document's landing wins. Later route changes read it back.
+    window.sessionStorage.setItem(ACQUISITION_STORAGE_KEY, JSON.stringify(stored));
+  } catch {
+    // Private mode, or a sandbox without sessionStorage, still sends the hit.
+  }
 }
 
 function applyStoredConsent(gtag: (...args: any[]) => void): void {
@@ -211,7 +425,25 @@ export function scheduleSharedGoogleTag(
     send_page_view: false,
   });
 
-  const landingPageView = buildPageViewParams();
+  const acquisition = collectAcquisition(
+    win.location.search,
+    typeof document !== 'undefined' ? document.referrer : '',
+    win.location.hostname
+  );
+  persistAcquisition(acquisition);
+  // A tagged link keeps the UTMs already on the URL. An untagged AI
+  // referrer would otherwise show up as a bare domain, or as direct.
+  if (acquisition.ai_source && !acquisition.utm_source) {
+    gtag('set', {
+      campaign_source: acquisition.ai_source,
+      campaign_medium: 'ai',
+    });
+  }
+
+  const landingPageView = {
+    ...buildPageViewParams(),
+    ...acquisition,
+  };
   win.__msvLandingPageView = landingPageView;
   win.__msvLandingPageViewQueued = true;
   gtag('event', 'page_view', landingPageView);

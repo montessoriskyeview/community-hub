@@ -6,12 +6,14 @@ import {
   HOME_IDLE_TIMEOUT_MS,
   HOME_MIN_DELAY_MS,
   ROUTE_IDLE_TIMEOUT_MS,
+  collectAcquisition,
 } from '../../utils/googleTag';
 
 interface ISandboxOptions {
   hostname: string;
   pathname: string;
   search?: string;
+  referrer?: string;
   readyState?: string;
   idleCallback?: boolean;
   storedConsent?: {
@@ -42,7 +44,7 @@ function runBootstrap(options: ISandboxOptions) {
   const document = {
     title: 'Static title',
     readyState: options.readyState || 'loading',
-    referrer: 'https://www.google.com/',
+    referrer: options.referrer || '',
     getElementById: () => null,
     querySelector: () => null,
     createElement: () => {
@@ -252,5 +254,60 @@ describe('production google tag bootstrap', () => {
 
     bootstrap.idles[0].cb();
     expect(bootstrap.scripts[0].src).not.toContain('AW-16665018583');
+  });
+
+  it('labels an AI referrer and drops the prompt from the hit', () => {
+    const referrer = 'https://www.chatgpt.com/c/abc?q=my+child+name';
+    const bootstrap = runBootstrap({
+      hostname: 'montessoriskyeview.com',
+      pathname: '/',
+      referrer,
+    });
+
+    const page = bootstrap.commands().find(command => command[1] === 'page_view')?.[2];
+    expect(page).toMatchObject(
+      collectAcquisition('', referrer, 'montessoriskyeview.com')
+    );
+    expect(JSON.stringify(page)).not.toContain('child');
+    expect(bootstrap.commands().find(command => command[0] === 'set')?.[1]).toEqual({
+      campaign_source: 'chatgpt',
+      campaign_medium: 'ai',
+    });
+  });
+
+  it('keeps a tagged campaign when the referrer is also an AI site', () => {
+    const search = '?utm_source=newsletter&utm_medium=email&utm_campaign=spring';
+    const referrer = 'https://claude.ai/chat/family-tour';
+    const bootstrap = runBootstrap({
+      hostname: 'montessoriskyeview.com',
+      pathname: '/tour',
+      search,
+      referrer,
+      readyState: 'complete',
+    });
+
+    const page = bootstrap.commands().find(command => command[1] === 'page_view')?.[2];
+    expect(page).toMatchObject(
+      collectAcquisition(search, referrer, 'montessoriskyeview.com')
+    );
+    expect(page.ai_source).toBe('claude');
+    expect(page.utm_source).toBe('newsletter');
+    expect(JSON.stringify(page)).not.toContain('family-tour');
+    expect(bootstrap.commands().some(command => command[0] === 'set')).toBe(false);
+  });
+
+  it('treats a known utm_source as an AI visit when no referrer is sent', () => {
+    const search = '?utm_source=Perplexity';
+    const bootstrap = runBootstrap({
+      hostname: 'montessoriskyeview.com',
+      pathname: '/',
+      search,
+    });
+
+    const page = bootstrap.commands().find(command => command[1] === 'page_view')?.[2];
+    expect(page.utm_source).toBe('Perplexity');
+    expect(page.ai_source).toBe('perplexity');
+    expect(page.referrer_host).toBeUndefined();
+    expect(bootstrap.commands().some(command => command[0] === 'set')).toBe(false);
   });
 });

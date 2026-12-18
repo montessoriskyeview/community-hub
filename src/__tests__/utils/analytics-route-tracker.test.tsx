@@ -20,6 +20,8 @@ describe('AnalyticsRouteTracker', () => {
     document.title = 'Home title';
     delete (window as any).__msvLandingPageView;
     delete (window as any).__msvLandingPageViewQueued;
+    (window.sessionStorage.getItem as jest.Mock).mockReset();
+    (window.sessionStorage.getItem as jest.Mock).mockReturnValue(null);
   });
 
   it('tracks the first view when the HTML bootstrap has not queued one', () => {
@@ -69,5 +71,44 @@ describe('AnalyticsRouteTracker', () => {
       page_title: 'Contact',
       page_path: '/contact?utm_source=newsletter',
     });
+  });
+
+  it('keeps the landing AI source on the next route without the prompt', () => {
+    (window as any).__msvLandingPageView = {
+      page_title: 'Static title',
+      page_location: 'https://montessoriskyeview.com/',
+      page_path: '/',
+    };
+    (window as any).__msvLandingPageViewQueued = true;
+    (window.sessionStorage.getItem as jest.Mock).mockImplementation((key: string) =>
+      key === 'msv_acquisition'
+        ? JSON.stringify({
+            ai_source: 'chatgpt',
+            referrer_host: 'chatgpt.com',
+            utm_source: 'chatgpt',
+          })
+        : null
+    );
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AnalyticsRouteTracker />
+        <Jump to="/contact" />
+      </MemoryRouter>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Go' }));
+
+    const events = getMockAnalytics()?.getEvents() || [];
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({
+      event: 'page_view',
+      page_path: '/contact',
+      ai_source: 'chatgpt',
+      referrer_host: 'chatgpt.com',
+      utm_source: 'chatgpt',
+    });
+    expect(events[0]).not.toHaveProperty('page_referrer');
+    expect(JSON.stringify(events[0])).not.toContain('q=');
   });
 });

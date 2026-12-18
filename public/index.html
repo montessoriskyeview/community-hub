@@ -404,11 +404,145 @@
 
       // Queue the landing view now, with the URL that was opened, so a
       // fast exit still has a hit waiting when the library starts.
+      // UTMs stay on page_location, which is what GA4 uses for session
+      // source. ai_source and referrer_host add the referring site.
+      // Keep this list aligned with AI_REFERRER_RULES in src/utils/googleTag.ts.
+      // Hostname only: a referrer path or query can contain someone's prompt.
+      function acquisitionToken(value) {
+        if (!value) return '';
+        var cleaned = String(value).replace(/\+/g, ' ').trim();
+        try {
+          cleaned = decodeURIComponent(cleaned);
+        } catch (ignoreToken) {}
+        cleaned = cleaned.trim().slice(0, 100);
+        if (!cleaned || cleaned.indexOf('@') !== -1) return '';
+        return cleaned;
+      }
+
+      function queryValue(search, name) {
+        var query = search && search.charAt(0) === '?' ? search.slice(1) : (search || '');
+        if (!query) return '';
+        var parts = query.split('&');
+        for (var i = 0; i < parts.length; i++) {
+          var pair = parts[i].split('=');
+          if (acquisitionToken(pair[0]) === name) {
+            return acquisitionToken(pair.slice(1).join('='));
+          }
+        }
+        return '';
+      }
+
+      function referrerHost(referrer) {
+        var match = String(referrer || '').match(/^https?:\/\/([^/?#]+)/i);
+        if (!match) return '';
+        return match[1].replace(/^www\./i, '').toLowerCase();
+      }
+
+      function hostIs(hostname, suffix) {
+        return hostname === suffix || hostname.slice(-(suffix.length + 1)) === '.' + suffix;
+      }
+
+      function ownHost(hostname) {
+        var host = hostname.replace(/^www\./i, '').toLowerCase();
+        var current = String(window.location.hostname || '').replace(/^www\./i, '').toLowerCase();
+        return host === current || host === 'montessoriskyeview.com';
+      }
+
+      var AI_REFERRERS = [
+        ['chatgpt', ['chatgpt.com', 'chat.openai.com']],
+        ['perplexity', ['perplexity.ai']],
+        ['claude', ['claude.ai']],
+        ['gemini', ['gemini.google.com', 'bard.google.com']],
+        ['copilot', ['copilot.microsoft.com', 'edgeservices.bing.com']],
+        ['grok', ['grok.com', 'grok.x.ai']],
+        ['deepseek', ['chat.deepseek.com', 'deepseek.com']],
+        ['meta_ai', ['meta.ai']],
+        ['mistral', ['chat.mistral.ai', 'mistral.ai']],
+        ['poe', ['poe.com']],
+        ['phind', ['phind.com']],
+        ['you', ['you.com']],
+        ['duckduckgo_ai', ['duck.ai']]
+      ];
+
+      var AI_UTM_SOURCES = {
+        'chatgpt': 'chatgpt',
+        'openai': 'chatgpt',
+        'perplexity': 'perplexity',
+        'claude': 'claude',
+        'anthropic': 'claude',
+        'gemini': 'gemini',
+        'bard': 'gemini',
+        'copilot': 'copilot',
+        'grok': 'grok',
+        'deepseek': 'deepseek',
+        'meta_ai': 'meta_ai',
+        'mistral': 'mistral',
+        'poe': 'poe',
+        'phind': 'phind',
+        'you.com': 'you',
+        'duck.ai': 'duckduckgo_ai',
+        'ai': 'ai'
+      };
+
+      function landingAcquisition() {
+        var utmSource = queryValue(window.location.search, 'utm_source');
+        var utmMedium = queryValue(window.location.search, 'utm_medium');
+        var utmCampaign = queryValue(window.location.search, 'utm_campaign');
+        var host = referrerHost(document.referrer);
+        if (!host || ownHost(host)) host = '';
+        var aiSource = utmSource ? (AI_UTM_SOURCES[utmSource.toLowerCase()] || '') : '';
+        if (!aiSource && host) {
+          for (var ruleIndex = 0; ruleIndex < AI_REFERRERS.length; ruleIndex++) {
+            var hosts = AI_REFERRERS[ruleIndex][1];
+            for (var hostIndex = 0; hostIndex < hosts.length; hostIndex++) {
+              if (hostIs(host, hosts[hostIndex])) {
+                aiSource = AI_REFERRERS[ruleIndex][0];
+                break;
+              }
+            }
+            if (aiSource) break;
+          }
+        }
+        var acquisition = {};
+        if (utmSource) acquisition.utm_source = utmSource;
+        if (utmMedium) acquisition.utm_medium = utmMedium;
+        if (utmCampaign) acquisition.utm_campaign = utmCampaign;
+        if (host) {
+          acquisition.referrer_host = host;
+          acquisition.page_referrer = 'https://' + host + '/';
+        }
+        if (aiSource) acquisition.ai_source = aiSource;
+        try {
+          if (utmSource || utmMedium || utmCampaign || host || aiSource) {
+            sessionStorage.setItem('msv_acquisition', JSON.stringify({
+              utm_source: acquisition.utm_source,
+              utm_medium: acquisition.utm_medium,
+              utm_campaign: acquisition.utm_campaign,
+              referrer_host: acquisition.referrer_host,
+              ai_source: acquisition.ai_source
+            }));
+          }
+        } catch (ignoreAcquisition) {}
+        return acquisition;
+      }
+
+      var acquisition = landingAcquisition();
+      // A tagged link keeps the UTMs on the URL. An untagged AI referrer
+      // would otherwise show up as a bare domain, or as direct.
+      if (acquisition.ai_source && !acquisition.utm_source) {
+        gtag('set', {
+          'campaign_source': acquisition.ai_source,
+          'campaign_medium': 'ai'
+        });
+      }
       var landingPageView = {
         page_title: document.title,
         page_location: window.location.href,
         page_path: window.location.pathname + window.location.search
       };
+      ['utm_source', 'utm_medium', 'utm_campaign', 'referrer_host', 'ai_source', 'page_referrer'].forEach(function (key) {
+        if (acquisition[key]) landingPageView[key] = acquisition[key];
+      });
       window.__msvLandingPageView = landingPageView;
       window.__msvLandingPageViewQueued = true;
       gtag('event', 'page_view', landingPageView);
