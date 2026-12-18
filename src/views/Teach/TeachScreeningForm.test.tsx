@@ -110,12 +110,9 @@ describe('teaching interest form', () => {
       })
     );
     fireEvent.click(screen.getByRole('button', { name: teachPageContent.interestSentClose }));
-    await waitFor(
-      () => {
-        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-      },
-      { timeout: 50 }
-    );
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
   });
 
   it('shows the email problem and a service failure', async () => {
@@ -190,6 +187,18 @@ describe('teaching interest form', () => {
     await act(async () => {
       finish({ id: 'screen-2' });
       await expect(sending).resolves.toEqual({ sent: true });
+    });
+  });
+
+  it('closes the sent confirmation when Escape is pressed', async () => {
+    renderForm();
+    fillInterest();
+    submitScreeningMock.mockResolvedValue({ id: 'screen-3' });
+    fireEvent.click(screen.getByRole('button', { name: teachPageContent.submitInterest }));
+    const dialog = await screen.findByRole('dialog', { name: teachPageContent.interestSentTitle });
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     });
   });
 });

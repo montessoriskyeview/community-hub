@@ -10,6 +10,7 @@ interface IPrivacyNoticeProps {
 /** Short promise plus a link, placed on every form that asks for contact details. */
 export const PrivacyNotice = ({ onDark = false }: IPrivacyNoticeProps) => (
   <div
+    role="note"
     className={[
       styles['privacy-notice'],
       onDark ? styles['privacy-notice-on-dark'] : '',

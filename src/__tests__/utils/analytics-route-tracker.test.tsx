@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { StrictMode } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 
@@ -26,6 +26,7 @@ describe('AnalyticsRouteTracker', () => {
     document.title = 'Home title';
     delete (window as any).__msvLandingPageView;
     delete (window as any).__msvLandingPageViewQueued;
+    delete (window as any).__msvGoogleTagReady;
     (window.sessionStorage.getItem as jest.Mock).mockReset();
     (window.sessionStorage.getItem as jest.Mock).mockReturnValue(null);
   });
@@ -150,5 +151,74 @@ describe('AnalyticsRouteTracker', () => {
     expect(events).toHaveLength(1);
     expect(events[0].page_path).toBe('/contact');
     expect(String(events[0].page_location)).not.toContain('p=');
+  });
+
+  it('skips a second effect run for the same route', () => {
+    render(
+      <StrictMode>
+        <MemoryRouter initialEntries={['/']}>
+          <AnalyticsRouteTracker />
+        </MemoryRouter>
+      </StrictMode>
+    );
+
+    expect(getMockAnalytics()?.getEvents()).toHaveLength(1);
+  });
+
+  it('waits when a landing view is queued but not yet on the window', () => {
+    (window as any).__msvLandingPageViewQueued = true;
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AnalyticsRouteTracker />
+      </MemoryRouter>
+    );
+
+    expect(getMockAnalytics()?.getEvents() ?? []).toHaveLength(0);
+  });
+
+  it('tracks the replaced route once the queued hit can no longer be patched', () => {
+    (window as any).__msvLandingPageView = {
+      page_title: 'Static title',
+      page_location: 'https://montessoriskyeview.com/?p=contact',
+      page_path: '/?p=contact',
+    };
+    (window as any).__msvGoogleTagReady = true;
+
+    render(
+      <MemoryRouter initialEntries={['/?p=contact']}>
+        <AnalyticsRouteTracker />
+        <Jump to="/contact" />
+      </MemoryRouter>
+    );
+
+    document.title = 'Contact';
+    fireEvent.click(screen.getByRole('button', { name: 'Go' }));
+
+    const events = getMockAnalytics()?.getEvents() || [];
+    expect(events).toHaveLength(1);
+    expect(events[0].page_path).toBe('/contact');
+  });
+
+  it('keeps a queued hit when the next route no longer matches it', () => {
+    (window as any).__msvLandingPageView = {
+      page_title: 'Static title',
+      page_location: 'https://montessoriskyeview.com/?p=contact',
+      page_path: '/old',
+    };
+    (window as any).__msvGoogleTagReady = true;
+
+    render(
+      <MemoryRouter initialEntries={['/?p=contact']}>
+        <AnalyticsRouteTracker />
+        <Jump to="/contact" />
+      </MemoryRouter>
+    );
+
+    (window as any).__msvGoogleTagReady = false;
+    fireEvent.click(screen.getByRole('button', { name: 'Go' }));
+
+    expect(getMockAnalytics()?.getEvents() ?? []).toHaveLength(0);
+    expect((window as any).__msvLandingPageView.page_path).toBe('/old');
   });
 });

@@ -214,6 +214,7 @@ export const TeachScreeningForm = () => {
         aria-labelledby="teach-interest-sent-title"
         fullWidth
         maxWidth="sm"
+        {...(process.env.NODE_ENV === 'test' ? { transitionDuration: 0 } : {})}
       >
         <DialogTitle id="teach-interest-sent-title">{teachPageContent.interestSentTitle}</DialogTitle>
         <DialogContent>

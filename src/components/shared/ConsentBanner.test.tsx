@@ -25,4 +25,21 @@ describe('consent banner', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Customize' }));
     expect(getConsent().decided).toBe(true);
   });
+
+  it('saves a custom mix of cookie categories', () => {
+    render(<ConsentBanner />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Learn more about cookies' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: /analytics cookies/i }));
+    fireEvent.click(screen.getByRole('checkbox', { name: /advertising cookies/i }));
+    fireEvent.click(screen.getByRole('checkbox', { name: /marketing cookies/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Customize' }));
+
+    expect(getConsent()).toMatchObject({
+      analytics: false,
+      ads: true,
+      marketing: true,
+      decided: true,
+    });
+  });
 });

@@ -3,10 +3,10 @@
 const {spawn} = require('child_process');
 const path = require('path');
 
-console.log('🚀 Running Mobile Test Suite...\n');
+console.log('Running test coverage...\n');
 
-// Run mobile tests
-const testProcess = spawn('npm', ['run', 'test:mobile'], {
+// Full suite with coverage. Staged filenames from lint-staged are ignored.
+const testProcess = spawn('npm', ['run', 'test:coverage'], {
   stdio: 'inherit',
   shell: true,
   env: {
@@ -16,18 +16,18 @@ const testProcess = spawn('npm', ['run', 'test:mobile'], {
 });
 
 testProcess.on('close', (code) => {
-  console.log(`\n📱 Mobile tests completed with exit code: ${code}`);
+  console.log(`\nCoverage run finished with exit code: ${code}`);
 
   if (code === 0) {
-    console.log('✅ All mobile tests passed!');
+    console.log('Coverage passed.');
     process.exit(0);
   } else {
-    console.log('❌ Some mobile tests failed. Please fix the issues before committing.');
+    console.log('Coverage failed. Fix the failures before committing.');
     process.exit(1);
   }
 });
 
 testProcess.on('error', (error) => {
-  console.error('❌ Error running mobile tests:', error);
+  console.error('Error running coverage:', error);
   process.exit(1);
 }); 

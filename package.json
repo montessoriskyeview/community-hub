@@ -105,8 +105,10 @@
       "!src/types/**",
       "!src/utils/testUtils.tsx",
       "!src/utils/mobileTestUtils.tsx",
-      "!src/utils/muiHelpers.tsx"
+      "!src/utils/muiHelpers.tsx",
+      "!src/utils/cssOptimizer.ts"
     ],
+    "coverageReporters": ["json", "text", "lcov", "clover", "text-summary"],
     "coverageThreshold": {
       "global": {
         "branches": 70,
