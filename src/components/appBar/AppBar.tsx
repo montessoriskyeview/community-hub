@@ -106,7 +106,7 @@ export const AppBar = () => {
               textDecoration: 'none',
               color: 'inherit',
               display: 'flex',
-              alignItems: 'bottom',
+              alignItems: 'center',
               gap: 8,
             }}
           >

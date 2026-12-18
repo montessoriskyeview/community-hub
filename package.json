@@ -38,6 +38,7 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test --watchAll=false",
+    "test:coverage": "react-scripts test --coverage --watchAll=false",
     "eject": "react-scripts eject",
     "validate": "tsc --noEmit",
     "test:mobile": "react-scripts test --testPathPattern=mobile --watchAll=false",

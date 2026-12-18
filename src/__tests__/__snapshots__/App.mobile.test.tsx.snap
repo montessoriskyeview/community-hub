@@ -24,7 +24,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
         >
           <a
             href="/"
-            style="text-decoration: none; display: flex; align-items: bottom; gap: 8px;"
+            style="text-decoration: none; display: flex; align-items: center; gap: 8px;"
           >
             <img
               alt=""
