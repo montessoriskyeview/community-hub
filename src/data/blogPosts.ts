@@ -1,6 +1,144 @@
 import { IBlogPost } from '../components/blog/BlogPost';
+import { archiveBlogPosts } from './blogArchive';
 
 export const blogPosts: IBlogPost[] = [
+  {
+    id: '39',
+    title: 'Montessori School in Skye Canyon: Our Answer',
+    excerpt:
+      'A Montessori school in Skye Canyon: what Montessori Skye View is, how the homeschool cooperative works, and our answer to a local news story.',
+    content: `
+      <p>Families searching for a Montessori school in Skye Canyon are usually asking a practical question: is there a real Montessori campus in this neighborhood, and can my child be part of it? There is. Montessori Skye View is a homeschool cooperative on a private campus in Skye Canyon, Northwest Las Vegas (89149), for preschool-aged children through 8th grade.</p>
+
+      <p>Kindergarten is its own program. Middle school runs through 8th grade. You homeschool in Nevada. Parents teach, children work with their hands, and a large part of the week happens outdoors. Every family contributes with time, resources, or a financial contribution. If a headline is the reason you found us, this page is our answer. Then <a href="/tour">book a tour</a> and see a morning.</p>
+
+      <h2>What a Montessori school in Skye Canyon looks like here</h2>
+      <p>A guide gives a lesson to one child or a small group. The child practices. Mixed ages share the room, so a younger child can see the work ahead and an older child can strengthen a skill by helping. Outdoor time is part of the day. The shorter account of that morning is <a href="/blog/montessori-school-skye-canyon">a Montessori school in Skye Canyon</a>. The family role is in <a href="/blog/montessori-homeschool-cooperative-las-vegas">the Montessori homeschool cooperative in Las Vegas</a> and on our <a href="/philosophy">philosophy</a> page.</p>
+
+      <p>The <a href="https://amshq.org/about-montessori/">American Montessori Society</a> describes child-chosen work and mixed ages as the method itself. On a tour, stay long enough to watch a child choose work, settle, and put it away.</p>
+
+      <h2>The legal form is homeschooling</h2>
+      <p>Montessori Skye View is a homeschool cooperative. The parent directs the educational plan. When compulsory attendance applies, the parent files a notice of intent to homeschool with the school district where the child lives. The <a href="https://doe.nv.gov/offices/craleo/nevada-homeschooling/">Nevada Department of Education</a> publishes that notice, and <a href="https://www.ccsd.net/resources/homeschool">Clark County</a> explains local submission. We do not file it for you.</p>
+
+      <p>We do not hold a private-school license. We do not operate as a licensed daycare. A child who joins is legally homeschooled, and campus time sits inside the parent's plan. In January 2026, <a href="https://www.8newsnow.com/news/local-news/neighbors-want-state-to-shut-down-illegal-school-operating-inside-las-vegas-home/" rel="nofollow noopener">a local news story</a> quoted the Nevada Department of Education describing this program as a cooperative without a private-school license. That description matches how we have explained the cooperative all along.</p>
+
+      <p>The same story raised neighbor concerns about traffic, reported Clark County code enforcement fines, and quoted a monthly amount close to what families already see on our site. By mid-November 2026 those reported matters had been dismissed. No fine was paid. Each agency found us innocent on the accounts that were reported. That record is <a href="/blog/montessori-school-in-skye-canyon-fine-dismissed">the reported fine was dismissed</a>. Part-time is Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month. Full-time is Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month. Drop-in visits are arranged ahead of time at an hourly suggested donation. The <a href="/schedule">schedule and contribution</a> page is the reference. Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending. Contributions are not currently represented as tax-deductible.</p>
+
+      <p>The campus stays small on purpose. This is a cooperative of families, and we share the street address when we schedule a tour, for the children's privacy. Questions about how a cooperative gathers on a residential property deserve a direct conversation. A tour is that conversation.</p>
+
+      <h2>A family we asked to leave</h2>
+      <p>One family was asked to leave the cooperative after repeated harassment and a refusal to meet the standard we hold for parents here: respect for the children, the guides, and the other families. They later offered a financial contribution so they could return. We declined it. A place in this community depends on that standard of respect.</p>
+
+      <p>They were upset. Public criticism followed, and so did online harassment. We reported the harassment. It stopped after that report. The news story is still online. We are still here because we love the children of this community, and the work of the day is still worth doing.</p>
+
+      <blockquote>
+        "Read the headline, then come see the morning it does not show."
+      </blockquote>
+
+      <h2>What to ask on a tour</h2>
+      <ul>
+        <li>What does a child actually do in the first hour?</li>
+        <li>Which parts of the educational plan happen on campus, and which parts stay at home?</li>
+        <li>How do families contribute time, resources, or a financial contribution?</li>
+        <li>What ages can share the campus on the same day, from preschool-aged through 8th grade?</li>
+        <li>How are new families welcomed, and what conduct ends a family's place in the cooperative?</li>
+      </ul>
+
+      <p>If you are comparing a conventional classroom, read <a href="/blog/montessori-vs-traditional-school-las-vegas">Montessori vs traditional school</a>. If an older child is the one you are placing, continue with <a href="/blog/montessori-elementary-middle-school-northwest-las-vegas">Montessori elementary and middle school in Northwest Las Vegas</a>. When you are ready, <a href="/tour">book a tour</a> and tell us you read this page.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-12-18',
+    readTime: 8,
+    tags: ['Montessori School', 'Skye Canyon', 'Homeschool Cooperative', 'Las Vegas'],
+    category: 'Parent Resources',
+    slug: 'montessori-school-in-skye-canyon',
+    featuredImage: '/images/home/IMG_6887-1176.webp',
+  },
+  {
+    id: '40',
+    title: 'Montessori School in Skye Canyon: The Reported Fine Was Dismissed',
+    excerpt:
+      'A Montessori school in Skye Canyon: the reported Clark County fine was dismissed in November 2026. No fine was paid. Every agency closed its account.',
+    content: `
+      <p>Families looking for a Montessori school in Skye Canyon sometimes arrive from a headline instead of a neighbor's recommendation. The headline reported a fine. This page is the outcome. Montessori Skye View is a homeschool cooperative on a private campus in Skye Canyon, Northwest Las Vegas (89149), for preschool-aged children through 8th grade.</p>
+
+      <p>As of mid-November 2026, all charges had been dismissed. No fines were paid. Every agency the complaints were sent to found us innocent on all accounts that were reported.</p>
+
+      <h2>What the news story reported</h2>
+      <p>In January 2026, a local news story described this cooperative and said records showed <a href="https://www.yahoo.com/news/articles/neighbors-want-state-shut-down-010914541.html#:~:text=Records%208%20News%20Now%20obtained%20showed%20the%20school%27s%20owner%20has%20been%20fined%20by%20Clark%20County%20Code%20Enforcement%20at%20least%20%242700" rel="nofollow noopener">the school's owner had been fined by Clark County Code Enforcement at least $2,700</a>. Neighbors had asked the state to look at the campus. The same reporting named the Nevada Department of Education and child care licensing.</p>
+
+      <p>The Department of Education description in that story was that the program operates as a cooperative and does not hold a private-school license. That is how the cooperative has always been explained. Children are legally homeschooled in Nevada. The parent files the notice of intent. We do not file it for you. The <a href="https://doe.nv.gov/offices/craleo/nevada-homeschooling/">Nevada Department of Education</a> publishes the notice, and <a href="https://www.ccsd.net/resources/homeschool">Clark County</a> explains local submission.</p>
+
+      <h2>What mid-November closed</h2>
+      <p>The reports did not stand. Clark County Code Enforcement, the Nevada Department of Education, and child care licensing were among the agencies that received them. By mid-November 2026, each of those matters was dismissed. We were found innocent on every account. The fine in the headline was not collected. Nothing was paid.</p>
+
+      <p>The article is still on the internet. The text above links to the sentence that reported the fine, so a reader can see the claim and the ending in one visit. A headline does not update itself when an agency closes a file.</p>
+
+      <blockquote>
+        "All charges were dismissed. No fine was paid. The agencies found us innocent on every account they received."
+      </blockquote>
+
+      <h2>The Montessori school in Skye Canyon, after the file closed</h2>
+      <p>The campus morning did not change because a report was opened, and it did not change because the report was dismissed. Kindergarten is its own program. Middle school runs through 8th grade. Guides give a lesson to one child or a small group. Children work with their hands, indoors and outdoors. Every family contributes with time, resources, or a financial contribution.</p>
+
+      <p>Part-time is Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month. Full-time is Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month. Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending. Contributions are not currently represented as tax-deductible. Amounts live on the <a href="/schedule">schedule and contribution</a> page.</p>
+
+      <p>The shorter campus note is <a href="/blog/montessori-school-skye-canyon">a Montessori school in Skye Canyon</a>. The family role is in <a href="/blog/montessori-homeschool-cooperative-las-vegas">the Montessori homeschool cooperative in Las Vegas</a>. When you want the room itself, <a href="/tour">book a tour</a> and say you read the outcome of the reported fine.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-11-16',
+    readTime: 6,
+    tags: ['Montessori School', 'Skye Canyon', 'Clark County', 'Homeschool Cooperative'],
+    category: 'Parent Resources',
+    slug: 'montessori-school-in-skye-canyon-fine-dismissed',
+    featuredImage: '/images/home/IMG_6887-1176.webp',
+  },
+  {
+    id: '17',
+    title: 'A Homeschool Group in North Las Vegas',
+    excerpt:
+      'What North Las Vegas families should know about a homeschool group that meets on a private campus in Skye Canyon.',
+    content: `
+      <p>A homeschool group in North Las Vegas is often the search that starts after a family has already decided to homeschool and wants other children in the week. The next question is practical: where does that group meet, and is the drive something you can keep doing on a Tuesday in March?</p>
+
+      <p>Montessori Skye View is a homeschool group for North Las Vegas families, meeting on a private campus in Skye Canyon, Northwest Las Vegas (89149). Children are preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. You homeschool in Nevada. Parents teach, children work hands-on and outdoors, and every family contributes with time, resources, or a financial contribution.</p>
+
+      <h2>Why North Las Vegas families look toward Skye Canyon</h2>
+      <p>North Las Vegas is a wide city. A group that meets near a family's house one semester can be a long drive the next, once traffic and a second child's schedule are real. Skye Canyon sits in the northwest valley, in the 89149 area. For many North Las Vegas neighborhoods that drive is ordinary. For others it is the thing that decides the fit. Ask us for a sense of the trip from your part of the city when you <a href="/tour">book a tour</a>. We share the exact campus address when the tour is scheduled, for the children's privacy.</p>
+
+      <p>The group is in person. It is not a packet you pick up, and it is not a class that exists only online. Children see the same mixed-age community across the week. A younger child can watch older work. An older student can still belong when a sibling is just starting.</p>
+
+      <h2>What the week asks of a North Las Vegas family</h2>
+      <p>Part-time is Monday through Thursday, 9:00 to 1:00. Full-time is Monday through Friday, 8:00 to 4:00. Drop-in visits are arranged ahead of time when neither of those schedules is the fit. The suggested donation for each rhythm is on the <a href="/schedule">schedule and contribution</a> page. Read it before you visit so the tour can stay on your child and the drive.</p>
+
+      <p>When compulsory attendance applies, the parent files a notice of intent to homeschool with the school district where the child lives. Start with the <a href="https://doe.nv.gov/offices/craleo/nevada-homeschooling/">Nevada Department of Education</a> and the <a href="https://www.ccsd.net/resources/homeschool">Clark County homeschool instructions</a>. We do not file that notice for you. A tour is the right time to ask which parts of the plan happen on campus and which parts stay at home.</p>
+
+      <h2>How this group differs from a casual meetup</h2>
+      <p>Some homeschool groups rotate houses and share a subject for an hour. This one has a campus, a director, and a day built around Montessori work. Hannah Olsen screens new volunteers. The first classes a new teacher leads are supervised. If you want to teach and bring your children, start at <a href="/teach">teach with us</a>.</p>
+
+      <blockquote>
+        "Name the drive you can keep in February, not only the one that looks fine on a quiet Sunday."
+      </blockquote>
+
+      <p>If you are comparing the wider valley, read <a href="/blog/homeschool-group-las-vegas">a homeschool group in Las Vegas</a> and <a href="/blog/homeschool-cooperative-northwest-las-vegas">the homeschool cooperative in Northwest Las Vegas</a>. Families who want the Skye Canyon campus itself can start with <a href="/blog/montessori-school-skye-canyon">a Montessori school in Skye Canyon</a>. Then book the tour and tell us which age band you need to see.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-12-09',
+    readTime: 6,
+    tags: ['Homeschool Group', 'North Las Vegas', 'Skye Canyon', 'Montessori'],
+    category: 'Parent Resources',
+    slug: 'homeschool-group-north-las-vegas',
+    featuredImage: '/images/home/IMG_6887-1176.webp',
+  },
   {
     id: '9',
     title: 'Montessori Elementary and Middle School in Northwest Las Vegas',
@@ -217,6 +355,278 @@ export const blogPosts: IBlogPost[] = [
     category: 'Parent Resources',
     slug: 'how-to-choose-a-montessori-homeschool-co-op-las-vegas',
     featuredImage: '/IMG_4940.webp',
+  },
+  {
+    id: '16',
+    title: 'A Homeschool Group in Las Vegas',
+    excerpt:
+      'How a Las Vegas homeschool group can meet on a campus several days a week, and what families still keep at home.',
+    content: `
+      <p>A homeschool group in Las Vegas can mean almost anything: a park day, a co-op class on Friday, or a campus where children work together most of the week. The name is shared. The week is not. Before you join one, ask how often the children actually see each other, who is teaching, and what the parent is still responsible for at home.</p>
+
+      <p>Montessori Skye View is a homeschool group in Las Vegas on a private campus in Skye Canyon, Northwest Las Vegas (89149). It welcomes preschool-aged children through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. Homeschool parents teach. Children learn hands-on and outdoors. Every family contributes with time, resources, or a financial contribution.</p>
+
+      <h2>What families usually want from the group</h2>
+      <p>Most parents who search for a homeschool group already know they do not want a conventional classroom that moves everyone through the same lesson. They want other children, a rhythm, and adults who know their child. They also want to remain the parent directing the education. That is the legal shape in Nevada. When compulsory attendance applies, you file a notice of intent with the school district where your child lives. The <a href="https://doe.nv.gov/offices/craleo/nevada-homeschooling/">Nevada Department of Education</a> publishes the rules, and <a href="https://www.ccsd.net/resources/homeschool">Clark County</a> explains how to submit the notice. The group does not replace that filing.</p>
+
+      <h2>A campus week, not a single meetup</h2>
+      <p>Part-time runs Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month. Full-time runs Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month. Drop-in visits are for families who are not choosing either schedule. The suggested donation is hourly, and we share the current amount on a tour. The <a href="/schedule">schedule and contribution</a> page is the reference.</p>
+
+      <p>Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. Families can join midyear. The exact address is shared when a tour is scheduled.</p>
+
+      <h2>Who teaches</h2>
+      <p>Guides and homeschool parents share the room. Hannah screens every new volunteer. The first classes are supervised. A background check is required unless the volunteer has homeschooled her own children, in which case screening plus those supervised classes is the vetting path. If you have a subject you can offer, <a href="/teach">teach with us</a> and bring your children. Teaching time counts toward the family contribution.</p>
+
+      <blockquote>
+        "A homeschool group should make the home plan easier to keep, not quietly become a school you no longer direct."
+      </blockquote>
+
+      <p>North Las Vegas families can read <a href="/blog/homeschool-group-north-las-vegas">the notes for a homeschool group in North Las Vegas</a>. If you are choosing among Montessori programs, continue with <a href="/blog/how-to-choose-a-montessori-homeschool-co-op-las-vegas">how to choose a Montessori homeschool co-op in Las Vegas</a>. <a href="/tour">Book a tour</a> when you want to see a working morning.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-08-18',
+    readTime: 6,
+    tags: ['Homeschool Group', 'Las Vegas', 'Skye Canyon', 'Parent Cooperative'],
+    category: 'Parent Resources',
+    slug: 'homeschool-group-las-vegas',
+    featuredImage: '/og-image.webp',
+  },
+  {
+    id: '15',
+    title: 'Comparing Private Schools in Las Vegas',
+    excerpt:
+      'What Las Vegas families usually want from a private school, and how a homeschool cooperative on a private campus is a different choice.',
+    content: `
+      <p>Private schools in Las Vegas are a crowded search. Families use it when they want a smaller campus, a particular approach, and a day that does not feel like the neighborhood school. The list they get back mixes religious schools, college-prep academies, and preschools. A Montessori homeschool cooperative rarely looks like those listings, and it should not pretend to.</p>
+
+      <p>Montessori Skye View is a homeschool cooperative on a private campus in Skye Canyon, Northwest Las Vegas (89149). Children are homeschooled in Nevada. The campus is private. The legal relationship is homeschooling, with the parent directing the educational plan. If you are comparing private schools because you want a calm campus and a full day, you can still come see whether this cooperative is the fit. If you need a school that enrolls the child in place of homeschooling, say that on the tour so we can be straight with you.</p>
+
+      <h2>What the private-school search is usually asking</h2>
+      <p>Parents in that search tend to care about four things: who the other children are, how small the day feels, whether the approach is consistent, and what the family gives each month. Those are fair questions here too.</p>
+
+      <ul>
+        <li>The community is mixed-age, preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade.</li>
+        <li>The day is hands-on and outdoors. Homeschool parents teach with the guides.</li>
+        <li>Part-time is Monday through Thursday, 9:00 to 1:00, suggested donation $750 per child each month. Full-time is Monday through Friday, 8:00 to 4:00, suggested donation $1,100 per child each month.</li>
+        <li>Every family also contributes with time or resources. The details are on the <a href="/schedule">schedule and contribution</a> page.</li>
+      </ul>
+
+      <p>Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. We share the exact campus address when we schedule a tour.</p>
+
+      <h2>The difference that matters on paper</h2>
+      <p>A private school generally enrolls the student and carries the attendance relationship. A homeschool cooperative does not. When compulsory attendance applies, the parent files a notice of intent to homeschool. Use the <a href="https://doe.nv.gov/offices/craleo/nevada-homeschooling/">Nevada Department of Education</a> page and, in Clark County, the <a href="https://www.ccsd.net/resources/homeschool">district instructions</a>. We do not file it for you. That is the point of the model, not a missing form.</p>
+
+      <p>Read <a href="/blog/montessori-vs-traditional-school-las-vegas">Montessori vs traditional school</a> if the classroom itself is the question, and <a href="/blog/montessori-homeschool-cooperative-las-vegas">what a Montessori homeschool cooperative in Las Vegas is</a> if the family role is the question. Our <a href="/philosophy">philosophy</a> explains how parents share the room.</p>
+
+      <blockquote>
+        "Ask what you will still be responsible for in November. The honest answer is part of the fit."
+      </blockquote>
+
+      <p><a href="/tour">Book a tour</a> and tell us you have been comparing private schools. We would rather show you a morning than send you a brochure that blurs the difference.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-06-16',
+    readTime: 7,
+    tags: ['Private Schools', 'Las Vegas', 'Homeschool Cooperative', 'Skye Canyon'],
+    category: 'Parent Resources',
+    slug: 'private-schools-las-vegas',
+    featuredImage: '/images/home/IMG_6887-1176.webp',
+  },
+  {
+    id: '14',
+    title: 'Montessori Education in Las Vegas',
+    excerpt:
+      'What Montessori education looks like on a Las Vegas campus, and how to tell a working morning from a label.',
+    content: `
+      <p>Montessori education in Las Vegas shows up on a lot of signs. The useful question is narrower: will a child here choose real work, stay with it, and get a short lesson when they are ready for the next idea? If the morning is a circle, a worksheet, and a shared craft, the sign is doing more work than the room.</p>
+
+      <p>At Montessori Skye View, Montessori education in Las Vegas means a homeschool cooperative on a private campus in Skye Canyon. Children are preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. Guides give individual or small-group lessons. Children practice. Outdoor time is part of the day, not a prize for finishing a packet.</p>
+
+      <h2>What to watch for in the room</h2>
+      <p>The <a href="https://amshq.org/about-montessori/">American Montessori Society</a> describes children choosing purposeful work, a long stretch of time to do it, and mixed ages learning together. You can check those three things without a credential debate:</p>
+
+      <ul>
+        <li>Can a child reach the material, use it, and put it back?</li>
+        <li>Does an adult interrupt a child who is concentrated, or protect that stretch of time?</li>
+        <li>Are older and younger children in the same community, with the older ones actually helping?</li>
+      </ul>
+
+      <p>Our notes on <a href="/blog/magic-of-montessori-child-led-learning">child-led learning</a> and <a href="/blog/outdoor-learning-nature-classroom">outdoor learning</a> go further into the habits. The <a href="/philosophy">philosophy</a> page is the short version of how families share that room.</p>
+
+      <h2>Why the family is still in the education</h2>
+      <p>This is a homeschool cooperative. You direct your child's plan. When compulsory attendance applies, you file a notice of intent with the district where your child lives. The state explains it on the <a href="https://doe.nv.gov/offices/craleo/nevada-homeschooling/">Nevada homeschooling page</a>. Campus time can sit inside that plan. It does not erase it.</p>
+
+      <p>Suggested donations, part-time and full-time hours, and drop-in visits are on the <a href="/schedule">schedule and contribution</a> page. Families contribute with time, resources, or a financial contribution. Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.</p>
+
+      <blockquote>
+        "Stay for a work period. A tidy shelf after the children have gone home cannot show you the education."
+      </blockquote>
+
+      <p>If you want the local version of this question, read <a href="/blog/montessori-school-skye-canyon">a Montessori school in Skye Canyon</a> and <a href="/blog/montessori-elementary-middle-school-northwest-las-vegas">Montessori elementary and middle school in Northwest Las Vegas</a>. Then <a href="/tour">book a tour</a> during work time.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-05-19',
+    readTime: 6,
+    tags: ['Montessori Education', 'Las Vegas', 'Child-Led Learning', 'Skye Canyon'],
+    category: 'Parent Resources',
+    slug: 'montessori-education-las-vegas',
+    featuredImage: '/og-image.webp',
+  },
+  {
+    id: '13',
+    title: 'Alternative Education in Las Vegas',
+    excerpt:
+      'A plain look at alternative education in Las Vegas for families who want a smaller, hands-on day and still homeschool.',
+    content: `
+      <p>Alternative education in Las Vegas is a wide phrase. It covers microschools, online programs, forest days, and classrooms that simply use a different schedule. Families usually mean something more specific: my child is not thriving in a whole-class lesson, and I want a day built around the child without giving up other children.</p>
+
+      <p>Montessori Skye View is one alternative education option in Las Vegas. It is a homeschool cooperative on a private campus in Skye Canyon, Northwest Las Vegas (89149), for preschool-aged children through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. The alternative is the structure. Children choose work. Adults give short lessons. Families stay responsible for the education. Outdoor time is ordinary, not a special Friday.</p>
+
+      <h2>What "alternative" should not hide</h2>
+      <p>A different label is not a plan. On a visit, ask what a child does for the first hour, what happens when that child is stuck, and what you will still do at home. If those answers are vague, the program is selling atmosphere. Our <a href="/philosophy">cooperative philosophy</a> is the longer account of how parents, children, and guides share the work.</p>
+
+      <p>You homeschool in Nevada. When compulsory attendance applies, file a notice of intent with the school district where your child lives. The <a href="https://doe.nv.gov/offices/craleo/nevada-homeschooling/">state homeschooling page</a> and the <a href="https://www.ccsd.net/resources/homeschool">Clark County instructions</a> are the official versions. We can show you how a campus week fits a plan. We do not write the notice for you.</p>
+
+      <h2>Who this alternative tends to fit</h2>
+      <p>It tends to fit a family that wants mixed ages, a child who can practice finishing work, and a parent who will contribute time, supplies, or a financial contribution. It is a poor fit if you want a large grade-level class and no role in the week. Hours and suggested donations are on the <a href="/schedule">schedule and contribution</a> page. Families can join midyear.</p>
+
+      <blockquote>
+        "Alternative should describe the morning, not only the brochure."
+      </blockquote>
+
+      <p>Compare the day itself in <a href="/blog/montessori-vs-traditional-school-las-vegas">Montessori vs traditional school</a>. If the method is the part you want named, read <a href="/blog/montessori-education-las-vegas">Montessori education in Las Vegas</a>. <a href="/tour">Book a tour</a> when you want to see children working.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-04-21',
+    readTime: 6,
+    tags: ['Alternative Education', 'Las Vegas', 'Homeschool', 'Montessori'],
+    category: 'Parent Resources',
+    slug: 'alternative-education-las-vegas',
+    featuredImage: '/images/home/IMG_6887-1176.webp',
+  },
+  {
+    id: '12',
+    title: 'Homeschool Cooperative in Northwest Las Vegas',
+    excerpt:
+      'A homeschool cooperative in Northwest Las Vegas for families who want a campus in the 89149 area, from preschool-aged through 8th grade.',
+    content: `
+      <p>A homeschool cooperative in Northwest Las Vegas has to work on a real commute. The northwest valley is not a single neighborhood. Skye Canyon, the 89149 area, and the streets that feed them can be a short hop or a long one depending on where the morning starts. A cooperative you love on a website still has to be a place you can reach while children are calm enough to work.</p>
+
+      <p>Montessori Skye View is that homeschool cooperative in Northwest Las Vegas. The private campus is in Skye Canyon (89149). We welcome preschool-aged children through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. Homeschool parents teach. We coordinate the schedule. Every family contributes with time, resources, or a financial contribution.</p>
+
+      <h2>What northwest families are usually solving</h2>
+      <p>Many are done driving across the valley for a program that ends at kindergarten. They want one campus that can hold a kindergartner and an older sibling. They want the day to include outdoor work, because the desert is the landscape their children already know. And they want to keep homeschooling, not hand the plan to a school and hope the philosophy survives pickup.</p>
+
+      <p>Part-time hours leave afternoons at home. Full-time hours cover a longer day for working families. Drop-in visits exist when neither rhythm fits. See the <a href="/schedule">schedule and contribution</a> page for suggested donations. Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.</p>
+
+      <h2>The notice, the tour, and the address</h2>
+      <p>You homeschool in Nevada. When compulsory attendance applies, file a notice of intent with the district where your child lives. The <a href="https://doe.nv.gov/offices/craleo/nevada-homeschooling/">Nevada Department of Education</a> and <a href="https://www.ccsd.net/resources/homeschool">Clark County</a> publish the steps. For the children's privacy, we share the exact campus address when we schedule your tour, not on this page.</p>
+
+      <blockquote>
+        "Start with the drive you will make four mornings a week. Then ask whether the room is worth it."
+      </blockquote>
+
+      <p>Older children are covered in <a href="/blog/montessori-elementary-middle-school-northwest-las-vegas">Montessori elementary and middle school in Northwest Las Vegas</a>. The Skye Canyon view of the same campus is in <a href="/blog/montessori-school-skye-canyon">a Montessori school in Skye Canyon</a>. <a href="/tour">Book a tour</a> and tell us where you are driving from.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-03-17',
+    readTime: 6,
+    tags: ['Homeschool Cooperative', 'Northwest Las Vegas', 'Skye Canyon', '89149'],
+    category: 'Parent Resources',
+    slug: 'homeschool-cooperative-northwest-las-vegas',
+    featuredImage: '/og-image.webp',
+  },
+  {
+    id: '11',
+    title: 'A Montessori School in Skye Canyon',
+    excerpt:
+      'For families searching for a Montessori school in Skye Canyon: what the campus day is, and how homeschooling works here.',
+    content: `
+      <p>Families searching for a Montessori school in Skye Canyon usually want a campus close to home, with real Montessori work, for more than one age. They do not want a long drive toward Henderson for a program that stops at kindergarten. That search deserves a direct answer.</p>
+
+      <p>Montessori Skye View is the Montessori homeschool cooperative in Skye Canyon. The private campus is in Northwest Las Vegas (89149). Children are preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. If you typed "Montessori school," come see the morning. The legal form is homeschooling: you direct the plan, parents teach, and the cooperative is where a large part of the week happens.</p>
+
+      <p>If a news story is the reason you searched for a Montessori school in Skye Canyon, read <a href="/blog/montessori-school-in-skye-canyon">our answer</a> beside the headline. The campus morning described below is the same one.</p>
+
+      <h2>What a Skye Canyon morning looks like</h2>
+      <p>Children work with their hands. A guide gives a lesson to one child or a small group, then lets the practice continue. Mixed ages share the community, so a younger child sees what is ahead and an older child strengthens a skill by helping. Outdoor time is part of the learning. The desert light and the grounds are not a break from the day. More on that is in <a href="/blog/outdoor-learning-nature-classroom">why nature is part of the classroom</a>.</p>
+
+      <p>The <a href="https://amshq.org/about-montessori/">American Montessori Society</a> describes this kind of mixed-age, child-chosen work as the method itself. On a tour, ask to stay long enough to see a child choose, settle, and put the work away.</p>
+
+      <h2>Hours, contribution, and privacy</h2>
+      <p>Part-time is Monday through Thursday, 9:00 to 1:00. Full-time is Monday through Friday, 8:00 to 4:00. Drop-in visits are arranged ahead. Suggested donations are on the <a href="/schedule">schedule and contribution</a> page. Every family contributes with time, resources, or a financial contribution. Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.</p>
+
+      <p>For privacy, we share the exact campus address when we schedule your tour. Skye Canyon and 89149 are enough to know whether the drive is possible. The door is for families who are coming.</p>
+
+      <blockquote>
+        "If you need a school that replaces homeschooling, say so. If you need a campus for the homeschool you are already building, that is what this is."
+      </blockquote>
+
+      <p>Read <a href="/blog/montessori-homeschool-cooperative-las-vegas">the Montessori homeschool cooperative in Las Vegas</a> for the family role, and <a href="/blog/montessori-education-las-vegas">Montessori education in Las Vegas</a> for what to watch in the room. Then <a href="/tour">book a tour</a>.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-02-17',
+    readTime: 6,
+    tags: ['Montessori School', 'Skye Canyon', 'Northwest Las Vegas', 'Homeschool'],
+    category: 'Parent Resources',
+    slug: 'montessori-school-skye-canyon',
+    featuredImage: '/images/home/IMG_6887-1176.webp',
+  },
+  {
+    id: '10',
+    title: 'Montessori Homeschool Cooperative in Las Vegas',
+    excerpt:
+      'What a Montessori homeschool cooperative in Las Vegas asks of a family, from the Nevada notice to a weekday morning on campus.',
+    content: `
+      <p>A Montessori homeschool cooperative in Las Vegas is a small community where families share the work of education. Children are legally homeschooled in Nevada. The day is hands-on. Adults give short lessons instead of lecturing a whole class. At Montessori Skye View, that community is on a private campus in Skye Canyon, Northwest Las Vegas (89149), for preschool-aged children through 8th grade.</p>
+
+      <p>Kindergarten is its own program. Middle school runs through 8th grade. Homeschool parents teach. We coordinate the schedule. Every family contributes with time, resources such as snacks and supplies, or a financial contribution. If you want a campus you never help run, this model will feel like the wrong promise. If you want to know the other children and keep a mixed-age community, it will feel familiar.</p>
+
+      <h2>What the cooperative is responsible for, and what you are</h2>
+      <p>The cooperative offers the campus, the rhythm, and the adults who guide the work. You remain the parent directing the educational plan. When compulsory attendance applies, Nevada asks you to file a notice of intent to homeschool with the school district where your child lives. The <a href="https://doe.nv.gov/offices/craleo/nevada-homeschooling/">Nevada Department of Education</a> publishes the form. Clark County families use the <a href="https://www.ccsd.net/resources/homeschool">district homeschool instructions</a>. We do not file it for you. On a tour, ask which parts of the week happen here and which parts you will keep at home.</p>
+
+      <h2>The week, in plain numbers</h2>
+      <p>Part-time is Monday through Thursday, 9:00 to 1:00, with a suggested donation of $750 per child each month. Full-time is Monday through Friday, 8:00 to 4:00, with a suggested donation of $1,100 per child each month. Drop-in visits use an hourly suggested donation, shared on a tour. Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. Families can join midyear. The <a href="/schedule">schedule and contribution</a> page is the list to read first.</p>
+
+      <p>Teaching is one way to contribute. Hannah screens new volunteers, and the first classes are supervised. Start at <a href="/teach">teach with us</a> if you want to bring your children and offer a subject.</p>
+
+      <h2>How to tell this cooperative from a school that borrowed the name</h2>
+      <p>Ask who chooses the work, whether ages are mixed, and whether you are expected to take part. The <a href="https://amshq.org/about-montessori/">American Montessori Society</a> description of child-chosen work and mixed ages is a useful checklist. Our guide to <a href="/blog/how-to-choose-a-montessori-homeschool-co-op-las-vegas">choosing a Montessori homeschool co-op in Las Vegas</a> turns that checklist into what to watch in the first half hour. The <a href="/philosophy">philosophy</a> page explains the family role.</p>
+
+      <blockquote>
+        "Join the cooperative you can still serve in February, not only the one that feels inspiring in August."
+      </blockquote>
+
+      <p>Northwest families can continue with <a href="/blog/homeschool-cooperative-northwest-las-vegas">the homeschool cooperative in Northwest Las Vegas</a>. If Skye Canyon is the neighborhood you mean, read <a href="/blog/montessori-school-skye-canyon">a Montessori school in Skye Canyon</a>. When you are ready, <a href="/tour">book a tour</a>.</p>
+    `,
+    author: {
+      name: 'Hannah Olsen',
+      bio: 'Director of Montessori Skye View and a mother of four',
+    },
+    publishDate: '2026-01-20',
+    readTime: 7,
+    tags: ['Homeschool Cooperative', 'Las Vegas', 'Montessori', 'Skye Canyon'],
+    category: 'Parent Resources',
+    slug: 'montessori-homeschool-cooperative-las-vegas',
+    featuredImage: '/og-image.webp',
   },
   {
     id: '1',
@@ -886,6 +1296,7 @@ export const blogPosts: IBlogPost[] = [
     slug: 'full-time-vs-part-time-preschool-choosing-right-program',
     featuredImage: '/images/blog/preschool-programs.jpg',
   },
+  ...archiveBlogPosts,
 ];
 
 export const getBlogPostBySlug = (slug: string): IBlogPost | undefined => {

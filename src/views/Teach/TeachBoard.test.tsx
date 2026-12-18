@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router-dom';
 import { privacyFormNotice } from '../../config/privacyPolicy';
 import { teachPageContent } from '../../i18n/pages/teach';
-import { fetchBoard, submitSignup } from '../../teach/api';
+import { cancelSignup, fetchBoard, submitSignup } from '../../teach/api';
 import { ACTIVITIES } from '../../teach/config';
 import { presentBoard } from '../../teach/model';
 import {
@@ -20,6 +20,7 @@ jest.mock('../../teach/api', () => ({
 
 const fetchBoardMock = fetchBoard as jest.MockedFunction<typeof fetchBoard>;
 const submitSignupMock = submitSignup as jest.MockedFunction<typeof submitSignup>;
+const cancelSignupMock = cancelSignup as jest.MockedFunction<typeof cancelSignup>;
 const NOW = new Date('2026-12-15T20:00:00-08:00');
 
 const memoryStore = new Map<string, string>();
@@ -327,5 +328,108 @@ describe('teaching hour request', () => {
     expect(within(dialog).getByLabelText(teachPageContent.nameLabel)).toHaveValue('Ada Lovelace');
     expect(within(dialog).getByLabelText(teachPageContent.emailLabel)).toHaveValue('ada@example.com');
     expect(within(dialog).getByRole('button', { name: teachPageContent.submitInterest })).toBeEnabled();
+  });
+
+  it('shows a board error, moves a week, and warns about a gap and too many half hours', async () => {
+    fetchBoardMock.mockRejectedValueOnce(new Error(''));
+    const view = renderBoard();
+    expect(await screen.findByRole('alert')).toHaveTextContent(teachPageContent.serviceDown);
+    view.unmount();
+
+    const dialog = await goToTimeStep();
+    await waitFor(() => {
+      expect(enabledSlots(dialog).length).toBeGreaterThan(2);
+    });
+    const slots = enabledSlots(dialog);
+    fireEvent.click(slots[0]);
+    fireEvent.click(slots[0]);
+    fireEvent.click(slots[0]);
+    fireEvent.click(slots[2]);
+    expect(within(dialog).getByRole('alert')).toHaveTextContent(teachPageContent.gapWarning);
+
+    enabledSlots(dialog)
+      .slice(0, 8)
+      .forEach(slot => {
+        if (slot.getAttribute('aria-pressed') !== 'true') {
+          fireEvent.click(slot);
+        }
+      });
+    fireEvent.click(within(dialog).getByRole('button', { name: /Fri/ }));
+    fireEvent.click(enabledSlots(dialog)[0]);
+    expect(within(dialog).getByText(teachPageContent.tooManySlots)).toBeInTheDocument();
+
+    const nextWeek = within(dialog).getByRole('button', { name: teachPageContent.nextWeek });
+    if (!(nextWeek as HTMLButtonElement).disabled) {
+      fireEvent.click(nextWeek);
+    }
+    fireEvent.click(within(dialog).getByRole('button', { name: teachPageContent.previousWeek }));
+  });
+
+  it('cancels a half hour and reports a cancel failure', async () => {
+    const week = '2026-12-14';
+    const board = presentBoard(null, week, NOW, 'ada@example.com', []);
+    board.mine = {
+      confirmedHours: 0,
+      pendingHours: 0.5,
+      claims: [
+        {
+          id: 'claim-1',
+          activity: 'preschool',
+          date: '2026-12-18',
+          start: '09:00',
+          status: 'pending',
+          denyReason: 'Needs a chat',
+          lessonTitle: '',
+          weekStart: week,
+        },
+        {
+          id: 'claim-2',
+          activity: 'preschool',
+          date: '2026-12-13',
+          start: '09:00',
+          status: 'denied',
+          denyReason: '',
+          lessonTitle: '',
+          weekStart: week,
+        },
+      ],
+    };
+    fetchBoardMock.mockResolvedValue(board);
+    memoryStore.set(
+      'msv-teach-tokens',
+      JSON.stringify({ 'claim-1': { token: 'token-1', weekStart: week } })
+    );
+    cancelSignupMock.mockResolvedValueOnce({ cancelled: true });
+
+    const view = renderBoard();
+    expect(await screen.findByRole('button', { name: teachPageContent.cancel })).toBeInTheDocument();
+    expect(screen.getByText(/Needs a chat/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: teachPageContent.cancel }));
+    expect(await screen.findByText('That half hour is cancelled.')).toBeInTheDocument();
+    view.unmount();
+
+    cancelSignupMock.mockRejectedValueOnce('nope');
+    memoryStore.set(
+      'msv-teach-tokens',
+      JSON.stringify({ 'claim-1': { token: 'token-1', weekStart: week } })
+    );
+    renderBoard();
+    fireEvent.click(await screen.findByRole('button', { name: teachPageContent.cancel }));
+    expect(await screen.findByText('That half hour could not be cancelled.')).toBeInTheDocument();
+  });
+
+  it('opens from the hours hash and scrolls to screening', async () => {
+    const title = document.createElement('h2');
+    title.id = 'teach-screening-title';
+    title.tabIndex = -1;
+    title.textContent = 'Screening';
+    title.scrollIntoView = jest.fn();
+    document.body.appendChild(title);
+    window.history.pushState({}, '', '/teach#hours');
+
+    renderBoard();
+    expect(await screen.findByRole('dialog', { name: /Who is this for/ })).toBeInTheDocument();
+    window.history.pushState({}, '', '/');
+    title.remove();
   });
 });

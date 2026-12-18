@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { GlobalFooter } from '../components/shared/GlobalFooter';
 import { privacyPolicy } from '../config/privacyPolicy';
@@ -21,6 +21,7 @@ describe('Privacy page', () => {
     expect(screen.getByText(privacyPolicy.use)).toBeInTheDocument();
     expect(screen.getByText(privacyPolicy.examples)).toBeInTheDocument();
     expect(screen.getByText(privacyPolicy.nothingElse)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: '(760) 534-0671' }));
     expect(document.body.textContent).not.toMatch(bannedMoneyLanguage);
   });
 

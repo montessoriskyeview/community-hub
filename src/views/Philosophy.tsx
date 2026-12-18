@@ -8,6 +8,12 @@ export const Philosophy = () => {
   return (
     <CanvasView>
       <InfoText
+        title={philosophyContent.educationTitle}
+        text={philosophyContent.educationLead}
+        spacing="lg"
+        titleVariant="h1"
+      />
+      <InfoText
         title={philosophyContent.introTitle}
         text={philosophyContent.introText}
         spacing="lg"

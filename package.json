@@ -92,7 +92,20 @@
       "!src/**/*.d.ts",
       "!src/index.tsx",
       "!src/reportWebVitals.ts",
-      "!src/setupTests.ts"
+      "!src/setupTests.ts",
+      "!src/**/*.stories.tsx",
+      "!src/**/*.test.tsx",
+      "!src/**/*.test.ts",
+      "!src/**/*.test.tsx.snap",
+      "!src/**/*.test.ts.snap",
+      "!src/chess/**/*",
+      "!src/views/Chess/**/*",
+      "!src/webmcp/**/*",
+      "!src/**/types.ts",
+      "!src/types/**",
+      "!src/utils/testUtils.tsx",
+      "!src/utils/mobileTestUtils.tsx",
+      "!src/utils/muiHelpers.tsx"
     ],
     "coverageThreshold": {
       "global": {

@@ -4,7 +4,7 @@ import { screen } from '@testing-library/react';
 import exampleSponsorRecords from '../data/sponsors.example.json';
 import { ISponsor } from '../types/sponsor';
 import { createEmailLink } from '../components/shared/contactUtils';
-import { email } from '../config/publicCopy';
+import { email, homeHeroTitle } from '../config/publicCopy';
 import { render } from '../utils/testUtils';
 
 import SponsorDirectory from '../components/family-business-partners/SponsorDirectory';
@@ -59,7 +59,7 @@ describe('Family Business Partners layout with listings', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Montessori homeschool co-op in Skye Canyon',
+        name: homeHeroTitle,
       })
     ).toBeInTheDocument();
   });

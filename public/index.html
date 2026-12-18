@@ -5,6 +5,17 @@
   <meta charset="utf-8" />
   <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Homepage LCP photo. The preload scanner must see this in the first HTML
+       response. imagesrcset and imagesizes must match src/views/homeHeroImage.ts. -->
+  <link
+    rel="preload"
+    as="image"
+    type="image/webp"
+    fetchpriority="high"
+    href="%PUBLIC_URL%/images/home/IMG_6887-294.webp"
+    imagesrcset="%PUBLIC_URL%/images/home/IMG_6887-294.webp 294w, %PUBLIC_URL%/images/home/IMG_6887-588.webp 588w, %PUBLIC_URL%/images/home/IMG_6887-592.webp 592w, %PUBLIC_URL%/images/home/IMG_6887-825.webp 825w, %PUBLIC_URL%/images/home/IMG_6887-882.webp 882w, %PUBLIC_URL%/images/home/IMG_6887-888.webp 888w, %PUBLIC_URL%/images/home/IMG_6887-936.webp 936w, %PUBLIC_URL%/images/home/IMG_6887-1176.webp 1176w, %PUBLIC_URL%/images/home/IMG_6887-1536.webp 1536w, %PUBLIC_URL%/images/home/IMG_6887-2048.webp 2048w"
+    imagesizes="(max-width: 375px) calc(294px / 3), (max-width: 768px) calc(100vw - 118px), (max-width: 799px) calc(100vw - 230px), 570px"
+  />
   <!-- Optional Chrome WebMCP origin trial for this host. ChatGPT's built-in browser discovers tools without a token.
   <meta http-equiv="origin-trial" content="TOKEN" />
   -->
@@ -216,10 +227,6 @@
   <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" /></noscript>
   
-  <!-- Preload critical images -->
-  <link rel="preload" href="%PUBLIC_URL%/logo_192.webp" as="image" type="image/png" />
-  <link rel="preload" href="%PUBLIC_URL%/og-image.webp" as="image" type="image/png" />
-  
   <!-- Favicon Configuration -->
   <link rel="icon" type="image/x-icon" href="%PUBLIC_URL%/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32.png" />
@@ -234,10 +241,10 @@
 
   <!-- Primary Meta Tags -->
   <!-- These strings duplicate src/config/publicCopy.ts. index.html cannot import TypeScript. -->
-  <title>Montessori Skye View | Homeschool co-op in Skye Canyon</title>
-  <meta name="title" content="Montessori Skye View | Homeschool co-op in Skye Canyon" />
-  <meta name="description" content="Montessori homeschool co-op in Skye Canyon. Preschool-aged through 8th grade. Private campus in Northwest Las Vegas (89149). For privacy, we share our exact campus address with families when we schedule a tour." />
-  <meta name="keywords" content="Montessori Skye View, homeschool co-op Las Vegas, Skye Canyon, preschool through 8th grade" />
+  <title>Montessori Homeschool Cooperative Las Vegas | Skye View</title>
+  <meta name="title" content="Montessori Homeschool Cooperative Las Vegas | Skye View" />
+  <meta name="description" content="Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools." />
+  <meta name="keywords" content="Montessori homeschool cooperative Las Vegas, Montessori school Skye Canyon, homeschool cooperative Northwest Las Vegas, alternative education Las Vegas, Montessori education Las Vegas, private schools Las Vegas, homeschool group Las Vegas, homeschool group North Las Vegas" />
   <meta name="author" content="Montessori Skye View" />
   <meta name="robots" content="index, follow" />
   <meta name="language" content="English" />
@@ -246,13 +253,13 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://montessoriskyeview.com/" />
-  <meta property="og:title" content="Montessori Skye View | Homeschool co-op in Skye Canyon" />
-  <meta property="og:description" content="Montessori homeschool co-op in Skye Canyon. Preschool-aged through 8th grade. Private campus in Northwest Las Vegas (89149)." />
+  <meta property="og:title" content="Montessori Homeschool Cooperative Las Vegas | Skye View" />
+  <meta property="og:description" content="Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools." />
   <meta property="og:image" content="https://montessoriskyeview.com/og-image.webp" />
   <meta property="og:image:secure_url" content="https://montessoriskyeview.com/og-image.webp" />
   <meta property="og:image:width" content="1260" />
   <meta property="og:image:height" content="628" />
-  <meta property="og:image:alt" content="Montessori Skye View — homeschool co-op in Skye Canyon" />
+  <meta property="og:image:alt" content="Montessori Skye View — homeschool cooperative in Las Vegas" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:site_name" content="Montessori Skye View" />
   <meta property="og:locale" content="en_US" />
@@ -261,10 +268,10 @@
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
   <meta property="twitter:url" content="https://montessoriskyeview.com/" />
-  <meta property="twitter:title" content="Montessori Skye View | Homeschool co-op in Skye Canyon" />
-  <meta property="twitter:description" content="Montessori homeschool co-op in Skye Canyon. Preschool-aged through 8th grade. Private campus in Northwest Las Vegas (89149)." />
+  <meta property="twitter:title" content="Montessori Homeschool Cooperative Las Vegas | Skye View" />
+  <meta property="twitter:description" content="Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools." />
   <meta property="twitter:image" content="https://montessoriskyeview.com/og-image.webp" />
-  <meta property="twitter:image:alt" content="Montessori Skye View — homeschool co-op in Skye Canyon" />
+  <meta property="twitter:image:alt" content="Montessori Skye View — homeschool cooperative in Las Vegas" />
   
   <!-- Additional SEO Meta Tags -->
   <!-- Area only. No geo.position, ICBM, or coordinates. Same strings as publicCopy.ts. -->
@@ -273,7 +280,8 @@
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
     "name": "Montessori Skye View",
-    "description": "Private campus in Skye Canyon, Northwest Las Vegas (89149). For privacy, we share our exact campus address with families when we schedule a tour.",
+    "alternateName": ["Montessori Skye View Learning Center", "Skye View"],
+    "description": "Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools. Private campus in Skye Canyon, Northwest Las Vegas (89149). For privacy, we'll share the exact campus address when we schedule your tour.",
     "url": "https://montessoriskyeview.com/",
     "logo": "https://montessoriskyeview.com/logo_192.webp",
     "image": "https://montessoriskyeview.com/og-image.webp",
@@ -285,7 +293,19 @@
       "addressCountry": "US"
     },
     "telephone": "+1-760-534-0671",
-    "email": "nwlvmontessori@gmail.com"
+    "email": "nwlvmontessori@gmail.com",
+    "areaServed": [
+      { "@type": "City", "name": "Las Vegas" },
+      { "@type": "City", "name": "North Las Vegas" },
+      { "@type": "Place", "name": "Northwest Las Vegas" },
+      { "@type": "Place", "name": "Skye Canyon" }
+    ],
+    "knowsAbout": [
+      "Montessori education",
+      "Homeschool cooperative",
+      "Alternative education"
+    ],
+    "serviceType": "Montessori Education"
   }
   </script>
 
@@ -326,7 +346,7 @@
     // Update meta tags for development
     if (!isProduction) {
       // Update title for development
-      document.title = 'Montessori Skye View | Homeschool co-op in Skye Canyon (DEV)';
+      document.title = 'Montessori Homeschool Cooperative Las Vegas | Skye View (DEV)';
       
       // Update robots meta tag for development
       var robotsMeta = document.querySelector('meta[name="robots"]');

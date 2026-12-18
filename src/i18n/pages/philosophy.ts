@@ -1,4 +1,7 @@
 export const philosophyContent = {
+  educationTitle: 'Montessori education in Las Vegas',
+  educationLead:
+    'This is alternative education in Las Vegas: a cooperative where children, parents, and educators share the work.',
   introTitle: 'Our Cooperative Philosophy',
   introText:
     "At the Montessori Skye View cooperative, we believe that every child is a unique and capable learner who thrives in a collaborative community. Our classrooms are designed to be beautiful, stimulating spaces where children, parents, and educators work together to create an environment where children can explore at their own pace, develop independence, and master new skills. Our passionate educators partner with engaged families to guide and support each child's individual journey of discovery through shared responsibility and community involvement.",

@@ -1,3 +1,9 @@
+import {
+  homeSeoDescription,
+  homeSeoKeywords,
+  homeSeoTitle,
+} from '../../config/publicCopy';
+
 interface RouteSEOConfig {
   title?: string;
   description?: string;
@@ -14,20 +20,17 @@ interface RouteSEOConfig {
 
 export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   home: {
-    title:
-      'Montessori Skye View | Homeschool Co-op Las Vegas',
-    description:
-      'Montessori homeschool co-op in Skye Canyon. Preschool-aged through 8th grade. Private campus in Northwest Las Vegas (89149).',
-    keywords:
-      'homeschool co-op Las Vegas, Montessori parent cooperative, homeschool co-op Las Vegas, Farm Animal Time, community giveaway Las Vegas, Skye View',
+    title: homeSeoTitle,
+    description: homeSeoDescription,
+    keywords: `${homeSeoKeywords}, Farm Animal Time, community giveaway Las Vegas, Skye View`,
     url: '/',
   },
   location: {
-    title: 'Location | Montessori Skye View Las Vegas',
+    title: 'Montessori School in Skye Canyon | Northwest Las Vegas',
     description:
-      'Private campus in Skye Canyon, Northwest Las Vegas (89149). For our children\'s privacy and safety, we\'ll share the exact campus address when we schedule your tour.',
+      'Homeschool cooperative in Northwest Las Vegas and a homeschool group in North Las Vegas. Private campus in Skye Canyon (89149). The address is shared when we schedule your tour.',
     keywords:
-      'homeschool co-op location Las Vegas, Skye Canyon cooperative, Montessori co-op location, Las Vegas community programs',
+      'Montessori school Skye Canyon, homeschool cooperative Northwest Las Vegas, homeschool group North Las Vegas, Skye Canyon 89149',
     url: '/location',
   },
   donations: {
@@ -55,17 +58,17 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/registration',
   },
   philosophy: {
-    title: 'Our Cooperative Philosophy | Child-Centered Learning Approach',
+    title: 'Montessori Education in Las Vegas | Skye View',
     description:
-      'Discover our Montessori cooperative philosophy combining traditional principles with outdoor learning and family participation.',
+      'Alternative education in Las Vegas through a Montessori homeschool cooperative in Skye Canyon. Preschool-aged through 8th grade, with families in the work.',
     keywords:
-      'Montessori cooperative philosophy, child-centered learning, outdoor education philosophy, parent cooperative method',
+      'Montessori education Las Vegas, alternative education Las Vegas, Montessori cooperative philosophy, Skye Canyon',
     url: '/philosophy',
   },
   tour: {
     title: 'Book a Tour | Montessori Skye View',
     description:
-      'Book a tour of the Montessori homeschool co-op in Skye Canyon. Preschool-aged through 8th grade. Families can join midyear.',
+      'Book a tour of the Montessori homeschool cooperative in Las Vegas. Skye Canyon campus, preschool-aged through 8th grade. Families can join midyear.',
     keywords:
       'book a tour Montessori Skye View, homeschool co-op tour Las Vegas, Skye Canyon campus tour',
     url: '/tour',
@@ -79,11 +82,11 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/contact',
   },
   faq: {
-    title: 'Frequently Asked Questions | Montessori Skye View',
+    title: 'Homeschool Group in Las Vegas | Montessori Skye View',
     description:
-      'Find answers about our homeschool co-op, Montessori parent cooperative, suggested donations, and how contribution is required.',
+      'A homeschool group in Las Vegas and North Las Vegas. Answers on contribution, schedules, and how this cooperative compares with private schools.',
     keywords:
-      'homeschool co-op FAQ, parent cooperative questions, Montessori co-op FAQ, Las Vegas homeschool co-op FAQ',
+      'homeschool group Las Vegas, homeschool group North Las Vegas, private schools Las Vegas, Montessori Skye View FAQ',
     url: '/faq',
   },
   privacy: {

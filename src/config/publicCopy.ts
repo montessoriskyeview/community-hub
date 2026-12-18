@@ -105,6 +105,39 @@ export const director = {
   description: 'mother of four',
 } as const;
 
+/** Searches families actually type. Titles and on-page copy should say these naturally. */
+export const searchTargets = [
+  'Montessori homeschool cooperative Las Vegas',
+  'Montessori school Skye Canyon',
+  'homeschool cooperative Northwest Las Vegas',
+  'alternative education Las Vegas',
+  'Montessori education Las Vegas',
+  'private schools Las Vegas',
+  'homeschool group Las Vegas',
+  'homeschool group North Las Vegas',
+] as const;
+
+export const homeSeoTitle =
+  'Montessori Homeschool Cooperative Las Vegas | Skye View';
+
+export const homeSeoDescription =
+  'Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools.';
+
+export const homeSeoKeywords = searchTargets.join(', ');
+
+export const homeSeoImageAlt =
+  'Montessori Skye View — homeschool cooperative in Las Vegas';
+
+export const homeHeroTitle = 'Montessori homeschool cooperative in Las Vegas';
+
+export const homeSearchParagraph =
+  'Looking for a Montessori school in Skye Canyon? This is a homeschool cooperative in Northwest Las Vegas, and a homeschool group in Las Vegas. Families comparing private schools in Las Vegas are welcome.';
+
+export const privateSchoolFaqAnswer =
+  'We are a homeschool group in Las Vegas and a homeschool group in North Las Vegas. Families comparing private schools in Las Vegas come for Montessori education on a private campus in Skye Canyon. Children are homeschooled in Nevada.';
+
+export const organizationSeoDescription = `${homeSeoDescription} ${area} ${privacySentence}`;
+
 export const publicCopy = {
   organizationName,
   phone,
@@ -131,4 +164,13 @@ export const publicCopy = {
   flexibleHoursFaqAnswer,
   vettingFaqAnswer,
   director,
+  searchTargets,
+  homeSeoTitle,
+  homeSeoDescription,
+  homeSeoKeywords,
+  homeSeoImageAlt,
+  homeHeroTitle,
+  homeSearchParagraph,
+  privateSchoolFaqAnswer,
+  organizationSeoDescription,
 } as const;

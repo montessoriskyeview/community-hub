@@ -1,4 +1,9 @@
 import React from 'react';
+import {
+  homeSeoDescription,
+  homeSeoKeywords,
+  homeSeoTitle,
+} from '../../config/publicCopy';
 import { ROUTE_SEO_CONFIGS } from '../../i18n/seo/routes';
 import { patchQueuedLandingPage } from '../../utils/googleTag';
 
@@ -18,9 +23,9 @@ interface SEOProps {
 }
 
 export const SEO: React.FC<SEOProps> = ({
-  title = 'Montessori Skye View | Homeschool co-op in Skye Canyon',
-  description = 'Montessori homeschool co-op in Skye Canyon. Preschool-aged through 8th grade. Private campus in Northwest Las Vegas (89149).',
-  keywords = 'Montessori Skye View, homeschool co-op Las Vegas, Skye Canyon, preschool through 8th grade',
+  title = homeSeoTitle,
+  description = homeSeoDescription,
+  keywords = homeSeoKeywords,
   image = '/og-image.webp',
   url = 'https://montessoriskyeview.com/',
   type = 'website',

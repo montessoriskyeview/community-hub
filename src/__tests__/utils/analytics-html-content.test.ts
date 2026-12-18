@@ -5,6 +5,7 @@
 
 import fs from 'fs';
 import path from 'path';
+import { homeSeoDescription, homeSeoTitle } from '../../config/publicCopy';
 
 describe('HTML File Content Validation Tests', () => {
   let htmlContent: string;
@@ -29,8 +30,10 @@ describe('HTML File Content Validation Tests', () => {
 
   describe('Development Environment Handling', () => {
     it('should contain development title update logic', () => {
+      expect(htmlContent).toContain(`<title>${homeSeoTitle}</title>`);
+      expect(htmlContent).toContain(homeSeoDescription);
       expect(htmlContent).toContain(
-        "document.title = 'Montessori Skye View | Homeschool co-op in Skye Canyon (DEV)'"
+        `document.title = '${homeSeoTitle} (DEV)'`
       );
     });
 

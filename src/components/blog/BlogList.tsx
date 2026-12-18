@@ -127,19 +127,22 @@ const BlogList: React.FC<IBlogListProps> = ({
   }, [posts]);
 
   const filteredPosts = useMemo(() => {
-    return posts.filter(post => {
-      const matchesSearch =
-        post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        post.tags.some(tag =>
-          tag.toLowerCase().includes(searchTerm.toLowerCase())
-        );
+    return posts
+      .filter(post => {
+        const matchesSearch =
+          post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          post.tags.some(tag =>
+            tag.toLowerCase().includes(searchTerm.toLowerCase())
+          );
 
-      const matchesCategory =
-        !selectedCategory || post.category === selectedCategory;
+        const matchesCategory =
+          !selectedCategory || post.category === selectedCategory;
 
-      return matchesSearch && matchesCategory;
-    });
+        return matchesSearch && matchesCategory;
+      })
+      .slice()
+      .sort((a, b) => b.publishDate.localeCompare(a.publishDate));
   }, [posts, searchTerm, selectedCategory]);
 
   const paginatedPosts = useMemo(() => {

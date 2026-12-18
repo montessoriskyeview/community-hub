@@ -9,6 +9,7 @@ import {
   flexibleHoursFaqAnswer,
   questionsLine,
   privacySentence,
+  privateSchoolFaqAnswer,
   taxSentence,
   vettingFaqAnswer,
   workedExamplesSentence,
@@ -42,6 +43,12 @@ export const FaqView = () => {
         content={answer(
           'Families who homeschool in Nevada. We welcome preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. A tour is the next step.'
         )}
+        spacing="lg"
+      />
+
+      <CollapseContainer
+        title="Are you a private school?"
+        content={answer(privateSchoolFaqAnswer)}
         spacing="lg"
       />
 

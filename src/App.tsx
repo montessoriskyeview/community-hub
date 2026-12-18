@@ -444,6 +444,7 @@ const SiteFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 };
 
 function App() {
+  const [skipLinkVisible, setSkipLinkVisible] = useState(false);
   const theme = React.useMemo(
     () =>
       createTheme({
@@ -572,25 +573,15 @@ function App() {
         href="#main-content"
         style={{
           position: 'absolute',
-          left: '-10000px',
+          left: skipLinkVisible ? 'auto' : '-10000px',
           top: 'auto',
-          width: '1px',
-          height: '1px',
+          width: skipLinkVisible ? 'auto' : '1px',
+          height: skipLinkVisible ? 'auto' : '1px',
           overflow: 'hidden',
           zIndex: 9999,
         }}
-        onFocus={e => {
-          e.target.style.left = 'auto';
-          e.target.style.top = 'auto';
-          e.target.style.width = 'auto';
-          e.target.style.height = 'auto';
-        }}
-        onBlur={e => {
-          e.target.style.left = '-10000px';
-          e.target.style.top = 'auto';
-          e.target.style.width = '1px';
-          e.target.style.height = '1px';
-        }}
+        onFocus={() => setSkipLinkVisible(true)}
+        onBlur={() => setSkipLinkVisible(false)}
       >
         Skip to main content
       </a>

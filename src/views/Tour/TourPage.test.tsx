@@ -266,4 +266,34 @@ describe('Book a Tour page', () => {
     expect(await screen.findByText(TOUR_CONFIRMATION_SENTENCE)).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
+
+  it('highlights a field the server rejected and clears that note when it is edited', async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse(400, {
+        ok: false,
+        fields: { phone: tourFieldMessages.phone },
+      })
+    );
+    renderTour();
+    fillRequired();
+    fireEvent.focus(screen.getByLabelText('Your name (required)'));
+    fireEvent.focus(screen.getByLabelText('Phone (required)'));
+    await confirmSend();
+
+    expect(await screen.findByText(tourFieldMessages.phone)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Phone (required)'), {
+      target: { value: '7025550199' },
+    });
+    expect(screen.queryByText(tourFieldMessages.phone)).not.toBeInTheDocument();
+  });
+
+  it('tracks a call from the confirmation', async () => {
+    fetchMock.mockResolvedValue(jsonResponse(200, { ok: true }));
+    renderTour();
+    fillRequired();
+    await confirmSend();
+    const confirmation = await screen.findByTestId('tour-confirmation');
+    fireEvent.click(within(confirmation).getByRole('link', { name: phone }));
+    expect(confirmation).toHaveTextContent(TOUR_CONFIRMATION_SENTENCE);
+  });
 });

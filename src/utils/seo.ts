@@ -2,10 +2,13 @@
 import { PHONE_INTERNATIONAL } from '../components/shared/contactUtils';
 import {
   ageDescription,
-  area,
   email,
+  homeSeoDescription,
+  homeSeoImageAlt,
+  homeSeoKeywords,
+  homeSeoTitle,
   organizationName,
-  privacySentence,
+  organizationSeoDescription,
 } from '../config/publicCopy';
 
 export interface ISEOMetadata {
@@ -33,11 +36,9 @@ export interface IStructuredData {
 
 // Default SEO metadata for the site
 export const defaultSEO: ISEOMetadata = {
-  title: 'Montessori Skye View | Homeschool co-op in Skye Canyon',
-  description:
-    'Montessori homeschool co-op in Skye Canyon. Preschool-aged through 8th grade. Private campus in Northwest Las Vegas (89149).',
-  keywords:
-    'Montessori Skye View, homeschool co-op Las Vegas, Skye Canyon, preschool through 8th grade',
+  title: homeSeoTitle,
+  description: homeSeoDescription,
+  keywords: homeSeoKeywords,
   ogType: 'website',
   twitterCard: 'summary_large_image',
 };
@@ -97,8 +98,7 @@ const updateOpenGraph = (metadata: ISEOMetadata) => {
     {
       property: 'og:image:alt',
       content:
-        metadata.ogImageAlt ||
-        'Montessori Skye View — homeschool co-op in Skye Canyon',
+        metadata.ogImageAlt || homeSeoImageAlt,
     },
     { property: 'og:image:type', content: 'image/png' },
     {
@@ -204,7 +204,8 @@ export const generateOrganizationStructuredData = (): IStructuredData => {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     name: organizationName,
-    description: `${area} ${privacySentence}`,
+    alternateName: ['Montessori Skye View Learning Center', 'Skye View'],
+    description: organizationSeoDescription,
     url: 'https://montessoriskyeview.com',
     logo: 'https://montessoriskyeview.com/logo_192.webp',
     address: {
@@ -216,10 +217,17 @@ export const generateOrganizationStructuredData = (): IStructuredData => {
     },
     telephone: PHONE_INTERNATIONAL,
     email,
-    areaServed: {
-      '@type': 'City',
-      name: 'Las Vegas',
-    },
+    areaServed: [
+      { '@type': 'City', name: 'Las Vegas' },
+      { '@type': 'City', name: 'North Las Vegas' },
+      { '@type': 'Place', name: 'Northwest Las Vegas' },
+      { '@type': 'Place', name: 'Skye Canyon' },
+    ],
+    knowsAbout: [
+      'Montessori education',
+      'Homeschool cooperative',
+      'Alternative education',
+    ],
     serviceType: 'Montessori Education',
     ageRange: ageDescription,
   };

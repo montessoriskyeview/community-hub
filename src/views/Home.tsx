@@ -13,31 +13,18 @@ import {
   contributionSentence,
   flexibleHoursChartNote,
   flexibleHoursLine,
+  homeHeroTitle,
+  homeSearchParagraph,
   organizationName,
   privacySentence,
   scheduleRows,
   taxSentence,
 } from '../config/publicCopy';
-import campusPhoto294 from '../resources/images/location/variants/IMG_6887-294.webp';
-import campusPhoto588 from '../resources/images/location/variants/IMG_6887-588.webp';
-import campusPhoto882 from '../resources/images/location/variants/IMG_6887-882.webp';
-import campusPhoto1176 from '../resources/images/location/variants/IMG_6887-1176.webp';
-import campusPhoto1536 from '../resources/images/location/variants/IMG_6887-1536.webp';
-import campusPhoto2048 from '../resources/images/location/variants/IMG_6887-2048.webp';
-
-const campusPhotoSrcSet = [
-  `${campusPhoto294} 294w`,
-  `${campusPhoto588} 588w`,
-  `${campusPhoto882} 882w`,
-  `${campusPhoto1176} 1176w`,
-  `${campusPhoto1536} 1536w`,
-  `${campusPhoto2048} 2048w`,
-].join(', ');
-
-// Below 768px the card insets total 118px. Above that the photo is 570px wide,
-// except a narrow band just under 800px where the column has not reached its max.
-const campusPhotoSizes =
-  '(max-width: 768px) calc(100vw - 118px), (max-width: 799px) calc(100vw - 230px), 570px';
+import {
+  homeHeroImageSizes,
+  homeHeroImageSrc,
+  homeHeroImageSrcSet,
+} from './homeHeroImage';
 
 const cardStyle = {
   textAlign: 'left' as const,
@@ -57,14 +44,17 @@ export const Home = () => {
     <CanvasView>
       <ContentContainer variant="card" spacing="lg" style={cardStyle}>
         <img
-          srcSet={campusPhotoSrcSet}
-          sizes={campusPhotoSizes}
-          src={campusPhoto588}
+          srcSet={homeHeroImageSrcSet}
+          sizes={homeHeroImageSizes}
+          src={homeHeroImageSrc}
           alt="Children gathered on the lawn with a guide in front of the Skye Canyon campus"
           width={2048}
           height={1536}
-          fetchPriority="high"
+          loading="eager"
           decoding="async"
+          // React 18.2 ignores the camelCase fetchPriority prop, so Lighthouse
+          // never saw fetchpriority=high. The lowercase attribute is forwarded.
+          {...{ fetchpriority: 'high' }}
           style={{
             display: 'block',
             width: '100%',
@@ -76,13 +66,16 @@ export const Home = () => {
           }}
         />
         <Typography variant="h1" sx={{ fontSize: 'var(--text-4xl)', fontWeight: 700, marginTop: 'var(--spacing-lg)' }}>
-          Montessori homeschool co-op in Skye Canyon
+          {homeHeroTitle}
         </Typography>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}>
           Preschool-aged through 8th grade · Openings at every age · Northwest Las Vegas (89149)
         </Typography>
         <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
           A small, in-person learning community where homeschool moms teach, children learn hands-on and outdoors, and families grow together. Bring your kids, share your gifts, and let us coordinate the schedule.
+        </Typography>
+        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+          {homeSearchParagraph}
         </Typography>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 'var(--spacing-lg)' }}>
           <FormActionButton to="/tour" ctaLocation="home_hero" sx={buttonSx}>
