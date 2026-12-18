@@ -414,22 +414,25 @@ export const TeachBoard = ({ now }: { now?: Date }) => {
         </Button>
       )}
 
-      {selectionError && !confirming && (
-        <Alert
-          severity="error"
-          sx={{
-            position: 'fixed',
-            left: 16,
-            right: 16,
-            bottom: 156,
-            zIndex: 1500,
-            maxWidth: 480,
-            marginLeft: 'auto',
-          }}
-        >
-          {selectionError}
-        </Alert>
-      )}
+      {selectionError &&
+        !confirming &&
+        createPortal(
+          <Alert
+            severity="error"
+            sx={{
+              position: 'fixed',
+              left: 16,
+              right: 16,
+              bottom: 156,
+              zIndex: REQUEST_LAYER_Z,
+              maxWidth: 480,
+              marginLeft: 'auto',
+            }}
+          >
+            {selectionError}
+          </Alert>,
+          document.body
+        )}
       {selected.length > 0 &&
         !confirming &&
         !needsConsent &&

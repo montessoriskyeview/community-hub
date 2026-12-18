@@ -4,6 +4,8 @@ import { styled } from '@mui/material/styles';
 interface ContentContainerProps extends BoxProps {
   variant?: 'default' | 'card' | 'hero';
   spacing?: 'sm' | 'md' | 'lg';
+  /** Card lift on hover. Off for cards with fixed controls (e.g. teach hours). */
+  hoverLift?: boolean;
   children: React.ReactNode;
 }
 
@@ -64,10 +66,12 @@ const StyledContainer = styled(Box)<ContentContainerProps>`
   &:hover {
     ${props =>
       props.variant === 'card' &&
-      `
+      (props.hoverLift === false
+        ? `box-shadow: var(--shadow-lg);`
+        : `
       transform: translateY(-4px);
       box-shadow: var(--shadow-lg);
-    `}
+    `)}
   }
 
   @media (max-width: 768px) {
@@ -98,11 +102,12 @@ const StyledContainer = styled(Box)<ContentContainerProps>`
 export const ContentContainer = ({
   variant = 'default',
   spacing = 'md',
+  hoverLift = true,
   children,
   ...props
 }: ContentContainerProps) => {
   return (
-    <StyledContainer variant={variant} spacing={spacing} {...props}>
+    <StyledContainer variant={variant} spacing={spacing} hoverLift={hoverLift} {...props}>
       {children}
     </StyledContainer>
   );

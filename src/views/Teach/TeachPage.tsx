@@ -55,7 +55,7 @@ export const TeachPage = () => {
         <TeachScreeningForm />
       </ContentContainer>
 
-      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
+      <ContentContainer variant="card" spacing="lg" hoverLift={false} style={cardStyle}>
         <Typography variant="h2" sx={{ fontSize: 'var(--text-2xl)', fontWeight: 700 }}>
           {teachPageContent.hoursTitle}
         </Typography>
