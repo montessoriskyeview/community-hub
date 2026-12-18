@@ -28,12 +28,14 @@ jest.mock('../../webmcp/tourTools', () => {
 const submitMock = submitTourRequest as jest.MockedFunction<typeof submitTourRequest>;
 
 const handlers = () =>
-  (global as {
-    __tourHandlers: {
-      apply: (input: Record<string, unknown>) => { status: string };
-      send: () => Promise<{ sent: boolean; error?: string }>;
-    };
-  }).__tourHandlers;
+  (
+    global as unknown as {
+      __tourHandlers: {
+        apply: (input: Record<string, unknown>) => { status: string };
+        send: () => Promise<{ sent: boolean; error?: string }>;
+      };
+    }
+  ).__tourHandlers;
 
 describe('tour request tools', () => {
   beforeEach(() => {

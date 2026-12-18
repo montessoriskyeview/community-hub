@@ -46,9 +46,11 @@ function metaContent(attribute: 'name' | 'property', key: string): string | null
 }
 
 function clearHeadMeta(): void {
-  for (const node of document.head.querySelectorAll('meta, link[rel="canonical"]')) {
+  // Meta and canonical tags are appended to document.head, which Testing Library does not query.
+  // eslint-disable-next-line testing-library/no-node-access
+  document.head.querySelectorAll('meta, link[rel="canonical"]').forEach(node => {
     node.remove();
-  }
+  });
 }
 
 const robots = () => metaContent('name', 'robots');

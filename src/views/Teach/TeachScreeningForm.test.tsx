@@ -24,12 +24,14 @@ jest.mock('../../webmcp/teachTools', () => {
 const submitScreeningMock = submitScreening as jest.MockedFunction<typeof submitScreening>;
 
 const handlers = () =>
-  (global as {
-    __teachHandlers: {
-      apply: (input: Record<string, unknown>) => { status: string; error?: string };
-      send: () => Promise<{ sent: boolean; error?: string }>;
-    };
-  }).__teachHandlers;
+  (
+    global as unknown as {
+      __teachHandlers: {
+        apply: (input: Record<string, unknown>) => { status: string; error?: string };
+        send: () => Promise<{ sent: boolean; error?: string }>;
+      };
+    }
+  ).__teachHandlers;
 
 const renderForm = () =>
   render(

@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { teachPageContent } from '../../i18n/pages/teach';
 import { fetchBoard, fetchLeaderboard } from '../../teach/api';
+import { BoardView } from '../../teach/types';
 import { TeachRecord } from './TeachRecord';
 
 jest.mock('../../teach/config', () => ({
@@ -29,6 +30,17 @@ const renderRecord = () =>
     </MemoryRouter>
   );
 
+const boardWithMine = (mine: BoardView['mine']): BoardView => ({
+  weekStart: '2026-12-14',
+  days: [],
+  prevWeek: null,
+  nextWeek: null,
+  coverage: [],
+  requests: [],
+  leaderboard: [],
+  mine,
+});
+
 describe('contribution hours', () => {
   beforeEach(() => {
     (global as { __teachName?: string }).__teachName = 'Ada Lovelace';
@@ -44,9 +56,9 @@ describe('contribution hours', () => {
         { family: 'Nguyen', hours: 1.5 },
       ],
     });
-    fetchBoardMock.mockResolvedValue({
-      mine: { confirmedHours: 2, pendingHours: 0.5, claims: [] },
-    } as Awaited<ReturnType<typeof fetchBoard>>);
+    fetchBoardMock.mockResolvedValue(
+      boardWithMine({ confirmedHours: 2, pendingHours: 0.5, claims: [] })
+    );
 
     renderRecord();
 
