@@ -28,10 +28,10 @@ import {
 
 const cardStyle = {
   textAlign: 'left' as const,
-  background: 'var(--white)',
-  color: 'var(--text-dark)',
-  border: '3px solid var(--primary-blue)',
-  boxShadow: 'var(--shadow-lg)',
+  background: 'var(--color-background)',
+  color: 'var(--color-text)',
+  border: '1px solid var(--color-decorative-1)',
+  boxShadow: 'none',
 };
 
 const buttonSx = {
@@ -62,7 +62,7 @@ export const Home = () => {
             maxHeight: 420,
             aspectRatio: '2048 / 1536',
             borderRadius: 'var(--radius-md)',
-            objectFit: 'cover',
+            objectFit: 'contain',
           }}
         />
         <Typography variant="h1" sx={{ fontSize: 'var(--text-4xl)', fontWeight: 700, marginTop: 'var(--spacing-lg)' }}>

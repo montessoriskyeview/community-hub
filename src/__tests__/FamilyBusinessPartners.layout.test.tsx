@@ -40,10 +40,9 @@ describe('Family Business Partners layout with listings', () => {
         selector: 'p',
       })
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: email })).toHaveAttribute(
-      'href',
-      createEmailLink()
-    );
+    screen.getAllByRole('link', { name: email }).forEach(link => {
+      expect(link).toHaveAttribute('href', createEmailLink());
+    });
     expect(screen.queryByRole('link', { name: /become a sponsor/i })).not.toBeInTheDocument();
     expect(
       screen.queryByRole('heading', { name: exampleSponsor.businessName })

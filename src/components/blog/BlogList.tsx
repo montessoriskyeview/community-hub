@@ -193,7 +193,7 @@ const BlogList: React.FC<IBlogListProps> = ({
           <Typography
             variant="overline"
             color="primary"
-            sx={{ mb: 1, fontWeight: 600 }}
+            sx={{ mb: 1, fontWeight: 700 }}
           >
             {post.category}
           </Typography>
@@ -203,7 +203,7 @@ const BlogList: React.FC<IBlogListProps> = ({
             component="h3"
             sx={{
               mb: 2,
-              fontWeight: 600,
+              fontWeight: 700,
               lineHeight: 1.3,
               display: '-webkit-box',
               WebkitLineClamp: 2,

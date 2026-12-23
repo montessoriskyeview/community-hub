@@ -13,11 +13,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-lg);
-  background: var(--white);
-  color: var(--text-dark);
-  border: 3px solid var(--primary-blue);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-decorative-1);
+  border-radius: 4px;
+  box-shadow: none;
   padding: var(--spacing-xl) var(--spacing-md);
 }
 
@@ -34,8 +34,9 @@
 }
 
 .tour-kicker {
-  font-weight: 600;
-  color: var(--primary-blue);
+  font-weight: 700;
+  font-family: var(--font-practical);
+  color: var(--color-text);
 }
 
 .tour-heading,
@@ -84,7 +85,7 @@
 }
 
 .tour-label {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .tour-input,
@@ -93,11 +94,11 @@
   width: 100%;
   min-height: 44px;
   padding: 1rem;
-  border: 2px solid var(--text-light);
-  border-radius: var(--radius-md);
-  background: var(--white);
-  color: var(--text-dark);
-  font-family: var(--font-body);
+  border: 2px solid var(--color-text);
+  border-radius: 4px;
+  background: var(--input-background);
+  color: var(--color-text);
+  font-family: var(--font-practical);
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -114,12 +115,13 @@
 .tour-button:focus,
 .tour-confirm:focus,
 .tour-confirm-edit:focus {
-  outline: 3px solid var(--primary-blue);
+  outline: 3px solid var(--color-text);
   outline-offset: 2px;
 }
 
 .tour-input-invalid {
-  border-color: #b91c1c;
+  border-color: var(--color-text);
+  border-style: dashed;
 }
 
 .tour-choices {
@@ -133,13 +135,14 @@
   align-items: center;
   gap: 0.75rem;
   min-height: 44px;
-  font-weight: 500;
+  font-weight: 400;
+  font-family: var(--font-practical);
 }
 
 .tour-choice input {
   width: 1.25rem;
   height: 1.25rem;
-  accent-color: var(--primary-blue);
+  accent-color: var(--color-text);
 }
 
 .tour-button {
@@ -148,23 +151,27 @@
   margin-top: var(--spacing-sm);
   padding: 1rem 2rem;
   border: 0;
-  border-radius: var(--radius-full);
-  background: var(--primary-blue);
-  color: var(--white);
-  font-family: var(--font-primary);
+  border-radius: 4px;
+  background: var(--color-text);
+  color: var(--color-background);
+  font-family: var(--font-practical);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.5;
   cursor: pointer;
 }
 
 .tour-button:hover {
-  background: #1d4ed8;
+  background: var(--color-text);
+  text-decoration: underline;
 }
 
 .tour-button:disabled {
-  cursor: wait;
-  opacity: 0.75;
+  cursor: not-allowed;
+  opacity: 1;
+  color: var(--color-text);
+  background: var(--color-background);
+  border: 2px dashed var(--color-text);
 }
 
 .tour-alert,
@@ -175,25 +182,26 @@
   margin: 0;
   padding: var(--spacing-md);
   border-radius: var(--radius-md);
-  background: var(--white);
-  color: var(--text-dark);
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
 .tour-alert {
-  border: 3px solid #b91c1c;
+  border: 2px dashed var(--color-text);
 }
 
 .tour-success {
-  border: 3px solid var(--primary-green);
+  border: 2px solid var(--color-text);
 }
 
 .tour-field-error {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .tour-contact-link {
-  color: var(--primary-blue);
-  font-weight: 600;
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 .tour-contact-link:hover,
@@ -215,7 +223,7 @@
 .tour-confirm-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(31, 41, 55, 0.55);
+  background: var(--color-text);
 }
 
 .tour-confirm {
@@ -227,11 +235,11 @@
   width: min(100%, 32rem);
   margin: auto;
   padding: var(--spacing-xl) var(--spacing-md);
-  border: 3px solid var(--primary-blue);
-  border-radius: var(--radius-lg);
-  background: var(--white);
-  color: var(--text-dark);
-  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-decorative-1);
+  border-radius: 4px;
+  background: var(--color-background);
+  color: var(--color-text);
+  box-shadow: none;
 }
 
 .tour-confirm-list {
@@ -247,9 +255,9 @@
   gap: 0.5rem;
   margin: 0;
   padding: var(--spacing-md);
-  border: 2px solid var(--medium-gray);
-  border-radius: var(--radius-md);
-  background: var(--cloud-white);
+  border: 1px solid var(--color-decorative-1);
+  border-radius: 4px;
+  background: var(--color-background);
 }
 
 .tour-confirm-label {
@@ -257,7 +265,7 @@
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.5;
-  color: var(--primary-blue);
+  color: var(--color-text);
 }
 
 .tour-confirm-value {
@@ -278,13 +286,13 @@
 .tour-confirm-edit {
   min-height: 44px;
   padding: 1rem 2rem;
-  border: 2px solid var(--primary-blue);
-  border-radius: var(--radius-full);
-  background: var(--white);
-  color: var(--primary-blue);
-  font-family: var(--font-primary);
+  border: 2px solid var(--color-text);
+  border-radius: 4px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-practical);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.5;
   cursor: pointer;
 }
@@ -301,8 +309,9 @@
 
 .tour-confirm-edit:disabled,
 .tour-confirm-actions .tour-button:disabled {
-  cursor: wait;
-  opacity: 0.75;
+  cursor: not-allowed;
+  opacity: 1;
+  border-style: dashed;
 }
 
 .tour-sr-only {

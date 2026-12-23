@@ -3,23 +3,22 @@ import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { PrivacyNotice } from '../components/shared/PrivacyNotice';
 import { FormActionButton } from '../components/shared/FormActionButton';
 import { ContentContainer } from '../components/shared/ContentContainer';
+import { NextStep } from '../components/shared/NextStep';
 import { Typography } from '../components/shared/Typography';
+import {
+  pageBodySx,
+  pageButtonSx,
+  pageCardStyle,
+  pageH1Sx,
+  pageH2Sx,
+} from '../components/shared/pageStyles';
 import { getNextActiveEnrollmentPeriod } from '../i18n/entities/enrollments';
 import { trackEnrollmentSelect } from '../utils/analytics';
 import { registrationPageContent } from '../i18n/pages/registration';
 import { nonDiscriminationPolicy } from '../config/nonDiscriminationPolicy';
 
-const cardStyle = {
-  textAlign: 'left' as const,
-  background: 'var(--white)',
-  color: 'var(--text-dark)',
-  border: '3px solid var(--primary-blue)',
-  boxShadow: 'var(--shadow-lg)',
-};
-
 const buttonSx = {
-  minHeight: 44,
-  padding: '16px 32px',
+  ...pageButtonSx,
   alignSelf: 'flex-start' as const,
   marginTop: 'var(--spacing-lg)',
 };
@@ -42,26 +41,11 @@ export const Registration = () => {
 
   return (
     <CanvasView>
-      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
-        <Typography
-          variant="h1"
-          sx={{
-            color: 'var(--text-dark)',
-            fontWeight: 700,
-            fontSize: 'var(--text-4xl)',
-          }}
-        >
+      <ContentContainer variant="card" spacing="lg" style={pageCardStyle}>
+        <Typography variant="h1" sx={pageH1Sx}>
           {registrationPageContent.heroTitle}
         </Typography>
-        <Typography
-          variant="body1"
-          sx={{
-            color: 'var(--text-dark)',
-            fontSize: '1rem',
-            lineHeight: 1.5,
-            marginTop: 'var(--spacing-lg)',
-          }}
-        >
+        <Typography variant="body1" sx={pageBodySx}>
           {registrationPageContent.heroDescription}
         </Typography>
         <FormActionButton to="/tour" ctaLocation="registration" sx={buttonSx}>
@@ -69,20 +53,17 @@ export const Registration = () => {
         </FormActionButton>
       </ContentContainer>
 
-      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
-        <Typography variant="h2" sx={{ fontWeight: 700, fontSize: 'var(--text-2xl)' }}>
+      <ContentContainer variant="card" spacing="lg" style={pageCardStyle}>
+        <Typography variant="h2" sx={pageH2Sx}>
           {registrationPageContent.enrollmentTitle}
         </Typography>
-        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+        <Typography variant="body1" sx={pageBodySx}>
           {registrationPageContent.ageLine}
         </Typography>
-        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+        <Typography variant="body1" sx={pageBodySx}>
           {registrationPageContent.ageBandsLabel}: {registrationPageContent.ageBands}
         </Typography>
-        <Typography
-          variant="h3"
-          sx={{ marginTop: 'var(--spacing-lg)', fontWeight: 700, fontSize: 'var(--text-xl)' }}
-        >
+        <Typography variant="h2" sx={{ ...pageH2Sx, fontSize: 'var(--text-2xl)', marginTop: 'var(--spacing-lg)' }}>
           {registrationPageContent.scheduleLabel}
         </Typography>
         <ul style={{ margin: '24px 0 0', paddingLeft: '1.25rem', lineHeight: 1.5 }}>
@@ -95,10 +76,16 @@ export const Registration = () => {
         <Typography
           id="enrollment-form-note"
           variant="body1"
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5, fontWeight: 600 }}
+          sx={{ ...pageBodySx, fontWeight: 700 }}
         >
           {registrationPageContent.googleSignInWarning}
         </Typography>
+        {currentEnrollmentPeriod.href && (
+          <Typography variant="body1" sx={pageBodySx}>
+            Enrollment form:{' '}
+            <a href={currentEnrollmentPeriod.href}>{currentEnrollmentPeriod.href}</a>
+          </Typography>
+        )}
         <Button
           component="a"
           href={currentEnrollmentPeriod.href}
@@ -112,46 +99,36 @@ export const Registration = () => {
         <PrivacyNotice />
       </ContentContainer>
 
-      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
-        <Typography variant="h2" sx={{ fontWeight: 700, fontSize: 'var(--text-2xl)' }}>
+      <ContentContainer variant="card" spacing="lg" style={pageCardStyle}>
+        <Typography variant="h2" sx={pageH2Sx}>
           {registrationPageContent.processTitle}
         </Typography>
-        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+        <Typography variant="body1" sx={pageBodySx}>
           {registrationPageContent.processDescription}
         </Typography>
       </ContentContainer>
 
-      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
-        <Typography variant="h2" sx={{ fontWeight: 700, fontSize: 'var(--text-2xl)' }}>
+      <ContentContainer variant="card" spacing="lg" style={pageCardStyle}>
+        <Typography variant="h2" sx={pageH2Sx}>
           {registrationPageContent.joinTitle}
         </Typography>
-        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
+        <Typography variant="body1" sx={pageBodySx}>
           {registrationPageContent.joinDescription}
         </Typography>
-        <FormActionButton to="/tour" ctaLocation="registration" sx={buttonSx}>
-          Book a tour
-        </FormActionButton>
       </ContentContainer>
 
-      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
-        <Typography variant="h2" sx={{ fontWeight: 700, fontSize: 'var(--text-2xl)' }}>
+      <ContentContainer variant="card" spacing="lg" style={pageCardStyle}>
+        <Typography variant="h2" sx={pageH2Sx}>
           {nonDiscriminationPolicy.noticeTitle}
         </Typography>
         {nonDiscriminationPolicy.fullStatement.map(statement => (
-          <Typography
-            key={statement}
-            variant="body1"
-            sx={{
-              color: 'var(--text-dark)',
-              fontSize: '1rem',
-              lineHeight: 1.5,
-              marginTop: 'var(--spacing-lg)',
-            }}
-          >
+          <Typography key={statement} variant="body1" sx={pageBodySx}>
             {statement}
           </Typography>
         ))}
       </ContentContainer>
+
+      <NextStep track="family" ctaLocation="registration" />
     </CanvasView>
   );
 };

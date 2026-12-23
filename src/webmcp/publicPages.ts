@@ -24,6 +24,7 @@ const PRIVATE_PAGE_PATHS = [
   '/teach/review',
   '/teach/storage',
   '/teach/record',
+  '/style-guide',
 ] as const;
 
 export const isPrivatePage = (pathname: string): boolean =>

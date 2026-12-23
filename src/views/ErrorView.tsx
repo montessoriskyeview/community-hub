@@ -33,7 +33,7 @@ export function ErrorPage() {
           component="h2"
           sx={{
             fontSize: { xs: '1.5rem', md: '2rem' },
-            fontWeight: 600,
+            fontWeight: 700,
             color: 'var(--text-dark)',
             marginBottom: 2,
           }}
@@ -70,13 +70,14 @@ export function ErrorPage() {
             size="large"
             startIcon={<HomeIcon />}
             sx={{
-              backgroundColor: 'var(--primary-blue)',
-              color: 'white',
+              backgroundColor: 'var(--color-text)',
+              color: 'var(--color-background)',
               padding: '12px 24px',
               fontSize: 'var(--text-base)',
-              fontWeight: 600,
+              fontWeight: 700,
               '&:hover': {
-                backgroundColor: '#1D4ED8',
+                backgroundColor: 'var(--color-text)',
+                textDecoration: 'underline',
                 transform: 'translateY(-2px)',
               },
             }}
@@ -94,10 +95,10 @@ export function ErrorPage() {
               color: 'var(--primary-blue)',
               padding: '12px 24px',
               fontSize: 'var(--text-base)',
-              fontWeight: 600,
+              fontWeight: 700,
               '&:hover': {
                 backgroundColor: 'var(--primary-blue)',
-                color: 'white',
+                color: 'var(--color-background)',
                 transform: 'translateY(-2px)',
               },
             }}

@@ -9,9 +9,10 @@ export const StatusBanner = () => (
     style={{
       margin: 0,
       padding: '24px',
-      background: 'var(--cloud-white)',
-      color: 'var(--text-dark)',
-      borderBottom: '1px solid var(--medium-gray)',
+      background: 'var(--color-background)',
+      color: 'var(--color-text)',
+      borderBottom: '1px solid var(--color-decorative-1)',
+      fontFamily: 'var(--font-practical)',
       fontSize: '1rem',
       lineHeight: 1.5,
       textAlign: 'left',

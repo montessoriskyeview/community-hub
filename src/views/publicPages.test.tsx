@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { nonDiscriminationPolicy } from '../config/nonDiscriminationPolicy';
 import {
@@ -28,6 +28,10 @@ import { Philosophy } from './Philosophy';
 import { Registration } from './Registration';
 import { Review } from './Review';
 
+jest.mock('../teach/api', () => ({
+  fetchLeaderboard: jest.fn().mockResolvedValue({ leaderboard: [] }),
+}));
+
 const renderPage = (page: JSX.Element) =>
   render(<MemoryRouter>{page}</MemoryRouter>);
 
@@ -40,6 +44,7 @@ describe('public visit pages', () => {
     expect(screen.getByText(privacySentence)).toBeInTheDocument();
     expect(screen.getByText(TOUR_CONFIRMATION_SENTENCE)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Book a tour' })).toHaveAttribute('href', '/tour');
+    expect(screen.getByRole('link', { name: 'Teach with us' })).toHaveAttribute('href', '/teach');
     expect(document.body.textContent).not.toMatch(/\b(tuition|fee|billing)\b/i);
   });
 
@@ -48,6 +53,7 @@ describe('public visit pages', () => {
     expect(screen.getByRole('heading', { level: 1, name: locationContent.heroTitle })).toBeInTheDocument();
     expect(screen.getByText(locationContent.heroDescription)).toBeInTheDocument();
     expect(screen.getByText(privacySentence)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Book a tour' })).toHaveAttribute('href', '/tour');
   });
 
   it('answers who teaches, what a family contributes, and the tax status', () => {
@@ -55,31 +61,34 @@ describe('public visit pages', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Frequently asked questions' })
     ).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Who teaches my child/ }));
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Who teaches my child, and how are they vetted?' })
+    ).toBeInTheDocument();
     expect(screen.getByText(vettingFaqAnswer)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /What does a family contribute/ }));
     expect(screen.getByText(contributionSentence)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Can hours be different/ }));
     expect(screen.getByText(flexibleHoursFaqAnswer)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /tax-deductible/ }));
     expect(screen.getByText(taxSentence)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Book a tour' })).toHaveAttribute('href', '/tour');
+    expect(screen.getByRole('link', { name: 'Teach with us' })).toHaveAttribute('href', '/teach');
   });
 
   it('offers registration and enrollment without a street address', () => {
     renderPage(<Registration />);
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(document.body.textContent).toMatch(/tour/i);
+    expect(screen.getAllByRole('link', { name: 'Book a tour' }).length).toBeGreaterThan(0);
 
     renderPage(<Enrollments />);
     expect(document.body.textContent).toMatch(/enroll/i);
     expect(document.body.textContent).not.toMatch(/\b(tuition|fee)\b/i);
+    expect(screen.getAllByRole('link', { name: 'Book a tour' }).length).toBeGreaterThan(0);
   });
 
   it('states the cooperative philosophy and the nondiscrimination notice', () => {
     renderPage(<Philosophy />);
     expect(screen.getByText(philosophyContent.introTitle)).toBeInTheDocument();
     expect(screen.getByText(philosophyContent.joinText)).toBeInTheDocument();
+    expect(screen.getByText(philosophyContent.differenceItems[0])).toBeInTheDocument();
 
     renderPage(<NonDiscriminationPolicy />);
     expect(screen.getByRole('heading', { name: nonDiscriminationPolicy.noticeTitle })).toBeInTheDocument();
@@ -105,7 +114,8 @@ describe('public visit pages', () => {
     expect(screen.getByRole('heading', { name: parentInvolvementContent.heroTitle })).toBeInTheDocument();
     expect(screen.getByText(parentInvolvementContent.heroDescription)).toBeInTheDocument();
     expect(screen.getByText(/20 hours of volunteer work per semester/)).toBeInTheDocument();
-    expect(screen.getByText('🎨 Classroom Assistant')).toBeInTheDocument();
+    expect(screen.getByText('Classroom Assistant')).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Teach with us' }).length).toBeGreaterThan(0);
 
     renderPage(<Accessibility />);
     expect(screen.getByRole('heading', { name: 'Accessibility Statement' })).toBeInTheDocument();

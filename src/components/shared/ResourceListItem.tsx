@@ -92,11 +92,11 @@ export const ResourceListItem: React.FC<IResourceListItemProps> = ({
             top: '-8px',
             left: '16px',
             backgroundColor: categoryColor,
-            color: 'white',
+            color: 'var(--color-background)',
             padding: '2px 8px',
             borderRadius: '12px',
             fontSize: 'var(--text-xs)',
-            fontWeight: 600,
+            fontWeight: 700,
             zIndex: 1,
             boxShadow: 'var(--shadow-sm)',
           }}
@@ -173,7 +173,7 @@ export const ResourceListItem: React.FC<IResourceListItemProps> = ({
         <ChevronRight
           sx={{
             fontSize: 'var(--text-xl)',
-            fontWeight: 600,
+            fontWeight: 700,
           }}
         />
       </Box>

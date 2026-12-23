@@ -32,7 +32,7 @@ export const NestedListItem: React.FC<NestedListItemProps> = ({
       <Typography
         variant="body1"
         sx={{
-          fontWeight: 600,
+          fontWeight: 700,
           color: 'var(--text-dark)',
           marginBottom: 'var(--spacing-xs)',
           lineHeight: 'var(--leading-relaxed)',

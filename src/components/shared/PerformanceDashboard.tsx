@@ -201,7 +201,7 @@ export const PerformanceDashboard: React.FC<IPerformanceDashboardProps> = ({
                       )}`}
                       color={color}
                       size="small"
-                      style={{ fontWeight: 600 }}
+                      style={{ fontWeight: 700 }}
                     />
                     <Typography
                       variant="caption"

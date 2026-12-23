@@ -7,7 +7,7 @@
 
 .privacy-notice-copy {
   margin: 0;
-  color: var(--text-dark);
+  color: var(--color-text);
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -17,9 +17,10 @@
   align-items: center;
   min-height: 44px;
   padding: 8px 4px;
-  color: var(--primary-blue);
+  color: var(--color-text);
   font-size: 1rem;
   font-weight: 700;
+  font-family: var(--font-practical);
   line-height: 1.5;
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -27,8 +28,9 @@
 
 .privacy-notice-link:hover,
 .privacy-notice-link:focus {
-  color: #1d4ed8;
-  outline: 3px solid var(--primary-blue);
+  color: var(--color-text);
+  text-decoration-thickness: 2px;
+  outline: 3px solid var(--color-text);
   outline-offset: 2px;
 }
 
@@ -40,11 +42,11 @@
 
 .privacy-notice-on-dark .privacy-notice-copy,
 .privacy-notice-on-dark .privacy-notice-link {
-  color: #ffffff;
+  color: var(--color-text);
 }
 
 .privacy-notice-on-dark .privacy-notice-link:hover,
 .privacy-notice-on-dark .privacy-notice-link:focus {
-  color: #ffffff;
-  outline-color: #ffffff;
+  color: var(--color-text);
+  outline-color: var(--color-text);
 }

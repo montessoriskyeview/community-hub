@@ -15,7 +15,7 @@ import {
   PRIMARY_NAVIGATION_ITEMS,
 } from '../../i18n/site/navigation';
 import { organizationName } from '../../config/publicCopy';
-import logo from '../../resources/images/location/logo_192.webp';
+import logo from '../../resources/images/location/logo.webp';
 
 const drawerWidth = 240;
 
@@ -26,9 +26,10 @@ interface AppBarProps extends MuiAppBarProps {
 export const StyledAppBar = styled(MuiAppBar, {
   shouldForwardProp: prop => prop !== 'open',
 })<AppBarProps>(({ theme, open }) => ({
-  backgroundColor: 'var(--white)', // Ensure white background for proper contrast
-  color: 'var(--text-dark)', // Use theme text color
-  boxShadow: 'var(--shadow-sm)', // Add subtle shadow
+  backgroundColor: 'var(--header-background)',
+  color: 'var(--color-text)',
+  boxShadow: 'none',
+  borderBottom: '1px solid var(--color-decorative-1)',
   borderRadius: 0,
   transition: theme.transitions.create(['margin', 'width'], {
     easing: theme.transitions.easing.sharp,
@@ -111,10 +112,11 @@ export const AppBar = () => {
             }}
           >
             <img
+              className="site-logo"
               src={logo}
               alt=""
-              width={32}
-              height={32}
+              width={250}
+              height={264}
             />
             <Typography
               variant="h6"
@@ -122,7 +124,8 @@ export const AppBar = () => {
               sx={{
                 fontWeight: 700,
                 color: 'var(--text-dark)',
-                fontSize: { xs: '1rem', sm: '1.25rem' },
+                fontFamily: 'var(--font-practical)',
+                fontSize: '1rem',
                 whiteSpace: 'nowrap',
                 marginBottom: 0
               }}
@@ -142,7 +145,13 @@ export const AppBar = () => {
               component={Link}
               to={item.path}
               onClick={handleInPageHashClick(item.path)}
-              sx={{ minHeight: 44, color: 'var(--text-dark)' }}
+              sx={{
+                minHeight: 44,
+                color: 'var(--color-text)',
+                fontFamily: 'var(--font-practical)',
+                textDecoration: 'none',
+                '&:hover, &:focus-visible': { textDecoration: 'underline' },
+              }}
             >
               {item.text}
             </Button>

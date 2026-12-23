@@ -2,7 +2,6 @@ import React, { Suspense, useEffect, useState } from 'react';
 import {
   CssBaseline,
   ThemeProvider,
-  createTheme,
   CircularProgress,
   Box,
 } from '@mui/material';
@@ -29,6 +28,8 @@ import { Home } from './views/Home';
 import { useQueryParams } from './hooks/useQueryParams';
 import { performanceOptimizer } from './utils/performance';
 import { TOUR_LEGACY_ROUTE, TOUR_ROUTE } from './tour/copy';
+import { applySeasonalPalette, readAppliedPaletteId } from './theme/applySeasonalPalette';
+import { createAppTheme } from './theme/createAppTheme';
 import './site-frame.css';
 
 // Other routes stay in their own chunks. Home is part of the first script.
@@ -157,6 +158,11 @@ const TeachRecord = React.lazy(() =>
   }))
 );
 const TourPage = React.lazy(() => import('./views/Tour/TourPage'));
+const StyleGuidePage = React.lazy(() =>
+  import('./views/StyleGuide/StyleGuidePage').then(module => ({
+    default: module.StyleGuidePage,
+  }))
+);
 
 const defaultRobots = (): string => {
   const host = window.location.hostname;
@@ -180,7 +186,7 @@ const LoadingSpinner = () => (
     <CircularProgress
       size={48}
       sx={{
-        color: '#2563EB',
+        color: 'var(--color-text)',
         '& .MuiCircularProgress-circle': {
           strokeLinecap: 'round',
         },
@@ -394,6 +400,14 @@ const SEOUpdater: React.FC = () => {
         url: '/teach/record',
       };
       break;
+    case '/style-guide':
+      seoConfig = {
+        title: 'Style guide',
+        description: 'Internal catalog of website styles.',
+        keywords: '',
+        url: '/style-guide',
+      };
+      break;
     case '/blog':
       seoConfig = {
         title: 'Learning Insights & Resources | Montessori Skye View',
@@ -410,7 +424,10 @@ const SEOUpdater: React.FC = () => {
   }
 
   const isPrivatePractice =
-    path === '/chess' || path === '/teach/review' || path === '/teach/storage';
+    path === '/chess' ||
+    path === '/teach/review' ||
+    path === '/teach/storage' ||
+    path === '/style-guide';
 
   return (
     <SEO
@@ -445,118 +462,12 @@ const SiteFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
 function App() {
   const [skipLinkVisible, setSkipLinkVisible] = useState(false);
-  const theme = React.useMemo(
-    () =>
-      createTheme({
-        palette: {
-          mode: 'light',
-          text: {
-            primary: '#1F2937', // Dark gray - 12.6:1 on white ✅
-            secondary: '#374151', // Darker gray - 8.2:1 on white ✅ (was #4B5563)
-          },
-          primary: {
-            main: '#2563EB', // Darker blue - 7.1:1 on white ✅ (was #4BB4DE)
-            contrastText: '#FFFFFF', // White text on primary ✅
-          },
-          secondary: {
-            main: '#7C3AED', // Darker purple - 7.0:1 on white ✅ (was #9B6DFF)
-            contrastText: '#FFFFFF', // White text on secondary ✅
-          },
-          background: {
-            default: '#F9FAFB',
-            paper: '#FFFFFF',
-          },
-          // Add custom colors for better contrast
-          success: {
-            main: '#059669', // Darker green - 7.0:1 on white ✅ (was #7ED957)
-            contrastText: '#FFFFFF',
-          },
-          warning: {
-            main: '#D97706', // Darker yellow - 7.0:1 on white ✅ (was #FFD93D)
-            contrastText: '#FFFFFF',
-          },
-          error: {
-            main: '#DC2626', // Darker red - 7.0:1 on white ✅ (was #FF6B6B)
-            contrastText: '#FFFFFF',
-          },
-        },
-        typography: {
-          fontFamily: '"Nunito", sans-serif',
-          h1: {
-            fontFamily: '"Quicksand", sans-serif',
-            color: '#1F2937', // 12.6:1 on white ✅
-          },
-          h2: {
-            fontFamily: '"Quicksand", sans-serif',
-            color: '#1F2937', // 12.6:1 on white ✅
-          },
-          h3: {
-            fontFamily: '"Quicksand", sans-serif',
-            color: '#1F2937', // 12.6:1 on white ✅
-          },
-          h4: {
-            fontFamily: '"Quicksand", sans-serif',
-            color: '#1F2937', // 12.6:1 on white ✅
-          },
-          h5: {
-            fontFamily: '"Quicksand", sans-serif',
-            color: '#1F2937', // 12.6:1 on white ✅
-          },
-          h6: {
-            fontFamily: '"Quicksand", sans-serif',
-            color: '#1F2937', // 12.6:1 on white ✅
-          },
-          body1: {
-            color: '#1F2937', // 12.6:1 on white ✅
-          },
-          body2: {
-            color: '#374151', // 8.2:1 on white ✅ (was #4B5563)
-          },
-        },
-        components: {
-          MuiButton: {
-            styleOverrides: {
-              root: {
-                borderRadius: '9999px',
-                textTransform: 'none',
-                fontFamily: '"Quicksand", sans-serif',
-                fontWeight: 600,
-                '&:focus': {
-                  outline: '2px solid #2563EB', // Updated to match new primary
-                  outlineOffset: '2px',
-                },
-              },
-            },
-          },
-          MuiPaper: {
-            styleOverrides: {
-              root: {
-                borderRadius: '16px',
-              },
-            },
-          },
-          MuiLink: {
-            styleOverrides: {
-              root: {
-                color: '#2563EB', // Darker blue for better contrast
-                '&:focus': {
-                  outline: '2px solid #2563EB',
-                  outlineOffset: '2px',
-                },
-              },
-            },
-          },
-          MuiChip: {
-            styleOverrides: {
-              root: {
-                fontWeight: 600,
-              },
-            },
-          },
-        },
-      }),
-    []
-  );
+  const [paletteId, setPaletteId] = useState(readAppliedPaletteId);
+  const theme = React.useMemo(() => createAppTheme(paletteId), [paletteId]);
+
+  useEffect(() => {
+    setPaletteId(applySeasonalPalette());
+  }, []);
 
   useEffect(() => {
     const initializePerformance = async () => {
@@ -643,6 +554,7 @@ function App() {
                 <Route path="/teach/review" element={<TeachReview />} />
                 <Route path="/teach/storage" element={<TeachStorage />} />
                 <Route path={TOUR_ROUTE} element={<TourPage />} />
+                <Route path="/style-guide" element={<StyleGuidePage />} />
                 <Route
                   path={TOUR_LEGACY_ROUTE}
                   element={<Navigate to={TOUR_ROUTE} replace />}

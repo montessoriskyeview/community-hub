@@ -28,20 +28,21 @@ const StyledButton = styled(Button)`
   padding: var(--spacing-xl);
   border-radius: var(--radius-md);
   transition: all 0.3s ease;
-  background-color: #ffffff;
-  border: 2px solid #e5e7eb;
-  color: #1f2937;
+  background-color: var(--color-background);
+  border: 2px solid var(--color-text);
+  color: var(--color-text);
   margin-bottom: var(--spacing-md);
+  font-family: var(--font-practical);
 
   &:hover {
-    background-color: #f3f4f6;
-    border-color: #4bb4de;
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    background-color: var(--color-background);
+    border-color: var(--color-text);
+    text-decoration: underline;
+    box-shadow: none;
   }
 
   &:focus {
-    outline: 3px solid #4bb4de;
+    outline: 3px solid var(--color-text);
     outline-offset: 2px;
   }
 `;
@@ -105,12 +106,12 @@ export const CollapseContainer = ({
         >
           {isExpanded ? (
             <ExpandLessIcon
-              sx={{ color: '#1F2937', fontSize: 'var(--text-xl)' }}
+              sx={{ color: 'var(--color-text)', fontSize: 'var(--text-xl)' }}
               aria-hidden="true"
             />
           ) : (
             <ExpandMoreIcon
-              sx={{ color: '#1F2937', fontSize: 'var(--text-xl)' }}
+              sx={{ color: 'var(--color-text)', fontSize: 'var(--text-xl)' }}
               aria-hidden="true"
             />
           )}
@@ -119,8 +120,8 @@ export const CollapseContainer = ({
             color="text"
             sx={{
               fontSize: 'var(--text-xl)',
-              fontWeight: 600,
-              color: '#1F2937',
+              fontWeight: 700,
+              color: 'var(--color-text)',
               margin: 0,
             }}
           >
@@ -141,7 +142,7 @@ export const CollapseContainer = ({
             sx={{
               fontSize: 'var(--text-lg)',
               lineHeight: 'var(--leading-loose)',
-              color: '#374151',
+              color: 'var(--color-text)',
               margin: 0,
             }}
           >

@@ -66,7 +66,7 @@ export const MapInfo = ({ title }: { title: string }) => {
 			<Typography variant="h2"
 				sx={{
 					paddingBottom: "10px",
-					color: "white",
+					color: "var(--color-text)",
 				}}>
 				{title}
 			</Typography>

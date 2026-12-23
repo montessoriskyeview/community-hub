@@ -4,6 +4,7 @@ Allow: /
 Disallow: /chess
 Disallow: /teach/review
 Disallow: /teach/storage
+Disallow: /style-guide
 
 # Sitemap location
 Sitemap: https://montessoriskyeview.com/sitemap.xml

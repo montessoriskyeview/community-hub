@@ -33,10 +33,9 @@ describe('Montessori Family Business Partners', () => {
         selector: 'p',
       })
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: email })).toHaveAttribute(
-      'href',
-      createEmailLink()
-    );
+    screen.getAllByRole('link', { name: email }).forEach(link => {
+      expect(link).toHaveAttribute('href', createEmailLink());
+    });
     expect(screen.queryByText(/become our first/i)).not.toBeInTheDocument();
   });
 

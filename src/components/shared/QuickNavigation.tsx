@@ -159,7 +159,7 @@ export const QuickNavigation = () => {
             color={item.color}
             sx={{
               margin: 0.5,
-              fontWeight: 600,
+              fontWeight: 700,
               fontSize: { xs: 'var(--text-sm)', md: 'var(--text-base)' }, // Responsive font size
               padding: { xs: 'var(--spacing-sm)', md: 'var(--spacing-md)' }, // Responsive padding
               '&:hover': {
@@ -241,7 +241,7 @@ export const QuickNavigation = () => {
               }
               sx={{
                 margin: 0.5,
-                fontWeight: 600,
+                fontWeight: 700,
                 fontSize: { xs: 'var(--text-sm)', md: 'var(--text-base)' },
                 padding: { xs: 'var(--spacing-sm)', md: 'var(--spacing-md)' },
                 '&:hover': {

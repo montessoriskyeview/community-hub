@@ -1,8 +1,13 @@
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
-import { FormActionButton } from '../components/shared/FormActionButton';
-import { CollapseContainer } from '../components/shared/CollapseContainer';
-import { Typography } from '../components/shared/Typography';
 import { ContentContainer } from '../components/shared/ContentContainer';
+import { NextStep } from '../components/shared/NextStep';
+import { Typography } from '../components/shared/Typography';
+import {
+  pageBodySx,
+  pageCardStyle,
+  pageH1Sx,
+  pageH2Sx,
+} from '../components/shared/pageStyles';
 import {
   area,
   contributionSentence,
@@ -15,116 +20,77 @@ import {
   workedExamplesSentence,
 } from '../config/publicCopy';
 
-const answer = (text: string) => (
-  <Typography sx={{ lineHeight: 1.5 }}>{text}</Typography>
-);
+const faqs: Array<{
+  question: string;
+  answer: string;
+  extra?: readonly string[];
+}> = [
+  {
+    question: 'Who is this for?',
+    answer:
+      'Families who homeschool in Nevada. We welcome preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. A tour is the next step.',
+  },
+  {
+    question: 'Are you a private school?',
+    answer: privateSchoolFaqAnswer,
+  },
+  {
+    question: 'Who teaches my child, and how are they vetted?',
+    answer: vettingFaqAnswer,
+  },
+  {
+    question: 'What does a family contribute?',
+    answer: contributionSentence,
+    extra: [workedExamplesSentence, questionsLine],
+  },
+  {
+    question: 'What are the schedules?',
+    answer:
+      'Part-time is Monday through Thursday, 9:00–1:00, $750 per child/month. Full-time is Monday through Friday, 8:00–4:00, $1,100 per child/month. Drop-in visits are for families who are not choosing one of those schedules. The suggested donation is hourly, and we\'ll share the current amount on a tour.',
+  },
+  {
+    question: 'Can hours be different?',
+    answer: flexibleHoursFaqAnswer,
+  },
+  {
+    question: 'Where are you?',
+    answer: `${area} ${privacySentence}`,
+  },
+  {
+    question: 'Are contributions tax-deductible?',
+    answer: taxSentence,
+  },
+];
 
 export const FaqView = () => {
   return (
     <CanvasView>
-      <ContentContainer
-        variant="card"
-        spacing="lg"
-        style={{
-          textAlign: 'left',
-          background: 'var(--white)',
-          color: 'var(--text-dark)',
-          border: '3px solid var(--primary-yellow)',
-          boxShadow: 'var(--shadow-lg)',
-        }}
-      >
-        <Typography variant="h1" sx={{ fontSize: 'var(--text-4xl)', fontWeight: 700 }}>
+      <ContentContainer variant="card" spacing="lg" style={pageCardStyle}>
+        <Typography variant="h1" sx={pageH1Sx}>
           Frequently asked questions
         </Typography>
+        <Typography variant="body1" sx={pageBodySx}>
+          Answers for families considering the co-op, and for moms who want to teach. A tour is the next step for a family. Teach with us is the next step for a volunteer.
+        </Typography>
       </ContentContainer>
 
-      <CollapseContainer
-        title="Who is this for?"
-        content={answer(
-          'Families who homeschool in Nevada. We welcome preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. A tour is the next step.'
-        )}
-        spacing="lg"
-      />
-
-      <CollapseContainer
-        title="Are you a private school?"
-        content={answer(privateSchoolFaqAnswer)}
-        spacing="lg"
-      />
-
-      <CollapseContainer
-        title="Who teaches my child, and how are they vetted?"
-        content={answer(vettingFaqAnswer)}
-        spacing="lg"
-      />
-
-      <CollapseContainer
-        title="What does a family contribute?"
-        content={
-          <>
-            {answer(contributionSentence)}
-            <Typography sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-              {workedExamplesSentence}
+      {faqs.map(item => (
+        <ContentContainer key={item.question} variant="card" spacing="lg" style={pageCardStyle}>
+          <Typography variant="h2" sx={pageH2Sx}>
+            {item.question}
+          </Typography>
+          <Typography variant="body1" sx={pageBodySx}>
+            {item.answer}
+          </Typography>
+          {item.extra?.map(text => (
+            <Typography key={text} variant="body1" sx={pageBodySx}>
+              {text}
             </Typography>
-            <Typography sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-              {questionsLine}
-            </Typography>
-          </>
-        }
-        spacing="lg"
-      />
+          ))}
+        </ContentContainer>
+      ))}
 
-      <CollapseContainer
-        title="What are the schedules?"
-        content={answer(
-          'Part-time is Monday through Thursday, 9:00–1:00, $750 per child/month. Full-time is Monday through Friday, 8:00–4:00, $1,100 per child/month. Drop-in visits are for families who are not choosing one of those schedules. The suggested donation is hourly, and we\'ll share the current amount on a tour.'
-        )}
-        spacing="lg"
-      />
-
-      <CollapseContainer
-        title="Can hours be different?"
-        content={answer(flexibleHoursFaqAnswer)}
-        spacing="lg"
-      />
-
-      <CollapseContainer
-        title="Where are you?"
-        content={answer(`${area} ${privacySentence}`)}
-        spacing="lg"
-      />
-
-      <CollapseContainer
-        title="Are contributions tax-deductible?"
-        content={answer(taxSentence)}
-        spacing="lg"
-      />
-
-      <ContentContainer
-        variant="card"
-        spacing="lg"
-        style={{
-          textAlign: 'left',
-          background: 'var(--white)',
-          color: 'var(--text-dark)',
-          border: '3px solid var(--primary-blue)',
-          boxShadow: 'var(--shadow-lg)',
-        }}
-      >
-        <Typography variant="h2" sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}>
-          Book a tour
-        </Typography>
-        <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-          A tour is how you see the campus.
-        </Typography>
-        <FormActionButton
-          to="/tour"
-          ctaLocation="faq"
-          sx={{ padding: '16px 32px', marginTop: 'var(--spacing-lg)' }}
-        >
-          Book a tour
-        </FormActionButton>
-      </ContentContainer>
+      <NextStep track="both" lead="tour" ctaLocation="faq" />
     </CanvasView>
   );
 };

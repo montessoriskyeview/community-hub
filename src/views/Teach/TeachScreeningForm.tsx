@@ -194,20 +194,6 @@ export const TeachScreeningForm = () => {
       >
         {teachPageContent.screeningTitle}
       </Typography>
-      <Typography
-        variant="h3"
-        sx={{
-          fontSize: 'var(--text-xl)',
-          fontWeight: 700,
-          lineHeight: 1.5,
-          color: 'var(--text-dark)',
-        }}
-      >
-        {teachPageContent.vettingHeading}
-      </Typography>
-      <Typography variant="body1" sx={{ lineHeight: 1.5, color: 'var(--text-dark)' }}>
-        {teachPageContent.vettingParagraph}
-      </Typography>
       <Dialog
         open={sent}
         onClose={() => setSent(false)}

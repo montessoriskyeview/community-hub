@@ -48,10 +48,12 @@ export const GlobalFooter = () => {
       component="footer"
       role="contentinfo"
       sx={{
-        borderTop: '1px solid #D1D5DB',
-        backgroundColor: '#FFFFFF',
+        borderTop: '1px solid var(--color-decorative-1)',
+        backgroundColor: 'var(--color-background)',
+        color: 'var(--color-text)',
         py: { xs: 4, md: 6 },
         px: { xs: 2, md: 4 },
+        pb: { xs: 16, md: 6 },
       }}
     >
       <Stack spacing={4} sx={{ maxWidth: 960, mx: 'auto' }}>
@@ -120,6 +122,17 @@ export const GlobalFooter = () => {
             Location Info
           </Button>
         </Stack>
+
+        <div className="footer-banner">
+          <div className="footer-banner-strip">
+            <img
+              src={`${process.env.PUBLIC_URL || ''}/flyer-banner.webp`}
+              alt="Montessori Skye View Learning Center"
+              width={2688}
+              height={384}
+            />
+          </div>
+        </div>
       </Stack>
 
       <Dialog

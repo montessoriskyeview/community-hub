@@ -36,7 +36,7 @@ export const Review = () => {
             color: 'var(--text-dark)',
             fontSize: 'var(--text-lg)',
             lineHeight: 'var(--leading-loose)',
-            fontWeight: 500,
+            fontWeight: 400,
           }}
         >
           {reviewContent.heroDescription}
@@ -72,7 +72,7 @@ export const Review = () => {
             color: 'var(--text-dark)',
             fontSize: 'var(--text-lg)',
             lineHeight: 'var(--leading-loose)',
-            fontWeight: 500,
+            fontWeight: 400,
             marginBottom: 'var(--spacing-xl)',
           }}
         >
@@ -135,7 +135,7 @@ export const Review = () => {
             color: 'var(--text-dark)',
             fontSize: 'var(--text-lg)',
             lineHeight: 'var(--leading-loose)',
-            fontWeight: 500,
+            fontWeight: 400,
           }}
         >
           {reviewContent.thanksDescription}

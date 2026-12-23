@@ -1,16 +1,18 @@
 .email-address {
-  color: var(--primary-blue);
-  font-weight: 600;
+  color: var(--color-text);
+  font-weight: 700;
+  font-family: var(--font-practical);
   text-decoration: underline;
   text-underline-offset: 0.15em;
   overflow-wrap: anywhere;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 .email-address:hover,
 .email-address:focus {
-  color: #1d4ed8;
-  outline: 2px solid var(--primary-blue);
+  color: var(--color-text);
+  text-decoration-thickness: 2px;
+  outline: 3px solid var(--color-text);
   outline-offset: 2px;
 }
 

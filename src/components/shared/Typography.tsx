@@ -25,45 +25,25 @@ const StyledTypography = styled(MuiTypography)<CustomTypographyProps>`
   font-size: ${props => {
     switch (props.variant) {
       case 'h1':
-        return 'var(--text-5xl)';
+        return 'var(--text-title)';
       case 'h2':
-        return 'var(--text-4xl)';
+        return 'var(--text-section)';
       case 'h3':
-        return 'var(--text-3xl)';
       case 'h4':
-        return 'var(--text-2xl)';
       case 'h5':
-        return 'var(--text-xl)';
       case 'h6':
-        return 'var(--text-lg)';
       case 'subtitle1':
-        return 'var(--text-lg)';
+        return 'var(--text-subheading)';
       case 'subtitle2':
-        return 'var(--text-base)';
+        return 'var(--text-practical)';
       case 'body1':
-        return 'var(--text-base)';
       case 'body2':
-        return 'var(--text-sm)';
+        return 'var(--text-body)';
       default:
         return 'var(--text-base)';
     }
   }};
-  color: ${props => {
-    switch (props.color) {
-      case 'primary':
-        return 'var(--primary-blue)';
-      case 'secondary':
-        return 'var(--secondary-purple)';
-      case 'text':
-        return 'var(--text-dark)';
-      case 'light':
-        return 'var(--text-light)';
-      case 'white':
-        return 'var(--white)';
-      default:
-        return 'var(--text-dark)';
-    }
-  }};
+  color: var(--color-text);
   line-height: ${props =>
     props.variant?.startsWith('h')
       ? 'var(--leading-tight)'
@@ -80,8 +60,7 @@ const StyledTypography = styled(MuiTypography)<CustomTypographyProps>`
     }
     return 'var(--spacing-lg)';
   }};
-  text-shadow: ${props =>
-    props.color === 'white' ? '0 1px 2px rgba(0, 0, 0, 0.1)' : 'none'};
+  text-shadow: none;
   font-weight: ${props => (props.variant?.startsWith('h') ? '700' : '400')};
 `;
 

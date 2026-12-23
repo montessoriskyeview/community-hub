@@ -26,11 +26,12 @@ export const EmailContact = ({
   const baseStyles = {
     cursor: 'pointer',
     textDecoration: 'none',
-    fontWeight: 600,
+    fontWeight: 700,
+    fontFamily: 'var(--font-practical)',
     transition: 'all 0.3s ease',
     '&:hover, &:focus': {
       textDecoration: 'underline',
-      outline: '2px solid var(--primary-blue)',
+      outline: '3px solid var(--color-text)',
       outlineOffset: '2px',
     },
   };
@@ -38,26 +39,27 @@ export const EmailContact = ({
   const variantStyles = {
     button: {
       padding: 'var(--spacing-md) var(--spacing-lg)',
-      borderRadius: 'var(--radius-full)',
-      backgroundColor: 'var(--primary-blue)',
-      color: 'var(--white)',
+      borderRadius: '4px',
+      backgroundColor: 'var(--color-text)',
+      color: 'var(--color-background)',
       display: 'inline-block',
       minWidth: '200px',
       textAlign: 'center' as const,
       boxShadow: 'var(--shadow-md)',
       '&:hover, &:focus': {
-        backgroundColor: '#8A5CFF',
-        transform: 'translateY(-2px) scale(1.02)',
-        boxShadow: 'var(--shadow-lg)',
-        textDecoration: 'none',
+        backgroundColor: 'var(--color-text)',
+        textDecoration: 'underline',
+        transform: 'none',
+        boxShadow: 'none',
       },
     },
     link: {
-      color: 'var(--primary-blue)',
+      color: 'var(--color-text)',
       textDecoration: 'underline',
       '&:hover, &:focus': {
-        color: '#1D4ED8',
+        color: 'var(--color-text)',
         textDecoration: 'underline',
+        textDecorationThickness: '2px',
       },
     },
     text: {
@@ -82,7 +84,7 @@ export const EmailContact = ({
         variant="body1"
         style={{
           color: 'inherit',
-          fontWeight: 600,
+          fontWeight: 700,
         }}
       >
         {children || '✉️ Email Us'}

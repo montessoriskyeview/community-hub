@@ -50,7 +50,7 @@
 .scroll-region::-webkit-scrollbar-thumb {
   background: var(--primary-blue);
   border: 3px solid var(--medium-gray);
-  border-radius: var(--radius-full);
+  border-radius: 4px;
 }
 
 .scroll-wide {
@@ -63,7 +63,7 @@
   right: 0;
   bottom: 14px;
   width: 3rem;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--white));
+  background: linear-gradient(to right, transparent, var(--color-background));
   pointer-events: none;
 }
 
@@ -86,7 +86,7 @@
   min-height: 44px;
   padding: 16px 32px;
   border: 2px solid var(--primary-blue);
-  border-radius: var(--radius-full);
+  border-radius: 4px;
   background: var(--white);
   color: var(--primary-blue);
   font-family: var(--font-primary);

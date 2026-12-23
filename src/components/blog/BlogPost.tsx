@@ -99,14 +99,14 @@ const PostContent = styled(Box)(({ theme }) => ({
   color: theme.palette.text.primary,
   '& h2': {
     fontSize: '1.75rem',
-    fontWeight: 600,
+    fontWeight: 700,
     marginTop: '48px',
     marginBottom: '24px',
     color: theme.palette.primary.main,
   },
   '& h3': {
     fontSize: '1.5rem',
-    fontWeight: 600,
+    fontWeight: 700,
     marginTop: '32px',
     marginBottom: '16px',
   },
@@ -193,7 +193,7 @@ const BlogPost: React.FC<IBlogPostProps> = ({
           <Typography
             variant="overline"
             color="primary"
-            sx={{ mb: 2, fontWeight: 600 }}
+            sx={{ mb: 2, fontWeight: 700 }}
           >
             {post.category}
           </Typography>

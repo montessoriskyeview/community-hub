@@ -600,8 +600,8 @@ export const ChessBoard = ({
                     >
                       <PieceShape
                         type={ghost.type}
-                        fill={ghost.color === 'w' ? '#FFFFFF' : '#1F2937'}
-                        stroke={ghost.color === 'w' ? '#1F2937' : '#F8FAFC'}
+                        fill={ghost.color === 'w' ? 'var(--color-background)' : 'var(--color-text)'}
+                        stroke={ghost.color === 'w' ? 'var(--color-text)' : 'var(--color-background)'}
                       />
                     </svg>
                   ) : null}
@@ -625,8 +625,8 @@ export const ChessBoard = ({
                     >
                       <PieceShape
                         type={piece.type}
-                        fill={piece.color === 'w' ? '#FFFFFF' : '#1F2937'}
-                        stroke={piece.color === 'w' ? '#1F2937' : '#F8FAFC'}
+                        fill={piece.color === 'w' ? 'var(--color-background)' : 'var(--color-text)'}
+                        stroke={piece.color === 'w' ? 'var(--color-text)' : 'var(--color-background)'}
                       />
                     </svg>
                   ) : null}
@@ -652,8 +652,8 @@ export const ChessBoard = ({
         >
           <PieceShape
             type={draggedPiece.type}
-            fill={draggedPiece.color === 'w' ? '#FFFFFF' : '#1F2937'}
-            stroke={draggedPiece.color === 'w' ? '#1F2937' : '#F8FAFC'}
+            fill={draggedPiece.color === 'w' ? 'var(--color-background)' : 'var(--color-text)'}
+            stroke={draggedPiece.color === 'w' ? 'var(--color-text)' : 'var(--color-background)'}
           />
         </svg>
       ) : null}

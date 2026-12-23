@@ -55,7 +55,7 @@ export const InfoText = ({
           color={containerVariant === 'hero' ? 'white' : 'text'}
           sx={{
             marginBottom: subTitle ? 'var(--spacing-lg)' : 'var(--spacing-xl)',
-            fontWeight: 600,
+            fontWeight: 700,
           }}
         >
           {title}
@@ -67,8 +67,7 @@ export const InfoText = ({
           color={containerVariant === 'hero' ? 'white' : 'text'}
           sx={{
             marginBottom: 'var(--spacing-xl)',
-            fontWeight: 500,
-            opacity: 0.85,
+            fontWeight: 700,
           }}
         >
           {subTitle}

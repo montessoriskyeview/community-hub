@@ -21,13 +21,13 @@ interface IResourcesViewProps {
 const getCategoryColor = (category: string) => {
   switch (category) {
     case 'forms':
-      return '#2563EB'; // Blue
+      return 'var(--color-text)';
     case 'documents':
-      return '#059669'; // Green
+      return 'var(--color-text)';
     case 'information':
-      return '#7C3AED'; // Purple
+      return 'var(--color-text)';
     default:
-      return '#374151'; // Gray
+      return 'var(--color-text)';
   }
 };
 
@@ -147,7 +147,7 @@ export const ResourcesView: React.FC<IResourcesViewProps> = ({ userType }) => {
             color: 'var(--text-dark)',
             fontSize: 'var(--text-lg)',
             lineHeight: 'var(--leading-loose)',
-            fontWeight: 500,
+            fontWeight: 400,
           }}
         >
           {subtitle}
@@ -258,8 +258,8 @@ export const ResourcesView: React.FC<IResourcesViewProps> = ({ userType }) => {
                   size="small"
                   sx={{
                     backgroundColor: getCategoryColor('forms'),
-                    color: 'white',
-                    fontWeight: 600,
+                    color: 'var(--color-background)',
+                    fontWeight: 700,
                   }}
                 />
                 <Typography
@@ -336,8 +336,8 @@ export const ResourcesView: React.FC<IResourcesViewProps> = ({ userType }) => {
                   size="small"
                   sx={{
                     backgroundColor: getCategoryColor('documents'),
-                    color: 'white',
-                    fontWeight: 600,
+                    color: 'var(--color-background)',
+                    fontWeight: 700,
                   }}
                 />
                 <Typography
@@ -414,8 +414,8 @@ export const ResourcesView: React.FC<IResourcesViewProps> = ({ userType }) => {
                   size="small"
                   sx={{
                     backgroundColor: getCategoryColor('information'),
-                    color: 'white',
-                    fontWeight: 600,
+                    color: 'var(--color-background)',
+                    fontWeight: 700,
                   }}
                 />
                 <Typography
@@ -464,7 +464,7 @@ export const ResourcesView: React.FC<IResourcesViewProps> = ({ userType }) => {
             color: 'var(--text-dark)',
             fontSize: 'var(--text-lg)',
             lineHeight: 'var(--leading-loose)',
-            fontWeight: 500,
+            fontWeight: 400,
           }}
         >
           If you can't find what you're looking for or need assistance with any

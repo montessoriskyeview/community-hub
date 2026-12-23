@@ -279,18 +279,21 @@ main:has(.chess-page) {
 }
 
 .chess-square-light {
-  background: #f0e6d3;
+  background: var(--color-background);
 }
 
 .chess-square-dark {
-  background: #b58863;
+  background: var(--color-background);
+  box-shadow: inset 0 0 0 1px var(--color-decorative-2);
 }
 
 .chess-square-last::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgba(37, 99, 235, 0.28);
+  background: transparent;
+  outline: 3px solid var(--color-text);
+  outline-offset: -3px;
   animation: chess-highlight 220ms ease;
 }
 
@@ -325,7 +328,7 @@ main:has(.chess-page) {
   height: 1.35rem;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: rgba(37, 99, 235, 0.5);
+  background: var(--color-text);
   pointer-events: none;
 }
 
@@ -333,7 +336,7 @@ main:has(.chess-page) {
   width: 86%;
   height: 86%;
   background: transparent;
-  box-shadow: inset 0 0 0 4px rgba(37, 99, 235, 0.7);
+  box-shadow: inset 0 0 0 4px var(--color-text);
 }
 
 .chess-square-over {
@@ -349,7 +352,7 @@ main:has(.chess-page) {
   z-index: 30;
   transform: translate(-50%, -55%);
   pointer-events: none;
-  filter: drop-shadow(0 6px 8px rgba(31, 41, 55, 0.28));
+  filter: none;
 }
 
 .chess-drag-ghost-touch {
@@ -366,11 +369,11 @@ main:has(.chess-page) {
 }
 
 .chess-square-light .chess-square-name {
-  color: #3f2e22;
+  color: var(--color-text);
 }
 
 .chess-square-dark .chess-square-name {
-  color: #1a120c;
+  color: var(--color-text);
 }
 
 .chess-piece {
@@ -551,7 +554,7 @@ main:has(.chess-page) {
   padding: 0.75rem 1rem;
   font: max(16px, 1.125rem) ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color: var(--text-dark);
-  background: var(--white);
+  background: var(--input-background);
 }
 
 .chess-button {
@@ -573,8 +576,11 @@ main:has(.chess-page) {
 }
 
 .chess-button:disabled {
-  opacity: 0.45;
-  cursor: default;
+  opacity: 1;
+  cursor: not-allowed;
+  border: 2px dashed var(--color-text);
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
 .chess-button,
@@ -598,13 +604,15 @@ main:has(.chess-page) {
 }
 
 .chess-feedback-correct {
-  background: #d1fae5;
-  color: #064e3b;
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 2px solid var(--color-text);
 }
 
 .chess-feedback-miss {
-  background: #fee2e2;
-  color: #7f1d1d;
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 2px dashed var(--color-text);
 }
 
 .chess-actions {
@@ -629,19 +637,22 @@ main:has(.chess-page) {
 }
 
 .chess-label-learning {
-  background: #ffedd5;
-  color: #9a3412;
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px dashed var(--color-text);
 }
 
 .chess-label-known {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-text);
 }
 
 .chess-label-due,
 .chess-label-review {
-  background: #dbeafe;
-  color: #1e3a8a;
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 2px solid var(--color-text);
 }
 
 .chess-group + .chess-group {

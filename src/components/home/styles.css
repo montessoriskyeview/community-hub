@@ -16,7 +16,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-primary);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--text-dark);
 }
 
@@ -32,7 +32,7 @@ h1 {
 
 h2 {
   font-size: var(--text-3xl);
-  font-weight: 600;
+  font-weight: 700;
   margin: var(--spacing-xl) 0 var(--spacing-md);
   color: var(--text-dark);
 }

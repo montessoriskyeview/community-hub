@@ -40,7 +40,7 @@ export const TeachTeaser = () => {
           color: 'var(--text-dark)',
           fontSize: 'var(--text-lg)',
           lineHeight: 'var(--leading-loose)',
-          fontWeight: 500,
+          fontWeight: 400,
           marginBottom: 'var(--spacing-md)',
         }}
       >

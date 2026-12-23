@@ -22,48 +22,73 @@
   <!-- Open the font connection before the stylesheet is discovered. crossorigin is required so the socket can be reused for CORS font files. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <meta name="theme-color" content="#2563EB" />
-  <meta name="msapplication-TileColor" content="#2563EB" />
+  <meta name="theme-color" content="#EAE6DC" />
+  <meta name="msapplication-TileColor" content="#EAE6DC" />
   <meta name="msapplication-config" content="/browserconfig.xml" />
   
+  <script src="%PUBLIC_URL%/seasonal-palette.js"></script>
   <!-- Critical CSS - Inline to prevent render blocking -->
   <style>
     /* Critical above-the-fold styles */
+    :root,
+    html[data-palette='01'] {
+      --color-background: #EAE6DC;
+      --color-text: #514C43;
+      --color-decorative-1: #A3AA91;
+    }
+    html[data-palette='02'] {
+      --color-background: #E8E5D9;
+      --color-text: #56564B;
+      --color-decorative-1: #9DAA9A;
+    }
+    html[data-palette='03'] {
+      --color-background: #F0E9DE;
+      --color-text: #65564E;
+      --color-decorative-1: #B9B49B;
+    }
+    html[data-palette='04'] {
+      --color-background: #E9E1D3;
+      --color-text: #51483F;
+      --color-decorative-1: #9B826C;
+    }
     :root {
-      --primary-blue: #2563EB;
-      --primary-green: #22C55E;
-      --text-dark: #1F2937;
-      --text-light: #6B7280;
-      --white: #FFFFFF;
-      --off-white: #F9FAFB;
-      --light-gray: #E5E7EB;
-      --cloud-white: #F3F4F6;
-      --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      --primary-blue: var(--color-text);
+      --primary-green: var(--color-text);
+      --text-dark: var(--color-text);
+      --text-light: var(--color-text);
+      --white: var(--color-background);
+      --off-white: var(--color-background);
+      --light-gray: var(--color-background);
+      --cloud-white: var(--color-background);
+      --header-background: #FFFFFF;
+      --input-background: #FFFFFF;
+      --font-primary: 'Alegreya', 'Palatino Linotype', Palatino, 'Times New Roman', serif;
+      --font-body: 'Alegreya', 'Palatino Linotype', Palatino, 'Times New Roman', serif;
+      --font-practical: 'Nunito', 'Segoe UI', Tahoma, sans-serif;
       --spacing-xs: 0.5rem;
-      --spacing-sm: 0.75rem;
-      --spacing-md: 1rem;
-      --spacing-lg: 1.5rem;
-      --spacing-xl: 2rem;
-      --spacing-2xl: 3rem;
-      --spacing-3xl: 4rem;
-      --text-xs: 0.75rem;
-      --text-sm: 0.875rem;
-      --text-base: 1rem;
+      --spacing-sm: 1rem;
+      --spacing-md: 1.5rem;
+      --spacing-lg: 2rem;
+      --spacing-xl: 3rem;
+      --spacing-2xl: 4rem;
+      --spacing-3xl: 6rem;
+      --text-xs: 1rem;
+      --text-sm: 1rem;
+      --text-base: 1.125rem;
       --text-lg: 1.125rem;
-      --text-xl: 1.25rem;
-      --text-2xl: 1.5rem;
-      --text-3xl: 1.875rem;
-      --text-4xl: 2.25rem;
-      --text-5xl: 3rem;
-      --leading-tight: 1.25;
+      --text-xl: 1.375rem;
+      --text-2xl: 1.375rem;
+      --text-3xl: 1.75rem;
+      --text-4xl: clamp(2rem, 4vw, 3rem);
+      --text-5xl: clamp(2rem, 4vw, 3rem);
+      --leading-tight: 1.2;
       --leading-normal: 1.5;
-      --radius-sm: 0.25rem;
-      --radius-md: 0.375rem;
-      --radius-lg: 0.5rem;
-      --radius-full: 9999px;
-      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --radius-sm: 4px;
+      --radius-md: 4px;
+      --radius-lg: 4px;
+      --radius-full: 4px;
+      --shadow-sm: none;
+      --shadow-md: none;
     }
 
     /* Critical body styles */
@@ -72,9 +97,10 @@
       font-family: var(--font-body);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      background-color: var(--off-white);
-      color: var(--text-dark);
+      background-color: var(--color-background);
+      color: var(--color-text);
       line-height: var(--leading-normal);
+      font-size: 1.125rem;
     }
 
     /* Critical loading spinner */
@@ -87,16 +113,23 @@
     }
 
     .loading-spinner .MuiCircularProgress-root {
-      color: var(--primary-blue);
+      color: var(--color-text);
     }
 
     /* Critical app bar styles */
     .app-bar {
-      background-color: var(--white);
+      background-color: #FFFFFF;
       box-shadow: var(--shadow-sm);
       position: sticky;
       top: 0;
       z-index: 1000;
+    }
+
+    input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='range']):not([type='submit']):not([type='button']):not([type='reset']):not([type='image']),
+    select,
+    textarea {
+      background-color: #FFFFFF;
+      color: var(--color-text);
     }
 
     /* Critical container styles */
@@ -109,8 +142,8 @@
     /* Critical typography */
     h1, h2, h3, h4, h5, h6 {
       font-family: var(--font-primary);
-      font-weight: 600;
-      color: var(--text-dark);
+      font-weight: 700;
+      color: var(--color-text);
       margin: 0 0 var(--spacing-md) 0;
     }
 
@@ -128,19 +161,19 @@
       margin: 0 0 var(--spacing-lg) 0;
       font-size: var(--text-lg);
       line-height: var(--leading-normal);
-      color: var(--text-light);
+      color: var(--color-text);
     }
 
     /* Critical button styles */
     .btn-primary {
-      background-color: var(--primary-blue);
-      color: var(--white);
+      background-color: var(--color-text);
+      color: var(--color-background);
       border: none;
-      padding: var(--spacing-md) var(--spacing-xl);
-      border-radius: var(--radius-md);
-      font-family: var(--font-body);
-      font-size: var(--text-base);
-      font-weight: 500;
+      padding: 1rem 2rem;
+      border-radius: 4px;
+      font-family: var(--font-practical);
+      font-size: 1rem;
+      font-weight: 700;
       cursor: pointer;
       transition: background-color 0.3s ease;
       text-decoration: none;
@@ -148,7 +181,8 @@
     }
 
     .btn-primary:hover {
-      background-color: #1D4ED8;
+      background-color: var(--color-text);
+      text-decoration: underline;
     }
 
     /* Critical layout */
@@ -197,7 +231,7 @@
 
     /* Critical focus styles */
     :focus {
-      outline: 3px solid var(--primary-blue);
+      outline: 3px solid var(--color-text);
       outline-offset: 2px;
     }
 
@@ -224,8 +258,7 @@
        bundle.js and main.css exist only on the dev server. Preloading them
        in production hits the SPA fallback, which returns this HTML document. -->
   <!-- Preload critical fonts -->
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Nunito:wght@400;700&display=swap" />
   
   <!-- Favicon Configuration -->
   <link rel="icon" type="image/x-icon" href="%PUBLIC_URL%/favicon.ico" />

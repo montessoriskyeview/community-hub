@@ -4,6 +4,13 @@ import { Link as RouterLink } from 'react-router-dom';
 import { CanvasView } from '../../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../../components/shared/ContentContainer';
 import { Typography } from '../../components/shared/Typography';
+import {
+  pageBodySx,
+  pageButtonSx,
+  pageCardStyle,
+  pageH1Sx,
+  pageH2Sx,
+} from '../../components/shared/pageStyles';
 import { teachPageContent } from '../../i18n/pages/teach';
 import { fetchBoard, fetchLeaderboard } from '../../teach/api';
 import { loadTeachEmail, loadTeachName } from '../../teach/browser';
@@ -11,14 +18,6 @@ import { SHOW_CONTRIBUTOR_NAMES } from '../../teach/config';
 import { normalizeEmail } from '../../teach/model';
 import { defaultWeekStart, formatHours } from '../../teach/time';
 import { LeaderboardEntry, MineSummary } from '../../teach/types';
-
-const cardStyle = {
-  textAlign: 'left' as const,
-  background: 'var(--white)',
-  color: 'var(--text-dark)',
-  border: '3px solid var(--primary-blue)',
-  boxShadow: 'var(--shadow-lg)',
-};
 
 export const TeachRecord = () => {
   const [entries, setEntries] = useState<LeaderboardEntry[]>([]);
@@ -62,18 +61,26 @@ export const TeachRecord = () => {
 
   return (
     <CanvasView>
-      <ContentContainer variant="card" spacing="lg" style={cardStyle}>
-        <Typography variant="h1" sx={{ fontSize: 'var(--text-4xl)', fontWeight: 700 }}>
+      <ContentContainer variant="card" spacing="lg" style={pageCardStyle}>
+        <Typography variant="h1" sx={pageH1Sx}>
           {teachPageContent.recordTitle}
         </Typography>
+        <Typography variant="body1" sx={pageBodySx}>
+          This page records family contribution hours for teaching signups. Teaching time counts toward the family contribution.
+        </Typography>
         {name && mine && (
-          <Typography variant="body1" sx={{ marginTop: 'var(--spacing-md)' }}>
+          <Typography variant="body1" sx={pageBodySx}>
             {name}: {teachPageContent.confirmedLabel} {formatHours(mine.confirmedHours)}. {teachPageContent.pendingLabel}: {formatHours(mine.pendingHours)}.
           </Typography>
         )}
+      </ContentContainer>
+      <ContentContainer variant="card" spacing="lg" style={pageCardStyle}>
+        <Typography variant="h2" sx={pageH2Sx}>
+          {teachPageContent.leaderboardTitle}
+        </Typography>
         {SHOW_CONTRIBUTOR_NAMES &&
           (entries.length === 0 ? (
-            <Typography variant="body1" sx={{ marginTop: 'var(--spacing-md)' }}>
+            <Typography variant="body1" sx={pageBodySx}>
               {teachPageContent.leaderboardEmpty}
             </Typography>
           ) : (
@@ -87,7 +94,20 @@ export const TeachRecord = () => {
               ))}
             </ol>
           ))}
-        <Button component={RouterLink} to="/teach" variant="outlined" sx={{ marginTop: 2 }}>
+        <Button
+          component={RouterLink}
+          to="/teach"
+          variant="contained"
+          sx={{ ...pageButtonSx, marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}
+        >
+          Teach with us
+        </Button>
+        <Button
+          component={RouterLink}
+          to="/teach"
+          variant="outlined"
+          sx={{ ...pageButtonSx, marginTop: 'var(--spacing-lg)', alignSelf: 'flex-start' }}
+        >
           {teachPageContent.recordBack}
         </Button>
       </ContentContainer>

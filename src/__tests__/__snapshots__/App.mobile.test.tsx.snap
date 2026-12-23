@@ -13,7 +13,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
     </a>
     <header
       aria-label="Main navigation"
-      class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed mui-fixed css-1qrglpf-MuiPaper-root-MuiAppBar-root"
+      class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed mui-fixed css-el9nuh-MuiPaper-root-MuiAppBar-root"
       role="banner"
     >
       <div
@@ -28,12 +28,13 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
           >
             <img
               alt=""
-              height="32"
+              class="site-logo"
+              height="264"
               src="test-file-stub"
-              width="32"
+              width="250"
             />
             <span
-              class="MuiTypography-root MuiTypography-h6 css-1bs2eye-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-h6 css-oh9j70-MuiTypography-root"
             >
               Montessori Skye View
             </span>
@@ -44,7 +45,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
           class="MuiBox-root css-fujat1"
         >
           <a
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1wfue3v-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1b81aya-MuiButtonBase-root-MuiButton-root"
             href="/#programs"
             tabindex="0"
           >
@@ -54,7 +55,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             />
           </a>
           <a
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1wfue3v-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1b81aya-MuiButtonBase-root-MuiButton-root"
             href="/schedule"
             tabindex="0"
           >
@@ -64,7 +65,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             />
           </a>
           <a
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1wfue3v-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1b81aya-MuiButtonBase-root-MuiButton-root"
             href="/teach"
             tabindex="0"
           >
@@ -74,7 +75,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             />
           </a>
           <a
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1wfue3v-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1b81aya-MuiButtonBase-root-MuiButton-root"
             href="/teachers"
             tabindex="0"
           >
@@ -84,7 +85,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             />
           </a>
           <a
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1wfue3v-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1b81aya-MuiButtonBase-root-MuiButton-root"
             href="/faq"
             tabindex="0"
           >
@@ -94,7 +95,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             />
           </a>
           <a
-            class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-ce2pdu-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1glpwi4-MuiButtonBase-root-MuiButton-root"
             href="/tour"
             tabindex="0"
           >
@@ -109,7 +110,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
           aria-expanded="false"
           aria-haspopup="true"
           aria-label="Open navigation menu"
-          class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-1etq39a-MuiButtonBase-root-MuiIconButton-root"
+          class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-xxtqj0-MuiButtonBase-root-MuiIconButton-root"
           tabindex="0"
           type="button"
         >
@@ -135,7 +136,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
     >
       <p
         role="status"
-        style="margin: 0px; padding: 24px; font-size: 1rem; line-height: 1.5; text-align: left;"
+        style="margin: 0px; padding: 24px; font-family: var(--font-practical); font-size: 1rem; line-height: 1.5; text-align: left;"
       >
         Now welcoming families - openings from preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.
       </p>
@@ -144,26 +145,18 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
         role="main"
       >
         <div
-          class="MuiBox-root css-95lxpg"
+          class="MuiBox-root css-a41yk3"
         >
           <div
-            class="MuiBox-root css-1mwyucw"
-            style="background-repeat: no-repeat; background-size: cover; background-position: center center; background-attachment: fixed; transition: opacity 0.3s ease; opacity: 0;"
-          >
-            <div
-              class="MuiBox-root css-wsi8sc"
-            />
-          </div>
-          <div
-            class="MuiContainer-root MuiContainer-maxWidthLg css-1j1aw4t-MuiContainer-root"
+            class="MuiContainer-root MuiContainer-maxWidthLg css-131vz3m-MuiContainer-root"
           >
             <div
               style="display: flex; flex-direction: column; gap: var(--spacing-3xl); width: 100%;"
             >
               <div
-                class="MuiBox-root css-12recp6"
+                class="MuiBox-root css-1qcdutf"
                 spacing="lg"
-                style="text-align: left; box-shadow: var(--shadow-lg);"
+                style="text-align: left; box-shadow: none;"
                 variant="card"
               >
                 <img
@@ -175,26 +168,26 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                   sizes="(max-width: 375px) calc(294px / 3), (max-width: 768px) calc(100vw - 118px), (max-width: 799px) calc(100vw - 230px), 570px"
                   src="/images/home/IMG_6887-294.webp"
                   srcset="/images/home/IMG_6887-294.webp 294w, /images/home/IMG_6887-588.webp 588w, /images/home/IMG_6887-592.webp 592w, /images/home/IMG_6887-825.webp 825w, /images/home/IMG_6887-882.webp 882w, /images/home/IMG_6887-888.webp 888w, /images/home/IMG_6887-936.webp 936w, /images/home/IMG_6887-1176.webp 1176w, /images/home/IMG_6887-1536.webp 1536w, /images/home/IMG_6887-2048.webp 2048w"
-                  style="display: block; width: 100%; height: auto; max-height: 420px; border-radius: var(--radius-md); object-fit: cover;"
+                  style="display: block; width: 100%; height: auto; max-height: 420px; border-radius: var(--radius-md); object-fit: contain;"
                   width="2048"
                 />
                 <h1
-                  class="MuiTypography-root MuiTypography-h1 css-1i2phjq-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-h1 css-1yfoijp-MuiTypography-root"
                 >
                   Montessori homeschool cooperative in Las Vegas
                 </h1>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1550fks-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-1260x1j-MuiTypography-root"
                 >
                   Preschool-aged through 8th grade · Openings at every age · Northwest Las Vegas (89149)
                 </p>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   A small, in-person learning community where homeschool moms teach, children learn hands-on and outdoors, and families grow together. Bring your kids, share your gifts, and let us coordinate the schedule.
                 </p>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   Looking for a Montessori school in Skye Canyon? This is a homeschool cooperative in Northwest Las Vegas, and a homeschool group in Las Vegas. Families comparing private schools in Las Vegas are welcome.
                 </p>
@@ -202,7 +195,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                   style="display: flex; flex-wrap: wrap; gap: 16px;"
                 >
                   <a
-                    class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1w3g4y5-MuiButtonBase-root-MuiButton-root"
+                    class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1rv29uk-MuiButtonBase-root-MuiButton-root"
                     href="/tour"
                     tabindex="0"
                   >
@@ -212,7 +205,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                     />
                   </a>
                   <a
-                    class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-p1d3ae-MuiButtonBase-root-MuiButton-root"
+                    class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-kik8dw-MuiButtonBase-root-MuiButton-root"
                     href="/teach"
                     tabindex="0"
                   >
@@ -223,34 +216,34 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                   </a>
                 </div>
                 <p
-                  class="MuiTypography-root MuiTypography-body2 css-6ki7nx-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body2 css-at8i3v-MuiTypography-root"
                 >
                   Small mixed-age community · Director Hannah Olsen, mother of four · Families contribute with time, supplies, or a financial contribution · Exact address shared with tour families for privacy.
                 </p>
               </div>
               <div
-                class="MuiBox-root css-12recp6"
+                class="MuiBox-root css-1qcdutf"
                 spacing="lg"
-                style="text-align: left; box-shadow: var(--shadow-lg);"
+                style="text-align: left; box-shadow: none;"
                 variant="card"
               >
                 <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1farrfk-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-h2 css-1nx5he4-MuiTypography-root"
                 >
                   Is this your family?
                 </h2>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   You homeschool in Nevada. We welcome preschool-aged through 8th grade. A tour is the next step.
                 </p>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
                 </p>
                 <a
-                  class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1b7d21o-MuiButtonBase-root-MuiButton-root"
+                  class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-dfho3x-MuiButtonBase-root-MuiButton-root"
                   href="/tour"
                   tabindex="0"
                 >
@@ -261,54 +254,54 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 </a>
               </div>
               <div
-                class="MuiBox-root css-12recp6"
+                class="MuiBox-root css-1qcdutf"
                 spacing="lg"
-                style="text-align: left; box-shadow: var(--shadow-lg);"
+                style="text-align: left; box-shadow: none;"
                 variant="card"
               >
                 <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1farrfk-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-h2 css-1nx5he4-MuiTypography-root"
                 >
                   A day at Skye View
                 </h2>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   Children learn hands-on and outdoors in a small mixed-age community. Homeschool moms teach, and we coordinate the schedule.
                 </p>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   Drop-in visits are for families who are not choosing a full-time or part-time schedule. The suggested donation is hourly. We'll share the current amount on a tour.
                 </p>
               </div>
               <div
-                class="MuiBox-root css-12recp6"
+                class="MuiBox-root css-1qcdutf"
                 id="programs"
                 spacing="lg"
-                style="text-align: left; box-shadow: var(--shadow-lg); scroll-margin-top: 5rem;"
+                style="text-align: left; box-shadow: none; scroll-margin-top: 5rem;"
                 variant="card"
               >
                 <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1farrfk-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-h2 css-1nx5he4-MuiTypography-root"
                 >
                   Programs by age
                 </h2>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   Preschool · Kindergarten · Lower Elementary · Upper Elementary · Middle School
                   . Preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade.
                 </p>
               </div>
               <div
-                class="MuiBox-root css-12recp6"
+                class="MuiBox-root css-1qcdutf"
                 spacing="lg"
-                style="text-align: left; box-shadow: var(--shadow-lg);"
+                style="text-align: left; box-shadow: none;"
                 variant="card"
               >
                 <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1farrfk-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-h2 css-1nx5he4-MuiTypography-root"
                 >
                   Donation and contribution
                 </h2>
@@ -484,7 +477,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                     </div>
                   </div>
                   <p
-                    class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                   >
                     <strong>
                       Need different hours?
@@ -493,12 +486,12 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                   </p>
                 </div>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.
                 </p>
                 <a
-                  class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-74higz-MuiButtonBase-root-MuiButton-root"
+                  class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1vnvwj4-MuiButtonBase-root-MuiButton-root"
                   href="/schedule"
                   tabindex="0"
                 >
@@ -509,23 +502,23 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 </a>
               </div>
               <div
-                class="MuiBox-root css-12recp6"
+                class="MuiBox-root css-1qcdutf"
                 spacing="lg"
-                style="text-align: left; box-shadow: var(--shadow-lg);"
+                style="text-align: left; box-shadow: none;"
                 variant="card"
               >
                 <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1farrfk-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-h2 css-1nx5he4-MuiTypography-root"
                 >
                   Meet Hannah
                 </h2>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   Hannah Olsen is Director and a mother of four.
                 </p>
                 <a
-                  class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-74higz-MuiButtonBase-root-MuiButton-root"
+                  class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1vnvwj4-MuiButtonBase-root-MuiButton-root"
                   href="/teachers"
                   tabindex="0"
                 >
@@ -536,23 +529,23 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 </a>
               </div>
               <div
-                class="MuiBox-root css-12recp6"
+                class="MuiBox-root css-1qcdutf"
                 spacing="lg"
-                style="text-align: left; box-shadow: var(--shadow-lg);"
+                style="text-align: left; box-shadow: none;"
                 variant="card"
               >
                 <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1farrfk-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-h2 css-1nx5he4-MuiTypography-root"
                 >
                   Teach with us
                 </h2>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   Teach with us, mama — bring your kids. Teaching time counts toward the family contribution.
                 </p>
                 <a
-                  class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-31nbmn-MuiButtonBase-root-MuiButton-root"
+                  class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1ae0fj2-MuiButtonBase-root-MuiButton-root"
                   href="/teach"
                   tabindex="0"
                 >
@@ -563,30 +556,30 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 </a>
               </div>
               <div
-                class="MuiBox-root css-12recp6"
+                class="MuiBox-root css-1qcdutf"
                 spacing="lg"
-                style="text-align: left; box-shadow: var(--shadow-lg);"
+                style="text-align: left; box-shadow: none;"
                 variant="card"
               >
                 <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1farrfk-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-h2 css-1nx5he4-MuiTypography-root"
                 >
                   Top questions
                 </h2>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
                 </p>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   Private campus in Skye Canyon, Northwest Las Vegas (89149).
                    
                   For privacy, we'll share the exact campus address when we schedule your tour.
                 </p>
                 <a
-                  class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-74higz-MuiButtonBase-root-MuiButton-root"
+                  class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1vnvwj4-MuiButtonBase-root-MuiButton-root"
                   href="/faq"
                   tabindex="0"
                 >
@@ -597,25 +590,25 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 </a>
               </div>
               <div
-                class="MuiBox-root css-12recp6"
+                class="MuiBox-root css-1qcdutf"
                 spacing="lg"
-                style="text-align: left; box-shadow: var(--shadow-lg);"
+                style="text-align: left; box-shadow: none;"
                 variant="card"
               >
                 <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1farrfk-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-h2 css-1nx5he4-MuiTypography-root"
                 >
                   Tour and contact
                 </h2>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   Montessori Skye View
                   . 
                   Private campus in Skye Canyon, Northwest Las Vegas (89149).
                 </p>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   For privacy, we'll share the exact campus address when we schedule your tour.
                 </p>
@@ -623,7 +616,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                   style="display: flex; flex-wrap: wrap; gap: 16px;"
                 >
                   <a
-                    class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1w3g4y5-MuiButtonBase-root-MuiButton-root"
+                    class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1rv29uk-MuiButtonBase-root-MuiButton-root"
                     href="/tour"
                     tabindex="0"
                   >
@@ -634,15 +627,15 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                   </a>
                   <a
                     aria-label="Call Skye View"
-                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1tkt8k9-MuiTypography-root-MuiLink-root"
+                    class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-8v06u2-MuiTypography-root-MuiLink-root"
                     href="tel:7605340671"
                   >
                     <div
                       style="display: flex; align-items: center; justify-content: center; width: 100%; text-align: center;"
                     >
                       <p
-                        class="MuiTypography-root MuiTypography-body1 css-1sr4956-MuiTypography-root"
-                        style="font-weight: 600; margin: 0px; text-align: center; width: 100%;"
+                        class="MuiTypography-root MuiTypography-body1 css-1e1b3zk-MuiTypography-root"
+                        style="font-weight: 700; margin: 0px; text-align: center; width: 100%;"
                       >
                         Call/text
                       </p>
@@ -650,7 +643,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                   </a>
                 </div>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1ep584k-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-at8i3v-MuiTypography-root"
                 >
                   Email us at 
                   <a
@@ -663,23 +656,23 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 </p>
               </div>
               <div
-                class="MuiBox-root css-12recp6"
+                class="MuiBox-root css-1qcdutf"
                 spacing="lg"
-                style="text-align: left; box-shadow: var(--shadow-lg);"
+                style="text-align: left; box-shadow: none;"
                 variant="card"
               >
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-fcfu6v-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-14pkq8q-MuiTypography-root"
                 >
                   Farm Animal Time: hands-on time with farm animals as part of campus life.
                 </p>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1550fks-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-1260x1j-MuiTypography-root"
                 >
                   Community Giveaway: a community sharing program through Skye View; ask us for current details.
                 </p>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-1550fks-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-1260x1j-MuiTypography-root"
                 >
                   Spanish: Spanish enrichment is part of the learning experience; ask us how it fits each age band.
                 </p>
@@ -689,7 +682,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
         </div>
       </main>
       <footer
-        class="MuiBox-root css-i2c16b"
+        class="MuiBox-root css-1epfo5s"
         role="contentinfo"
       >
         <div
@@ -700,7 +693,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             class="MuiBox-root css-0"
           >
             <h6
-              class="MuiTypography-root MuiTypography-h6 css-f7he05-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-h6 css-1vghpww-MuiTypography-root"
             >
               Explore
             </h6>
@@ -708,7 +701,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               class="MuiStack-root css-pex525-MuiStack-root"
             >
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1rmtn5e-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1qqxo78-MuiButtonBase-root-MuiButton-root"
                 href="/#programs"
                 tabindex="0"
               >
@@ -718,7 +711,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 />
               </a>
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1rmtn5e-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1qqxo78-MuiButtonBase-root-MuiButton-root"
                 href="/schedule"
                 tabindex="0"
               >
@@ -728,7 +721,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 />
               </a>
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1rmtn5e-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1qqxo78-MuiButtonBase-root-MuiButton-root"
                 href="/teach"
                 tabindex="0"
               >
@@ -738,7 +731,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 />
               </a>
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1rmtn5e-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1qqxo78-MuiButtonBase-root-MuiButton-root"
                 href="/teachers"
                 tabindex="0"
               >
@@ -748,7 +741,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 />
               </a>
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1rmtn5e-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1qqxo78-MuiButtonBase-root-MuiButton-root"
                 href="/faq"
                 tabindex="0"
               >
@@ -758,7 +751,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 />
               </a>
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-ce2pdu-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1glpwi4-MuiButtonBase-root-MuiButton-root"
                 href="/tour"
                 tabindex="0"
               >
@@ -774,7 +767,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             class="MuiBox-root css-0"
           >
             <h6
-              class="MuiTypography-root MuiTypography-h6 css-f7he05-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-h6 css-1vghpww-MuiTypography-root"
             >
               More
             </h6>
@@ -782,7 +775,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               class="MuiStack-root css-pex525-MuiStack-root"
             >
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-10l2un7-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-auybv8-MuiButtonBase-root-MuiButton-root"
                 href="/registration"
                 tabindex="0"
               >
@@ -792,7 +785,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 />
               </a>
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-10l2un7-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-auybv8-MuiButtonBase-root-MuiButton-root"
                 href="/non-discrimination-policy"
                 tabindex="0"
               >
@@ -802,7 +795,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 />
               </a>
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-10l2un7-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-auybv8-MuiButtonBase-root-MuiButton-root"
                 href="/privacy"
                 tabindex="0"
               >
@@ -812,7 +805,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 />
               </a>
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-10l2un7-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-auybv8-MuiButtonBase-root-MuiButton-root"
                 href="/accessibility"
                 tabindex="0"
               >
@@ -822,7 +815,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 />
               </a>
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-10l2un7-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-auybv8-MuiButtonBase-root-MuiButton-root"
                 href="/philosophy"
                 tabindex="0"
               >
@@ -832,7 +825,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 />
               </a>
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-10l2un7-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-auybv8-MuiButtonBase-root-MuiButton-root"
                 href="/blog"
                 tabindex="0"
               >
@@ -842,7 +835,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 />
               </a>
               <a
-                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-10l2un7-MuiButtonBase-root-MuiButton-root"
+                class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-auybv8-MuiButtonBase-root-MuiButton-root"
                 href="/contact"
                 tabindex="0"
               >
@@ -854,7 +847,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             </div>
           </nav>
           <p
-            class="MuiTypography-root MuiTypography-body1 css-fcfu6v-MuiTypography-root"
+            class="MuiTypography-root MuiTypography-body1 css-14pkq8q-MuiTypography-root"
           >
             Interested in supporting Montessori Skye View? Email us at 
             <a
@@ -869,7 +862,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             class="MuiStack-root css-w7gobd-MuiStack-root"
           >
             <button
-              class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-ce2pdu-MuiButtonBase-root-MuiButton-root"
+              class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1glpwi4-MuiButtonBase-root-MuiButton-root"
               tabindex="0"
               type="button"
             >
@@ -879,7 +872,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               />
             </button>
             <button
-              class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1rmtn5e-MuiButtonBase-root-MuiButton-root"
+              class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1qqxo78-MuiButtonBase-root-MuiButton-root"
               tabindex="0"
               type="button"
             >
@@ -889,13 +882,27 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               />
             </button>
           </div>
+          <div
+            class="footer-banner"
+          >
+            <div
+              class="footer-banner-strip"
+            >
+              <img
+                alt="Montessori Skye View Learning Center"
+                height="384"
+                src="/flyer-banner.webp"
+                width="2688"
+              />
+            </div>
+          </div>
         </div>
       </footer>
       <div
         class="MuiBox-root css-i9tlv9"
       >
         <div
-          class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 css-1x39m7c-MuiPaper-root"
+          class="MuiPaper-root MuiPaper-elevation MuiPaper-rounded MuiPaper-elevation8 css-i7cqyq-MuiPaper-root"
         >
           <div
             class="MuiBox-root css-axw7ok"
@@ -904,13 +911,13 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               class="MuiBox-root css-1ttyx26"
             >
               <p
-                class="MuiTypography-root MuiTypography-body2 css-1jatta2-MuiTypography-root"
+                class="MuiTypography-root MuiTypography-body2 css-vwbgjd-MuiTypography-root"
               >
                 🍪 We use cookies to improve your experience
               </p>
               <button
                 aria-label="Learn more about cookies"
-                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-19e77u5-MuiButtonBase-root-MuiIconButton-root"
+                class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeSmall css-ts74e1-MuiButtonBase-root-MuiIconButton-root"
                 tabindex="0"
                 type="button"
               >
@@ -931,7 +938,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               </button>
             </div>
             <button
-              class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeSmall MuiButton-containedSizeSmall MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeSmall MuiButton-containedSizeSmall MuiButton-colorPrimary css-xmqoqm-MuiButtonBase-root-MuiButton-root"
+              class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeSmall MuiButton-containedSizeSmall MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeSmall MuiButton-containedSizeSmall MuiButton-colorPrimary css-fh04nh-MuiButtonBase-root-MuiButton-root"
               tabindex="0"
               type="button"
             >
@@ -955,12 +962,12 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                   class="MuiBox-root css-1bhi3d8"
                 >
                   <h2
-                    class="MuiTypography-root MuiTypography-h6 css-iteswf-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-h6 css-8tuuqv-MuiTypography-root"
                   >
                     🍪 Privacy & Cookie Preferences
                   </h2>
                   <p
-                    class="MuiTypography-root MuiTypography-body2 css-dpgk57-MuiTypography-root"
+                    class="MuiTypography-root MuiTypography-body2 css-1su5n1q-MuiTypography-root"
                   >
                     We use cookies and similar technologies to enhance your experience, analyze site traffic, and provide personalized content.
                   </p>
@@ -968,15 +975,15 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                     class="MuiBox-root css-12rv1js"
                   >
                     <h6
-                      class="MuiTypography-root MuiTypography-subtitle2 css-qa0v9m-MuiTypography-root"
+                      class="MuiTypography-root MuiTypography-subtitle2 css-72kbc1-MuiTypography-root"
                     >
                       Cookie Categories
                     </h6>
                     <label
-                      class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-1fgzyyc-MuiFormControlLabel-root"
+                      class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-hvww6i-MuiFormControlLabel-root"
                     >
                       <span
-                        class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall css-1nje7i5-MuiButtonBase-root-MuiCheckbox-root"
+                        class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall Mui-checked MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall css-11u6te5-MuiButtonBase-root-MuiCheckbox-root"
                       >
                         <input
                           checked=""
@@ -1000,18 +1007,18 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                         />
                       </span>
                       <span
-                        class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-1sr4956-MuiTypography-root"
+                        class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-1e1b3zk-MuiTypography-root"
                       >
                         <div
                           class="MuiBox-root css-0"
                         >
                           <p
-                            class="MuiTypography-root MuiTypography-body2 css-8dxh3r-MuiTypography-root"
+                            class="MuiTypography-root MuiTypography-body2 css-f9h8qt-MuiTypography-root"
                           >
                             Analytics Cookies
                           </p>
                           <span
-                            class="MuiTypography-root MuiTypography-caption css-1vnkz8r-MuiTypography-root"
+                            class="MuiTypography-root MuiTypography-caption css-pohuag-MuiTypography-root"
                           >
                             Help us understand how visitors interact with our website by collecting and reporting information anonymously.
                           </span>
@@ -1019,10 +1026,10 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                       </span>
                     </label>
                     <label
-                      class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-1fgzyyc-MuiFormControlLabel-root"
+                      class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-hvww6i-MuiFormControlLabel-root"
                     >
                       <span
-                        class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall css-1nje7i5-MuiButtonBase-root-MuiCheckbox-root"
+                        class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall css-11u6te5-MuiButtonBase-root-MuiCheckbox-root"
                       >
                         <input
                           class="PrivateSwitchBase-input css-1m9pwf3"
@@ -1045,18 +1052,18 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                         />
                       </span>
                       <span
-                        class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-1sr4956-MuiTypography-root"
+                        class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-1e1b3zk-MuiTypography-root"
                       >
                         <div
                           class="MuiBox-root css-0"
                         >
                           <p
-                            class="MuiTypography-root MuiTypography-body2 css-8dxh3r-MuiTypography-root"
+                            class="MuiTypography-root MuiTypography-body2 css-f9h8qt-MuiTypography-root"
                           >
                             Advertising Cookies
                           </p>
                           <span
-                            class="MuiTypography-root MuiTypography-caption css-1vnkz8r-MuiTypography-root"
+                            class="MuiTypography-root MuiTypography-caption css-pohuag-MuiTypography-root"
                           >
                             Used to deliver relevant advertisements and track campaign performance.
                           </span>
@@ -1064,10 +1071,10 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                       </span>
                     </label>
                     <label
-                      class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-kt2xg2-MuiFormControlLabel-root"
+                      class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-159023x-MuiFormControlLabel-root"
                     >
                       <span
-                        class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall css-1nje7i5-MuiButtonBase-root-MuiCheckbox-root"
+                        class="MuiButtonBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall PrivateSwitchBase-root MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall MuiCheckbox-root MuiCheckbox-colorPrimary MuiCheckbox-sizeSmall css-11u6te5-MuiButtonBase-root-MuiCheckbox-root"
                       >
                         <input
                           class="PrivateSwitchBase-input css-1m9pwf3"
@@ -1090,18 +1097,18 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                         />
                       </span>
                       <span
-                        class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-1sr4956-MuiTypography-root"
+                        class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-1e1b3zk-MuiTypography-root"
                       >
                         <div
                           class="MuiBox-root css-0"
                         >
                           <p
-                            class="MuiTypography-root MuiTypography-body2 css-8dxh3r-MuiTypography-root"
+                            class="MuiTypography-root MuiTypography-body2 css-f9h8qt-MuiTypography-root"
                           >
                             Marketing Cookies
                           </p>
                           <span
-                            class="MuiTypography-root MuiTypography-caption css-1vnkz8r-MuiTypography-root"
+                            class="MuiTypography-root MuiTypography-caption css-pohuag-MuiTypography-root"
                           >
                             Used to track visitors across websites to display relevant advertisements.
                           </span>
@@ -1113,7 +1120,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                     class="MuiBox-root css-1mcghfl"
                   >
                     <button
-                      class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall MuiButton-colorPrimary css-8c8hn5-MuiButtonBase-root-MuiButton-root"
+                      class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeSmall MuiButton-outlinedSizeSmall MuiButton-colorPrimary css-u6qfxp-MuiButtonBase-root-MuiButton-root"
                       tabindex="0"
                       type="button"
                     >
@@ -1123,7 +1130,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                       />
                     </button>
                     <button
-                      class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeSmall MuiButton-containedSizeSmall MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeSmall MuiButton-containedSizeSmall MuiButton-colorPrimary css-1g1zqqo-MuiButtonBase-root-MuiButton-root"
+                      class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeSmall MuiButton-containedSizeSmall MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeSmall MuiButton-containedSizeSmall MuiButton-colorPrimary css-1uetif9-MuiButtonBase-root-MuiButton-root"
                       tabindex="0"
                       type="button"
                     >
@@ -1153,10 +1160,10 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
     </style>
     <div
       class="mobile-hero-cta"
-      style="position: fixed; left: 0px; right: 0px; bottom: 0px; z-index: 1200; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-top: 1px solid #D1D5DB;"
+      style="position: fixed; left: 0px; right: 0px; bottom: 0px; z-index: 1200; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;"
     >
       <a
-        class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-vzwozw-MuiButtonBase-root-MuiButton-root"
+        class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1xv9a5o-MuiButtonBase-root-MuiButton-root"
         href="/tour"
         tabindex="0"
       >
@@ -1167,15 +1174,15 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
       </a>
       <a
         aria-label="Call Skye View"
-        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1hpp8b7-MuiTypography-root-MuiLink-root"
+        class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-juqlhp-MuiTypography-root-MuiLink-root"
         href="tel:7605340671"
       >
         <div
           style="display: flex; align-items: center; justify-content: center; width: 100%; text-align: center;"
         >
           <p
-            class="MuiTypography-root MuiTypography-body1 css-1sr4956-MuiTypography-root"
-            style="font-weight: 600; margin: 0px; text-align: center; width: 100%;"
+            class="MuiTypography-root MuiTypography-body1 css-1e1b3zk-MuiTypography-root"
+            style="font-weight: 700; margin: 0px; text-align: center; width: 100%;"
           >
             Call/text
           </p>

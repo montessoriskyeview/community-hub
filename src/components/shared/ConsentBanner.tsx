@@ -144,7 +144,8 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
                 color: 'var(--text-dark)',
                 lineHeight: 1.4,
                 fontSize: 'var(--text-sm)',
-                fontWeight: 500,
+                fontWeight: 400,
+                fontFamily: 'var(--font-practical)',
               }}
             >
               🍪 We use cookies to improve your experience
@@ -153,12 +154,13 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
               size="small"
               onClick={() => setShowDetails(!showDetails)}
               sx={{
-                color: 'var(--primary-green)',
-                padding: '4px',
-                minWidth: '24px',
-                minHeight: '24px',
+                color: 'var(--color-text)',
+                padding: '8px',
+                minWidth: '44px',
+                minHeight: '44px',
                 '&:hover': {
-                  backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                  backgroundColor: 'transparent',
+                  textDecoration: 'underline',
                 },
               }}
               aria-label="Learn more about cookies"
@@ -171,12 +173,12 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
             onClick={handleAcceptAll}
             size="small"
             sx={{
-              backgroundColor: 'var(--primary-green)',
-              color: 'var(--white)',
+              backgroundColor: 'var(--color-text)',
+              color: 'var(--color-background)',
               minWidth: '60px',
-              height: '32px',
-              fontSize: 'var(--text-sm)',
-              fontWeight: 600,
+              minHeight: '44px',
+              fontSize: '1rem',
+              fontWeight: 700,
               textTransform: 'none',
               borderRadius: 'var(--radius-md)',
               '&:hover': {
@@ -240,7 +242,7 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
                 variant="subtitle2"
                 sx={{
                   marginBottom: '8px',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   color: 'var(--text-dark)',
                   fontSize: 'var(--text-sm)',
                 }}
@@ -267,7 +269,7 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
                     <Typography
                       variant="body2"
                       sx={{
-                        fontWeight: 600,
+                        fontWeight: 700,
                         color: 'var(--text-dark)',
                         fontSize: 'var(--text-sm)',
                       }}
@@ -308,7 +310,7 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
                     <Typography
                       variant="body2"
                       sx={{
-                        fontWeight: 600,
+                        fontWeight: 700,
                         color: 'var(--text-dark)',
                         fontSize: 'var(--text-sm)',
                       }}
@@ -349,7 +351,7 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
                     <Typography
                       variant="body2"
                       sx={{
-                        fontWeight: 600,
+                        fontWeight: 700,
                         color: 'var(--text-dark)',
                         fontSize: 'var(--text-sm)',
                       }}

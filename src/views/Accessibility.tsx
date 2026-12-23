@@ -34,7 +34,7 @@ export const Accessibility = () => {
             color: 'var(--text-dark)',
             fontSize: 'var(--text-lg)',
             lineHeight: 'var(--leading-loose)',
-            fontWeight: 500,
+            fontWeight: 400,
           }}
         >
           Montessori Skye View is committed to ensuring digital
@@ -119,7 +119,7 @@ export const Accessibility = () => {
                 color: 'var(--text-dark)',
                 fontSize: 'var(--text-lg)',
                 lineHeight: 'var(--leading-loose)',
-                fontWeight: 600,
+                fontWeight: 700,
               }}
             >
               • Keyboard Navigation
@@ -144,7 +144,7 @@ export const Accessibility = () => {
                 color: 'var(--text-dark)',
                 fontSize: 'var(--text-lg)',
                 lineHeight: 'var(--leading-loose)',
-                fontWeight: 600,
+                fontWeight: 700,
               }}
             >
               • Screen Reader Compatibility
@@ -169,7 +169,7 @@ export const Accessibility = () => {
                 color: 'var(--text-dark)',
                 fontSize: 'var(--text-lg)',
                 lineHeight: 'var(--leading-loose)',
-                fontWeight: 600,
+                fontWeight: 700,
               }}
             >
               • High Contrast and Focus Indicators
@@ -194,7 +194,7 @@ export const Accessibility = () => {
                 color: 'var(--text-dark)',
                 fontSize: 'var(--text-lg)',
                 lineHeight: 'var(--leading-loose)',
-                fontWeight: 600,
+                fontWeight: 700,
               }}
             >
               • Semantic HTML Structure
@@ -219,7 +219,7 @@ export const Accessibility = () => {
                 color: 'var(--text-dark)',
                 fontSize: 'var(--text-lg)',
                 lineHeight: 'var(--leading-loose)',
-                fontWeight: 600,
+                fontWeight: 700,
               }}
             >
               • Skip Navigation Links

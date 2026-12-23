@@ -26,8 +26,8 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#2563EB",
-  "background_color": "#ffffff",
+  "theme_color": "#EAE6DC",
+  "background_color": "#EAE6DC",
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "en-US"

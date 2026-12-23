@@ -80,7 +80,7 @@ export const QueryParamDemo: React.FC = () => {
               sx={{
                 borderColor: 'var(--primary-blue)',
                 color: 'var(--primary-blue)',
-                fontWeight: 600,
+                fontWeight: 700,
                 padding: '12px 20px',
                 '&:hover': {
                   backgroundColor: 'var(--primary-blue)',

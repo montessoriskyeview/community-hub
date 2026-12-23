@@ -103,7 +103,7 @@ export const PricingDisplay = ({
             variant="body2"
             sx={{
               color: 'var(--text-muted)',
-              fontWeight: 500,
+              fontWeight: 400,
             }}
           >
             {yearlyPrice.description}
@@ -117,7 +117,7 @@ export const PricingDisplay = ({
           variant="h5"
           sx={{
             color: 'var(--text-dark)',
-            fontWeight: 600,
+            fontWeight: 700,
             marginBottom: 'var(--spacing-sm)',
             textAlign: 'center',
           }}
@@ -132,7 +132,7 @@ export const PricingDisplay = ({
                 variant="body1"
                 sx={{
                   color: 'var(--text-dark)',
-                  fontWeight: 500,
+                  fontWeight: 400,
                 }}
               >
                 {option.label}

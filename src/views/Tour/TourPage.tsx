@@ -261,6 +261,9 @@ const TourPage = () => {
           </h1>
           <p className={styles['tour-reply']}>{TOUR_REPLY}</p>
           <p className={styles['tour-copy']}>{TOUR_PAPERWORK}</p>
+          <p className={styles['tour-copy']}>
+            Families can join midyear. Openings are preschool-aged through 8th grade. A tour is how a family sees the campus.
+          </p>
           <div className={styles['tour-location']} data-testid="tour-location">
             <p className={styles['tour-copy']}>{area}</p>
             <p className={styles['tour-copy']}>{privacySentence}</p>

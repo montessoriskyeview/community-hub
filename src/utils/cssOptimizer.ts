@@ -32,7 +32,7 @@ class CSSOptimizer {
     // Non-critical resources that can be loaded asynchronously
     this.nonCriticalResources = [
       {
-        href: 'https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700&family=Nunito:wght@400;700&display=swap',
         media: 'print',
       },
       {

@@ -137,6 +137,11 @@ describe('route SEO', () => {
     expect(robots()).toBe('noindex, nofollow');
     expect(screen.queryByRole('banner')).not.toBeInTheDocument();
     chess.unmount();
+
+    const styleGuide = await visit('/style-guide');
+    expect(document.title).toBe('Style guide');
+    expect(robots()).toBe('noindex, nofollow');
+    styleGuide.unmount();
   });
 
   // Rendering /blog/:slug inside App never finishes: the React scheduler

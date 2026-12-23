@@ -24,13 +24,19 @@ const StyledContainer = styled(Box)<ContentContainerProps>`
   background-color: ${props => {
     switch (props.variant) {
       case 'hero':
-        return 'var(--primary-blue)';
       case 'card':
-        return 'var(--white)';
+        return 'var(--color-background)';
       default:
         return 'transparent';
     }
   }};
+
+  color: var(--color-text);
+
+  border: ${props =>
+    props.variant === 'card' || props.variant === 'hero'
+      ? '1px solid var(--color-decorative-1)'
+      : 'none'};
 
   box-shadow: ${props =>
     props.variant === 'card' ? 'var(--shadow-md)' : 'none'};

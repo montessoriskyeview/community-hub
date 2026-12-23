@@ -94,8 +94,8 @@ export const PasswordProtection: React.FC<IPasswordProtectionProps> = ({
               width: '80px',
               height: '80px',
               borderRadius: '50%',
-              backgroundColor: 'var(--primary-blue)',
-              color: 'white',
+              backgroundColor: 'var(--color-text)',
+              color: 'var(--color-background)',
               marginBottom: 'var(--spacing-md)',
             }}
           >
@@ -171,7 +171,7 @@ export const PasswordProtection: React.FC<IPasswordProtectionProps> = ({
                   disabled={isLoading}
                   sx={{
                     '& .MuiOutlinedInput-root': {
-                      backgroundColor: 'var(--white)',
+                      backgroundColor: 'var(--input-background)',
                       '&:hover fieldset': {
                         borderColor: 'var(--primary-blue)',
                       },
@@ -215,10 +215,10 @@ export const PasswordProtection: React.FC<IPasswordProtectionProps> = ({
                 disabled={isLoading || !password.trim()}
                 sx={{
                   backgroundColor: 'var(--primary-blue)',
-                  color: 'white',
+                  color: 'var(--color-background)',
                   padding: 'var(--spacing-md) var(--spacing-xl)',
                   fontSize: 'var(--text-lg)',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   borderRadius: '9999px',
                   '&:hover': {
                     backgroundColor: 'var(--primary-blue-dark)',

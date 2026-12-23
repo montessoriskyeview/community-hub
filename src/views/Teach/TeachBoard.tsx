@@ -209,7 +209,7 @@ export const TeachBoard = ({ now }: { now?: Date }) => {
           </Typography>
           <ul style={{ paddingLeft: 18 }}>
             {view.mine.claims.map(claim => {
-              const ended = slotEnded(claim.date, claim.start, new Date());
+              const ended = slotEnded(claim.date, claim.start, openedAt);
               const token = tokens[claim.id];
               return (
                 <li key={claim.id} style={{ marginBottom: 8 }}>
