@@ -38,7 +38,7 @@
     "start": "react-scripts start",
     "prebuild": "node scripts/assert-build-excludes-tests.js --graph",
     "build": "react-scripts build",
-    "postbuild": "node scripts/assert-build-excludes-tests.js --artifacts",
+    "postbuild": "node scripts/assert-build-excludes-tests.js --artifacts && node scripts/prerender-landing-pages.js",
     "test": "react-scripts test --watchAll=false",
     "test:coverage": "react-scripts test --coverage --watchAll=false",
     "eject": "react-scripts eject",

@@ -57,6 +57,11 @@ const robots = () => metaContent('name', 'robots');
 
 const description = () => metaContent('name', 'description');
 
+function canonicalHref(): string | null {
+  // Canonical tags are appended to document.head, which Testing Library does not query.
+  return document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null;
+}
+
 const visit = async (path: string) => {
   window.history.pushState({}, '', path);
   const view = render(<App />);
@@ -81,6 +86,7 @@ describe('route SEO', () => {
       ['/schedule/full-time', ROUTE_SEO_CONFIGS.fullTimeLanding],
       ['/schedule/part-time', ROUTE_SEO_CONFIGS.partTimeLanding],
       ['/registration', ROUTE_SEO_CONFIGS.registration],
+      ['/enrollments', ROUTE_SEO_CONFIGS.enrollments],
       ['/philosophy', ROUTE_SEO_CONFIGS.philosophy],
       ['/contact', ROUTE_SEO_CONFIGS.contact],
       ['/faq', ROUTE_SEO_CONFIGS.faq],
@@ -94,7 +100,6 @@ describe('route SEO', () => {
       ['/giveaway', ROUTE_SEO_CONFIGS.giveaway],
       ['/family-business-partners', ROUTE_SEO_CONFIGS.familyBusinessPartners],
       ['/tour', ROUTE_SEO_CONFIGS.tour],
-      ['/enrollments', ROUTE_SEO_CONFIGS.home],
       ['/teachers', ROUTE_SEO_CONFIGS.home],
       ['/parent-involvement', ROUTE_SEO_CONFIGS.home],
     ];
@@ -106,6 +111,16 @@ describe('route SEO', () => {
       expect(robots()).toBe('noindex, nofollow');
       view.unmount();
     }
+  });
+
+  it('sets canonical URLs for the home and tour routes', async () => {
+    const home = await visit('/');
+    expect(canonicalHref()).toBe('https://montessoriskyeview.com/');
+    home.unmount();
+
+    const tour = await visit('/tour');
+    expect(canonicalHref()).toBe('https://montessoriskyeview.com/tour');
+    tour.unmount();
   });
 
   it('sets the teach, hours, and blog titles, and keeps private practice out of the index', async () => {

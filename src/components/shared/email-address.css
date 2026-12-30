@@ -1,7 +1,7 @@
 .email-address {
   color: var(--color-text);
   font-weight: 700;
-  font-family: var(--font-practical);
+  font-family: var(--font-primary);
   text-decoration: underline;
   text-underline-offset: 0.15em;
   overflow-wrap: anywhere;

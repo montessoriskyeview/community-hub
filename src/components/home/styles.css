@@ -8,14 +8,14 @@ body {
 }
 
 * {
-  font-family: var(--font-body);
+  font-family: var(--font-secondary);
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-primary);
+  font-family: var(--font-secondary);
   font-weight: 700;
   color: var(--text-dark);
 }
@@ -87,7 +87,7 @@ footer a:hover {
 }
 
 code {
-  font-family: var(--font-body);
+  font-family: var(--font-secondary);
   font-weight: 400;
   background-color: var(--light-gray);
   padding: var(--spacing-xs) var(--spacing-sm);

@@ -1,9 +1,9 @@
 import { createTheme } from '@mui/material/styles';
 import { getPalette, type PaletteId } from './palettes';
 
-const headingFont =
+const secondaryFont =
   '"Alegreya", "Palatino Linotype", Palatino, "Times New Roman", serif';
-const practicalFont = '"Nunito", "Segoe UI", Tahoma, sans-serif';
+const primaryFont = '"Nunito", "Segoe UI", Tahoma, sans-serif';
 
 export const createAppTheme = (paletteId: PaletteId) => {
   const palette = getPalette(paletteId);
@@ -47,96 +47,96 @@ export const createAppTheme = (paletteId: PaletteId) => {
       },
     },
     typography: {
-      fontFamily: headingFont,
+      fontFamily: secondaryFont,
       fontWeightRegular: 400,
       fontWeightMedium: 700,
       fontWeightBold: 700,
       h1: {
-        fontFamily: headingFont,
+        fontFamily: secondaryFont,
         fontWeight: 700,
         fontSize: 'clamp(2rem, 4vw, 3rem)',
         lineHeight: 1.2,
         color: palette.text,
       },
       h2: {
-        fontFamily: headingFont,
+        fontFamily: secondaryFont,
         fontWeight: 700,
         fontSize: '1.75rem',
         lineHeight: 1.2,
         color: palette.text,
       },
       h3: {
-        fontFamily: headingFont,
+        fontFamily: secondaryFont,
         fontWeight: 700,
         fontSize: '1.375rem',
         lineHeight: 1.2,
         color: palette.text,
       },
       h4: {
-        fontFamily: headingFont,
+        fontFamily: secondaryFont,
         fontWeight: 700,
         fontSize: '1.375rem',
         lineHeight: 1.2,
         color: palette.text,
       },
       h5: {
-        fontFamily: headingFont,
+        fontFamily: secondaryFont,
         fontWeight: 700,
         fontSize: '1.375rem',
         lineHeight: 1.2,
         color: palette.text,
       },
       h6: {
-        fontFamily: headingFont,
+        fontFamily: secondaryFont,
         fontWeight: 700,
         fontSize: '1.375rem',
         lineHeight: 1.2,
         color: palette.text,
       },
       subtitle1: {
-        fontFamily: headingFont,
+        fontFamily: secondaryFont,
         fontWeight: 700,
         fontSize: '1.375rem',
         lineHeight: 1.2,
         color: palette.text,
       },
       subtitle2: {
-        fontFamily: practicalFont,
+        fontFamily: secondaryFont,
         fontWeight: 700,
         fontSize: '1rem',
         lineHeight: 1.5,
         color: palette.text,
       },
       body1: {
-        fontFamily: headingFont,
+        fontFamily: secondaryFont,
         fontWeight: 400,
         fontSize: '1.125rem',
         lineHeight: 1.5,
         color: palette.text,
       },
       body2: {
-        fontFamily: headingFont,
+        fontFamily: secondaryFont,
         fontWeight: 400,
         fontSize: '1.125rem',
         lineHeight: 1.5,
         color: palette.text,
       },
       button: {
-        fontFamily: practicalFont,
+        fontFamily: primaryFont,
         fontWeight: 700,
         fontSize: '1rem',
         lineHeight: 1.5,
         textTransform: 'none',
       },
       caption: {
-        fontFamily: practicalFont,
+        fontFamily: secondaryFont,
         fontWeight: 400,
         fontSize: '1rem',
         lineHeight: 1.5,
         color: palette.text,
       },
       overline: {
-        fontFamily: practicalFont,
+        fontFamily: secondaryFont,
         fontWeight: 700,
         fontSize: '1rem',
         lineHeight: 1.5,
@@ -160,7 +160,7 @@ export const createAppTheme = (paletteId: PaletteId) => {
           root: {
             borderRadius: 4,
             textTransform: 'none',
-            fontFamily: practicalFont,
+            fontFamily: primaryFont,
             fontWeight: 700,
             minHeight: 44,
             padding: '16px 32px',
@@ -223,19 +223,44 @@ export const createAppTheme = (paletteId: PaletteId) => {
       MuiChip: {
         styleOverrides: {
           root: {
-            fontFamily: practicalFont,
+            fontFamily: secondaryFont,
             fontWeight: 700,
             borderRadius: 4,
             color: palette.text,
             backgroundColor: palette.background,
             border: `1px solid ${palette.decorative[0]}`,
           },
+          clickable: {
+            fontFamily: primaryFont,
+          },
+        },
+      },
+      MuiTab: {
+        styleOverrides: {
+          root: {
+            fontFamily: primaryFont,
+            textTransform: 'none',
+          },
+        },
+      },
+      MuiMenuItem: {
+        styleOverrides: {
+          root: {
+            fontFamily: primaryFont,
+          },
+        },
+      },
+      MuiListItemButton: {
+        styleOverrides: {
+          root: {
+            fontFamily: primaryFont,
+          },
         },
       },
       MuiInputBase: {
         styleOverrides: {
           root: {
-            fontFamily: practicalFont,
+            fontFamily: primaryFont,
             fontSize: '1rem',
             color: palette.text,
             backgroundColor: '#FFFFFF',
@@ -269,7 +294,7 @@ export const createAppTheme = (paletteId: PaletteId) => {
       MuiFormLabel: {
         styleOverrides: {
           root: {
-            fontFamily: practicalFont,
+            fontFamily: primaryFont,
             color: palette.text,
           },
         },

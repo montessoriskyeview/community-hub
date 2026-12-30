@@ -19,7 +19,7 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-secondary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

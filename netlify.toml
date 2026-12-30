@@ -17,18 +17,252 @@
     to = "/tour"
     status = 301
 
+  ## Old sitemap and share links used ?p= aliases on the homepage.
+  ## Send crawlers to the real path so they receive that page's HTML.
+  [[redirects]]
+    from = "/"
+    to = "/schedule"
+    status = 301
+    force = true
+    query = {p = "schedule"}
+
+  [[redirects]]
+    from = "/"
+    to = "/registration"
+    status = 301
+    force = true
+    query = {p = "registration"}
+
+  [[redirects]]
+    from = "/"
+    to = "/donations"
+    status = 301
+    force = true
+    query = {p = "donations"}
+
+  [[redirects]]
+    from = "/"
+    to = "/parent-involvement"
+    status = 301
+    force = true
+    query = {p = "parent-involvement"}
+
+  [[redirects]]
+    from = "/"
+    to = "/location"
+    status = 301
+    force = true
+    query = {p = "location"}
+
+  [[redirects]]
+    from = "/"
+    to = "/philosophy"
+    status = 301
+    force = true
+    query = {p = "philosophy"}
+
+  [[redirects]]
+    from = "/"
+    to = "/contact"
+    status = 301
+    force = true
+    query = {p = "contact"}
+
+  [[redirects]]
+    from = "/"
+    to = "/faq"
+    status = 301
+    force = true
+    query = {p = "faq"}
+
+  [[redirects]]
+    from = "/"
+    to = "/accessibility"
+    status = 301
+    force = true
+    query = {p = "accessibility"}
+
+  [[redirects]]
+    from = "/"
+    to = "/review"
+    status = 301
+    force = true
+    query = {p = "review"}
+
+  [[redirects]]
+    from = "/"
+    to = "/blog"
+    status = 301
+    force = true
+    query = {p = "blog"}
+
+  [[redirects]]
+    from = "/"
+    to = "/parents"
+    status = 301
+    force = true
+    query = {p = "parents"}
+
+  [[redirects]]
+    from = "/"
+    to = "/farm-animal-time"
+    status = 301
+    force = true
+    query = {p = "farm-animal-time"}
+
+  [[redirects]]
+    from = "/"
+    to = "/giveaway"
+    status = 301
+    force = true
+    query = {p = "giveaway"}
+
+  [[redirects]]
+    from = "/"
+    to = "/family-business-partners"
+    status = 301
+    force = true
+    query = {p = "family-business-partners"}
+
+  ## Prerendered public pages. Query strings such as gclid and UTM are preserved.
+  [[redirects]]
+    from = "/tour"
+    to = "/tour/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/tour/"
+    to = "/tour/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/schedule"
+    to = "/schedule/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/schedule/"
+    to = "/schedule/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/schedule/full-time"
+    to = "/schedule/full-time/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/schedule/full-time/"
+    to = "/schedule/full-time/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/schedule/part-time"
+    to = "/schedule/part-time/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/schedule/part-time/"
+    to = "/schedule/part-time/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/registration"
+    to = "/registration/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/registration/"
+    to = "/registration/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/enrollments"
+    to = "/enrollments/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/enrollments/"
+    to = "/enrollments/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/teach"
+    to = "/teach/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/teach/"
+    to = "/teach/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/faq"
+    to = "/faq/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/faq/"
+    to = "/faq/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/donations"
+    to = "/donations/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/donations/"
+    to = "/donations/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/privacy"
+    to = "/privacy/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/privacy/"
+    to = "/privacy/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/parents"
+    to = "/parents/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/parents/"
+    to = "/parents/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/blog"
+    to = "/blog/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/blog/"
+    to = "/blog/index.html"
+    status = 200
+
+  [[redirects]]
+    from = "/blog/*"
+    to = "/blog/:splat/index.html"
+    status = 200
+
   ## Keep the ARD well-known path on JSON. The SPA fallback would otherwise
-  ## return index.html, which fails the agentic-browsing audit.
+  ## return the app shell, which fails the agentic-browsing audit.
   [[redirects]]
     from = "/.well-known/ard.json"
     to = "/ard.json"
     status = 200
     force = true
 
-  ## Redirect for Single Page Applications like create-react-app.
+  ## Remaining client-side routes use the generic shell. The homepage keeps
+  ## build/index.html, which includes page-specific copy before JavaScript.
   [[redirects]]
     from = "/*"
-    to = "/index.html"
+    to = "/spa.html"
     status = 200
 
 [[headers]]

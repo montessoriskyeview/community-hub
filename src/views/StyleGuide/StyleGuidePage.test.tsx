@@ -25,5 +25,20 @@ describe('StyleGuidePage', () => {
     );
     expect(screen.getAllByLabelText('Name')).toHaveLength(4);
     expect(screen.getByLabelText('Form input')).toHaveValue('Always white');
+    expect(
+      screen.getByRole('heading', { name: 'Component library' })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Library title' })).toHaveAttribute(
+      'data-font',
+      'secondary'
+    );
+    expect(screen.getByRole('button', { name: 'Library button' })).toHaveAttribute(
+      'data-font',
+      'primary'
+    );
+    expect(screen.getByLabelText('Library name')).toHaveAttribute(
+      'data-font',
+      'primary'
+    );
   });
 });

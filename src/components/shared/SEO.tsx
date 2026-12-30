@@ -7,6 +7,17 @@ import {
 import { ROUTE_SEO_CONFIGS } from '../../i18n/seo/routes';
 import { patchQueuedLandingPage } from '../../utils/googleTag';
 
+/** Join a route path to the public origin without a double slash. */
+export const toCanonicalUrl = (url: string): string => {
+  if (url.startsWith('http://') || url.startsWith('https://')) {
+    return url;
+  }
+  const path = url.startsWith('/') ? url : `/${url}`;
+  return path === '/'
+    ? 'https://montessoriskyeview.com/'
+    : `https://montessoriskyeview.com${path}`;
+};
+
 interface SEOProps {
   title?: string;
   description?: string;
@@ -36,12 +47,10 @@ export const SEO: React.FC<SEOProps> = ({
   tags = [],
   robots,
 }) => {
-  const fullUrl = url.startsWith('http')
-    ? url
-    : `https://montessoriskyeview.com/${url}`;
+  const fullUrl = toCanonicalUrl(url);
   const fullImageUrl = image.startsWith('http')
     ? image
-    : `https://montessoriskyeview.com/${image}`;
+    : `https://montessoriskyeview.com/${image.replace(/^\//, '')}`;
 
   React.useEffect(() => {
     // Update document title

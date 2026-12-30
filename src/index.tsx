@@ -4,6 +4,7 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { applySeasonalPalette } from './theme/applySeasonalPalette';
 import './styles/theme.css';
+import './components/ui/ui.css';
 import './index.css';
 
 applySeasonalPalette();

@@ -28,10 +28,13 @@ import { SvgIconTypeMap } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FormActionButton } from '../shared/FormActionButton';
-import { formActionStateForPath, handleInPageHashClick } from '../shared/formAction';
+import {
+  formActionStateForPath,
+  handleInPageHashClick
+} from '../shared/formAction';
 import {
   NAVIGATION_ITEMS,
-  NavigationItemKey,
+  NavigationItemKey
 } from '../../i18n/site/navigation';
 
 export const DRAWER_WIDTH = 240;
@@ -43,7 +46,7 @@ interface DrawerContentProps {
 
 export const DrawerContent = ({
   open,
-  handleDrawerClose,
+  handleDrawerClose
 }: DrawerContentProps) => {
   const theme = useTheme();
   const drawerRef = useRef<HTMLDivElement>(null);
@@ -124,27 +127,27 @@ export const DrawerContent = ({
   return (
     <Drawer
       ref={drawerRef}
-      id="navigation-drawer"
+      id='navigation-drawer'
       sx={{
         width: DRAWER_WIDTH,
         flexShrink: 0,
         '& .MuiDrawer-paper': {
           width: DRAWER_WIDTH,
-          boxSizing: 'border-box',
-        },
+          boxSizing: 'border-box'
+        }
       }}
-      anchor="left"
+      anchor='left'
       open={open}
-      role="navigation"
-      aria-label="Main navigation menu"
+      role='navigation'
+      aria-label='Main navigation menu'
       ModalProps={{
-        keepMounted: true, // Better mobile performance
+        keepMounted: true // Better mobile performance
       }}
     >
       <DrawerHeader>
         <IconButton
           onClick={handleDrawerClose}
-          aria-label="Close navigation menu"
+          aria-label='Close navigation menu'
         >
           {theme.direction === 'ltr' ? (
             <ChevronLeftIcon />
@@ -155,10 +158,10 @@ export const DrawerContent = ({
       </DrawerHeader>
       <Divider />
       <List
-        role="menu"
+        role='menu'
         sx={{
           // Add bottom padding to ensure last items are not hidden behind mobile CTA banner
-          pb: { xs: 8, sm: 4 }, // More padding on mobile, less on larger screens
+          pb: { xs: 8, sm: 4 } // More padding on mobile, less on larger screens
         }}
       >
         {/* Main navigation items */}
@@ -170,22 +173,32 @@ export const DrawerContent = ({
             onClick={handleItemClick}
           >
             {key === 'tour' ? (
-              <FormActionButton to={path} ctaLocation="drawer" sx={{ width: '100%', mx: 2, my: 1 }}>
+              <FormActionButton
+                to={path}
+                ctaLocation='drawer'
+                sx={{ width: '100%', mx: 2, my: 1 }}
+              >
                 {text}
               </FormActionButton>
             ) : (
               <ListItemButton
-                role="menuitem"
+                role='menuitem'
                 component={Link}
                 to={path}
                 state={formActionStateForPath(path)}
                 onClick={handleInPageHashClick(path)}
                 sx={{ minHeight: 44 }}
               >
-                <ListItemIcon aria-hidden="true">
+                <ListItemIcon aria-hidden='true'>
                   <Icon />
                 </ListItemIcon>
-                <ListItemText primary={text} sx={{ color: 'var(--text-dark)' }} />
+                <ListItemText
+                  primary={text}
+                  sx={{
+                    color: 'var(--text-dark)',
+                    fontFamily: 'var(--font-primary)'
+                  }}
+                />
               </ListItemButton>
             )}
           </ListItem>
@@ -198,49 +211,52 @@ export const DrawerContent = ({
             <ListItem disablePadding>
               <ListItemButton
                 onClick={handleCollapseToggle}
-                aria-controls="more-options-menu"
-                aria-label="More options"
+                aria-controls='more-options-menu'
+                aria-label='More options'
                 sx={{
                   '&[aria-expanded="true"]': {
-                    backgroundColor: 'rgba(0, 0, 0, 0.04)',
-                  },
+                    backgroundColor: 'rgba(0, 0, 0, 0.04)'
+                  }
                 }}
                 {...(collapseMenuOpen && { 'aria-expanded': 'true' })}
               >
-                <ListItemIcon aria-hidden="true">
+                <ListItemIcon aria-hidden='true'>
                   <ExpandMoreIcon
                     sx={{
                       transform: collapseMenuOpen
                         ? 'rotate(180deg)'
                         : 'rotate(0deg)',
-                      transition: 'transform 0.2s ease-in-out',
+                      transition: 'transform 0.2s ease-in-out'
                     }}
                   />
                 </ListItemIcon>
                 <ListItemText
-                  primary="More Options"
-                  sx={{ color: 'var(--text-dark)' }}
+                  primary='More Options'
+                  sx={{
+                    color: 'var(--text-dark)',
+                    fontFamily: 'var(--font-primary)'
+                  }}
                 />
               </ListItemButton>
             </ListItem>
 
             <Collapse
               in={collapseMenuOpen}
-              timeout="auto"
+              timeout='auto'
               unmountOnExit
-              id="more-options-menu"
+              id='more-options-menu'
               sx={{
                 '&[aria-expanded="true"]': {
-                  backgroundColor: 'rgba(0, 0, 0, 0.04)',
-                },
+                  backgroundColor: 'rgba(0, 0, 0, 0.04)'
+                }
               }}
               {...(collapseMenuOpen && { 'aria-expanded': 'true' })}
             >
-              <List component="div" disablePadding>
+              <List component='div' disablePadding>
                 {collapseItems.map(({ text, Icon, path }, index) => (
                   <ListItem key={text} disablePadding>
                     <ListItemButton
-                      role="menuitem"
+                      role='menuitem'
                       component={Link}
                       to={path}
                       state={formActionStateForPath(path)}
@@ -249,16 +265,19 @@ export const DrawerContent = ({
                         pl: 4,
                         // Add extra bottom padding to the last item in collapse menu
                         ...(index === collapseItems.length - 1 && {
-                          pb: { xs: 2, sm: 1 }, // Extra padding for last item
-                        }),
+                          pb: { xs: 2, sm: 1 } // Extra padding for last item
+                        })
                       }}
                     >
-                      <ListItemIcon aria-hidden="true">
+                      <ListItemIcon aria-hidden='true'>
                         <Icon />
                       </ListItemIcon>
                       <ListItemText
                         primary={text}
-                        sx={{ color: 'var(--text-dark)' }}
+                        sx={{
+                          color: 'var(--text-dark)',
+                          fontFamily: 'var(--font-primary)'
+                        }}
                       />
                     </ListItemButton>
                   </ListItem>
@@ -278,7 +297,7 @@ const DrawerHeader = styled('div')(({ theme }) => ({
   padding: theme.spacing(0, 1),
   // necessary for content to be below app bar
   ...theme.mixins.toolbar,
-  justifyContent: 'flex-end',
+  justifyContent: 'flex-end'
 }));
 
 interface NavbarItem {
@@ -309,8 +328,8 @@ export const NAVBAR_ITEMS: NavbarItem[] = [
       accessibility: AccessibilityIcon,
       philosophy: LightbulbIcon,
       blog: ArticleIcon,
-      contact: PhoneIcon,
+      contact: PhoneIcon
     }[item.key],
-    isInCollapseMenu: item.isInCollapseMenu,
-  })),
+    isInCollapseMenu: item.isInCollapseMenu
+  }))
 ];

@@ -12,7 +12,7 @@ export const StatusBanner = () => (
       background: 'var(--color-background)',
       color: 'var(--color-text)',
       borderBottom: '1px solid var(--color-decorative-1)',
-      fontFamily: 'var(--font-practical)',
+      fontFamily: 'var(--font-secondary)',
       fontSize: '1rem',
       lineHeight: 1.5,
       textAlign: 'left',

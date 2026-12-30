@@ -15,7 +15,7 @@ const contactLinkStyle: React.CSSProperties = {
   color: 'var(--color-background)',
   textDecoration: 'none',
   fontWeight: 700,
-  fontFamily: 'var(--font-practical)',
+  fontFamily: 'var(--font-primary)',
   fontSize: '1rem',
   padding: '16px 32px',
   borderRadius: 4,

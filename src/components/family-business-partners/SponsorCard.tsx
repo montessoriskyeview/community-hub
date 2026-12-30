@@ -70,7 +70,7 @@ const SponsorCard = ({ sponsor, tierName }: ISponsorCardProps) => {
               height: 88,
               bgcolor: 'var(--primary-blue)',
               color: 'var(--white)',
-              fontFamily: 'var(--font-primary)',
+              fontFamily: 'var(--font-secondary)',
               fontWeight: 700,
               fontSize: 'var(--text-xl)',
               '& img': { objectFit: 'contain' },

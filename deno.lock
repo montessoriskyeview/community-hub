@@ -1,0 +1,56 @@
+{
+  "version": "3",
+  "remote": {
+    "https://edge.netlify.com/": "607baf43414ddf5d42a24cf0e0ac7d03cc02fbc96f21bc34f027935060e28793",
+    "https://edge.netlify.com/bootstrap/config.ts": "6a2ce0e544e15e8f8883a5c18da5948e37fd0f2619f68cb31f3af53c51817025",
+    "https://edge.netlify.com/bootstrap/context.ts": "2260177df4a7d692f31177ccbf2de969cd8db1269c564a45517d6e47fd7d248f",
+    "https://edge.netlify.com/bootstrap/cookie.ts": "8b0baae708989ca183c6f3b4ab3d029e6abcbc2e43f93edeb0ff447b3bbc3a05",
+    "https://edge.netlify.com/bootstrap/edge_function.ts": "0c6c24959154a4ac64e24077adea5b4d23f01704a1dd1290df56fa9e4c6801f3",
+    "https://edge.netlify.com/bootstrap/globals/types.ts": "f79afade93efdf853a0751499b13e66e79303ce1d5303e129737b51c50a431a1"
+  },
+  "workspace": {
+    "packageJson": {
+      "dependencies": [
+        "npm:@babel/plugin-proposal-private-property-in-object@^7.21.11",
+        "npm:@craco/craco@^7.1.0",
+        "npm:@emotion/react@^11.11.4",
+        "npm:@emotion/styled@^11.11.0",
+        "npm:@fontsource/roboto@^5.0.12",
+        "npm:@mui/icons-material@^5.15.13",
+        "npm:@mui/material@^5.15.13",
+        "npm:@mui/styled-engine-sc@^6.0.0-alpha.17",
+        "npm:@netlify/blobs@^11.1.13",
+        "npm:@react-three/fiber@^8.15.19",
+        "npm:@testing-library/jest-dom@^5.17.0",
+        "npm:@testing-library/react@^13.4.0",
+        "npm:@testing-library/user-event@^13.5.0",
+        "npm:@types/jest@^27.5.2",
+        "npm:@types/node@^24",
+        "npm:@types/react-dom@^18.2.21",
+        "npm:@types/react@^18.2.64",
+        "npm:@types/three@^0.162.0",
+        "npm:chess.js@0.12.0",
+        "npm:concurrently@^9.2.0",
+        "npm:css-minimizer-webpack-plugin@^5.0.1",
+        "npm:framer-motion-3d@^11.0.8",
+        "npm:framer-motion@^11.0.8",
+        "npm:gh-pages@^6.1.1",
+        "npm:google-map-react@^2.2.1",
+        "npm:husky@^8.0.3",
+        "npm:lint-staged@^15.2.0",
+        "npm:mini-css-extract-plugin@^2.7.6",
+        "npm:popmotion@^11.0.5",
+        "npm:react-dom@^18.2.0",
+        "npm:react-router-dom@^6.22.3",
+        "npm:react-scripts@5.0.1",
+        "npm:react@^18.2.0",
+        "npm:styled-components@^6.1.8",
+        "npm:three@^0.162.0",
+        "npm:typescript@^4.9.5",
+        "npm:wait-on@^8.0.3",
+        "npm:web-vitals@^2.1.4",
+        "npm:webmcp-types@^0.2.1"
+      ]
+    }
+  }
+}

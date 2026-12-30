@@ -1,0 +1,130 @@
+.ui-title,
+.ui-body,
+.ui-description {
+  font-family: var(--font-secondary);
+  color: var(--color-text);
+}
+
+.ui-title {
+  margin: 0;
+  font-weight: 700;
+  line-height: var(--leading-tight);
+}
+
+.ui-title-1 {
+  font-size: var(--text-title);
+}
+
+.ui-title-2 {
+  font-size: var(--text-section);
+}
+
+.ui-title-3,
+.ui-title-4,
+.ui-title-5,
+.ui-title-6 {
+  font-size: var(--text-subheading);
+}
+
+.ui-body,
+.ui-description {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+}
+
+.ui-button,
+.ui-label,
+.ui-field,
+.ui-select,
+.ui-textarea {
+  font-family: var(--font-primary);
+  color: var(--color-text);
+}
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 16px 32px;
+  border: 2px solid var(--color-text);
+  border-radius: 4px;
+  background: var(--color-text);
+  color: var(--color-background);
+  font-size: var(--text-practical);
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ui-button:hover,
+.ui-button:focus-visible {
+  text-decoration: underline;
+}
+
+.ui-button:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.ui-button-outlined {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.ui-button-text {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.ui-button:disabled {
+  border-style: dashed;
+  background: var(--color-background);
+  color: var(--color-text);
+  cursor: not-allowed;
+}
+
+.ui-label {
+  display: block;
+  font-size: var(--text-practical);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.ui-field,
+.ui-select,
+.ui-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 16px;
+  border: 2px solid var(--color-text);
+  border-radius: 4px;
+  background: var(--input-background);
+  font-size: var(--text-practical);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.ui-textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.ui-field:focus-visible,
+.ui-select:focus-visible,
+.ui-textarea:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.ui-field:disabled,
+.ui-select:disabled,
+.ui-textarea:disabled {
+  border-style: dashed;
+  cursor: not-allowed;
+}

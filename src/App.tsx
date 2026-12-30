@@ -25,6 +25,7 @@ import WebMcpSiteTools from './webmcp/WebMcpSiteTools';
 import { ROUTE_SEO_CONFIGS } from './i18n/seo/routes';
 import { ErrorPage } from './views/ErrorView';
 import { Home } from './views/Home';
+import TourPage from './views/Tour/TourPage';
 import { useQueryParams } from './hooks/useQueryParams';
 import { performanceOptimizer } from './utils/performance';
 import { TOUR_LEGACY_ROUTE, TOUR_ROUTE } from './tour/copy';
@@ -32,7 +33,7 @@ import { applySeasonalPalette, readAppliedPaletteId } from './theme/applySeasona
 import { createAppTheme } from './theme/createAppTheme';
 import './site-frame.css';
 
-// Other routes stay in their own chunks. Home is part of the first script.
+// Other routes stay in their own chunks. Home and Tour are part of the first script.
 const ParentInvolvement = React.lazy(() =>
   import('./views/ParentInvolvement').then(module => ({
     default: module.ParentInvolvement,
@@ -157,7 +158,6 @@ const TeachRecord = React.lazy(() =>
     default: module.TeachRecord,
   }))
 );
-const TourPage = React.lazy(() => import('./views/Tour/TourPage'));
 const StyleGuidePage = React.lazy(() =>
   import('./views/StyleGuide/StyleGuidePage').then(module => ({
     default: module.StyleGuidePage,
@@ -334,7 +334,7 @@ const SEOUpdater: React.FC = () => {
       seoConfig = ROUTE_SEO_CONFIGS.staffResources;
       break;
     case '/enrollments':
-      seoConfig = ROUTE_SEO_CONFIGS.home; // Will update with specific SEO config later
+      seoConfig = ROUTE_SEO_CONFIGS.enrollments;
       break;
     case '/teachers':
       seoConfig = ROUTE_SEO_CONFIGS.home; // Will update with specific SEO config later

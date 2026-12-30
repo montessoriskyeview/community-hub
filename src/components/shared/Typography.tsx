@@ -1,5 +1,6 @@
 import { Typography as MuiTypography, TypographyProps } from '@mui/material';
 import { styled } from '@mui/material/styles';
+import { FONT_SECONDARY } from '../ui/fonts';
 
 interface CustomTypographyProps extends TypographyProps {
   variant?:
@@ -18,10 +19,7 @@ interface CustomTypographyProps extends TypographyProps {
 }
 
 const StyledTypography = styled(MuiTypography)<CustomTypographyProps>`
-  font-family: ${props =>
-    props.variant?.startsWith('h')
-      ? 'var(--font-primary)'
-      : 'var(--font-body)'};
+  font-family: ${FONT_SECONDARY};
   font-size: ${props => {
     switch (props.variant) {
       case 'h1':

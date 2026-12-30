@@ -27,7 +27,7 @@ export const EnrollmentButton = ({
     cursor: 'pointer',
     textDecoration: 'underline',
     fontWeight: 700,
-    fontFamily: 'var(--font-practical)',
+    fontFamily: 'var(--font-primary)',
     fontSize: '1rem',
     px: 1,
     py: 0.5,

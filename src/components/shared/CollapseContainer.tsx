@@ -32,7 +32,7 @@ const StyledButton = styled(Button)`
   border: 2px solid var(--color-text);
   color: var(--color-text);
   margin-bottom: var(--spacing-md);
-  font-family: var(--font-practical);
+  font-family: var(--font-primary);
 
   &:hover {
     background-color: var(--color-background);
@@ -121,6 +121,7 @@ export const CollapseContainer = ({
             sx={{
               fontSize: 'var(--text-xl)',
               fontWeight: 700,
+              fontFamily: 'var(--font-primary)',
               color: 'var(--color-text)',
               margin: 0,
             }}

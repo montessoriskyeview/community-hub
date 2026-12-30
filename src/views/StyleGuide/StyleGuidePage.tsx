@@ -1,5 +1,15 @@
 import { CSSProperties, useId } from 'react';
 import { Button } from '@mui/material';
+import {
+  Body,
+  Button as LibraryButton,
+  Description,
+  Label,
+  Select,
+  Textarea,
+  TextField,
+  Title,
+} from '../../components/ui';
 import { PALETTES, type IPalette, type PaletteId } from '../../theme/palettes';
 import './style-guide.css';
 
@@ -89,11 +99,12 @@ const PaletteColumn = ({ palette }: { palette: IPalette }) => {
       <p className="style-guide-type-section">Section heading</p>
       <p className="style-guide-type-subheading">Subheading</p>
       <p className="style-guide-type-body">
-        Body text uses Alegreya at 1.125rem. A{' '}
-        <a href="#style-guide-link">sample link</a> stays underlined.
+        Titles, body, and descriptions use the secondary font, Alegreya, at
+        1.125rem. A <a href="#style-guide-link">sample link</a> stays underlined.
       </p>
       <p className="style-guide-type-practical">
-        Practical label, button, and form text use Nunito.
+        Buttons, form inputs, and other actionable UI use the primary font,
+        Nunito.
       </p>
 
       <h3>Buttons</h3>
@@ -181,6 +192,44 @@ export const StyleGuidePage = () => {
           type, buttons, forms, and surfaces can be compared.
         </p>
       </header>
+
+      <section className="style-guide-shared" aria-labelledby="component-library">
+        <h2 className="style-guide-section-title" id="component-library">
+          Component library
+        </h2>
+        <p>
+          Library text uses the secondary font. Library controls use the primary
+          font.
+        </p>
+        <Title level={2}>Library title</Title>
+        <Body>Library body copy for titles, body, and descriptions.</Body>
+        <Description>Library description text stays in Alegreya.</Description>
+        <div className="style-guide-stack">
+          <LibraryButton>Library button</LibraryButton>
+          <div className="style-guide-field">
+            <Label htmlFor="style-guide-library-name">Library name</Label>
+            <TextField
+              id="style-guide-library-name"
+              type="text"
+              defaultValue="Sample name"
+            />
+          </div>
+          <div className="style-guide-field">
+            <Label htmlFor="style-guide-library-program">Library program</Label>
+            <Select id="style-guide-library-program" defaultValue="part-time">
+              <option value="part-time">Part-time</option>
+              <option value="full-time">Full-time</option>
+            </Select>
+          </div>
+          <div className="style-guide-field">
+            <Label htmlFor="style-guide-library-message">Library message</Label>
+            <Textarea
+              id="style-guide-library-message"
+              defaultValue="Sample message"
+            />
+          </div>
+        </div>
+      </section>
 
       <section className="style-guide-shared" aria-labelledby="shared-exceptions">
         <h2 className="style-guide-section-title" id="shared-exceptions">

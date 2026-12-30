@@ -27,7 +27,7 @@ export const EmailContact = ({
     cursor: 'pointer',
     textDecoration: 'none',
     fontWeight: 700,
-    fontFamily: 'var(--font-practical)',
+    fontFamily: 'var(--font-primary)',
     transition: 'all 0.3s ease',
     '&:hover, &:focus': {
       textDecoration: 'underline',

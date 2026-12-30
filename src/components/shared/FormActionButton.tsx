@@ -40,8 +40,8 @@ export const FormActionButton = ({
     }}
     sx={
       (sx
-        ? [{ minHeight: 44 }, sx]
-        : { minHeight: 44 }) as ButtonProps['sx']
+        ? [{ minHeight: 44, fontFamily: 'var(--font-primary)' }, sx]
+        : { minHeight: 44, fontFamily: 'var(--font-primary)' }) as ButtonProps['sx']
     }
   >
     {children}

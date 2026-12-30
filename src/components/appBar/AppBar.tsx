@@ -124,7 +124,7 @@ export const AppBar = () => {
               sx={{
                 fontWeight: 700,
                 color: 'var(--text-dark)',
-                fontFamily: 'var(--font-practical)',
+                fontFamily: 'var(--font-primary)',
                 fontSize: '1rem',
                 whiteSpace: 'nowrap',
                 marginBottom: 0
@@ -148,7 +148,7 @@ export const AppBar = () => {
               sx={{
                 minHeight: 44,
                 color: 'var(--color-text)',
-                fontFamily: 'var(--font-practical)',
+                fontFamily: 'var(--font-primary)',
                 textDecoration: 'none',
                 '&:hover, &:focus-visible': { textDecoration: 'underline' },
               }}

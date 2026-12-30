@@ -43,7 +43,7 @@ const paperSx = {
     borderRadius: 0,
     backgroundColor: 'var(--white)',
     color: 'var(--text-dark)',
-    fontFamily: 'var(--font-body)',
+    fontFamily: 'var(--font-secondary)',
     boxShadow: 'none',
     '@media (min-width: 640px)': {
       width: 'min(45rem, calc(100% - var(--spacing-2xl)))',

@@ -57,6 +57,14 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
       'Montessori co-op registration Las Vegas, parent cooperative membership, homeschool co-op enrollment, Las Vegas Montessori co-op',
     url: '/registration',
   },
+  enrollments: {
+    title: 'Enrollment | Montessori Skye View',
+    description:
+      'The enrollment form is a separate step from booking a tour. Families can join midyear.',
+    keywords:
+      'Montessori Skye View enrollment, homeschool co-op enrollment Las Vegas',
+    url: '/enrollments',
+  },
   philosophy: {
     title: 'Montessori Education in Las Vegas | Skye View',
     description:

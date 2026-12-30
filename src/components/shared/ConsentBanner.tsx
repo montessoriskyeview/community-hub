@@ -145,7 +145,7 @@ export const ConsentBanner: React.FC<IConsentBannerProps> = ({
                 lineHeight: 1.4,
                 fontSize: 'var(--text-sm)',
                 fontWeight: 400,
-                fontFamily: 'var(--font-practical)',
+                fontFamily: 'var(--font-secondary)',
               }}
             >
               🍪 We use cookies to improve your experience

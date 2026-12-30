@@ -36,11 +36,14 @@ html[data-palette='04'] {
   --header-background: #ffffff;
   --input-background: #ffffff;
 
-  --font-heading: 'Alegreya', 'Palatino Linotype', Palatino, 'Times New Roman',
+  /* Primary: Nunito — buttons, form inputs, and other actionable UI. */
+  --font-primary: 'Nunito', 'Segoe UI', Tahoma, sans-serif;
+  /* Secondary: Alegreya — titles, body, and descriptions. */
+  --font-secondary: 'Alegreya', 'Palatino Linotype', Palatino, 'Times New Roman',
     serif;
-  --font-practical: 'Nunito', 'Segoe UI', Tahoma, sans-serif;
-  --font-primary: var(--font-heading);
-  --font-body: var(--font-heading);
+  --font-heading: var(--font-secondary);
+  --font-body: var(--font-secondary);
+  --font-practical: var(--font-primary);
 
   --text-title: clamp(2rem, 4vw, 3rem);
   --text-section: 1.75rem;
@@ -116,7 +119,7 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: var(--font-heading);
+  font-family: var(--font-secondary);
   font-size: var(--text-body);
   font-weight: 400;
   line-height: var(--leading-normal);
@@ -130,7 +133,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading);
+  font-family: var(--font-secondary);
   font-weight: 700;
   line-height: var(--leading-tight);
   color: var(--color-text);
@@ -180,12 +183,21 @@ select,
 textarea,
 label,
 nav,
+[role='button'],
+[role='tab'],
+[role='menuitem'],
+[role='option'],
 .MuiButton-root,
 .MuiIconButton-root,
 .MuiInputBase-root,
 .MuiFormLabel-root,
-.MuiChip-root {
-  font-family: var(--font-practical);
+.MuiChip-clickable,
+.MuiTab-root,
+.MuiMenuItem-root,
+.MuiListItemButton-root,
+.MuiToggleButton-root,
+.MuiPaginationItem-root {
+  font-family: var(--font-primary);
 }
 
 button,

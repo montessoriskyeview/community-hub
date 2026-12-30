@@ -27,13 +27,13 @@ export const PhoneContact = ({
     cursor: 'pointer',
     textDecoration: 'none',
     fontWeight: 700,
-    fontFamily: 'var(--font-practical)',
+    fontFamily: 'var(--font-primary)',
     transition: 'all 0.3s ease',
     '&:hover, &:focus': {
       textDecoration: 'underline',
       outline: '3px solid var(--color-text)',
-      outlineOffset: '2px',
-    },
+      outlineOffset: '2px'
+    }
   };
 
   const variantStyles = {
@@ -51,8 +51,8 @@ export const PhoneContact = ({
         backgroundColor: 'var(--color-text)',
         textDecoration: 'underline',
         transform: 'none',
-        boxShadow: 'none',
-      },
+        boxShadow: 'none'
+      }
     },
     link: {
       color: 'var(--color-text)',
@@ -60,16 +60,16 @@ export const PhoneContact = ({
       '&:hover, &:focus': {
         color: 'var(--color-text)',
         textDecoration: 'underline',
-        textDecorationThickness: '2px',
-      },
+        textDecorationThickness: '2px'
+      }
     },
     text: {
       color: 'inherit',
       textDecoration: 'none',
       '&:hover, &:focus': {
-        textDecoration: 'underline',
-      },
-    },
+        textDecoration: 'underline'
+      }
+    }
   };
 
   const content = (
@@ -79,17 +79,19 @@ export const PhoneContact = ({
         alignItems: 'center',
         justifyContent: 'center',
         width: '100%',
-        textAlign: 'center',
+        textAlign: 'center'
       }}
     >
       <Typography
-        variant="body1"
+        variant='body1'
         style={{
           color: 'inherit',
           fontWeight: 700,
           margin: 0,
           textAlign: 'center',
           width: '100%',
+          fontFamily: 'var(--font-primary)',
+          fontSize: '1rem'
         }}
       >
         {children || '📞 Call Us'}
