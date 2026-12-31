@@ -136,7 +136,7 @@ export const DrawerContent = ({
           boxSizing: 'border-box'
         }
       }}
-      anchor='left'
+      anchor='right'
       open={open}
       role='navigation'
       aria-label='Main navigation menu'
@@ -150,9 +150,9 @@ export const DrawerContent = ({
           aria-label='Close navigation menu'
         >
           {theme.direction === 'ltr' ? (
-            <ChevronLeftIcon />
-          ) : (
             <ChevronRightIcon />
+          ) : (
+            <ChevronLeftIcon />
           )}
         </IconButton>
       </DrawerHeader>
@@ -297,7 +297,7 @@ const DrawerHeader = styled('div')(({ theme }) => ({
   padding: theme.spacing(0, 1),
   // necessary for content to be below app bar
   ...theme.mixins.toolbar,
-  justifyContent: 'flex-end'
+  justifyContent: 'flex-start'
 }));
 
 interface NavbarItem {
