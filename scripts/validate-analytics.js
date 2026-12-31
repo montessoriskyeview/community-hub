@@ -35,6 +35,7 @@ const EXPECTED_CONFIG = {
     email: 'AW-16665018583/Z8tpCOHniPQaENeBwIo-',
     phone: 'AW-16665018583/mY27CN7niPQaENeBwIo-',
     default: 'AW-16665018583/vFD0CPHVzcgZENeBwIo-',
+    tourLead: 'AW-17350740316/DL7BCNCnuNkdENySvdFA',
   },
   // Retired. Periods no longer carry this label, and it must not return to live code.
   retiredSlotConversionId: 'AW-16665018583/J6ldCMiWifQaENeBwIo-',
@@ -76,7 +77,8 @@ function validateHtmlFile(filePath) {
     }
   });
 
-  // One gtag.js download. Google Ads is a second destination, not a second file.
+  // One gtag.js download per installation. The primary Ads account stays
+  // a destination on the GA4 tag. The additional Ads account is its own tag.
   if (!content.includes(EXPECTED_CONFIG.scriptUrls.analytics)) {
     errors.push(`❌ Missing script URL: ${EXPECTED_CONFIG.scriptUrls.analytics} (analytics)`);
   } else {
@@ -85,14 +87,46 @@ function validateHtmlFile(filePath) {
   if (content.includes(EXPECTED_CONFIG.scriptUrls.ads)) {
     errors.push(`❌ Google Ads is loaded as a second gtag.js file: ${EXPECTED_CONFIG.scriptUrls.ads}`);
   } else {
-    console.log('✅ Google Ads reuses the GA4 gtag.js installation');
+    console.log('✅ Primary Google Ads reuses the GA4 gtag.js installation');
   }
-  if (content.includes(EXPECTED_CONFIG.scriptUrls.additionalAds)) {
+  if (!content.includes(EXPECTED_CONFIG.scriptUrls.additionalAds)) {
     errors.push(
-      `❌ Additional Google Ads destination is loaded as a second gtag.js file: ${EXPECTED_CONFIG.scriptUrls.additionalAds}`
+      `❌ Missing second Google tag loader: ${EXPECTED_CONFIG.scriptUrls.additionalAds}`
     );
   } else {
-    console.log('✅ Additional Google Ads destination reuses the GA4 gtag.js installation');
+    console.log(`✅ Found second Google tag loader: ${EXPECTED_CONFIG.scriptUrls.additionalAds}`);
+  }
+  const analyticsLoaderCount = content.split(EXPECTED_CONFIG.scriptUrls.analytics).length - 1;
+  const additionalAdsLoaderCount = content.split(EXPECTED_CONFIG.scriptUrls.additionalAds).length - 1;
+  if (analyticsLoaderCount !== 1) {
+    errors.push(
+      `❌ Expected one GA4 gtag.js loader, found ${analyticsLoaderCount}`
+    );
+  }
+  if (additionalAdsLoaderCount !== 1) {
+    errors.push(
+      `❌ Expected one additional Ads gtag.js loader, found ${additionalAdsLoaderCount}`
+    );
+  }
+  if (!content.includes('msv-google-tag-G-PY0XJZNFX5') || !content.includes('msv-google-tag-AW-17350740316')) {
+    errors.push('❌ Missing unique script ids for the Google tag loaders');
+  } else {
+    console.log('✅ Google tag loaders use unique script ids');
+  }
+  if ((content.match(/function gtag\(\)\{dataLayer\.push\(arguments\);\}/g) || []).length !== 1) {
+    errors.push('❌ Expected one gtag stub');
+  } else {
+    console.log('✅ One gtag stub is installed');
+  }
+  if ((content.match(/gtag\('js', new Date\(\)\)/g) || []).length !== 1) {
+    errors.push('❌ Expected one gtag js initialization');
+  } else {
+    console.log('✅ gtag js is initialized once');
+  }
+  if (content.includes('googletagmanager.com/gtm.js')) {
+    errors.push('❌ Tag Manager is loaded from the HTML bootstrap');
+  } else {
+    console.log('✅ Tag Manager is not loaded from the HTML bootstrap');
   }
   if (!content.includes('requestIdleCallback') || !content.includes('setTimeout')) {
     errors.push('❌ Missing idle scheduling with a setTimeout fallback');
@@ -173,24 +207,29 @@ function validateTrackingConfigFile(filePath) {
     );
   }
 
-  if (!content.includes('id: ADDITIONAL_GOOGLE_ADS_ID')) {
+  if (!content.includes('GOOGLE_TAG_INSTALLATIONS')) {
+    errors.push('❌ Tracking config is missing GOOGLE_TAG_INSTALLATIONS');
+  } else {
+    console.log('✅ Tracking config lists Google tag installations');
+  }
+
+  if (!content.includes('loaderId: ADDITIONAL_GOOGLE_ADS_ID')) {
+    errors.push('❌ Additional Google Ads account is not its own tag loader');
+  } else {
+    console.log('✅ Additional Google Ads account is its own tag loader');
+  }
+
+  if (!content.includes('id: ADDITIONAL_GOOGLE_ADS_ID') && !content.includes("id: 'AW-17350740316'")) {
     errors.push('❌ Additional Google Ads destination is not registered');
   } else {
     console.log('✅ Additional Google Ads destination is registered');
-  }
-
-  if (content.includes(`${EXPECTED_CONFIG.measurementIds.additionalAds}/`)) {
-    errors.push(
-      '❌ A conversion label was added for the additional Ads account without a supplied Google Ads label'
-    );
-  } else {
-    console.log('✅ Additional Ads destination has no invented conversion labels');
   }
 
   const labels = {
     email: EXPECTED_CONFIG.conversionIds.email,
     phone: EXPECTED_CONFIG.conversionIds.phone,
     enrollment: EXPECTED_CONFIG.conversionIds.default,
+    tourLead: EXPECTED_CONFIG.conversionIds.tourLead,
   };
   Object.entries(labels).forEach(([name, expectedId]) => {
     if (!content.includes(`sendTo: '${expectedId}'`)) {
@@ -249,15 +288,25 @@ function validateGoogleTagFile(filePath) {
   } else {
     console.log('✅ Shared gtag.js URL uses the tracking config helper');
   }
-  if (content.includes('gtag/js?id=${GOOGLE_ADS_ID}') || content.includes(EXPECTED_CONFIG.scriptUrls.ads)) {
-    errors.push('❌ Google Ads is a second gtag.js download');
+  if (!content.includes('GOOGLE_TAG_INSTALLATIONS')) {
+    errors.push('❌ googleTag.ts does not load installations from tracking config');
   } else {
-    console.log('✅ Google Ads is not a second gtag.js download');
+    console.log('✅ googleTag.ts loads installations from tracking config');
+  }
+  if (content.includes('gtag/js?id=${GOOGLE_ADS_ID}') || content.includes(EXPECTED_CONFIG.scriptUrls.ads)) {
+    errors.push('❌ Primary Google Ads is a separate gtag.js download');
+  } else {
+    console.log('✅ Primary Google Ads is not a separate gtag.js download');
   }
   if (!content.includes("gtag('config', destination.id")) {
     errors.push('❌ Destination config loop is missing');
   } else {
-    console.log('✅ Destinations stay configured on the shared tag');
+    console.log('✅ Destinations stay configured on the shared tags');
+  }
+  if (!content.includes('loadGoogleTagScripts')) {
+    errors.push('❌ googleTag.ts does not load one script per installation');
+  } else {
+    console.log('✅ googleTag.ts loads one script per installation');
   }
 
   if (!content.includes('GOOGLE_TAG_CONSENT_DEFAULT')) {
@@ -430,6 +479,7 @@ function validateAnalyticsHelpers(filePath) {
     'trackPhoneConversion',
     'trackEnrollmentConversion',
     'trackEnrollmentSelect',
+    'trackTourLeadConversion',
   ].forEach(helper => {
     if (!content.includes(`export const ${helper}`)) {
       errors.push(`❌ Missing helper: ${helper}`);

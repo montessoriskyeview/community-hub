@@ -263,9 +263,9 @@ export class GoogleAnalyticsLoader {
       return this.loadPromise;
     }
 
-    // One gtag.js file configures both the GA4 property and the Google
-    // Ads account. index.html already schedules that download in
-    // production; this is the fallback and does not add a second file.
+    // One gtag.js file per configured installation. index.html already
+    // schedules those downloads in production; this is the fallback
+    // and does not add extra files.
     scheduleSharedGoogleTag({
       ga4Id: this.config.analyticsMeasurementId,
       adsId: this.config.measurementId,

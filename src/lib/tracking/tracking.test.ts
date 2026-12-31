@@ -2,13 +2,16 @@ import {
   CONVERSION_ACTIONS,
   GOOGLE_ADS_DESTINATIONS,
   GOOGLE_ANALYTICS_DESTINATIONS,
+  GOOGLE_TAG_INSTALLATIONS,
   GOOGLE_TAG_MANAGER_CONTAINERS,
   PRIMARY_GA4_MEASUREMENT_ID,
   ADDITIONAL_GOOGLE_ADS_ID,
   PRIMARY_GOOGLE_ADS_ID,
   UNUSED_GA4_MEASUREMENT_ID,
   googleTagLoaderId,
+  googleTagLoaderIds,
   googleTagManagerOwnsGoogleTag,
+  googleTagScriptElementId,
   googleTagScriptUrl,
 } from './config';
 import { sendGtagCommand } from './client';
@@ -40,8 +43,38 @@ describe('tracking config', () => {
     expect(GOOGLE_TAG_MANAGER_CONTAINERS).toEqual([]);
     expect(googleTagManagerOwnsGoogleTag()).toBe(false);
     expect(googleTagLoaderId()).toBe(PRIMARY_GA4_MEASUREMENT_ID);
+    expect(googleTagLoaderIds()).toEqual([
+      PRIMARY_GA4_MEASUREMENT_ID,
+      ADDITIONAL_GOOGLE_ADS_ID,
+    ]);
+    expect(GOOGLE_TAG_INSTALLATIONS).toEqual([
+      {
+        loaderId: PRIMARY_GA4_MEASUREMENT_ID,
+        destinations: [
+          {
+            id: PRIMARY_GA4_MEASUREMENT_ID,
+            sendPageView: false,
+            anonymizeIp: true,
+          },
+          { id: PRIMARY_GOOGLE_ADS_ID, sendPageView: false },
+        ],
+      },
+      {
+        loaderId: ADDITIONAL_GOOGLE_ADS_ID,
+        destinations: [{ id: ADDITIONAL_GOOGLE_ADS_ID, sendPageView: false }],
+      },
+    ]);
     expect(googleTagScriptUrl()).toBe(
       `https://www.googletagmanager.com/gtag/js?id=${PRIMARY_GA4_MEASUREMENT_ID}`
+    );
+    expect(googleTagScriptUrl(ADDITIONAL_GOOGLE_ADS_ID)).toBe(
+      `https://www.googletagmanager.com/gtag/js?id=${ADDITIONAL_GOOGLE_ADS_ID}`
+    );
+    expect(googleTagScriptElementId(PRIMARY_GA4_MEASUREMENT_ID)).toBe(
+      'msv-google-tag-G-PY0XJZNFX5'
+    );
+    expect(googleTagScriptElementId(ADDITIONAL_GOOGLE_ADS_ID)).toBe(
+      'msv-google-tag-AW-17350740316'
     );
   });
 
@@ -55,16 +88,18 @@ describe('tracking config', () => {
     expect(CONVERSION_ACTIONS.enrollment.sendTo).toBe(
       'AW-16665018583/vFD0CPHVzcgZENeBwIo-'
     );
+    expect(CONVERSION_ACTIONS.tourLead.sendTo).toBe(
+      'AW-17350740316/DL7BCNCnuNkdENySvdFA'
+    );
+    expect(CONVERSION_ACTIONS.email.sendTo.startsWith(`${PRIMARY_GOOGLE_ADS_ID}/`)).toBe(
+      true
+    );
+    expect(CONVERSION_ACTIONS.phone.sendTo.startsWith(`${PRIMARY_GOOGLE_ADS_ID}/`)).toBe(
+      true
+    );
     expect(
-      Object.values(CONVERSION_ACTIONS).every(action =>
-        action.sendTo.startsWith(`${PRIMARY_GOOGLE_ADS_ID}/`)
-      )
+      CONVERSION_ACTIONS.enrollment.sendTo.startsWith(`${PRIMARY_GOOGLE_ADS_ID}/`)
     ).toBe(true);
-    expect(
-      Object.values(CONVERSION_ACTIONS).some(action =>
-        action.sendTo.startsWith(`${ADDITIONAL_GOOGLE_ADS_ID}/`)
-      )
-    ).toBe(false);
   });
 });
 

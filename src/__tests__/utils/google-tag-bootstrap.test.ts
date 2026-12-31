@@ -193,11 +193,16 @@ describe('production google tag bootstrap', () => {
     expect(bootstrap.scripts).toHaveLength(0);
 
     bootstrap.idles[0].cb();
-    expect(bootstrap.scripts).toHaveLength(1);
-    expect(bootstrap.scripts[0].src).toBe(
-      'https://www.googletagmanager.com/gtag/js?id=G-PY0XJZNFX5'
-    );
-    expect(bootstrap.scripts[0].async).toBe(true);
+    expect(bootstrap.scripts).toHaveLength(2);
+    expect(bootstrap.scripts.map(script => script.src)).toEqual([
+      'https://www.googletagmanager.com/gtag/js?id=G-PY0XJZNFX5',
+      'https://www.googletagmanager.com/gtag/js?id=AW-17350740316',
+    ]);
+    expect(bootstrap.scripts.map(script => script.id)).toEqual([
+      'msv-google-tag-G-PY0XJZNFX5',
+      'msv-google-tag-AW-17350740316',
+    ]);
+    expect(bootstrap.scripts.every(script => script.async)).toBe(true);
   });
 
   it('applies saved consent before the queued landing page view', () => {
@@ -227,12 +232,12 @@ describe('production google tag bootstrap', () => {
     });
 
     bootstrap.listeners.pointerdown[0]();
-    expect(bootstrap.scripts).toHaveLength(1);
+    expect(bootstrap.scripts).toHaveLength(2);
 
     bootstrap.listeners.load[0]();
     bootstrap.timeouts[0].cb();
     bootstrap.idles[0].cb();
-    expect(bootstrap.scripts).toHaveLength(1);
+    expect(bootstrap.scripts).toHaveLength(2);
   });
 
   it('falls back to setTimeout when requestIdleCallback is missing', () => {
@@ -248,7 +253,7 @@ describe('production google tag bootstrap', () => {
     expect(bootstrap.scripts).toHaveLength(0);
 
     bootstrap.timeouts[1].cb();
-    expect(bootstrap.scripts).toHaveLength(1);
+    expect(bootstrap.scripts).toHaveLength(2);
   });
 
   it('schedules a non-home entry route without the homepage pause', () => {
@@ -268,8 +273,13 @@ describe('production google tag bootstrap', () => {
     );
 
     bootstrap.idles[0].cb();
-    expect(bootstrap.scripts[0].src).not.toContain('AW-16665018583');
-    expect(bootstrap.scripts[0].src).not.toContain('AW-17350740316');
+    expect(bootstrap.scripts.map(script => script.src)).toEqual([
+      'https://www.googletagmanager.com/gtag/js?id=G-PY0XJZNFX5',
+      'https://www.googletagmanager.com/gtag/js?id=AW-17350740316',
+    ]);
+    expect(bootstrap.scripts.some(script => script.src.includes('AW-16665018583'))).toBe(
+      false
+    );
   });
 
   it('labels an AI referrer and drops the prompt from the hit', () => {

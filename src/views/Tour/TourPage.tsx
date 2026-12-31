@@ -10,7 +10,12 @@ import {
   phone,
   privacySentence,
 } from '../../config/publicCopy';
-import { trackEvent, trackFormStart, trackPhoneConversion } from '../../utils/analytics';
+import {
+  trackEvent,
+  trackFormStart,
+  trackPhoneConversion,
+  trackTourLeadConversion,
+} from '../../utils/analytics';
 import { TOUR_SUBMIT_EVENT, tourSubmitParams } from '../../tour/analytics';
 import { TourSubmitError, submitTourRequest } from '../../tour/api';
 import {
@@ -71,6 +76,7 @@ const TourPage = () => {
   const returnToSubmit = useRef(false);
   const fieldFocusRequest = useRef<TourFieldErrors | null>(null);
   const formStarted = useRef(false);
+  const tourLeadSent = useRef(false);
 
   const onFormFocus = () => {
     if (formStarted.current) {
@@ -201,6 +207,10 @@ const TourPage = () => {
     return submitTourRequest(request)
       .then(() => {
         trackEvent(TOUR_SUBMIT_EVENT, tourSubmitParams(request));
+        if (!tourLeadSent.current) {
+          tourLeadSent.current = true;
+          trackTourLeadConversion();
+        }
         setSubmitted(true);
         setPending(null);
         return { sent: true as const };

@@ -122,6 +122,9 @@ describe('Book a Tour page', () => {
     expect(
       getMockAnalytics()?.getEvents().some(event => event.event === TOUR_SUBMIT_EVENT)
     ).toBe(false);
+    expect(
+      getMockAnalytics()?.getEvents().some(event => event.event === 'conversion')
+    ).toBe(false);
     expect(screen.queryByText(TOUR_CONFIRMATION_SENTENCE)).not.toBeInTheDocument();
   });
 
@@ -197,6 +200,16 @@ describe('Book a Tour page', () => {
       },
     ]);
     expect(JSON.stringify(tracked)).not.toMatch(/latitude|longitude|89149|street|@/i);
+    expect(
+      getMockAnalytics()
+        ?.getEvents()
+        .filter(event => event.event === 'conversion')
+    ).toEqual([
+      {
+        event: 'conversion',
+        send_to: 'AW-17350740316/DL7BCNCnuNkdENySvdFA',
+      },
+    ]);
   });
 
   it('shows Hannah’s phone and email when SMTP fails', async () => {
@@ -227,6 +240,9 @@ describe('Book a Tour page', () => {
     expect(getMockAnalytics()?.getEvents().some(event => event.event === TOUR_SUBMIT_EVENT)).toBe(
       false
     );
+    expect(getMockAnalytics()?.getEvents().some(event => event.event === 'conversion')).toBe(
+      false
+    );
   });
 
   it('shows Hannah’s phone and email when the mail request cannot be sent', async () => {
@@ -241,6 +257,9 @@ describe('Book a Tour page', () => {
     expect(screen.queryByText(TOUR_CONFIRMATION_SENTENCE)).not.toBeInTheDocument();
     expect(
       getMockAnalytics()?.getEvents().some(event => event.event === TOUR_SUBMIT_EVENT)
+    ).toBe(false);
+    expect(
+      getMockAnalytics()?.getEvents().some(event => event.event === 'conversion')
     ).toBe(false);
   });
 

@@ -1,15 +1,17 @@
 /**
  * Central Google tracking configuration.
  *
- * Destination IDs and conversion labels live here. The production HTML
- * bootstrap in public/index.html must stay aligned with these values,
- * because that script queues the landing hit before React hydrates.
+ * Destination IDs, tag installations, and conversion labels live here.
+ * The production HTML bootstrap in public/index.html must stay aligned
+ * with these values, because that script queues the landing hit before
+ * React hydrates.
  *
- * G-PY0XJZNFX5 is the live GA4 property. AW-16665018583 is the primary
- * Google Ads account that owns the current conversion labels.
- * AW-17350740316 is an additional Ads destination on the same tag.
- * G-EW5S4BY15P stays unused. Do not add a Google Tag Manager container
- * unless the rest of this file is updated with it.
+ * G-PY0XJZNFX5 is the live GA4 property and the loader for the shared
+ * GA4 / primary Ads tag. AW-16665018583 is the primary Google Ads
+ * account that owns the current conversion labels. AW-17350740316 is a
+ * second Google tag with its own gtag.js download. G-EW5S4BY15P stays
+ * unused. Do not add a Google Tag Manager container unless the rest of
+ * this file is updated with it.
  */
 
 export const PRIMARY_GA4_MEASUREMENT_ID = 'G-PY0XJZNFX5';
@@ -44,6 +46,19 @@ export interface IGoogleAdsDestination {
   sendPageView: boolean;
 }
 
+export interface IGoogleTagDestination {
+  id: string;
+  sendPageView: boolean;
+  anonymizeIp?: boolean;
+}
+
+export interface IGoogleTagInstallation {
+  /** ID used in https://www.googletagmanager.com/gtag/js?id=... */
+  loaderId: string;
+  /** gtag('config') targets owned by this tag. */
+  destinations: readonly IGoogleTagDestination[];
+}
+
 export interface IGoogleTagManagerContainer {
   containerId: string;
   /**
@@ -61,32 +76,75 @@ export interface IConversionAction {
 }
 
 /**
- * Live GA4 destinations. Add another object here to send hits to a
- * second property. The unused ID above must stay out of this list.
+ * Live Google tag installations. This list is the source of truth for
+ * which gtag.js files download. Add another object here to install a
+ * second tag without creating a second dataLayer or gtag function.
  */
-export const GOOGLE_ANALYTICS_DESTINATIONS: readonly IGoogleAnalyticsDestination[] =
-  [
-    {
-      id: PRIMARY_GA4_MEASUREMENT_ID,
-      sendPageView: false,
-      anonymizeIp: true,
-    },
-  ];
-
-/**
- * Live Google Ads destinations. Each account is a second gtag config,
- * not a second gtag.js download.
- */
-export const GOOGLE_ADS_DESTINATIONS: readonly IGoogleAdsDestination[] = [
+export const GOOGLE_TAG_INSTALLATIONS: readonly IGoogleTagInstallation[] = [
   {
-    id: PRIMARY_GOOGLE_ADS_ID,
-    sendPageView: false,
+    loaderId: PRIMARY_GA4_MEASUREMENT_ID,
+    destinations: [
+      {
+        id: PRIMARY_GA4_MEASUREMENT_ID,
+        sendPageView: false,
+        anonymizeIp: true,
+      },
+      {
+        id: PRIMARY_GOOGLE_ADS_ID,
+        sendPageView: false,
+      },
+    ],
   },
   {
-    id: ADDITIONAL_GOOGLE_ADS_ID,
-    sendPageView: false,
+    loaderId: ADDITIONAL_GOOGLE_ADS_ID,
+    destinations: [
+      {
+        id: ADDITIONAL_GOOGLE_ADS_ID,
+        sendPageView: false,
+      },
+    ],
   },
 ];
+
+function liveDestinations(): IGoogleTagDestination[] {
+  const seen = new Set<string>();
+  const destinations: IGoogleTagDestination[] = [];
+  GOOGLE_TAG_INSTALLATIONS.forEach(installation => {
+    installation.destinations.forEach(destination => {
+      if (seen.has(destination.id)) {
+        return;
+      }
+      seen.add(destination.id);
+      destinations.push(destination);
+    });
+  });
+  return destinations;
+}
+
+/**
+ * Live GA4 destinations, derived from the installation list.
+ * The unused ID above must stay out of this list.
+ */
+export const GOOGLE_ANALYTICS_DESTINATIONS: readonly IGoogleAnalyticsDestination[] =
+  liveDestinations()
+    .filter(destination => destination.id.startsWith('G-'))
+    .map(destination => ({
+      id: destination.id,
+      sendPageView: destination.sendPageView,
+      anonymizeIp: destination.anonymizeIp ?? true,
+    }));
+
+/**
+ * Live Google Ads destinations, derived from the installation list.
+ * An Ads account may share a loader with GA4 or own a separate tag.
+ */
+export const GOOGLE_ADS_DESTINATIONS: readonly IGoogleAdsDestination[] =
+  liveDestinations()
+    .filter(destination => destination.id.startsWith('AW-'))
+    .map(destination => ({
+      id: destination.id,
+      sendPageView: destination.sendPageView,
+    }));
 
 /**
  * Tag Manager containers. Empty on purpose: this site loads gtag.js
@@ -111,6 +169,10 @@ export const CONVERSION_ACTIONS = {
     name: 'enrollment',
     sendTo: 'AW-16665018583/vFD0CPHVzcgZENeBwIo-',
   },
+  tourLead: {
+    name: 'tourLead',
+    sendTo: 'AW-17350740316/DL7BCNCnuNkdENySvdFA',
+  },
 } as const satisfies Record<string, IConversionAction>;
 
 export type ConversionActionName = keyof typeof CONVERSION_ACTIONS;
@@ -118,17 +180,38 @@ export type ConversionActionName = keyof typeof CONVERSION_ACTIONS;
 export const EMAIL_CONVERSION_LABEL = CONVERSION_ACTIONS.email.sendTo;
 export const PHONE_CONVERSION_LABEL = CONVERSION_ACTIONS.phone.sendTo;
 export const ENROLLMENT_CONVERSION_LABEL = CONVERSION_ACTIONS.enrollment.sendTo;
+export const TOUR_LEAD_CONVERSION_LABEL = CONVERSION_ACTIONS.tourLead.sendTo;
+
+export function googleTagLoaderIds(): readonly string[] {
+  return GOOGLE_TAG_INSTALLATIONS.map(installation => installation.loaderId);
+}
 
 export function googleTagLoaderId(): string {
-  return GOOGLE_ANALYTICS_DESTINATIONS[0]?.id || PRIMARY_GA4_MEASUREMENT_ID;
+  return googleTagLoaderIds()[0] || PRIMARY_GA4_MEASUREMENT_ID;
 }
 
 export function googleTagScriptUrl(
-  measurementId: string = googleTagLoaderId()
+  loaderId: string = googleTagLoaderId()
 ): string {
-  return `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+  return `https://www.googletagmanager.com/gtag/js?id=${loaderId}`;
+}
+
+export function googleTagScriptElementId(loaderId: string): string {
+  return `msv-google-tag-${loaderId}`;
+}
+
+export function googleTagDestinations(): readonly IGoogleTagDestination[] {
+  return liveDestinations();
 }
 
 export function googleTagManagerOwnsGoogleTag(): boolean {
   return GOOGLE_TAG_MANAGER_CONTAINERS.some(container => container.ownsGoogleTag);
+}
+
+export function isLiveGoogleTagId(id: string): boolean {
+  return GOOGLE_TAG_INSTALLATIONS.some(
+    installation =>
+      installation.loaderId === id ||
+      installation.destinations.some(destination => destination.id === id)
+  );
 }

@@ -350,7 +350,8 @@
       console.log('🔒 Analytics disabled in development environment');
     } else if (isAnalyticsHost) {
       // Only load analytics on the public site.
-      // One gtag.js serves GA4 (G-PY0XJZNFX5) and Google Ads (AW-16665018583, AW-17350740316).
+      // Two Google tags share one dataLayer: G-PY0XJZNFX5 also configures
+      // AW-16665018583, and AW-17350740316 is its own loader.
       // Destination IDs live in src/lib/tracking/config.ts.
       // Keep these delays aligned with src/lib/tracking/googleTag.ts.
       var HOME_MIN_DELAY_MS = 3000;
@@ -547,28 +548,42 @@
       gtag('event', 'page_view', landingPageView);
 
       function loadGoogleTag() {
-        if (window.__msvGoogleTagRequested || document.getElementById('msv-google-tag')) {
-          window.__msvGoogleTagRequested = true;
+        if (window.__msvGoogleTagRequested) {
           return;
         }
         window.__msvGoogleTagRequested = true;
-        var gaScript = document.createElement('script');
-        gaScript.id = 'msv-google-tag';
-        gaScript.async = true;
-        gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-PY0XJZNFX5';
-        gaScript.setAttribute('fetchpriority', 'low');
-        gaScript.onload = function() {
-          window.__msvGoogleTagReady = true;
-          console.log('📊 Google Analytics script loaded successfully');
-        };
-        gaScript.onerror = function() {
-          console.error('❌ Failed to load Google Analytics script');
-          window.__msvGoogleTagRequested = false;
-          if (gaScript.parentNode) {
-            gaScript.parentNode.removeChild(gaScript);
+        var googleTagScripts = [
+          {
+            id: 'msv-google-tag-G-PY0XJZNFX5',
+            src: 'https://www.googletagmanager.com/gtag/js?id=G-PY0XJZNFX5'
+          },
+          {
+            id: 'msv-google-tag-AW-17350740316',
+            src: 'https://www.googletagmanager.com/gtag/js?id=AW-17350740316'
           }
-        };
-        document.head.appendChild(gaScript);
+        ];
+        googleTagScripts.forEach(function (tagScript) {
+          if (document.getElementById(tagScript.id)) {
+            return;
+          }
+          var gaScript = document.createElement('script');
+          gaScript.id = tagScript.id;
+          gaScript.async = true;
+          gaScript.src = tagScript.src;
+          gaScript.setAttribute('fetchpriority', 'low');
+          gaScript.onload = function() {
+            window.__msvGoogleTagReady = true;
+            console.log('📊 Google Analytics script loaded successfully');
+          };
+          gaScript.onerror = function() {
+            console.error('❌ Failed to load Google Analytics script');
+            window.__msvGoogleTagRequested = false;
+            if (gaScript.parentNode) {
+              gaScript.parentNode.removeChild(gaScript);
+            }
+          };
+          document.head.appendChild(gaScript);
+        });
       }
 
       function runWhenIdle(work, timeoutMs) {

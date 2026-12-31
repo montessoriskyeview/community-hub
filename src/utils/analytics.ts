@@ -12,6 +12,7 @@ import {
   EMAIL_CONVERSION_LABEL as CONFIG_EMAIL_CONVERSION_LABEL,
   ENROLLMENT_CONVERSION_LABEL as CONFIG_ENROLLMENT_CONVERSION_LABEL,
   PHONE_CONVERSION_LABEL as CONFIG_PHONE_CONVERSION_LABEL,
+  TOUR_LEAD_CONVERSION_LABEL as CONFIG_TOUR_LEAD_CONVERSION_LABEL,
 } from '../lib/tracking/config';
 import { buildPageViewParams } from './googleTag';
 
@@ -264,6 +265,7 @@ export const getAnalyticsEnvironment = () => {
 export const EMAIL_CONVERSION_LABEL = CONFIG_EMAIL_CONVERSION_LABEL;
 export const PHONE_CONVERSION_LABEL = CONFIG_PHONE_CONVERSION_LABEL;
 export const ENROLLMENT_CONVERSION_LABEL = CONFIG_ENROLLMENT_CONVERSION_LABEL;
+export const TOUR_LEAD_CONVERSION_LABEL = CONFIG_TOUR_LEAD_CONVERSION_LABEL;
 
 const beaconTransport = (beacon?: boolean) =>
   beacon ? { transport_type: 'beacon' as const } : {};
@@ -327,6 +329,16 @@ export const trackEnrollmentSelect = (
     ...beaconTransport(options?.beacon),
   });
   trackEnrollmentConversion(options?.conversionId, options?.beacon);
+};
+
+/**
+ * Successful tour request. Fire only after the request is accepted and the
+ * confirmation view is shown. A visit to /tour is not a conversion.
+ */
+export const trackTourLeadConversion = () => {
+  trackEvent('conversion', {
+    send_to: TOUR_LEAD_CONVERSION_LABEL,
+  });
 };
 
 /** In-site Book a Tour click. Not a lead. */

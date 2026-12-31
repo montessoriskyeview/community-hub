@@ -153,10 +153,11 @@ describe('google tag schedule', () => {
     idleJobs[0].cb();
     expect(appendedSources()).toEqual([
       `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`,
+      `https://www.googletagmanager.com/gtag/js?id=${ADDITIONAL_GOOGLE_ADS_ID}`,
     ]);
 
     idleJobs[0].cb();
-    expect(appendedSources()).toHaveLength(1);
+    expect(appendedSources()).toHaveLength(2);
   });
 
   it('starts the homepage download on the first interaction', () => {
@@ -165,12 +166,13 @@ describe('google tag schedule', () => {
 
     expect(appendedSources()).toEqual([
       `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`,
+      `https://www.googletagmanager.com/gtag/js?id=${ADDITIONAL_GOOGLE_ADS_ID}`,
     ]);
-    expect(appendedSources()[0]).not.toContain(GOOGLE_ADS_ID);
+    expect(appendedSources().join('')).not.toContain(GOOGLE_ADS_ID);
 
     jest.advanceTimersByTime(HOME_MIN_DELAY_MS);
     idleJobs[0]?.cb();
-    expect(appendedSources()).toHaveLength(1);
+    expect(appendedSources()).toHaveLength(2);
   });
 
   it('uses setTimeout when the browser has no requestIdleCallback', () => {
@@ -183,6 +185,7 @@ describe('google tag schedule', () => {
     jest.advanceTimersByTime(HOME_IDLE_TIMEOUT_MS);
     expect(appendedSources()).toEqual([
       `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`,
+      `https://www.googletagmanager.com/gtag/js?id=${ADDITIONAL_GOOGLE_ADS_ID}`,
     ]);
   });
 
@@ -200,7 +203,27 @@ describe('google tag schedule', () => {
       command => command[0] === 'event' && command[1] === 'page_view'
     );
     expect(pageView?.[2].page_path).toBe('/contact?utm_campaign=spring');
-    expect(appendedSources()).toHaveLength(1);
+    expect(appendedSources()).toEqual([
+      `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`,
+      `https://www.googletagmanager.com/gtag/js?id=${ADDITIONAL_GOOGLE_ADS_ID}`,
+    ]);
+  });
+
+  it('still loads every live installation when the fallback passes the primary IDs', () => {
+    scheduleSharedGoogleTag({
+      ga4Id: GA4_MEASUREMENT_ID,
+      adsId: GOOGLE_ADS_ID,
+      anonymizeIp: true,
+    });
+    window.dispatchEvent(new Event('pointerdown'));
+
+    expect(appendedSources()).toEqual([
+      `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`,
+      `https://www.googletagmanager.com/gtag/js?id=${ADDITIONAL_GOOGLE_ADS_ID}`,
+    ]);
+    expect(
+      queuedCommands().filter(command => command[0] === 'config').map(command => command[1])
+    ).toEqual([GA4_MEASUREMENT_ID, GOOGLE_ADS_ID, ADDITIONAL_GOOGLE_ADS_ID]);
   });
 
   it('applies a saved consent choice before the landing page view', () => {

@@ -4,24 +4,30 @@ import {
   GOOGLE_ADS_DESTINATIONS,
   GOOGLE_ANALYTICS_DESTINATIONS,
   GOOGLE_TAG_CONSENT_DEFAULT as CONFIG_CONSENT_DEFAULT,
+  GOOGLE_TAG_INSTALLATIONS,
   GOOGLE_TAG_MANAGER_CONTAINERS,
   PRIMARY_GA4_MEASUREMENT_ID,
   PRIMARY_GOOGLE_ADS_ID,
   googleTagManagerOwnsGoogleTag,
+  googleTagScriptElementId,
   googleTagScriptUrl,
+  isLiveGoogleTagId,
+  type IGoogleTagDestination,
+  type IGoogleTagInstallation,
 } from './config';
 import { applyStoredConsent as applyStoredTrackingConsent } from './consent';
 
 /**
- * One Google tag installation for GA4 and Google Ads.
+ * Google tag installations for GA4 and Google Ads.
  *
- * Destination IDs come from src/lib/tracking/config.ts.
- * G-PY0XJZNFX5 is the GA4 property. AW-16665018583 is the Google Ads
- * account that receives conversion labels. They are different products
- * and both stay configured. They share one gtag.js download.
+ * Destination IDs and loader IDs come from src/lib/tracking/config.ts.
+ * G-PY0XJZNFX5 is the GA4 property and the loader for the shared tag
+ * that also configures AW-16665018583. AW-17350740316 is a second
+ * Google tag with its own gtag.js download. Both tags share one
+ * dataLayer, one gtag function, and one consent state.
  * G-EW5S4BY15P stays unused. Do not add it as a second property.
  *
- * The homepage waits longer before that download. The first view has
+ * The homepage waits longer before those downloads. The first view has
  * little interaction data, and Lighthouse measures that URL. Commands
  * are queued on dataLayer immediately so the landing page view, UTMs,
  * and any conversion still flush in order once the library starts.
@@ -391,17 +397,16 @@ function runWhenIdle(
 
 function loadGoogleTagScript(
   win: IMsvGoogleTagWindow,
-  ga4Id: string
+  loaderId: string
 ): void {
-  if (win.__msvGoogleTagRequested || document.getElementById('msv-google-tag')) {
-    win.__msvGoogleTagRequested = true;
+  const scriptId = googleTagScriptElementId(loaderId);
+  if (document.getElementById(scriptId)) {
     return;
   }
-  win.__msvGoogleTagRequested = true;
   const script = document.createElement('script');
-  script.id = 'msv-google-tag';
+  script.id = scriptId;
   script.async = true;
-  script.src = googleTagScriptUrl(ga4Id);
+  script.src = googleTagScriptUrl(loaderId);
   script.setAttribute('fetchpriority', 'low');
   script.onload = () => {
     win.__msvGoogleTagReady = true;
@@ -411,6 +416,100 @@ function loadGoogleTagScript(
     script.remove();
   };
   document.head.appendChild(script);
+}
+
+function loadGoogleTagScripts(
+  win: IMsvGoogleTagWindow,
+  loaderIds: readonly string[]
+): void {
+  if (win.__msvGoogleTagRequested) {
+    return;
+  }
+  win.__msvGoogleTagRequested = true;
+  loaderIds.forEach(loaderId => {
+    loadGoogleTagScript(win, loaderId);
+  });
+}
+
+function destinationConfig(
+  destination: IGoogleTagDestination,
+  anonymizeIp?: boolean
+): Record<string, unknown> {
+  const config: Record<string, unknown> = {
+    send_page_view: destination.sendPageView,
+  };
+  if (destination.id.startsWith('G-') || destination.anonymizeIp !== undefined) {
+    config.anonymize_ip = anonymizeIp ?? destination.anonymizeIp ?? true;
+  }
+  return config;
+}
+
+function liveInstallations(
+  anonymizeIp?: boolean
+): IGoogleTagInstallation[] {
+  return GOOGLE_TAG_INSTALLATIONS.map(installation => ({
+    loaderId: installation.loaderId,
+    destinations: installation.destinations.map(destination => ({
+      ...destination,
+      ...(destination.id.startsWith('G-')
+        ? { anonymizeIp: anonymizeIp ?? destination.anonymizeIp ?? true }
+        : {}),
+    })),
+  }));
+}
+
+/**
+ * Production and the HTML bootstrap use the live installation list.
+ * Tests may pass a custom GA4 or Ads ID; that path still builds one
+ * installation so the existing override API keeps working.
+ * A production call with the primary IDs still loads every live tag.
+ */
+function installationsForSchedule(
+  options: IScheduleGoogleTagOptions
+): IGoogleTagInstallation[] {
+  const ga4IsLive = !options.ga4Id || options.ga4Id === PRIMARY_GA4_MEASUREMENT_ID;
+  const adsIsLive = !options.adsId || isLiveGoogleTagId(options.adsId);
+  if (ga4IsLive && adsIsLive) {
+    return liveInstallations(options.anonymizeIp);
+  }
+
+  const destinations: IGoogleTagDestination[] = [];
+  if (options.ga4Id) {
+    destinations.push({
+      id: options.ga4Id,
+      sendPageView: false,
+      anonymizeIp: options.anonymizeIp ?? true,
+    });
+  } else {
+    GOOGLE_ANALYTICS_DESTINATIONS.forEach(destination => {
+      destinations.push({
+        ...destination,
+        anonymizeIp: options.anonymizeIp ?? destination.anonymizeIp,
+      });
+    });
+  }
+  if (options.adsId && !GOOGLE_ADS_DESTINATIONS.some(destination => destination.id === options.adsId)) {
+    destinations.push({
+      id: options.adsId,
+      sendPageView: false,
+    });
+  } else if (!options.adsId) {
+    GOOGLE_ADS_DESTINATIONS.forEach(destination => {
+      destinations.push(destination);
+    });
+  } else {
+    destinations.push({
+      id: options.adsId,
+      sendPageView: false,
+    });
+  }
+
+  return [
+    {
+      loaderId: destinations[0]?.id || GA4_MEASUREMENT_ID,
+      destinations,
+    },
+  ];
 }
 
 function loadGoogleTagManagerContainers(win: IMsvGoogleTagWindow): void {
@@ -435,9 +534,9 @@ function loadGoogleTagManagerContainers(win: IMsvGoogleTagWindow): void {
 
 /**
  * Queue consent, every configured destination, and the landing page view,
- * then download gtag.js once. A second call does nothing.
- * public/index.html is the production copy of this sequence so the
- * queue exists before React hydrates.
+ * then download one gtag.js file per installation. A second call does
+ * nothing. public/index.html is the production copy of this sequence so
+ * the queue exists before React hydrates.
  */
 export function scheduleSharedGoogleTag(
   options: IScheduleGoogleTagOptions = {}
@@ -448,39 +547,21 @@ export function scheduleSharedGoogleTag(
   }
   win.__msvGoogleTagScheduled = true;
 
-  const analyticsDestinations = options.ga4Id
-    ? [
-        {
-          id: options.ga4Id,
-          sendPageView: false,
-          anonymizeIp: options.anonymizeIp ?? true,
-        },
-      ]
-    : GOOGLE_ANALYTICS_DESTINATIONS.map(destination => ({
-        ...destination,
-        anonymizeIp: options.anonymizeIp ?? destination.anonymizeIp,
-      }));
-  const adsDestinations =
-    options.adsId &&
-    !GOOGLE_ADS_DESTINATIONS.some(destination => destination.id === options.adsId)
-      ? [{ id: options.adsId, sendPageView: false }]
-      : GOOGLE_ADS_DESTINATIONS;
-  const loaderId = analyticsDestinations[0]?.id || GA4_MEASUREMENT_ID;
+  const installations = installationsForSchedule(options);
+  const configuredIds = new Set<string>();
 
   installGtagStub(win);
   const gtag = win.gtag;
   gtag('consent', 'default', { ...GOOGLE_TAG_CONSENT_DEFAULT });
   applyStoredConsent();
   gtag('js', new Date());
-  analyticsDestinations.forEach(destination => {
-    gtag('config', destination.id, {
-      send_page_view: destination.sendPageView,
-      anonymize_ip: destination.anonymizeIp,
-    });
-  });
-  adsDestinations.forEach(destination => {
-    gtag('config', destination.id, {
-      send_page_view: destination.sendPageView,
+  installations.forEach(installation => {
+    installation.destinations.forEach(destination => {
+      if (configuredIds.has(destination.id)) {
+        return;
+      }
+      configuredIds.add(destination.id);
+      gtag('config', destination.id, destinationConfig(destination, options.anonymizeIp));
     });
   });
 
@@ -509,7 +590,10 @@ export function scheduleSharedGoogleTag(
 
   const load = () => {
     if (!googleTagManagerOwnsGoogleTag()) {
-      loadGoogleTagScript(win, loaderId);
+      loadGoogleTagScripts(
+        win,
+        installations.map(installation => installation.loaderId)
+      );
     }
     loadGoogleTagManagerContainers(win);
     win.__msvGoogleTagAbort?.abort();
