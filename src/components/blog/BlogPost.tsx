@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 import {
   Box,
@@ -179,10 +180,10 @@ const BlogPost: React.FC<IBlogPostProps> = ({
       <PostContainer>
         {showBreadcrumbs && (
           <Breadcrumbs aria-label="breadcrumb" sx={{ mb: 3 }}>
-            <Link color="inherit" href="/">
+            <Link component={RouterLink} color="inherit" to="/">
               Home
             </Link>
-            <Link color="inherit" href="/blog">
+            <Link component={RouterLink} color="inherit" to="/blog">
               Blog
             </Link>
             <Typography color="text.primary">{post.category}</Typography>

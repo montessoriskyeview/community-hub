@@ -24,7 +24,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <meta name="theme-color" content="#EAE6DC" />
   <meta name="msapplication-TileColor" content="#EAE6DC" />
-  <meta name="msapplication-config" content="/browserconfig.xml" />
   
   <script src="%PUBLIC_URL%/seasonal-palette.js"></script>
   <!-- Critical CSS - Inline to prevent render blocking -->
@@ -266,81 +265,26 @@
   <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/logo_192.webp" />
   <link rel="icon" type="image/png" sizes="192x192" href="%PUBLIC_URL%/logo_192.webp" />
-  <link rel="icon" type="image/png" sizes="512x512" href="%PUBLIC_URL%/logo512.png" />
+  <link rel="icon" type="image/webp" sizes="512x512" href="%PUBLIC_URL%/logo_512.webp" />
 
   <!-- Agentic discovery. llms.txt is the Markdown map. ard.json is the ARD manifest. -->
   <link rel="describedby" href="%PUBLIC_URL%/llms.txt" />
   <link rel="ard" href="%PUBLIC_URL%/ard.json" />
 
-  <!-- Primary Meta Tags -->
-  <!-- These strings duplicate src/config/publicCopy.ts. index.html cannot import TypeScript. -->
+  <!-- Default head tags, for the dev server. src/components/shared/SEO.tsx
+       owns these. data-rh lets react-helmet-async replace a tag instead of
+       adding a second one, and scripts/prerender.js swaps the whole set for
+       each page's own tags. Structured data is rendered by the pages. -->
   <title>Montessori Homeschool Cooperative Las Vegas | Skye View</title>
-  <meta name="title" content="Montessori Homeschool Cooperative Las Vegas | Skye View" />
-  <meta name="description" content="Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools." />
-  <meta name="keywords" content="Montessori homeschool cooperative Las Vegas, Montessori school Skye Canyon, homeschool cooperative Northwest Las Vegas, alternative education Las Vegas, Montessori education Las Vegas, private schools Las Vegas, homeschool group Las Vegas, homeschool group North Las Vegas" />
-  <meta name="author" content="Montessori Skye View" />
-  <meta name="robots" content="index, follow" />
-  <meta name="language" content="English" />
-  <meta name="revisit-after" content="7 days" />
-  
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://montessoriskyeview.com/" />
-  <meta property="og:title" content="Montessori Homeschool Cooperative Las Vegas | Skye View" />
-  <meta property="og:description" content="Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools." />
-  <meta property="og:image" content="https://montessoriskyeview.com/og-image.webp" />
-  <meta property="og:image:secure_url" content="https://montessoriskyeview.com/og-image.webp" />
-  <meta property="og:image:width" content="1260" />
-  <meta property="og:image:height" content="628" />
-  <meta property="og:image:alt" content="Montessori Skye View — homeschool cooperative in Las Vegas" />
-  <meta property="og:image:type" content="image/png" />
+  <meta name="description" content="Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools." data-rh="true" />
+  <meta name="robots" content="index, follow" data-rh="true" />
+  <meta property="og:url" content="https://montessoriskyeview.com/" data-rh="true" />
+  <meta property="og:image" content="https://montessoriskyeview.com/og-image.webp" data-rh="true" />
+  <meta property="og:image:secure_url" content="https://montessoriskyeview.com/og-image.webp" data-rh="true" />
+
+  <!-- The same on every page. -->
   <meta property="og:site_name" content="Montessori Skye View" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:updated_time" content="2025-01-27T00:00:00+00:00" />
-  
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://montessoriskyeview.com/" />
-  <meta property="twitter:title" content="Montessori Homeschool Cooperative Las Vegas | Skye View" />
-  <meta property="twitter:description" content="Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools." />
-  <meta property="twitter:image" content="https://montessoriskyeview.com/og-image.webp" />
-  <meta property="twitter:image:alt" content="Montessori Skye View — homeschool cooperative in Las Vegas" />
-  
-  <!-- Additional SEO Meta Tags -->
-  <!-- Area only. No geo.position, ICBM, or coordinates. Same strings as publicCopy.ts. -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    "name": "Montessori Skye View",
-    "alternateName": ["Montessori Skye View Learning Center", "Skye View"],
-    "description": "Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools. Private campus in Skye Canyon, Northwest Las Vegas (89149). For privacy, we'll share the exact campus address when we schedule your tour.",
-    "url": "https://montessoriskyeview.com/",
-    "logo": "https://montessoriskyeview.com/logo_192.webp",
-    "image": "https://montessoriskyeview.com/og-image.webp",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Las Vegas",
-      "addressRegion": "NV",
-      "postalCode": "89149",
-      "addressCountry": "US"
-    },
-    "telephone": "+1-760-534-0671",
-    "email": "nwlvmontessori@gmail.com",
-    "areaServed": [
-      { "@type": "City", "name": "Las Vegas" },
-      { "@type": "City", "name": "North Las Vegas" },
-      { "@type": "Place", "name": "Northwest Las Vegas" },
-      { "@type": "Place", "name": "Skye Canyon" }
-    ],
-    "knowsAbout": [
-      "Montessori education",
-      "Homeschool cooperative",
-      "Alternative education"
-    ],
-    "serviceType": "Montessori Education"
-  }
-  </script>
 
   <script type="text/javascript">
     // MIT License
@@ -403,22 +347,12 @@
         ogImageSecureMeta.setAttribute('content', window.location.origin + '/og-image.webp');
       }
       
-      // Update Twitter URLs for development
-      var twitterUrlMeta = document.querySelector('meta[property="twitter:url"]');
-      if (twitterUrlMeta) {
-        twitterUrlMeta.setAttribute('content', window.location.origin + '/');
-      }
-      
-      var twitterImageMeta = document.querySelector('meta[property="twitter:image"]');
-      if (twitterImageMeta) {
-        twitterImageMeta.setAttribute('content', window.location.origin + '/og-image.webp');
-      }
-      
       console.log('🔒 Analytics disabled in development environment');
     } else if (isAnalyticsHost) {
       // Only load analytics on the public site.
-      // One gtag.js serves GA4 (G-PY0XJZNFX5) and Google Ads (AW-16665018583).
-      // Keep these delays aligned with src/utils/googleTag.ts.
+      // One gtag.js serves GA4 (G-PY0XJZNFX5) and Google Ads (AW-16665018583, AW-17350740316).
+      // Destination IDs live in src/lib/tracking/config.ts.
+      // Keep these delays aligned with src/lib/tracking/googleTag.ts.
       var HOME_MIN_DELAY_MS = 3000;
       var HOME_IDLE_TIMEOUT_MS = 2000;
       var ROUTE_IDLE_TIMEOUT_MS = 1500;
@@ -463,12 +397,15 @@
       gtag('config', 'AW-16665018583', {
         'send_page_view': false
       });
+      gtag('config', 'AW-17350740316', {
+        'send_page_view': false
+      });
 
       // Queue the landing view now, with the URL that was opened, so a
       // fast exit still has a hit waiting when the library starts.
       // UTMs stay on page_location, which is what GA4 uses for session
       // source. ai_source and referrer_host add the referring site.
-      // Keep this list aligned with AI_REFERRER_RULES in src/utils/googleTag.ts.
+      // Keep this list aligned with AI_REFERRER_RULES in src/lib/tracking/googleTag.ts.
       // Hostname only: a referrer path or query can contain someone's prompt.
       function acquisitionToken(value) {
         if (!value) return '';

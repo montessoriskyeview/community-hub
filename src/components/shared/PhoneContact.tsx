@@ -73,7 +73,7 @@ export const PhoneContact = ({
   };
 
   const content = (
-    <div
+    <span
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -83,6 +83,7 @@ export const PhoneContact = ({
       }}
     >
       <Typography
+        component="span"
         variant='body1'
         style={{
           color: 'inherit',
@@ -96,7 +97,7 @@ export const PhoneContact = ({
       >
         {children || '📞 Call Us'}
       </Typography>
-    </div>
+    </span>
   );
 
   if (variant === 'button') {

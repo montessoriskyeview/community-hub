@@ -170,9 +170,10 @@ global.requestAnimationFrame = jest.fn(callback => {
 
 global.cancelAnimationFrame = jest.fn();
 
-// Mock performance.now for consistent timing
+// A plain function, because Jest resets jest.fn() before each test and React's
+// scheduler never finishes a render when performance.now() returns undefined.
 Object.defineProperty(performance, 'now', {
-  value: jest.fn(() => Date.now()),
+  value: () => Date.now(),
 });
 
 // ============================================================================

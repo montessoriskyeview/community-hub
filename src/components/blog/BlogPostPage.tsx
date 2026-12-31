@@ -1,47 +1,29 @@
-import React, { useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Link as RouterLink, useParams } from 'react-router-dom';
 import { Box, Container, Button, Typography } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
+import JsonLd from '../shared/JsonLd';
+import { SEO, toCanonicalUrl } from '../shared/SEO';
 import BlogPost from './BlogPost';
 import { getBlogPostBySlug } from '../../data/blogPosts';
-import { generateBlogPostStructuredData } from '../../utils/seo';
+import {
+  generateBlogPostStructuredData,
+  generateBreadcrumbStructuredData,
+} from '../../utils/seo';
 
 const BlogPostPage: React.FC = () => {
-  const { slug } = useParams<{ slug: string }>();
-  const navigate = useNavigate();
-
-  const post = slug ? getBlogPostBySlug(slug) : undefined;
-
-  useEffect(() => {
-    const scriptId = 'blog-post-structured-data';
-    if (!post) {
-      document.getElementById(scriptId)?.remove();
-      return;
-    }
-
-    const data = generateBlogPostStructuredData({
-      ...post,
-      featuredImage: post.featuredImage
-        ? `https://montessoriskyeview.com${post.featuredImage}`
-        : undefined,
-    });
-    let script = document.getElementById(scriptId) as HTMLScriptElement | null;
-    if (!script) {
-      script = document.createElement('script');
-      script.id = scriptId;
-      script.type = 'application/ld+json';
-      document.head.appendChild(script);
-    }
-    script.text = JSON.stringify(data);
-
-    return () => {
-      document.getElementById(scriptId)?.remove();
-    };
-  }, [post]);
+  const { slug = '' } = useParams<{ slug: string }>();
+  const post = getBlogPostBySlug(slug);
 
   if (!post) {
     return (
       <Container maxWidth="lg" sx={{ py: 8, textAlign: 'center' }}>
+        <SEO
+          title="Blog Post Not Found | Montessori Skye View"
+          description="That article is not on the Montessori Skye View blog."
+          url={`/blog/${slug}`}
+          noindex
+        />
         <Typography variant="h4" component="h1" sx={{ mb: 3 }}>
           Blog Post Not Found
         </Typography>
@@ -49,8 +31,9 @@ const BlogPostPage: React.FC = () => {
           The blog post you're looking for doesn't exist or has been moved.
         </Typography>
         <Button
+          component={RouterLink}
+          to="/blog"
           variant="contained"
-          onClick={() => navigate('/blog')}
           startIcon={<ArrowBack />}
         >
           Back to Blog
@@ -59,12 +42,43 @@ const BlogPostPage: React.FC = () => {
     );
   }
 
+  const path = `/blog/${post.slug}`;
+
   return (
     <Box component="div">
+      <SEO
+        title={`${post.title} | Montessori Skye View`}
+        description={post.excerpt}
+        keywords={post.tags.join(', ')}
+        image={post.featuredImage}
+        imageAlt={post.title}
+        url={path}
+        type="article"
+        author={post.author.name}
+        publishedTime={post.publishDate}
+        modifiedTime={post.publishDate}
+        section={post.category}
+        tags={post.tags}
+      />
+      <JsonLd
+        id="blog-post-structured-data"
+        data={generateBlogPostStructuredData({
+          ...post,
+          featuredImage: post.featuredImage && toCanonicalUrl(post.featuredImage),
+        })}
+      />
+      <JsonLd
+        data={generateBreadcrumbStructuredData([
+          { name: 'Home', path: '/' },
+          { name: 'Blog', path: '/blog' },
+          { name: post.title, path },
+        ])}
+      />
       <Container maxWidth="lg" sx={{ py: 2 }}>
         <Button
+          component={RouterLink}
+          to="/blog"
           variant="text"
-          onClick={() => navigate('/blog')}
           startIcon={<ArrowBack />}
           sx={{ mb: 2 }}
         >

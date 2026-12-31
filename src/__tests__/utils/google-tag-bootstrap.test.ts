@@ -168,6 +168,7 @@ describe('production google tag bootstrap', () => {
     expect(commands.filter(command => command[0] === 'config').map(command => command[1])).toEqual([
       'G-PY0XJZNFX5',
       'AW-16665018583',
+      'AW-17350740316',
     ]);
     expect(
       commands.filter(command => command[0] === 'config').every(command => command[2].send_page_view === false)
@@ -268,6 +269,7 @@ describe('production google tag bootstrap', () => {
 
     bootstrap.idles[0].cb();
     expect(bootstrap.scripts[0].src).not.toContain('AW-16665018583');
+    expect(bootstrap.scripts[0].src).not.toContain('AW-17350740316');
   });
 
   it('labels an AI referrer and drops the prompt from the hit', () => {

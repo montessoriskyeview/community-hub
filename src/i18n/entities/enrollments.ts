@@ -1,3 +1,5 @@
+import { ENROLLMENT_CONVERSION_LABEL } from '../../lib/tracking/config';
+
 // Enrollment Configuration
 // Update this file to change enrollment periods, links, and tracking
 
@@ -39,7 +41,7 @@ export const ENROLLMENT_PERIODS: EnrollmentPeriod[] = ENROLLMENT_SLOTS.filter(
 );
 
 // Default conversion tracking ID
-export const DEFAULT_CONVERSION_ID = 'AW-16665018583/vFD0CPHVzcgZENeBwIo-';
+export const DEFAULT_CONVERSION_ID = ENROLLMENT_CONVERSION_LABEL;
 
 const FALLBACK_ENROLLMENT_PERIOD: EnrollmentPeriod = {
   id: 'enrollment-fallback',

@@ -2,6 +2,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { NextStep } from '../components/shared/NextStep';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import EmailAddress from '../components/shared/EmailAddress';
 import { PhoneContact } from '../components/shared/PhoneContact';
@@ -46,6 +47,7 @@ export const Contact = () => {
           <RouterLink to="/privacy">Privacy</RouterLink>
         </Typography>
       </ContentContainer>
+      <RelatedPages paths={['/location']} />
       <NextStep track="both" lead="tour" ctaLocation="contact" />
     </CanvasView>
   );

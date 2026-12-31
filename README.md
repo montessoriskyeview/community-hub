@@ -105,7 +105,21 @@ Accent Colors:
 ### Deployment
 - Production build: `npm run build`
 - Deploy to Netlify: Automatic deployment from main branch
-- Preview build: `npm run build && serve -s build`
+- Preview build: `npm run build && npx serve build`
+
+### Pre-rendering, Metadata, and the Sitemap
+`npm run build` renders every public page and blog article to its own HTML file, using the same React components the browser runs. The browser then hydrates that HTML. `scripts/prerender.js` also writes `build/sitemap.xml`.
+
+To add a public page:
+1. Add its title and description to `src/i18n/seo/routes.ts`.
+2. Add it to `PUBLIC_ROUTES` in `src/config/siteRoutes.ts`. Update `lastModified` there when a page's content changes.
+3. Add its component to `src/routes/pages.tsx`.
+4. Add its two rewrites to `netlify.toml`.
+5. Link to it from a page that visitors already reach.
+
+Tests fail if steps 1 to 4 do not match. The build fails if a page has a duplicate title, does not have exactly one `<h1>`, or points at a missing file. Blog articles need only an entry in `src/data/blogPosts.ts`.
+
+The first render must be the same in Node and in the browser. Read `window`, `localStorage`, and the current date in an effect, not while rendering.
 
 ## Content Guidelines
 - Keep language warm and approachable

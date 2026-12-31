@@ -34,6 +34,11 @@ export interface IStructuredData {
   [key: string]: any;
 }
 
+const SITE_URL = 'https://montessoriskyeview.com';
+
+/** Shared id, so the site and its articles point at one organization. */
+const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+
 // Default SEO metadata for the site
 export const defaultSEO: ISEOMetadata = {
   title: homeSeoTitle,
@@ -179,6 +184,7 @@ export const generateBlogPostStructuredData = (post: any): IStructuredData => {
     dateModified: post.publishDate,
     publisher: {
       '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
       name: organizationName,
       logo: {
         '@type': 'ImageObject',
@@ -203,11 +209,13 @@ export const generateOrganizationStructuredData = (): IStructuredData => {
   return {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
+    '@id': ORGANIZATION_ID,
     name: organizationName,
     alternateName: ['Montessori Skye View Learning Center', 'Skye View'],
     description: organizationSeoDescription,
     url: 'https://montessoriskyeview.com',
     logo: 'https://montessoriskyeview.com/logo_192.webp',
+    image: 'https://montessoriskyeview.com/og-image.webp',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Las Vegas',
@@ -232,6 +240,45 @@ export const generateOrganizationStructuredData = (): IStructuredData => {
     ageRange: ageDescription,
   };
 };
+
+// Generate structured data for the website, on the homepage only
+export const generateWebSiteStructuredData = (): IStructuredData => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  name: organizationName,
+  url: `${SITE_URL}/`,
+  description: homeSeoDescription,
+  inLanguage: 'en-US',
+  publisher: { '@id': ORGANIZATION_ID },
+});
+
+// Generate structured data for the trail from Home to a page
+export const generateBreadcrumbStructuredData = (
+  items: ReadonlyArray<{ name: string; path: string }>
+): IStructuredData => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: item.name,
+    item: `${SITE_URL}${item.path}`,
+  })),
+});
+
+// Generate structured data for a page of questions. Answers must match the page.
+export const generateFaqStructuredData = (
+  items: ReadonlyArray<{ question: string; answer: string }>
+): IStructuredData => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map(item => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+});
 
 // Add structured data to page
 export const addStructuredData = (data: IStructuredData) => {

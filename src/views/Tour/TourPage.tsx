@@ -81,14 +81,6 @@ const TourPage = () => {
   };
 
   useEffect(() => {
-    const previous = document.title;
-    document.title = `Book a Tour | ${organizationName}`;
-    return () => {
-      document.title = previous;
-    };
-  }, []);
-
-  useEffect(() => {
     if (submitted) {
       successRef.current?.focus();
     }

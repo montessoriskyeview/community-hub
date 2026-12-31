@@ -107,9 +107,13 @@ describe('HTML File Content Validation Tests', () => {
     it('should configure both destinations on one tag without automatic page views', () => {
       expect(htmlContent).toContain("gtag('config', 'G-PY0XJZNFX5', {");
       expect(htmlContent).toContain("gtag('config', 'AW-16665018583', {");
+      expect(htmlContent).toContain("gtag('config', 'AW-17350740316', {");
       expect(htmlContent).toContain("'send_page_view': false");
       expect(htmlContent).not.toContain(
         'https://www.googletagmanager.com/gtag/js?id=AW-16665018583'
+      );
+      expect(htmlContent).not.toContain(
+        'https://www.googletagmanager.com/gtag/js?id=AW-17350740316'
       );
     });
 
@@ -174,10 +178,12 @@ describe('HTML File Content Validation Tests', () => {
       const measurementIds = {
         analytics: 'G-PY0XJZNFX5',
         ads: 'AW-16665018583',
+        additionalAds: 'AW-17350740316',
       };
 
       expect(htmlContent).toContain(measurementIds.analytics);
       expect(htmlContent).toContain(measurementIds.ads);
+      expect(htmlContent).toContain(measurementIds.additionalAds);
     });
 
     it('should not contain incorrect measurement IDs', () => {
@@ -214,6 +220,9 @@ describe('HTML File Content Validation Tests', () => {
       );
       expect(htmlContent).not.toContain(
         '<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16665018583"></script>'
+      );
+      expect(htmlContent).not.toContain(
+        '<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17350740316"></script>'
       );
     });
 

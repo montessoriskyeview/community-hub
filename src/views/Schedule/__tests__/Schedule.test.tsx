@@ -22,8 +22,10 @@ describe('Schedule Component', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Schedule & Contribution' })
     ).toBeInTheDocument();
-    expect(screen.getByText('Part-time')).toBeInTheDocument();
-    expect(screen.getByText('Full-time')).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'Part-time' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Part-time' })).toHaveAttribute('href', '/schedule/part-time');
+    expect(screen.getByRole('columnheader', { name: 'Full-time' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Full-time' })).toHaveAttribute('href', '/schedule/full-time');
     expect(screen.getByText('Drop-in')).toBeInTheDocument();
     expect(screen.getByText('Mon–Thu, 9:00–1:00')).toBeInTheDocument();
     expect(screen.getByText('Mon–Fri, 8:00–4:00')).toBeInTheDocument();

@@ -1,4 +1,5 @@
 import { CanvasView } from '../../components/shared/Canvas/CanvasView';
+import RelatedPages from '../../components/shared/RelatedPages';
 import { Typography } from '../../components/shared/Typography';
 import { ContributionTable, ScheduleCard } from './ContributionTable';
 
@@ -16,6 +17,9 @@ export const Schedule = () => {
           <ContributionTable />
         </div>
       </ScheduleCard>
+      <RelatedPages
+        paths={['/schedule/full-time', '/schedule/part-time', '/donations', '/parent-involvement']}
+      />
     </CanvasView>
   );
 };

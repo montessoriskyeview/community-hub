@@ -11,6 +11,16 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
     >
       Skip to main content
     </a>
+    <script
+      type="application/ld+json"
+    >
+      {"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://montessoriskyeview.com/#organization","name":"Montessori Skye View","alternateName":["Montessori Skye View Learning Center","Skye View"],"description":"Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools. Private campus in Skye Canyon, Northwest Las Vegas (89149). For privacy, we'll share the exact campus address when we schedule your tour.","url":"https://montessoriskyeview.com","logo":"https://montessoriskyeview.com/logo_192.webp","image":"https://montessoriskyeview.com/og-image.webp","address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","postalCode":"89149","addressCountry":"US"},"telephone":"+1-760-534-0671","email":"nwlvmontessori@gmail.com","areaServed":[{"@type":"City","name":"Las Vegas"},{"@type":"City","name":"North Las Vegas"},{"@type":"Place","name":"Northwest Las Vegas"},{"@type":"Place","name":"Skye Canyon"}],"knowsAbout":["Montessori education","Homeschool cooperative","Alternative education"],"serviceType":"Montessori Education","ageRange":"preschool-aged through 8th grade"}
+    </script>
+    <script
+      type="application/ld+json"
+    >
+      {"@context":"https://schema.org","@type":"WebSite","@id":"https://montessoriskyeview.com/#website","name":"Montessori Skye View","url":"https://montessoriskyeview.com/","description":"Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools.","inLanguage":"en-US","publisher":{"@id":"https://montessoriskyeview.com/#organization"}}
+    </script>
     <header
       aria-label="Main navigation"
       class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed mui-fixed css-el9nuh-MuiPaper-root-MuiAppBar-root"
@@ -564,16 +574,16 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                     class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-1agf8i2-MuiTypography-root-MuiLink-root"
                     href="tel:7605340671"
                   >
-                    <div
+                    <span
                       style="display: flex; align-items: center; justify-content: center; width: 100%; text-align: center;"
                     >
-                      <p
+                      <span
                         class="MuiTypography-root MuiTypography-body1 css-1e1b3zk-MuiTypography-root"
                         style="font-weight: 700; margin: 0px; text-align: center; width: 100%; font-family: var(--font-primary); font-size: 1rem;"
                       >
                         Call/text
-                      </p>
-                    </div>
+                      </span>
+                    </span>
                   </a>
                 </div>
                 <p
@@ -1111,16 +1121,16 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
         class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineAlways css-ou2a2q-MuiTypography-root-MuiLink-root"
         href="tel:7605340671"
       >
-        <div
+        <span
           style="display: flex; align-items: center; justify-content: center; width: 100%; text-align: center;"
         >
-          <p
+          <span
             class="MuiTypography-root MuiTypography-body1 css-1e1b3zk-MuiTypography-root"
             style="font-weight: 700; margin: 0px; text-align: center; width: 100%; font-family: var(--font-primary); font-size: 1rem;"
           >
             Call/text
-          </p>
-        </div>
+          </span>
+        </span>
       </a>
     </div>
   </div>

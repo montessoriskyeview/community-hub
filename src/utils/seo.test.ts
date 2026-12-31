@@ -19,9 +19,12 @@ import {
   addStructuredData,
   defaultSEO,
   generateBlogPostStructuredData,
+  generateBreadcrumbStructuredData,
+  generateFaqStructuredData,
   generateMetaDescription,
   generateOrganizationStructuredData,
   generateSlug,
+  generateWebSiteStructuredData,
   optimizeImageSEO,
   removeStructuredData,
   updateSEO,
@@ -97,6 +100,26 @@ describe('public SEO helpers', () => {
     expect(document.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(2);
     removeStructuredData();
     expect(document.querySelectorAll('script[type="application/ld+json"]')).toHaveLength(0);
+  });
+
+  it('builds website, breadcrumb, and FAQ structured data', () => {
+    const site = generateWebSiteStructuredData();
+    expect(site['@type']).toBe('WebSite');
+    expect(site.publisher['@id']).toBe(generateOrganizationStructuredData()['@id']);
+
+    const trail = generateBreadcrumbStructuredData([
+      { name: 'Home', path: '/' },
+      { name: 'Schedule', path: '/schedule' },
+    ]);
+    expect(trail.itemListElement[1]).toEqual({
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Schedule',
+      item: 'https://montessoriskyeview.com/schedule',
+    });
+
+    const faq = generateFaqStructuredData([{ question: 'Who?', answer: 'Families.' }]);
+    expect(faq.mainEntity[0].acceptedAnswer.text).toBe('Families.');
   });
 
   it('makes a slug, a short description, and image attributes', () => {

@@ -4,12 +4,12 @@ import {
   homeSeoTitle,
 } from '../../config/publicCopy';
 
-interface RouteSEOConfig {
-  title?: string;
-  description?: string;
+export interface RouteSEOConfig {
+  title: string;
+  description: string;
   keywords?: string;
   image?: string;
-  url?: string;
+  url: string;
   type?: 'website' | 'article' | 'profile';
   author?: string;
   publishedTime?: string;
@@ -178,7 +178,7 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     url: '/giveaway',
   },
   teach: {
-    title: 'Teach with the co-op | Montessori Skye View',
+    title: 'Teach with the co-op | Montessori Skye View Community Hub',
     description:
       'Sign up for preschool, elementary, kindergarten, or structured free time. Half-hour blocks from 9:00 to 4:00, with family contribution hours.',
     keywords:
@@ -207,6 +207,46 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
     keywords:
       'parent involvement Montessori co-op, family contribution hours, homeschool cooperative Las Vegas',
     url: '/parent-involvement',
+  },
+  teachRecord: {
+    title: 'Contribution hours | Montessori Skye View Community Hub',
+    description:
+      'Family contribution hours for teaching signups at the Skye View cooperative.',
+    keywords:
+      'co-op contribution hours, teaching signup hours, parent volunteer hours',
+    url: '/teach/record',
+  },
+  teachReview: {
+    title: 'Review teaching requests',
+    description: 'Director review for teaching signups.',
+    keywords: '',
+    url: '/teach/review',
+  },
+  teachStorage: {
+    title: 'Signup storage',
+    description: 'Signup storage usage.',
+    keywords: '',
+    url: '/teach/storage',
+  },
+  blog: {
+    title: 'Learning Insights & Resources | Montessori Skye View',
+    description:
+      'Guides for Las Vegas families on Montessori homeschool co-ops, elementary and middle school, and how a Montessori day differs from a traditional classroom.',
+    keywords:
+      'homeschool co-op Las Vegas, Montessori elementary Las Vegas, Montessori vs traditional school, Skye Canyon, Northwest Las Vegas',
+    url: '/blog',
+  },
+  chess: {
+    title: 'Openings practice',
+    description: 'Private practice page.',
+    keywords: '',
+    url: '/chess',
+  },
+  styleGuide: {
+    title: 'Style guide',
+    description: 'Internal catalog of website styles.',
+    keywords: '',
+    url: '/style-guide',
   },
   notFound: {
     title: 'Page Not Found | Montessori Skye View',

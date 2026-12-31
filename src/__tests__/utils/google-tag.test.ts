@@ -1,3 +1,4 @@
+import { ADDITIONAL_GOOGLE_ADS_ID } from '../../lib/tracking/config';
 import {
   GA4_MEASUREMENT_ID,
   GOOGLE_ADS_ID,
@@ -114,7 +115,11 @@ describe('google tag schedule', () => {
     expect(configAt).toBeGreaterThan(0);
     expect(pageAt).toBeGreaterThan(configAt);
     expect(commands.map(command => command[1])).toEqual(
-      expect.arrayContaining([GA4_MEASUREMENT_ID, GOOGLE_ADS_ID])
+      expect.arrayContaining([
+        GA4_MEASUREMENT_ID,
+        GOOGLE_ADS_ID,
+        ADDITIONAL_GOOGLE_ADS_ID,
+      ])
     );
     expect(
       commands.filter(command => command[0] === 'config')
@@ -125,6 +130,7 @@ describe('google tag schedule', () => {
         { send_page_view: false, anonymize_ip: true },
       ],
       ['config', GOOGLE_ADS_ID, { send_page_view: false }],
+      ['config', ADDITIONAL_GOOGLE_ADS_ID, { send_page_view: false }],
     ]);
     const pageViews = commands.filter(
       command => command[0] === 'event' && command[1] === 'page_view'

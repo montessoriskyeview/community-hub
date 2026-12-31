@@ -73,7 +73,7 @@ export const EmailContact = ({
   };
 
   const content = (
-    <div
+    <span
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -81,6 +81,7 @@ export const EmailContact = ({
       }}
     >
       <Typography
+        component="span"
         variant="body1"
         style={{
           color: 'inherit',
@@ -89,7 +90,7 @@ export const EmailContact = ({
       >
         {children || '✉️ Email Us'}
       </Typography>
-    </div>
+    </span>
   );
 
   if (variant === 'button') {

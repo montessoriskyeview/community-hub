@@ -254,9 +254,7 @@ describe('route SEO', () => {
     styleGuide.unmount();
   });
 
-  // Rendering /blog/:slug inside App never finishes: the React scheduler
-  // update after the article SEO state lands runs until the heap dies.
-  it.skip('describes a blog article and hides a missing one', async () => {
+  it('describes a blog article and hides a missing one', async () => {
     const post = blogPosts[0];
     const article = await visit(`/blog/${post.slug}`);
     await waitFor(() => {

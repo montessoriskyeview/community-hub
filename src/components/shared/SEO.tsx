@@ -1,11 +1,22 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import {
   homeSeoDescription,
+  homeSeoImageAlt,
   homeSeoKeywords,
   homeSeoTitle,
 } from '../../config/publicCopy';
-import { ROUTE_SEO_CONFIGS } from '../../i18n/seo/routes';
 import { patchQueuedLandingPage } from '../../utils/googleTag';
+
+export const SITE_ORIGIN = 'https://montessoriskyeview.com';
+
+/** Pixel size of public/og-image.webp. Other share images omit the size. */
+const DEFAULT_IMAGE = {
+  path: '/og-image.webp',
+  width: '1412',
+  height: '704',
+  type: 'image/webp',
+};
 
 /** Drop a trailing slash so /schedule and /schedule/ share one route key. */
 export const normalizePathname = (pathname: string): string => {
@@ -22,16 +33,26 @@ export const toCanonicalUrl = (url: string): string => {
     return url;
   }
   const path = normalizePathname(url);
-  return path === '/'
-    ? 'https://montessoriskyeview.com/'
-    : `https://montessoriskyeview.com${path}`;
+  return path === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${path}`;
 };
 
-interface SEOProps {
+const toAbsoluteUrl = (file: string): string =>
+  file.startsWith('http') ? file : `${SITE_ORIGIN}/${file.replace(/^\//, '')}`;
+
+/** Local and preview hosts stay out of the index. A build has no hostname. */
+const defaultRobots = (): string => {
+  const host = typeof window === 'undefined' ? '' : window.location.hostname;
+  return ['localhost', '127.0.0.1', '0.0.0.0'].includes(host)
+    ? 'noindex, nofollow'
+    : 'index, follow';
+};
+
+interface ISEOProps {
   title?: string;
   description?: string;
   keywords?: string;
   image?: string;
+  imageAlt?: string;
   url?: string;
   type?: 'website' | 'article' | 'profile';
   author?: string;
@@ -39,136 +60,75 @@ interface SEOProps {
   modifiedTime?: string;
   section?: string;
   tags?: string[];
-  robots?: string;
+  noindex?: boolean;
 }
 
-export const SEO: React.FC<SEOProps> = ({
+/** Head tags for one page. Mount one at a time. */
+export const SEO: React.FC<ISEOProps> = ({
   title = homeSeoTitle,
   description = homeSeoDescription,
   keywords = homeSeoKeywords,
-  image = '/og-image.webp',
-  url = 'https://montessoriskyeview.com/',
+  image = DEFAULT_IMAGE.path,
+  imageAlt = homeSeoImageAlt,
+  url = '/',
   type = 'website',
   author = 'Montessori Skye View',
   publishedTime,
   modifiedTime,
   section,
   tags = [],
-  robots,
+  noindex = false,
 }) => {
-  const fullUrl = toCanonicalUrl(url);
-  const fullImageUrl = image.startsWith('http')
-    ? image
-    : `https://montessoriskyeview.com/${image.replace(/^\//, '')}`;
+  const canonical = toCanonicalUrl(url);
+  const imageUrl = toAbsoluteUrl(image);
+  const isDefaultImage = image === DEFAULT_IMAGE.path;
+  const isArticle = type === 'article';
 
   React.useEffect(() => {
-    // Update document title
-    document.title = title;
     patchQueuedLandingPage({ page_title: title });
+  }, [title]);
 
-    // Update meta tags
-    const updateMetaTag = (name: string, content: string) => {
-      let meta = document.querySelector(
-        `meta[name="${name}"]`
-      ) as HTMLMetaElement;
-      if (!meta) {
-        meta = document.createElement('meta');
-        meta.name = name;
-        document.head.appendChild(meta);
-      }
-      meta.content = content;
-    };
+  // `defer={false}` writes the title during the commit. AnalyticsRouteTracker
+  // reads document.title in an effect right after it.
+  return (
+    <Helmet defer={false}>
+      <title>{title}</title>
+      <meta name="title" content={title} />
+      <meta name="description" content={description} />
+      {keywords ? <meta name="keywords" content={keywords} /> : null}
+      <meta name="author" content={author} />
+      <meta name="robots" content={noindex ? 'noindex, nofollow' : defaultRobots()} />
+      {/* A noindex page has no preferred URL to consolidate onto. */}
+      {noindex ? null : <link rel="canonical" href={canonical} />}
 
-    const updatePropertyTag = (property: string, content: string) => {
-      let meta = document.querySelector(
-        `meta[property="${property}"]`
-      ) as HTMLMetaElement;
-      if (!meta) {
-        meta = document.createElement('meta');
-        meta.setAttribute('property', property);
-        document.head.appendChild(meta);
-      }
-      meta.content = content;
-    };
+      <meta property="og:type" content={type} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={imageUrl} />
+      <meta property="og:image:secure_url" content={imageUrl} />
+      <meta property="og:image:alt" content={imageAlt} />
+      {isDefaultImage ? <meta property="og:image:width" content={DEFAULT_IMAGE.width} /> : null}
+      {isDefaultImage ? <meta property="og:image:height" content={DEFAULT_IMAGE.height} /> : null}
+      {isDefaultImage ? <meta property="og:image:type" content={DEFAULT_IMAGE.type} /> : null}
 
-    // Update primary meta tags
-    updateMetaTag('description', description);
-    updateMetaTag('keywords', keywords);
-    updateMetaTag('author', author);
-    if (robots) {
-      updateMetaTag('robots', robots);
-    }
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={imageUrl} />
+      <meta name="twitter:image:alt" content={imageAlt} />
 
-    // Update Open Graph tags
-    updatePropertyTag('og:title', title);
-    updatePropertyTag('og:description', description);
-    updatePropertyTag('og:image', fullImageUrl);
-    updatePropertyTag('og:url', fullUrl);
-    updatePropertyTag('og:type', type);
-
-    // Update Twitter Card tags
-    updatePropertyTag('twitter:title', title);
-    updatePropertyTag('twitter:description', description);
-    updatePropertyTag('twitter:image', fullImageUrl);
-    updatePropertyTag('twitter:url', fullUrl);
-
-    // Replace article tags on each navigation so a previous post cannot linger.
-    document
-      .querySelectorAll(
-        'meta[property="article:tag"], meta[property="article:published_time"], meta[property="article:modified_time"], meta[property="article:section"], meta[property="article:author"]'
-      )
-      .forEach(tagMeta => tagMeta.remove());
-
-    if (type === 'article') {
-      if (publishedTime) {
-        updatePropertyTag('article:published_time', publishedTime);
-      }
-      if (modifiedTime) {
-        updatePropertyTag('article:modified_time', modifiedTime);
-      }
-      if (section) {
-        updatePropertyTag('article:section', section);
-      }
-      if (author) {
-        updatePropertyTag('article:author', author);
-      }
-      tags.forEach(tag => {
-        const tagMeta = document.createElement('meta');
-        tagMeta.setAttribute('property', 'article:tag');
-        tagMeta.content = tag;
-        document.head.appendChild(tagMeta);
-      });
-    }
-
-    // Update canonical URL
-    let canonical = document.querySelector(
-      'link[rel="canonical"]'
-    ) as HTMLLinkElement;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    canonical.href = fullUrl;
-  }, [
-    title,
-    description,
-    keywords,
-    image,
-    url,
-    type,
-    author,
-    publishedTime,
-    modifiedTime,
-    section,
-    tags,
-    robots,
-    fullUrl,
-    fullImageUrl,
-  ]);
-
-  return null; // This component doesn't render anything
+      {isArticle && publishedTime ? (
+        <meta property="article:published_time" content={publishedTime} />
+      ) : null}
+      {isArticle && modifiedTime ? (
+        <meta property="article:modified_time" content={modifiedTime} />
+      ) : null}
+      {isArticle && section ? <meta property="article:section" content={section} /> : null}
+      {isArticle ? <meta property="article:author" content={author} /> : null}
+      {isArticle
+        ? tags.map(tag => <meta key={tag} property="article:tag" content={tag} />)
+        : null}
+    </Helmet>
+  );
 };
-
-// Predefined SEO configurations for different pages
-export const SEOConfigs = ROUTE_SEO_CONFIGS;

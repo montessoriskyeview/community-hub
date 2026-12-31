@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom';
 import BlogList from './BlogList';
 import BlogPage from './BlogPage';
@@ -46,9 +47,8 @@ const posts = [
 ];
 
 describe('blog list', () => {
-  it('filters by search and category, pages the results, and opens a post', () => {
-    const onPostClick = jest.fn();
-    render(<BlogList posts={posts} onPostClick={onPostClick} />);
+  it('filters by search and category, pages the results, and links to each post', () => {
+    render(<BlogList posts={posts} />, { wrapper: MemoryRouter });
 
     expect(screen.getByText('Showing 10 of 10 articles')).toBeInTheDocument();
     expect(screen.getAllByText('No Image').length).toBeGreaterThan(0);
@@ -59,8 +59,10 @@ describe('blog list', () => {
       target: { value: 'quiet start' },
     });
     expect(screen.getByText('Showing 1 of 10 articles')).toBeInTheDocument();
-    fireEvent.click(screen.getByText('Campus morning'));
-    expect(onPostClick).toHaveBeenCalledWith(expect.objectContaining({ slug: 'campus-morning' }));
+    expect(screen.getByRole('link', { name: 'Campus morning' })).toHaveAttribute(
+      'href',
+      '/blog/campus-morning'
+    );
 
     fireEvent.change(screen.getByPlaceholderText('Search articles...'), {
       target: { value: 'no such article' },
@@ -81,7 +83,7 @@ describe('blog list', () => {
   });
 
   it('shows placeholders while articles load', () => {
-    render(<BlogList posts={posts} loading onPostClick={jest.fn()} />);
+    render(<BlogList posts={posts} loading />, { wrapper: MemoryRouter });
     expect(screen.queryByText('Campus morning')).not.toBeInTheDocument();
     expect(screen.getByText('Showing 10 of 10 articles')).toBeInTheDocument();
   });
@@ -89,7 +91,10 @@ describe('blog list', () => {
 
 describe('blog post', () => {
   it('renders the article, the author, and a post without breadcrumbs or a photo', () => {
-    const { rerender } = render(<BlogPost post={sample({ featuredImage: '/images/blog/day.jpg' })} />);
+    const { rerender } = render(
+      <BlogPost post={sample({ featuredImage: '/images/blog/day.jpg' })} />,
+      { wrapper: MemoryRouter }
+    );
     expect(screen.getByRole('link', { name: 'Blog' })).toHaveAttribute('href', '/blog');
     expect(screen.getByRole('img', { name: 'Campus morning' })).toHaveAttribute(
       'src',
@@ -120,47 +125,66 @@ const ArticleProbe = () => {
 describe('blog pages', () => {
   it('opens a post from the list', () => {
     render(
-      <MemoryRouter initialEntries={['/blog']}>
-        <Routes>
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/blog/:slug" element={<ArticleProbe />} />
-        </Routes>
-      </MemoryRouter>
+      <HelmetProvider>
+        <MemoryRouter initialEntries={['/blog']}>
+          <Routes>
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<ArticleProbe />} />
+          </Routes>
+        </MemoryRouter>
+      </HelmetProvider>
     );
 
-    expect(document.title).toBe('Learning Insights & Resources | Montessori Skye View');
-    fireEvent.click(screen.getByText(blogPosts[0].title));
+    fireEvent.click(screen.getAllByRole('link', { name: blogPosts[0].title })[0]);
     expect(screen.getByText(`Opened ${blogPosts[0].slug}`)).toBeInTheDocument();
   });
 
   it('writes structured data for a known article and a way back when the slug is missing', () => {
     const slug = blogPosts[0].slug;
     const view = render(
-      <MemoryRouter initialEntries={[`/blog/${slug}`]}>
-        <Routes>
-          <Route path="/blog/:slug" element={<BlogPostPage />} />
-          <Route path="/blog" element={<div>Blog index</div>} />
-        </Routes>
-      </MemoryRouter>
+      <HelmetProvider>
+        <MemoryRouter initialEntries={[`/blog/${slug}`]}>
+          <Routes>
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
+            <Route path="/blog" element={<div>Blog index</div>} />
+          </Routes>
+        </MemoryRouter>
+      </HelmetProvider>
     );
 
     expect(screen.getByRole('heading', { name: blogPosts[0].title })).toBeInTheDocument();
     expect(textByElementId('blog-post-structured-data')).toContain(blogPosts[0].title);
-    fireEvent.click(screen.getByRole('button', { name: /Back to Blog/ }));
+    fireEvent.click(screen.getByRole('link', { name: /Back to Blog/ }));
     expect(screen.getByText('Blog index')).toBeInTheDocument();
     expect(textByElementId('blog-post-structured-data')).toBeNull();
 
     view.unmount();
     render(
-      <MemoryRouter initialEntries={['/blog/missing-article']}>
-        <Routes>
-          <Route path="/blog/:slug" element={<BlogPostPage />} />
-          <Route path="/blog" element={<div>Blog index</div>} />
-        </Routes>
-      </MemoryRouter>
+      <HelmetProvider>
+        <MemoryRouter initialEntries={['/blog/missing-article']}>
+          <Routes>
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
+            <Route path="/blog" element={<div>Blog index</div>} />
+          </Routes>
+        </MemoryRouter>
+      </HelmetProvider>
     );
     expect(screen.getByRole('heading', { name: 'Blog Post Not Found' })).toBeInTheDocument();
     expect(textByElementId('blog-post-structured-data')).toBeNull();
+  });
+});
+
+describe('blog index links', () => {
+  it('links every article from the first page of the index', () => {
+    render(
+      <HelmetProvider>
+        <MemoryRouter>
+          <BlogPage />
+        </MemoryRouter>
+      </HelmetProvider>
+    );
+    const hrefs = screen.getAllByRole('link').map(link => link.getAttribute('href'));
+    blogPosts.forEach(post => expect(hrefs).toContain(`/blog/${post.slug}`));
   });
 });
 

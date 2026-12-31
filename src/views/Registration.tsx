@@ -4,6 +4,7 @@ import { PrivacyNotice } from '../components/shared/PrivacyNotice';
 import { FormActionButton } from '../components/shared/FormActionButton';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { NextStep } from '../components/shared/NextStep';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import {
   pageBodySx,
@@ -128,6 +129,7 @@ export const Registration = () => {
         ))}
       </ContentContainer>
 
+      <RelatedPages paths={['/enrollments']} />
       <NextStep track="family" ctaLocation="registration" />
     </CanvasView>
   );

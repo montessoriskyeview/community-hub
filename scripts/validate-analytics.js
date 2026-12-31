@@ -15,11 +15,13 @@ const EXPECTED_CONFIG = {
   measurementIds: {
     analytics: 'G-PY0XJZNFX5',
     ads: 'AW-16665018583',
+    additionalAds: 'AW-17350740316',
     secondary: 'G-EW5S4BY15P', // Commented out but tracked
   },
   scriptUrls: {
     analytics: 'https://www.googletagmanager.com/gtag/js?id=G-PY0XJZNFX5',
     ads: 'https://www.googletagmanager.com/gtag/js?id=AW-16665018583',
+    additionalAds: 'https://www.googletagmanager.com/gtag/js?id=AW-17350740316',
   },
   consentDefaults: {
     analytics_storage: 'granted',
@@ -41,6 +43,8 @@ const EXPECTED_CONFIG = {
 
 const LIVE_FILES = [
   'public/index.html',
+  'src/lib/tracking/config.ts',
+  'src/lib/tracking/googleTag.ts',
   'src/utils/googleTag.ts',
   'src/utils/performance.ts',
   'src/utils/analytics.ts',
@@ -61,6 +65,7 @@ function validateHtmlFile(filePath) {
   const htmlMeasurementIds = {
     analytics: EXPECTED_CONFIG.measurementIds.analytics,
     ads: EXPECTED_CONFIG.measurementIds.ads,
+    additionalAds: EXPECTED_CONFIG.measurementIds.additionalAds,
   };
 
   Object.entries(htmlMeasurementIds).forEach(([key, expectedId]) => {
@@ -81,6 +86,13 @@ function validateHtmlFile(filePath) {
     errors.push(`❌ Google Ads is loaded as a second gtag.js file: ${EXPECTED_CONFIG.scriptUrls.ads}`);
   } else {
     console.log('✅ Google Ads reuses the GA4 gtag.js installation');
+  }
+  if (content.includes(EXPECTED_CONFIG.scriptUrls.additionalAds)) {
+    errors.push(
+      `❌ Additional Google Ads destination is loaded as a second gtag.js file: ${EXPECTED_CONFIG.scriptUrls.additionalAds}`
+    );
+  } else {
+    console.log('✅ Additional Google Ads destination reuses the GA4 gtag.js installation');
   }
   if (!content.includes('requestIdleCallback') || !content.includes('setTimeout')) {
     errors.push('❌ Missing idle scheduling with a setTimeout fallback');
@@ -110,6 +122,7 @@ function validateHtmlFile(filePath) {
     "gtag('consent', 'default'",
     "gtag('config', 'G-PY0XJZNFX5'",
     "gtag('config', 'AW-16665018583'",
+    "gtag('config', 'AW-17350740316'",
   ];
 
   criticalPatterns.forEach(pattern => {
@@ -123,7 +136,7 @@ function validateHtmlFile(filePath) {
   return {errors, warnings};
 }
 
-function validateGoogleTagFile(filePath) {
+function validateTrackingConfigFile(filePath) {
   console.log(`\n🔍 Validating ${filePath}...`);
 
   const content = fs.readFileSync(filePath, 'utf8');
@@ -131,8 +144,9 @@ function validateGoogleTagFile(filePath) {
   let warnings = [];
 
   const requiredConstants = {
-    GA4_MEASUREMENT_ID: EXPECTED_CONFIG.measurementIds.analytics,
-    GOOGLE_ADS_ID: EXPECTED_CONFIG.measurementIds.ads,
+    PRIMARY_GA4_MEASUREMENT_ID: EXPECTED_CONFIG.measurementIds.analytics,
+    PRIMARY_GOOGLE_ADS_ID: EXPECTED_CONFIG.measurementIds.ads,
+    ADDITIONAL_GOOGLE_ADS_ID: EXPECTED_CONFIG.measurementIds.additionalAds,
   };
 
   Object.entries(requiredConstants).forEach(([name, expectedId]) => {
@@ -143,36 +157,59 @@ function validateGoogleTagFile(filePath) {
     }
   });
 
-  if (!content.includes(EXPECTED_CONFIG.measurementIds.secondary)) {
-    warnings.push(
-      `⚠️  Unused measurement ID is not mentioned: ${EXPECTED_CONFIG.measurementIds.secondary}`
-    );
-  } else if (
-    content.includes(`= '${EXPECTED_CONFIG.measurementIds.secondary}'`)
-  ) {
+  if (!content.includes(`UNUSED_GA4_MEASUREMENT_ID = '${EXPECTED_CONFIG.measurementIds.secondary}'`)) {
     errors.push(
-      `❌ Unused measurement ID is assigned: ${EXPECTED_CONFIG.measurementIds.secondary}`
+      `❌ Unused measurement ID is not recorded: ${EXPECTED_CONFIG.measurementIds.secondary}`
     );
   } else {
     console.log(
-      `✅ Unused measurement ID stays unassigned: ${EXPECTED_CONFIG.measurementIds.secondary}`
+      `✅ Unused measurement ID stays unused: ${EXPECTED_CONFIG.measurementIds.secondary}`
     );
   }
 
-  if (!content.includes('gtag/js?id=${GA4_MEASUREMENT_ID}')) {
-    errors.push('❌ Shared gtag.js URL is not built from the GA4 measurement ID');
-  } else {
-    console.log('✅ Shared gtag.js URL uses the GA4 measurement ID');
+  if (content.includes(`id: '${EXPECTED_CONFIG.measurementIds.secondary}'`)) {
+    errors.push(
+      `❌ Unused measurement ID is a live destination: ${EXPECTED_CONFIG.measurementIds.secondary}`
+    );
   }
-  if (content.includes('gtag/js?id=${GOOGLE_ADS_ID}') || content.includes(EXPECTED_CONFIG.scriptUrls.ads)) {
-    errors.push('❌ Google Ads is a second gtag.js download');
+
+  if (!content.includes('id: ADDITIONAL_GOOGLE_ADS_ID')) {
+    errors.push('❌ Additional Google Ads destination is not registered');
   } else {
-    console.log('✅ Google Ads is not a second gtag.js download');
+    console.log('✅ Additional Google Ads destination is registered');
   }
-  if (!content.includes("gtag('config', adsId")) {
-    errors.push('❌ Google Ads config is missing');
+
+  if (content.includes(`${EXPECTED_CONFIG.measurementIds.additionalAds}/`)) {
+    errors.push(
+      '❌ A conversion label was added for the additional Ads account without a supplied Google Ads label'
+    );
   } else {
-    console.log('✅ Google Ads stays configured on the shared tag');
+    console.log('✅ Additional Ads destination has no invented conversion labels');
+  }
+
+  const labels = {
+    email: EXPECTED_CONFIG.conversionIds.email,
+    phone: EXPECTED_CONFIG.conversionIds.phone,
+    enrollment: EXPECTED_CONFIG.conversionIds.default,
+  };
+  Object.entries(labels).forEach(([name, expectedId]) => {
+    if (!content.includes(`sendTo: '${expectedId}'`)) {
+      errors.push(`❌ Missing ${name} conversion label: ${expectedId}`);
+    } else {
+      console.log(`✅ Found ${name} conversion label: ${expectedId}`);
+    }
+  });
+
+  if (
+    !/GOOGLE_TAG_MANAGER_CONTAINERS[\s\S]*?=\s*\[\s*\]/.test(content)
+  ) {
+    warnings.push('⚠️  Tag Manager container list is no longer empty');
+  } else {
+    console.log('✅ Tag Manager stays uninstalled');
+  }
+
+  if (content.includes('GTM-')) {
+    errors.push('❌ A Tag Manager container ID is present in tracking config');
   }
 
   Object.entries(EXPECTED_CONFIG.consentDefaults).forEach(([key, expectedValue]) => {
@@ -191,11 +228,79 @@ function validateGoogleTagFile(filePath) {
     }
   });
 
+  return {errors, warnings};
+}
+
+function validateGoogleTagFile(filePath) {
+  console.log(`\n🔍 Validating ${filePath}...`);
+
+  const content = fs.readFileSync(filePath, 'utf8');
+  let errors = [];
+  let warnings = [];
+
+  if (!content.includes('PRIMARY_GA4_MEASUREMENT_ID') || !content.includes('PRIMARY_GOOGLE_ADS_ID')) {
+    errors.push('❌ googleTag.ts does not read destination IDs from tracking config');
+  } else {
+    console.log('✅ googleTag.ts reads destination IDs from tracking config');
+  }
+
+  if (!content.includes('googleTagScriptUrl')) {
+    errors.push('❌ Shared gtag.js URL is not built from the tracking config helper');
+  } else {
+    console.log('✅ Shared gtag.js URL uses the tracking config helper');
+  }
+  if (content.includes('gtag/js?id=${GOOGLE_ADS_ID}') || content.includes(EXPECTED_CONFIG.scriptUrls.ads)) {
+    errors.push('❌ Google Ads is a second gtag.js download');
+  } else {
+    console.log('✅ Google Ads is not a second gtag.js download');
+  }
+  if (!content.includes("gtag('config', destination.id")) {
+    errors.push('❌ Destination config loop is missing');
+  } else {
+    console.log('✅ Destinations stay configured on the shared tag');
+  }
+
+  if (!content.includes('GOOGLE_TAG_CONSENT_DEFAULT')) {
+    errors.push('❌ Missing consent defaults');
+  } else {
+    console.log('✅ Found consent defaults');
+  }
+
   if (!content.includes('function isAnalyticsHost')) {
     errors.push('❌ Missing isAnalyticsHost');
   } else {
     console.log('✅ Found isAnalyticsHost');
   }
+
+  if (!content.includes('googleTagManagerOwnsGoogleTag')) {
+    errors.push('❌ Missing Tag Manager ownership guard');
+  } else {
+    console.log('✅ Tag Manager cannot double-load the Google tag');
+  }
+
+  return {errors, warnings};
+}
+
+function validateGoogleTagCompatFile(filePath) {
+  console.log(`\n🔍 Validating ${filePath}...`);
+
+  const content = fs.readFileSync(filePath, 'utf8');
+  let errors = [];
+  let warnings = [];
+
+  if (!content.includes("from '../lib/tracking/googleTag'")) {
+    errors.push('❌ Compatibility googleTag.ts does not re-export the tracking module');
+  } else {
+    console.log('✅ Compatibility googleTag.ts re-exports the tracking module');
+  }
+
+  ['GA4_MEASUREMENT_ID', 'GOOGLE_ADS_ID', 'scheduleSharedGoogleTag'].forEach(name => {
+    if (!content.includes(name)) {
+      errors.push(`❌ Compatibility googleTag.ts is missing ${name}`);
+    } else {
+      console.log(`✅ Compatibility export present: ${name}`);
+    }
+  });
 
   return {errors, warnings};
 }
@@ -301,18 +406,24 @@ function validateAnalyticsHelpers(filePath) {
   let warnings = [];
 
   const labels = {
-    EMAIL_CONVERSION_LABEL: EXPECTED_CONFIG.conversionIds.email,
-    PHONE_CONVERSION_LABEL: EXPECTED_CONFIG.conversionIds.phone,
-    ENROLLMENT_CONVERSION_LABEL: EXPECTED_CONFIG.conversionIds.default,
+    EMAIL_CONVERSION_LABEL: 'CONFIG_EMAIL_CONVERSION_LABEL',
+    PHONE_CONVERSION_LABEL: 'CONFIG_PHONE_CONVERSION_LABEL',
+    ENROLLMENT_CONVERSION_LABEL: 'CONFIG_ENROLLMENT_CONVERSION_LABEL',
   };
 
-  Object.entries(labels).forEach(([name, expectedId]) => {
-    if (!content.includes(`${name} = '${expectedId}'`)) {
-      errors.push(`❌ Missing ${name}: ${expectedId}`);
+  Object.entries(labels).forEach(([name, configName]) => {
+    if (!content.includes(`${name} = ${configName}`) && !content.includes(`${name} = '`)) {
+      errors.push(`❌ Missing ${name}`);
     } else {
-      console.log(`✅ Found ${name}: ${expectedId}`);
+      console.log(`✅ Found ${name}`);
     }
   });
+
+  if (!content.includes("from '../lib/tracking/config'")) {
+    errors.push('❌ analytics.ts does not read conversion labels from tracking config');
+  } else {
+    console.log('✅ analytics.ts reads conversion labels from tracking config');
+  }
 
   [
     'trackEmailConversion',
@@ -363,7 +474,10 @@ function validateEnrollmentsFile(filePath) {
   let errors = [];
   let warnings = [];
 
-  if (!content.includes(`DEFAULT_CONVERSION_ID = '${EXPECTED_CONFIG.conversionIds.default}'`)) {
+  if (
+    !content.includes(`DEFAULT_CONVERSION_ID = '${EXPECTED_CONFIG.conversionIds.default}'`) &&
+    !content.includes('DEFAULT_CONVERSION_ID = ENROLLMENT_CONVERSION_LABEL')
+  ) {
     errors.push(`❌ Missing default conversion ID: ${EXPECTED_CONFIG.conversionIds.default}`);
   } else {
     console.log(`✅ Found default conversion ID: ${EXPECTED_CONFIG.conversionIds.default}`);
@@ -427,9 +541,17 @@ function main() {
   allErrors.push(...htmlResult.errors);
   allWarnings.push(...htmlResult.warnings);
 
-  const googleTagResult = validateGoogleTagFile('src/utils/googleTag.ts');
+  const trackingConfigResult = validateTrackingConfigFile('src/lib/tracking/config.ts');
+  allErrors.push(...trackingConfigResult.errors);
+  allWarnings.push(...trackingConfigResult.warnings);
+
+  const googleTagResult = validateGoogleTagFile('src/lib/tracking/googleTag.ts');
   allErrors.push(...googleTagResult.errors);
   allWarnings.push(...googleTagResult.warnings);
+
+  const googleTagCompatResult = validateGoogleTagCompatFile('src/utils/googleTag.ts');
+  allErrors.push(...googleTagCompatResult.errors);
+  allWarnings.push(...googleTagCompatResult.warnings);
 
   const perfResult = validatePerformanceFile('src/utils/performance.ts');
   allErrors.push(...perfResult.errors);
@@ -500,7 +622,9 @@ if (require.main === module) {
 
 module.exports = {
   validateHtmlFile,
+  validateTrackingConfigFile,
   validateGoogleTagFile,
+  validateGoogleTagCompatFile,
   validatePerformanceFile,
   validateAnalyticsHelpers,
   validateHelperCaller,

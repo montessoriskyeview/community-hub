@@ -108,6 +108,9 @@ export class PerformanceMonitor {
   }
 
   private initializeObservers() {
+    if (typeof window === 'undefined') {
+      return;
+    }
     // LCP (Largest Contentful Paint)
     if ('PerformanceObserver' in window) {
       const lcpObserver = new PerformanceObserver(list => {
@@ -173,6 +176,9 @@ export class ConsentManager {
   }
 
   private loadConsentState() {
+    if (typeof window === 'undefined') {
+      return;
+    }
     try {
       const stored = localStorage.getItem('consent_state');
       if (stored) {
@@ -414,6 +420,7 @@ export class PerformanceOptimizer {
       measurementId: GOOGLE_ADS_ID,
       analyticsMeasurementId: GA4_MEASUREMENT_ID,
       // secondaryAnalyticsMeasurementId: 'G-EW5S4BY15P',
+      // Live destinations are listed in src/lib/tracking/config.ts.
       anonymizeIp: true,
       debugMode: process.env.NODE_ENV === 'development',
     });

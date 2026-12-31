@@ -7,6 +7,12 @@
  * - Uses real analytics only in production
  */
 
+import { sendGtagCommand } from '../lib/tracking/client';
+import {
+  EMAIL_CONVERSION_LABEL as CONFIG_EMAIL_CONVERSION_LABEL,
+  ENROLLMENT_CONVERSION_LABEL as CONFIG_ENROLLMENT_CONVERSION_LABEL,
+  PHONE_CONVERSION_LABEL as CONFIG_PHONE_CONVERSION_LABEL,
+} from '../lib/tracking/config';
 import { buildPageViewParams } from './googleTag';
 
 // ============================================================================
@@ -135,18 +141,7 @@ class ProductionAnalytics {
    * the command waits there and flushes in order when gtag.js starts.
    */
   private send(...args: any[]) {
-    const win = window as Window & {
-      dataLayer?: any[];
-      gtag?: (...args: any[]) => void;
-    };
-    win.dataLayer = win.dataLayer || [];
-    if (typeof win.gtag !== 'function') {
-      const queue = win.dataLayer;
-      win.gtag = function gtag() {
-        queue.push(arguments);
-      };
-    }
-    win.gtag(...args);
+    sendGtagCommand(...args);
   }
 
   trackEvent(eventName: string, parameters?: Record<string, any>) {
@@ -266,9 +261,9 @@ export const getAnalyticsEnvironment = () => {
 // CONVERSION TRACKING HELPERS
 // ============================================================================
 
-export const EMAIL_CONVERSION_LABEL = 'AW-16665018583/Z8tpCOHniPQaENeBwIo-';
-export const PHONE_CONVERSION_LABEL = 'AW-16665018583/mY27CN7niPQaENeBwIo-';
-export const ENROLLMENT_CONVERSION_LABEL = 'AW-16665018583/vFD0CPHVzcgZENeBwIo-';
+export const EMAIL_CONVERSION_LABEL = CONFIG_EMAIL_CONVERSION_LABEL;
+export const PHONE_CONVERSION_LABEL = CONFIG_PHONE_CONVERSION_LABEL;
+export const ENROLLMENT_CONVERSION_LABEL = CONFIG_ENROLLMENT_CONVERSION_LABEL;
 
 const beaconTransport = (beacon?: boolean) =>
   beacon ? { transport_type: 'beacon' as const } : {};

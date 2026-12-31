@@ -1,5 +1,6 @@
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
+import JsonLd from '../components/shared/JsonLd';
 import { NextStep } from '../components/shared/NextStep';
 import { Typography } from '../components/shared/Typography';
 import {
@@ -19,6 +20,7 @@ import {
   vettingFaqAnswer,
   workedExamplesSentence,
 } from '../config/publicCopy';
+import { generateFaqStructuredData } from '../utils/seo';
 
 const faqs: Array<{
   question: string;
@@ -62,9 +64,17 @@ const faqs: Array<{
   },
 ];
 
+const faqStructuredData = generateFaqStructuredData(
+  faqs.map(({ question, answer, extra = [] }) => ({
+    question,
+    answer: [answer, ...extra].join(' '),
+  }))
+);
+
 export const FaqView = () => {
   return (
     <CanvasView>
+      <JsonLd data={faqStructuredData} />
       <ContentContainer variant="card" spacing="lg" style={pageCardStyle}>
         <Typography variant="h1" sx={pageH1Sx}>
           Frequently asked questions

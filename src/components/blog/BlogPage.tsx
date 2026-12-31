@@ -1,42 +1,50 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import { Box, Container, Typography, Breadcrumbs, Link } from '@mui/material';
 import BlogList from './BlogList';
 import { blogPosts } from '../../data/blogPosts';
-import { IBlogPost } from './BlogPost';
 
-const BlogPage: React.FC = () => {
-  const navigate = useNavigate();
-  const [loading] = useState(false);
+const newestFirst = [...blogPosts].sort((a, b) =>
+  b.publishDate.localeCompare(a.publishDate)
+);
 
-  const handlePostClick = (post: IBlogPost) => {
-    navigate(`/blog/${post.slug}`);
-  };
+const BlogPage: React.FC = () => (
+  <Container maxWidth="xl" sx={{ py: 0 }}>
+    <Box component="div" sx={{ py: 4 }}>
+      <Breadcrumbs aria-label="breadcrumb" sx={{ mb: 3, px: 2 }}>
+        <Link component={RouterLink} color="inherit" to="/">
+          Home
+        </Link>
+        <Typography color="text.primary">Blog</Typography>
+      </Breadcrumbs>
+    </Box>
 
-  // Update document title for SEO
-  useEffect(() => {
-    document.title =
-      'Learning Insights & Resources | Montessori Skye View';
-  }, []);
+    <BlogList posts={blogPosts} />
 
-  return (
-    <Container maxWidth="xl" sx={{ py: 0 }}>
-      <Box component="div" sx={{ py: 4 }}>
-        <Breadcrumbs aria-label="breadcrumb" sx={{ mb: 3, px: 2 }}>
-          <Link color="inherit" href="/">
-            Home
-          </Link>
-          <Typography color="text.primary">Blog</Typography>
-        </Breadcrumbs>
+    {/* The cards show nine articles at a time. This list links every article,
+        so none depends on a pagination button that a crawler cannot press. */}
+    <Box
+      component="nav"
+      aria-labelledby="all-articles-title"
+      sx={{ maxWidth: '1200px', mx: 'auto', px: { xs: 2, md: 3 }, pb: 8 }}
+    >
+      <Typography id="all-articles-title" variant="h4" component="h2" sx={{ mb: 3 }}>
+        All articles
+      </Typography>
+      <Box
+        component="ul"
+        sx={{ m: 0, pl: 3, columnGap: '48px', columnCount: { xs: 1, md: 2 } }}
+      >
+        {newestFirst.map(post => (
+          <Box component="li" key={post.id} sx={{ breakInside: 'avoid', py: 1 }}>
+            <Link component={RouterLink} to={`/blog/${post.slug}`}>
+              {post.title}
+            </Link>
+          </Box>
+        ))}
       </Box>
-
-      <BlogList
-        posts={blogPosts}
-        loading={loading}
-        onPostClick={handlePostClick}
-      />
-    </Container>
-  );
-};
+    </Box>
+  </Container>
+);
 
 export default BlogPage;

@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import { styled } from '@mui/material/styles';
 import {
   Box,
@@ -17,6 +18,7 @@ import {
   Pagination,
   Skeleton,
   Button,
+  Link,
 } from '@mui/material';
 import { Search, CalendarToday, AccessTime, Person } from '@mui/icons-material';
 import { IBlogPost } from './BlogPost';
@@ -24,7 +26,6 @@ import { IBlogPost } from './BlogPost';
 interface IBlogListProps {
   posts: IBlogPost[];
   loading?: boolean;
-  onPostClick?: (post: IBlogPost) => void;
 }
 
 const BlogListContainer = styled(Box)(({ theme }) => ({
@@ -55,16 +56,37 @@ const FiltersSection = styled(Box)(({ theme }) => ({
 }));
 
 const PostCard = styled(Card)(({ theme }) => ({
+  position: 'relative',
   height: '100%',
   display: 'flex',
   flexDirection: 'column',
   transition: 'transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out',
-  cursor: 'pointer',
   '&:hover': {
     transform: 'translateY(-4px)',
     boxShadow: '0 8px 25px rgba(0, 0, 0, 0.15)',
   },
 }));
+
+/** One real link per card. Its ::after covers the card, so the whole card is clickable. */
+const PostCardLink = styled(Link)({
+  color: 'inherit',
+  textDecoration: 'none',
+  '&:hover, &:focus-visible': {
+    textDecoration: 'underline',
+  },
+  '&::after': {
+    content: '""',
+    position: 'absolute',
+    inset: 0,
+  },
+  '&:focus-visible': {
+    outline: 'none',
+  },
+  '&:focus-visible::after': {
+    outline: '3px solid var(--color-text)',
+    outlineOffset: '-3px',
+  },
+}) as typeof Link;
 
 const PostCardMedia = styled(CardMedia)(({ theme }) => ({
   height: '200px',
@@ -112,7 +134,6 @@ const PaginationContainer = styled(Box)(({ theme }) => ({
 const BlogList: React.FC<IBlogListProps> = ({
   posts,
   loading = false,
-  onPostClick,
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
@@ -152,12 +173,6 @@ const BlogList: React.FC<IBlogListProps> = ({
 
   const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
 
-  const handlePostClick = (post: IBlogPost) => {
-    if (onPostClick) {
-      onPostClick(post);
-    }
-  };
-
   const formatDate = (dateString: string) => {
     const [year, month, day] = dateString.split('-').map(Number);
     return new Date(year, month - 1, day).toLocaleDateString('en-US', {
@@ -169,7 +184,7 @@ const BlogList: React.FC<IBlogListProps> = ({
 
   const renderPostCard = (post: IBlogPost) => (
     <Grid item xs={12} sm={6} md={4} key={post.id}>
-      <PostCard onClick={() => handlePostClick(post)}>
+      <PostCard>
         {post.featuredImage ? (
           <PostCardMedia image={post.featuredImage} title={post.title} />
         ) : (
@@ -211,7 +226,9 @@ const BlogList: React.FC<IBlogListProps> = ({
               overflow: 'hidden',
             }}
           >
-            {post.title}
+            <PostCardLink component={RouterLink} to={`/blog/${post.slug}`}>
+              {post.title}
+            </PostCardLink>
           </Typography>
 
           <Typography

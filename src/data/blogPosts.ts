@@ -678,7 +678,6 @@ export const blogPosts: IBlogPost[] = [
     author: {
       name: 'Sarah Johnson',
       bio: 'Lead Guide with 15 years of experience in early childhood education',
-      avatar: '/images/authors/sarah-johnson.jpg',
     },
     publishDate: '2025-06-15',
     readTime: 8,
@@ -690,7 +689,7 @@ export const blogPosts: IBlogPost[] = [
     ],
     category: 'Early Childhood Education',
     slug: 'magic-of-montessori-child-led-learning',
-    featuredImage: '/images/blog/montessori-classroom.jpg',
+    featuredImage: '/images/home/IMG_6887-1176.webp',
   },
   {
     id: '2',
@@ -753,7 +752,6 @@ export const blogPosts: IBlogPost[] = [
     author: {
       name: 'Michael Chen',
       bio: 'Outdoor Education Specialist and Guide',
-      avatar: '/images/authors/michael-chen.jpg',
     },
     publishDate: '2025-06-10',
     readTime: 6,
@@ -765,7 +763,7 @@ export const blogPosts: IBlogPost[] = [
     ],
     category: 'Outdoor Education',
     slug: 'outdoor-learning-nature-classroom',
-    featuredImage: '/images/blog/outdoor-learning.jpg',
+    featuredImage: '/IMG_4940.webp',
   },
   {
     id: '3',
@@ -853,7 +851,6 @@ export const blogPosts: IBlogPost[] = [
     author: {
       name: 'Emily Rodriguez',
       bio: 'Parent Educator and Guide with expertise in home-school partnerships',
-      avatar: '/images/authors/emily-rodriguez.jpg',
     },
     publishDate: '2025-05-25',
     readTime: 10,
@@ -865,7 +862,7 @@ export const blogPosts: IBlogPost[] = [
     ],
     category: 'Parent Resources',
     slug: 'supporting-child-independence-montessori-parents',
-    featuredImage: '/images/blog/child-independence.jpg',
+    featuredImage: '/images/home/IMG_6887-1176.webp',
   },
   {
     id: '4',
@@ -973,7 +970,6 @@ export const blogPosts: IBlogPost[] = [
     author: {
       name: 'Sarah Johnson',
       bio: 'Lead Guide with 15 years of experience in early childhood education',
-      avatar: '/images/authors/sarah-johnson.jpg',
     },
     publishDate: '2025-06-25',
     readTime: 12,
@@ -986,7 +982,7 @@ export const blogPosts: IBlogPost[] = [
     ],
     category: 'Early Childhood Education',
     slug: 'early-childhood-education-las-vegas-montessori',
-    featuredImage: '/images/blog/early-childhood-education.jpg',
+    featuredImage: '/images/home/IMG_6887-1176.webp',
   },
   {
     id: '5',
@@ -1105,7 +1101,6 @@ export const blogPosts: IBlogPost[] = [
     author: {
       name: 'Emily Rodriguez',
       bio: 'Parent Educator and Guide with expertise in home-school partnerships',
-      avatar: '/images/authors/emily-rodriguez.jpg',
     },
     publishDate: '2025-07-01',
     readTime: 10,
@@ -1118,7 +1113,7 @@ export const blogPosts: IBlogPost[] = [
     ],
     category: 'Parent Resources',
     slug: 'las-vegas-preschool-guide-montessori-program',
-    featuredImage: '/images/blog/las-vegas-preschool.jpg',
+    featuredImage: '/images/home/IMG_6887-1176.webp',
   },
   {
     id: '6',
@@ -1281,7 +1276,6 @@ export const blogPosts: IBlogPost[] = [
     author: {
       name: 'Michael Chen',
       bio: 'Outdoor Education Specialist and Guide',
-      avatar: '/images/authors/michael-chen.jpg',
     },
     publishDate: '2025-07-10',
     readTime: 11,
@@ -1294,7 +1288,7 @@ export const blogPosts: IBlogPost[] = [
     ],
     category: 'Parent Resources',
     slug: 'full-time-vs-part-time-preschool-choosing-right-program',
-    featuredImage: '/images/blog/preschool-programs.jpg',
+    featuredImage: '/images/home/IMG_6887-1176.webp',
   },
   ...archiveBlogPosts,
 ];

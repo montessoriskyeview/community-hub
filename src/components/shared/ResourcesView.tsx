@@ -132,6 +132,7 @@ export const ResourcesView: React.FC<IResourcesViewProps> = ({ userType }) => {
       >
         <Typography
           variant="h2"
+          component="h1"
           sx={{
             color: 'var(--text-dark)',
             marginBottom: 'var(--spacing-lg)',
