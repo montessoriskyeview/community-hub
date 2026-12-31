@@ -207,6 +207,7 @@ const scheduleBody = wrapPage(
         <p>Drop-in visits are for families who are not choosing a full-time or part-time schedule. The suggested donation is hourly. We'll share the current amount on a tour.</p>
         <p>${TAX_SENTENCE}</p>
         <p><a href="/schedule/part-time">Part-time</a> · <a href="/schedule/full-time">Full-time</a></p>
+        <p><a href="/tour">Book a tour</a> · <a href="/teach">Teach with us</a></p>
         <p>A tour is the next step for a family. Homeschool moms can sign up to teach and bring their kids. Teaching time counts toward the family contribution.</p>
   `
 );
@@ -251,6 +252,7 @@ const registrationBody = wrapPage(
         <p>The enrollment form opens in Google Forms and requires a Google sign-in.</p>
         <p>Enrollment form: <a href="${ENROLLMENT_FORM}">${ENROLLMENT_FORM}</a></p>
         <p>We do not sell any information. We use it only to contact you about what you request in that moment. <a href="/privacy">Privacy</a></p>
+        <p><a href="${ENROLLMENT_FORM}">Enrollment form</a></p>
         <h2>How families join</h2>
         <p>Tell us about your family, then book a tour. We'll walk through the suggested donation and family contribution with you.</p>
         <h2>Ready to visit?</h2>
@@ -297,7 +299,46 @@ const teachBody = wrapPage(
         <p>Ages you can offer to teach: preschool-aged, kindergarten, lower elementary, upper elementary, and middle school.</p>
         <h2>How we vet substitute teachers.</h2>
         <p>Every first-time volunteer starts with a short screening chat with Hannah, our Director. Your first few classes are supervised, so you are never thrown in alone — and neither are our kids. Volunteers who have homeschooled their own children are vetted through screening and supervised classes; a background check is required for everyone else. We reply within 48 hours, and within 24 hours when a next-day teaching need comes up for already-screened volunteers.</p>
-        <p><a href="/schedule">Schedule &amp; Contribution</a> · <a href="/registration">Registration</a></p>
+        <h2>Tell us you are interested</h2>
+        <form>
+          <p>
+            <label for="teach-name">Your name</label><br />
+            <input id="teach-name" name="name" type="text" autocomplete="name" required />
+          </p>
+          <p>
+            <label for="teach-phone">Phone</label><br />
+            <input id="teach-phone" name="phone" type="tel" autocomplete="tel" required />
+          </p>
+          <p>
+            <label for="teach-email">Email</label><br />
+            <input id="teach-email" name="email" type="email" autocomplete="email" required />
+          </p>
+          <p>
+            <label for="teach-experience">Teaching experience</label><br />
+            <textarea id="teach-experience" name="experience" rows="4" required></textarea>
+          </p>
+          <fieldset>
+            <legend>Ages you would teach</legend>
+            <label><input type="checkbox" name="ages" value="preschool" /> Preschool-aged</label>
+            <label><input type="checkbox" name="ages" value="kindergarten" /> Kindergarten</label>
+            <label><input type="checkbox" name="ages" value="lower-elementary" /> Lower elementary</label>
+            <label><input type="checkbox" name="ages" value="upper-elementary" /> Upper elementary</label>
+            <label><input type="checkbox" name="ages" value="middle-school" /> Middle school</label>
+          </fieldset>
+          <p>
+            <label for="teach-availability">When you are available</label><br />
+            <textarea id="teach-availability" name="availability" rows="4" required></textarea>
+          </p>
+          <p>We do not sell any information. We use it only to contact you about what you request in that moment. <a href="/privacy">Privacy</a></p>
+          <p><button type="submit">Send request</button></p>
+        </form>
+        <h2>Already screened?</h2>
+        <p>Half-hour blocks for people already screened. An empty block is not confirmed when you select it. If we have not screened you, your request will be denied.</p>
+        <p>Half-hour blocks run from 9:00 to 4:00. Choose up to 8 half hours. An empty block is not confirmed when you select it. The director approves or denies the request.</p>
+        <p>You can use the hub curriculum or bring a preapproved lesson.</p>
+        <p><a href="/teach/record">Contribution hours</a></p>
+        <p>Call or text Hannah at <a href="tel:7605340671">(760) 534-0671</a> or email <a href="mailto:nwlvmontessori@gmail.com">nwlvmontessori@gmail.com</a>.</p>
+        <p><a href="/schedule">Schedule &amp; Contribution</a> · <a href="/registration">Registration</a> · <a href="/tour">Book a tour</a></p>
   `
 );
 
@@ -315,6 +356,7 @@ const faqBody = wrapPage(
         <h2>What does a family contribute?</h2>
         <p>${CONTRIBUTION_SENTENCE}</p>
         <p>Worked examples, before any discount: one part-time child $750; one full-time child $1,100; two part-time $1,500; two full-time $2,200; one full-time and one part-time $1,850.</p>
+        <p>Questions about membership, sibling/military discounts, lunch, or contribution details? We'll walk through them on a tour.</p>
         <h2>What are the schedules?</h2>
         <p>Part-time is Monday through Thursday, 9:00–1:00, $750 per child/month. Full-time is Monday through Friday, 8:00–4:00, $1,100 per child/month. Drop-in visits are for families who are not choosing one of those schedules. The suggested donation is hourly, and we'll share the current amount on a tour.</p>
         <p>Details are on the <a href="/schedule">schedule and contribution</a> page.</p>
@@ -379,11 +421,183 @@ const parentsBody = wrapPage(
   `
 );
 
+const locationBody = wrapPage(
+  'location',
+  `
+        <h1>Montessori school in Skye Canyon</h1>
+        <p>Montessori Skye View is a homeschool cooperative in Northwest Las Vegas and a homeschool group in North Las Vegas. Private campus in Skye Canyon, Northwest Las Vegas (89149).</p>
+        <p>For privacy, we'll share the exact campus address when we schedule your tour.</p>
+        <p><a href="/tour">Book a tour</a></p>
+  `
+);
+
+const philosophyBody = wrapPage(
+  'philosophy',
+  `
+        <h1>Montessori education in Las Vegas</h1>
+        <p>This is alternative education in Las Vegas: a cooperative where children, parents, and educators share the work.</p>
+        <h2>Our Cooperative Philosophy</h2>
+        <p>Every child is a unique and capable learner who thrives in a collaborative community. Children, parents, and educators work together so children can explore at their own pace, develop independence, and master new skills.</p>
+        <h2>The Cooperative Difference</h2>
+        <p>Families take part in hands-on learning, practical life skills, peace education, and shared governance. Preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade.</p>
+        <p><a href="/tour">Book a tour</a> · <a href="/schedule">Schedule &amp; Contribution</a></p>
+  `
+);
+
+const contactBody = wrapPage(
+  'contact',
+  `
+        <h1>Contact</h1>
+        <p>Hannah Olsen, Director.</p>
+        <p>Private campus in Skye Canyon, Northwest Las Vegas (89149).</p>
+        <p>The exact campus address is shared privately when a tour is scheduled.</p>
+        <p>For privacy, we'll share the exact campus address when we schedule your tour.</p>
+        <p>Call or text <a href="tel:7605340671">(760) 534-0671</a> or email <a href="mailto:nwlvmontessori@gmail.com">nwlvmontessori@gmail.com</a>.</p>
+        <p><a href="/tour">Book a tour</a></p>
+  `
+);
+
+const teachersBody = wrapPage(
+  'teachers',
+  `
+        <h1>Meet our teachers</h1>
+        <p>Hannah Olsen is Director and a mother of four.</p>
+        <h2>Who is with your children?</h2>
+        <p>Hannah Olsen, our Director and a mother of four, screens every volunteer teacher personally. New volunteers teach their first few classes supervised.</p>
+        <h2>Mrs. Hannah</h2>
+        <p><img src="/images/teachers/hannah.webp" alt="Mrs. Hannah photo" width="120" height="120" /></p>
+        <p>Director</p>
+        <ul>
+          <li>Certifications</li>
+        </ul>
+        <p>Born and raised in Palm Springs, California, I was fortunate to attend school in Santa Barbara, where I played on the tennis team, and later completed my degree in Marriage and Family Studies in Rexburg, Idaho, where I also met my husband, Gavin. I went on to earn three teaching certificates in Relationship Education as well as Toddler Years Education.</p>
+        <p>After working with couples and parents, I realized my true passion was leaning more toward teaching children. I began by teaching my oldest son’s preschool class, and that’s where I fell in love with child-centered education and hands-on learning.</p>
+        <p>Over the years, I taught in Utah, Arkansas, and Las Vegas for a combined six years and discovered just how great the need is for quality education and childcare everywhere—especially as a mother of four myself. From that passion, Skye View was born!</p>
+        <p>We opened in the fall of 2024, and we are so grateful for our students, families, and all of their support!</p>
+        <h2>Ms. Kimi</h2>
+        <p><img src="/images/teachers/kimi.webp" alt="Ms. Kimi photo" width="120" height="120" /></p>
+        <p>Teacher</p>
+        <ul>
+          <li>First aid training</li>
+        </ul>
+        <p>Ms. Kimi is a dedicated educator with a passion for helping children learn and grow. She brings a wealth of experience and a caring approach to every student she teaches. [self description to be added soon!]</p>
+        <h2>Ms. Verna</h2>
+        <p><img src="/images/teachers/verna.webp" alt="Ms. Verna photo" width="120" height="120" /></p>
+        <p>Teacher</p>
+        <ul>
+          <li>5+ years as a professional educator</li>
+        </ul>
+        <p>Ms. Verna is a skilled teacher who loves to inspire young minds. She has a talent for making learning fun and engaging, and she is committed to the success of each child in her care. [self description to be added soon!]</p>
+        <h2>The cooperative difference</h2>
+        <p>Our teachers emphasize hands-on learning, self-directed activity, and collaborative play. They create prepared environments where children develop independence, critical thinking skills, and a lifelong love of learning.</p>
+        <h2>Want to learn more?</h2>
+        <p>We'd love to introduce you to our team in person. Schedule a visit to see our teachers in action and learn more about our approach to education.</p>
+        <h2>Teach with us</h2>
+        <p>Teach with us, mama — bring your kids. Teaching time counts toward the family contribution. A tour is how a family sees the campus.</p>
+        <p><a href="/teach">Teach with us</a> · <a href="/tour">Book a tour</a></p>
+  `
+);
+
+const parentInvolvementBody = wrapPage(
+  'parent-involvement',
+  `
+        <h1>Parent involvement opportunities</h1>
+        <p>As a parent cooperative, we thrive on the active participation of our families. Every parent contributes to creating an exceptional learning environment for all children.</p>
+        <p>Each family commits to 20 hours of volunteer work per semester. Teaching is the main way moms join the campus day.</p>
+        <p>${CONTRIBUTION_SENTENCE}</p>
+        <p><a href="/teach">Teach with us</a> · <a href="/schedule">Schedule &amp; Contribution</a></p>
+  `
+);
+
+const farmAnimalTimeBody = wrapPage(
+  'farm-animal-time',
+  `
+        <h1>Farm Animal Time</h1>
+        <p>Hands-on time with farm animals as part of campus life.</p>
+        <p><a href="/tour">Book a tour</a></p>
+  `
+);
+
+const giveawayBody = wrapPage(
+  'giveaway',
+  `
+        <h1>Community Giveaway</h1>
+        <p>A community sharing program through Skye View; ask us for current details.</p>
+        <p>Call or text <a href="tel:7605340671">(760) 534-0671</a> or email <a href="mailto:nwlvmontessori@gmail.com">nwlvmontessori@gmail.com</a>.</p>
+  `
+);
+
+const reviewBody = wrapPage(
+  'review',
+  `
+        <h1>Share your experience</h1>
+        <p>We value your feedback. Your review helps other families discover cooperative education in Las Vegas.</p>
+        <p><a href="https://docs.google.com/forms/d/e/1FAIpQLSejkM6MFDbpgpMmvVobw3bYoNNKLIRh0sBFqSjkD9DUsSQMqg/viewform">Open the review form</a></p>
+  `
+);
+
+const accessibilityBody = wrapPage(
+  'accessibility',
+  `
+        <h1>Accessibility Statement</h1>
+        <p>Montessori Skye View is committed to ensuring digital accessibility for people with disabilities.</p>
+        <p>If you need help using this site, call or text <a href="tel:7605340671">(760) 534-0671</a> or email <a href="mailto:nwlvmontessori@gmail.com">nwlvmontessori@gmail.com</a>.</p>
+  `
+);
+
+const nonDiscriminationBody = wrapPage(
+  'non-discrimination-policy',
+  `
+        <h1>Notice of Nondiscriminatory Policy as to Students</h1>
+        <p>Montessori Skye View admits students of any race, color, national origin, and ethnic origin to all the rights, privileges, programs, and activities generally accorded or made available to students at the school.</p>
+        <p>Montessori Skye View does not discriminate on the basis of race, color, national origin, or ethnic origin in the administration of its educational policies, admission policies, scholarship and loan programs, athletic programs, and other school-administered programs.</p>
+  `
+);
+
+const familyBusinessPartnersBody = wrapPage(
+  'family-business-partners',
+  `
+        <h1>Support the Families Who Support Our Montessori Community</h1>
+        <p>Recognition of family-owned businesses and community partners who help strengthen our cooperative.</p>
+        <p>${TAX_SENTENCE}</p>
+        <p>Interested in supporting Montessori Skye View? Email <a href="mailto:nwlvmontessori@gmail.com">nwlvmontessori@gmail.com</a>.</p>
+  `
+);
+
+const teachRecordBody = wrapPage(
+  'teach-record',
+  `
+        <h1>Contribution hours</h1>
+        <p>Family contribution hours for teaching signups at the Skye View cooperative.</p>
+        <p><a href="/teach">Teach with us</a></p>
+  `
+);
+
+const privatePageBody = (id, heading, detail) =>
+  wrapPage(
+    id,
+    `
+        <h1>${heading}</h1>
+        <p>${detail}</p>
+        <p><a href="/">Back to the homepage</a></p>
+  `
+  );
+
+const notFoundBody = wrapPage(
+  'not-found',
+  `
+        <h1>Page Not Found</h1>
+        <p>The page you're looking for doesn't exist or has been moved.</p>
+        <p><a href="/">Go Home</a> · <a href="/contact">Contact Us</a></p>
+  `
+);
+
 const outputFor = routePath => {
   if (routePath === '/') {
     return 'index.html';
   }
-  return `${routePath.replace(/^\//, '')}/index.html`;
+  // File paths avoid Netlify pretty-URL 301s from /schedule to /schedule/.
+  return `${routePath.replace(/^\//, '')}.html`;
 };
 
 const landingPage = ({
@@ -394,6 +608,7 @@ const landingPage = ({
   body,
   noscript,
   keepHeroPreload = false,
+  robots = 'index, follow',
 }) => ({
   path,
   output: outputFor(path),
@@ -404,6 +619,7 @@ const landingPage = ({
   body,
   noscript,
   keepHeroPreload,
+  robots,
 });
 
 const LANDING_PAGES = [
@@ -490,7 +706,7 @@ const LANDING_PAGES = [
       'teach Montessori co-op Las Vegas, parent volunteer hours, kindergarten signup, structured free time',
     body: teachBody,
     noscript:
-      'Teach with Montessori Skye View. <a href="/teach">Open the teaching page</a>.',
+      'Teach with Montessori Skye View. Send a screening request, or call (760) 534-0671. <a href="/teach">Open the teaching page</a>.',
   }),
   landingPage({
     path: '/faq',
@@ -536,11 +752,208 @@ const LANDING_PAGES = [
     noscript:
       'Parent resources for Montessori Skye View. <a href="/handbook.pdf">Parent handbook</a> and <a href="/schedule">schedule</a>.',
   }),
+  landingPage({
+    path: '/location',
+    title: 'Montessori School in Skye Canyon | Northwest Las Vegas',
+    description:
+      'Homeschool cooperative in Northwest Las Vegas and a homeschool group in North Las Vegas. Private campus in Skye Canyon (89149). The address is shared when we schedule your tour.',
+    keywords:
+      'Montessori school Skye Canyon, homeschool cooperative Northwest Las Vegas, homeschool group North Las Vegas, Skye Canyon 89149',
+    body: locationBody,
+    noscript:
+      'Montessori Skye View campus area. <a href="/tour">Book a tour</a> to receive the address.',
+  }),
+  landingPage({
+    path: '/philosophy',
+    title: 'Montessori Education in Las Vegas | Skye View',
+    description:
+      'Alternative education in Las Vegas through a Montessori homeschool cooperative in Skye Canyon. Preschool-aged through 8th grade, with families in the work.',
+    keywords:
+      'Montessori education Las Vegas, alternative education Las Vegas, Montessori cooperative philosophy, Skye Canyon',
+    body: philosophyBody,
+    noscript:
+      'Montessori education in Las Vegas at Skye View. <a href="/philosophy">Read the philosophy</a>.',
+  }),
+  landingPage({
+    path: '/contact',
+    title: 'Contact Hannah Olsen | Montessori Skye View',
+    description:
+      'Hannah Olsen, Director. Skye Canyon, Northwest Las Vegas (89149). The exact campus address is shared privately when a tour is scheduled.',
+    keywords:
+      'contact Montessori Skye View, Hannah Olsen, Skye Canyon homeschool co-op',
+    body: contactBody,
+    noscript:
+      'Contact Montessori Skye View. Call or text (760) 534-0671 or email nwlvmontessori@gmail.com.',
+  }),
+  landingPage({
+    path: '/teachers',
+    title: 'Meet Our Teachers | Montessori Skye View',
+    description:
+      'Hannah Olsen is Director and a mother of four. Families meet the guides on campus during a tour.',
+    keywords:
+      'Montessori Skye View teachers, Hannah Olsen, homeschool co-op guides Las Vegas',
+    body: teachersBody,
+    noscript:
+      'Meet Mrs. Hannah, Ms. Kimi, and Ms. Verna at Montessori Skye View. <a href="/teachers">Read the teacher bios</a> or <a href="/tour">book a tour</a>.',
+  }),
+  landingPage({
+    path: '/parent-involvement',
+    title: 'Parent Involvement | Montessori Skye View',
+    description:
+      'As a parent cooperative, families contribute time and skills. Teaching is the main way moms join the campus day.',
+    keywords:
+      'parent involvement Montessori co-op, family contribution hours, homeschool cooperative Las Vegas',
+    body: parentInvolvementBody,
+    noscript:
+      'Parent involvement at Montessori Skye View. <a href="/teach">Teach with us</a>.',
+  }),
+  landingPage({
+    path: '/farm-animal-time',
+    title: 'Farm Animal Time | Montessori Skye View',
+    description: 'Hands-on time with farm animals as part of campus life.',
+    keywords: 'Farm Animal Time, Montessori Skye View',
+    body: farmAnimalTimeBody,
+    noscript: 'Farm Animal Time at Montessori Skye View.',
+  }),
+  landingPage({
+    path: '/giveaway',
+    title: 'Community Giveaway | Montessori Skye View',
+    description:
+      'A community sharing program through Skye View. Ask us for current details.',
+    keywords: 'Community Giveaway, Montessori Skye View',
+    body: giveawayBody,
+    noscript: 'Community Giveaway through Montessori Skye View.',
+  }),
+  landingPage({
+    path: '/review',
+    title: 'Share Your Experience | Montessori Skye View',
+    description:
+      'Share your experience with our homeschool co-op and parent cooperative. Your feedback helps other Las Vegas families.',
+    keywords:
+      'homeschool co-op reviews Las Vegas, Montessori Skye View feedback, parent cooperative testimonials',
+    body: reviewBody,
+    noscript: 'Share your experience with Montessori Skye View.',
+  }),
+  landingPage({
+    path: '/accessibility',
+    title: 'Accessibility Statement | Montessori Skye View',
+    description:
+      'Our commitment to accessibility and inclusive design. Learn about our efforts to make our website accessible to all users.',
+    keywords:
+      'accessibility, inclusive design, WCAG compliance, homeschool co-op accessibility, Las Vegas Montessori accessibility',
+    body: accessibilityBody,
+    noscript: 'Accessibility statement for Montessori Skye View.',
+  }),
+  landingPage({
+    path: '/non-discrimination-policy',
+    title:
+      'Notice of Nondiscriminatory Policy as to Students | Montessori Skye View',
+    description:
+      'Read Montessori Skye View notice of nondiscriminatory policy as to students, including race, color, national origin, and ethnic origin protections.',
+    keywords:
+      'nondiscrimination policy, IRS private school notice, Montessori equal opportunity admissions, race color national ethnic origin policy',
+    body: nonDiscriminationBody,
+    noscript: 'Nondiscrimination policy for Montessori Skye View.',
+  }),
+  landingPage({
+    path: '/family-business-partners',
+    title: 'Support Montessori Skye View',
+    description:
+      'Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. Interested in supporting Montessori Skye View? Email us at nwlvmontessori@gmail.com.',
+    keywords: 'support Montessori Skye View, family contribution',
+    body: familyBusinessPartnersBody,
+    noscript: 'Support Montessori Skye View.',
+  }),
+  landingPage({
+    path: '/teach/record',
+    title: 'Contribution hours | Montessori Skye View Community Hub',
+    description:
+      'Family contribution hours for teaching signups at the Skye View cooperative.',
+    keywords:
+      'co-op contribution hours, teaching signup hours, parent volunteer hours',
+    body: teachRecordBody,
+    noscript: 'Contribution hours for Montessori Skye View teaching signups.',
+  }),
+  landingPage({
+    path: '/chess',
+    title: 'Openings practice',
+    description: 'Private practice page.',
+    keywords: '',
+    body: privatePageBody(
+      'chess',
+      'Openings practice',
+      'Private practice page.'
+    ),
+    noscript: 'Private practice page.',
+    robots: 'noindex, nofollow',
+  }),
+  landingPage({
+    path: '/teach/review',
+    title: 'Review teaching requests',
+    description: 'Director review for teaching signups.',
+    keywords: '',
+    body: privatePageBody(
+      'teach-review',
+      'Review teaching requests',
+      'Director review for teaching signups.'
+    ),
+    noscript: 'Director review for teaching signups.',
+    robots: 'noindex, nofollow',
+  }),
+  landingPage({
+    path: '/teach/storage',
+    title: 'Signup storage',
+    description: 'Signup storage usage.',
+    keywords: '',
+    body: privatePageBody('teach-storage', 'Signup storage', 'Signup storage usage.'),
+    noscript: 'Signup storage usage.',
+    robots: 'noindex, nofollow',
+  }),
+  landingPage({
+    path: '/style-guide',
+    title: 'Style guide',
+    description: 'Internal catalog of website styles.',
+    keywords: '',
+    body: privatePageBody(
+      'style-guide',
+      'Style guide',
+      'Internal catalog of website styles.'
+    ),
+    noscript: 'Internal catalog of website styles.',
+    robots: 'noindex, nofollow',
+  }),
+  landingPage({
+    path: '/staff-resources',
+    title: 'Staff Resources | Montessori Skye View',
+    description:
+      'Confidential staff resources and materials. Access to curriculum guidelines, assessment forms, and professional development materials.',
+    keywords:
+      'staff resources, Montessori staff materials, curriculum guidelines, assessment forms, professional development',
+    body: privatePageBody(
+      'staff-resources',
+      'Staff Resources',
+      'Confidential staff resources and materials.'
+    ),
+    noscript: 'Confidential staff resources.',
+    robots: 'noindex, nofollow',
+  }),
 ];
+
+const NOT_FOUND_PAGE = landingPage({
+  path: '/404',
+  title: 'Page Not Found | Montessori Skye View',
+  description: "The page you're looking for doesn't exist or has been moved.",
+  keywords: '',
+  body: notFoundBody,
+  noscript:
+    'Page not found. Visit <a href="/">the homepage</a> or <a href="/tour">book a tour</a>.',
+  robots: 'noindex, nofollow',
+});
 
 module.exports = {
   SITE_ORIGIN,
   LANDING_PAGES,
+  NOT_FOUND_PAGE,
   HOME_TITLE,
   HOME_DESCRIPTION,
   TOUR_TITLE,

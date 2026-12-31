@@ -1,8 +1,9 @@
 import React from 'react';
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, fireEvent } from '@testing-library/react';
 import App from '../App';
 import { ROUTE_SEO_CONFIGS } from '../i18n/seo/routes';
 import { blogPosts } from '../data/blogPosts';
+import { fetchBoard, fetchLeaderboard, fetchReview, fetchStorage } from '../teach/api';
 
 jest.mock('@react-three/fiber', () => ({
   Canvas: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
@@ -22,23 +23,27 @@ jest.mock('../views/Chess/ChessPage', () => ({
 }));
 
 jest.mock('../teach/api', () => ({
-  fetchBoard: jest.fn().mockResolvedValue({
-    weekStart: '2026-12-14',
-    days: [],
-    prevWeek: null,
-    nextWeek: null,
-    coverage: [],
-    requests: [],
-    leaderboard: [],
-    mine: null,
-  }),
-  fetchLeaderboard: jest.fn().mockResolvedValue({ leaderboard: [] }),
+  fetchBoard: jest.fn(() =>
+    Promise.resolve({
+      weekStart: '2026-12-14',
+      days: [],
+      prevWeek: null,
+      nextWeek: null,
+      coverage: [],
+      requests: [],
+      leaderboard: [],
+      mine: null,
+    })
+  ),
+  fetchLeaderboard: jest.fn(() => Promise.resolve({ leaderboard: [] })),
   submitSignup: jest.fn(),
   submitScreening: jest.fn(),
   cancelSignup: jest.fn(),
-  fetchReview: jest.fn().mockResolvedValue({ weekStart: '2026-12-14', claims: [], earlierPending: [] }),
+  fetchReview: jest.fn(() =>
+    Promise.resolve({ weekStart: '2026-12-14', claims: [], earlierPending: [] })
+  ),
   submitReview: jest.fn(),
-  fetchStorage: jest.fn().mockResolvedValue({ objects: [], totalBytes: 0 }),
+  fetchStorage: jest.fn(() => Promise.resolve({ objects: [], totalBytes: 0 })),
 }));
 
 function metaContent(attribute: 'name' | 'property', key: string): string | null {
@@ -72,7 +77,48 @@ const visit = async (path: string) => {
 };
 
 describe('route SEO', () => {
+  beforeEach(() => {
+    window.matchMedia = ((query: string) => ({
+      matches: false,
+      media: query,
+      addListener: () => undefined,
+      removeListener: () => undefined,
+      addEventListener: () => undefined,
+      removeEventListener: () => undefined,
+      dispatchEvent: () => false,
+      onchange: null,
+    })) as typeof window.matchMedia;
+    class Observer {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+    window.ResizeObserver = Observer as unknown as typeof ResizeObserver;
+    (fetchBoard as jest.Mock).mockImplementation(() =>
+      Promise.resolve({
+        weekStart: '2026-12-14',
+        days: [],
+        prevWeek: null,
+        nextWeek: null,
+        coverage: [],
+        requests: [],
+        leaderboard: [],
+        mine: null,
+      })
+    );
+    (fetchLeaderboard as jest.Mock).mockImplementation(() =>
+      Promise.resolve({ leaderboard: [] })
+    );
+    (fetchReview as jest.Mock).mockImplementation(() =>
+      Promise.resolve({ weekStart: '2026-12-14', claims: [], earlierPending: [] })
+    );
+    (fetchStorage as jest.Mock).mockImplementation(() =>
+      Promise.resolve({ objects: [], totalBytes: 0 })
+    );
+  });
+
   afterEach(() => {
+    cleanup();
     window.history.pushState({}, '', '/');
     clearHeadMeta();
   });
@@ -100,8 +146,8 @@ describe('route SEO', () => {
       ['/giveaway', ROUTE_SEO_CONFIGS.giveaway],
       ['/family-business-partners', ROUTE_SEO_CONFIGS.familyBusinessPartners],
       ['/tour', ROUTE_SEO_CONFIGS.tour],
-      ['/teachers', ROUTE_SEO_CONFIGS.home],
-      ['/parent-involvement', ROUTE_SEO_CONFIGS.home],
+      ['/teachers', ROUTE_SEO_CONFIGS.teachers],
+      ['/parent-involvement', ROUTE_SEO_CONFIGS.parentInvolvement],
     ];
 
     for (const [path, config] of routes) {
@@ -121,6 +167,55 @@ describe('route SEO', () => {
     const tour = await visit('/tour');
     expect(canonicalHref()).toBe('https://montessoriskyeview.com/tour');
     tour.unmount();
+  });
+
+  it('keeps schedule SEO on the trailing-slash URL crawlers used to land on', async () => {
+    const view = await visit('/schedule/');
+    await waitFor(() => {
+      expect(document.title).toBe(ROUTE_SEO_CONFIGS.schedule.title);
+    });
+    expect(description()).toBe(ROUTE_SEO_CONFIGS.schedule.description);
+    expect(canonicalHref()).toBe('https://montessoriskyeview.com/schedule');
+    view.unmount();
+  });
+
+  it('keeps teach, FAQ, registration, and teachers SEO on trailing-slash URLs', async () => {
+    const teach = await visit('/teach/');
+    await waitFor(() => {
+      expect(document.title).toBe('Teach with the co-op | Montessori Skye View Community Hub');
+    });
+    expect(canonicalHref()).toBe('https://montessoriskyeview.com/teach');
+    teach.unmount();
+
+    const faq = await visit('/faq/');
+    await waitFor(() => {
+      expect(document.title).toBe(ROUTE_SEO_CONFIGS.faq.title);
+    });
+    expect(canonicalHref()).toBe('https://montessoriskyeview.com/faq');
+    faq.unmount();
+
+    const registration = await visit('/registration/');
+    await waitFor(() => {
+      expect(document.title).toBe(ROUTE_SEO_CONFIGS.registration.title);
+    });
+    expect(canonicalHref()).toBe('https://montessoriskyeview.com/registration');
+    registration.unmount();
+
+    const teachers = await visit('/teachers/');
+    await waitFor(() => {
+      expect(document.title).toBe(ROUTE_SEO_CONFIGS.teachers.title);
+    });
+    expect(canonicalHref()).toBe('https://montessoriskyeview.com/teachers');
+    teachers.unmount();
+  });
+
+  it('keeps unknown URLs out of the index', async () => {
+    const view = await visit('/this-page-does-not-exist-xyz');
+    await waitFor(() => {
+      expect(document.title).toBe(ROUTE_SEO_CONFIGS.notFound.title);
+    });
+    expect(robots()).toBe('noindex, nofollow');
+    view.unmount();
   });
 
   it('sets the teach, hours, and blog titles, and keeps private practice out of the index', async () => {

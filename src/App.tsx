@@ -11,10 +11,11 @@ import {
   Route,
   Navigate,
   useLocation,
+  useNavigate,
 } from 'react-router-dom';
 
 import { AppBar } from './components/appBar/AppBar';
-import { SEO } from './components/shared/SEO';
+import { SEO, normalizePathname } from './components/shared/SEO';
 import { ConsentBanner } from './components/shared/ConsentBanner';
 import { FormActionScroll } from './components/shared/FormActionScroll';
 import { GlobalFooter } from './components/shared/GlobalFooter';
@@ -201,6 +202,23 @@ const QueryParamHandler: React.FC = () => {
   return null;
 };
 
+/** Keep /schedule/ on the same SEO route as /schedule after Netlify pretty URLs. */
+const TrailingSlashRedirect: React.FC = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const normalized = normalizePathname(location.pathname);
+    if (normalized !== location.pathname) {
+      navigate(`${normalized}${location.search}${location.hash}`, {
+        replace: true,
+      });
+    }
+  }, [location.hash, location.pathname, location.search, navigate]);
+
+  return null;
+};
+
 interface IBlogArticleSeo {
   title: string;
   description: string;
@@ -219,8 +237,8 @@ interface IBlogArticleSeo {
 // Component to handle SEO updates based on current route
 const SEOUpdater: React.FC = () => {
   const location = useLocation();
-  const path = location.pathname;
-  const isBlogArticle = path.startsWith('/blog/') && path !== '/blog/';
+  const path = normalizePathname(location.pathname);
+  const isBlogArticle = path.startsWith('/blog/') && path !== '/blog';
   const [blogSeo, setBlogSeo] = useState<IBlogArticleSeo | null>(null);
 
   useEffect(() => {
@@ -337,7 +355,10 @@ const SEOUpdater: React.FC = () => {
       seoConfig = ROUTE_SEO_CONFIGS.enrollments;
       break;
     case '/teachers':
-      seoConfig = ROUTE_SEO_CONFIGS.home; // Will update with specific SEO config later
+      seoConfig = ROUTE_SEO_CONFIGS.teachers;
+      break;
+    case '/parent-involvement':
+      seoConfig = ROUTE_SEO_CONFIGS.parentInvolvement;
       break;
     case '/schedule/full-time':
       seoConfig = ROUTE_SEO_CONFIGS.fullTimeLanding;
@@ -419,7 +440,11 @@ const SEOUpdater: React.FC = () => {
       };
       break;
     default:
-      seoConfig = ROUTE_SEO_CONFIGS.home;
+      noindex = true;
+      seoConfig = {
+        ...ROUTE_SEO_CONFIGS.notFound,
+        url: path,
+      };
     }
   }
 
@@ -427,7 +452,8 @@ const SEOUpdater: React.FC = () => {
     path === '/chess' ||
     path === '/teach/review' ||
     path === '/teach/storage' ||
-    path === '/style-guide';
+    path === '/style-guide' ||
+    path === '/staff-resources';
 
   return (
     <SEO
@@ -442,7 +468,7 @@ const SEOUpdater: React.FC = () => {
 
 const SiteFrame: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname } = useLocation();
-  if (pathname === '/chess') {
+  if (normalizePathname(pathname) === '/chess') {
     return <>{children}</>;
   }
 
@@ -501,6 +527,7 @@ function App() {
         <CssBaseline />
         <BrowserRouter>
           <QueryParamHandler />
+          <TrailingSlashRedirect />
           <SEOUpdater />
           <AnalyticsRouteTracker />
           <WebMcpSiteTools />

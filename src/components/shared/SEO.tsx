@@ -7,12 +7,21 @@ import {
 import { ROUTE_SEO_CONFIGS } from '../../i18n/seo/routes';
 import { patchQueuedLandingPage } from '../../utils/googleTag';
 
+/** Drop a trailing slash so /schedule and /schedule/ share one route key. */
+export const normalizePathname = (pathname: string): string => {
+  if (!pathname || pathname === '/') {
+    return '/';
+  }
+  const withSlash = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  return withSlash.replace(/\/+$/, '') || '/';
+};
+
 /** Join a route path to the public origin without a double slash. */
 export const toCanonicalUrl = (url: string): string => {
   if (url.startsWith('http://') || url.startsWith('https://')) {
     return url;
   }
-  const path = url.startsWith('/') ? url : `/${url}`;
+  const path = normalizePathname(url);
   return path === '/'
     ? 'https://montessoriskyeview.com/'
     : `https://montessoriskyeview.com${path}`;

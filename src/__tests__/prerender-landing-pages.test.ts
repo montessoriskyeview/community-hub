@@ -1,6 +1,8 @@
+import fs from 'fs';
+import path from 'path';
 import { ROUTE_SEO_CONFIGS } from '../i18n/seo/routes';
 import { homeSeoDescription, homeSeoTitle } from '../config/publicCopy';
-import { toCanonicalUrl } from '../components/shared/SEO';
+import { normalizePathname, toCanonicalUrl } from '../components/shared/SEO';
 
 // The postbuild script is CommonJS and cannot import TypeScript.
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -40,6 +42,10 @@ describe('canonical URLs', () => {
     expect(toCanonicalUrl('https://montessoriskyeview.com/tour')).toBe(
       'https://montessoriskyeview.com/tour'
     );
+    expect(toCanonicalUrl('/schedule/')).toBe(
+      'https://montessoriskyeview.com/schedule'
+    );
+    expect(normalizePathname('/schedule/')).toBe('/schedule');
   });
 });
 
@@ -118,6 +124,110 @@ describe('landing page prerender', () => {
     );
     expect(registrationHtml).toContain(landingPages.ENROLLMENT_FORM);
     expect(registrationHtml).toContain('href="/privacy"');
+    expect(registrationHtml).toContain('Enrollment form');
+  });
+
+  it('writes teachers, FAQ, and teach copy into crawlable documents', () => {
+    const teachers = landingPages.LANDING_PAGES.find(
+      (page: { path: string }) => page.path === '/teachers'
+    );
+    const faq = landingPages.LANDING_PAGES.find((page: { path: string }) => page.path === '/faq');
+    const teach = landingPages.LANDING_PAGES.find((page: { path: string }) => page.path === '/teach');
+    const teachersHtml = applyLandingPage(SHELL, teachers);
+    const faqHtml = applyLandingPage(SHELL, faq);
+    const teachHtml = applyLandingPage(SHELL, teach);
+
+    expect(teachers.title).toBe(ROUTE_SEO_CONFIGS.teachers.title);
+    expect(teachersHtml).toContain('<h1>Meet our teachers</h1>');
+    expect(teachersHtml).toContain('data-prerendered="teachers"');
+    expect(teachersHtml).toContain('rel="canonical" href="https://montessoriskyeview.com/teachers"');
+    expect(teachersHtml).toContain('Mrs. Hannah');
+    expect(teachersHtml).toContain('Ms. Kimi');
+    expect(teachersHtml).toContain('Ms. Verna');
+    expect(teachersHtml).toContain('Born and raised in Palm Springs');
+    expect(teachersHtml).toContain('First aid training');
+    expect(teachersHtml).toContain('/images/teachers/hannah.webp');
+    expect(teachersHtml).not.toContain('Mrs. Ally');
+    expect(faq.title).toBe(ROUTE_SEO_CONFIGS.faq.title);
+    expect(faqHtml).toContain('<h1>Frequently asked questions</h1>');
+    expect(faqHtml).toContain('data-prerendered="faq"');
+    expect(faqHtml).toContain('rel="canonical" href="https://montessoriskyeview.com/faq"');
+    expect(faqHtml).toContain('Who is this for?');
+    expect(faqHtml).toContain('Are contributions tax-deductible?');
+    expect(teachHtml).toContain('<title>Teach with the co-op | Montessori Skye View Community Hub</title>');
+    expect(teachHtml).toContain('<h1>Teach with us, mama — bring your kids.</h1>');
+    expect(teachHtml).toContain('data-prerendered="teach"');
+    expect(teachHtml).toContain('rel="canonical" href="https://montessoriskyeview.com/teach"');
+    expect(teachHtml).toContain('Tell us you are interested');
+    expect(teachHtml).toContain('Send request');
+    expect(teachHtml).toContain('Already screened?');
+    expect(teachHtml).toContain('href="/teach/record"');
+    expect(teachHtml).toContain('name="experience"');
+  });
+
+  it('rewrites priority crawl pages to HTML files without a pretty-URL redirect', () => {
+    const netlify = fs.readFileSync(path.join(process.cwd(), 'netlify.toml'), 'utf8');
+
+    [
+      ['/teachers', '/teachers.html'],
+      ['/schedule', '/schedule.html'],
+      ['/registration', '/registration.html'],
+      ['/faq', '/faq.html'],
+      ['/teach', '/teach.html'],
+    ].forEach(([from, to]) => {
+      expect(netlify).toContain(`from = "${from}"`);
+      expect(netlify).toContain(`to = "${to}"`);
+    });
+  });
+
+  it('gives remaining sitemap pages unique crawlable HTML', () => {
+    const location = landingPages.LANDING_PAGES.find(
+      (page: { path: string }) => page.path === '/location'
+    );
+    const teachers = landingPages.LANDING_PAGES.find(
+      (page: { path: string }) => page.path === '/teachers'
+    );
+    const html = applyLandingPage(SHELL, location);
+
+    expect(location.output).toBe('location.html');
+    expect(teachers.title).toBe(ROUTE_SEO_CONFIGS.teachers.title);
+    expect(html).toContain('<h1>Montessori school in Skye Canyon</h1>');
+    expect(html).toContain(
+      'rel="canonical" href="https://montessoriskyeview.com/location"'
+    );
+    expect(html).toContain('name="robots" content="index, follow"');
+  });
+
+  it('marks private practice pages noindex in the first HTML response', () => {
+    const chess = landingPages.LANDING_PAGES.find(
+      (page: { path: string }) => page.path === '/chess'
+    );
+    const html = applyLandingPage(SHELL, chess);
+
+    expect(chess.robots).toBe('noindex, nofollow');
+    expect(html).toContain('name="robots" content="noindex, nofollow"');
+    expect(html).toContain('<h1>Openings practice</h1>');
+  });
+
+  it('writes a noindex 404 document for unknown URLs', () => {
+    const html = applyLandingPage(SHELL, landingPages.NOT_FOUND_PAGE);
+
+    expect(html).toContain('<title>Page Not Found | Montessori Skye View</title>');
+    expect(html).toContain('name="robots" content="noindex, nofollow"');
+    expect(html).toContain('<h1>Page Not Found</h1>');
+  });
+
+  it('keeps private paths crawlable for Googlebot so noindex can be read', () => {
+    const robots = fs.readFileSync(
+      path.join(process.cwd(), 'public', 'robots.txt'),
+      'utf8'
+    );
+
+    expect(robots).toContain('Sitemap: https://montessoriskyeview.com/sitemap.xml');
+    expect(robots).toContain('User-agent: AdsBot-Google');
+    expect(robots).toContain('User-agent: *');
+    expect(robots).not.toMatch(/User-agent: \*\nAllow: \/\nDisallow: \/chess/);
+    expect(robots).toContain('Allow: /static/');
   });
 
   it('extracts blog articles that point crawlers at the schedule page', () => {

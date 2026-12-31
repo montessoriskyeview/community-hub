@@ -115,9 +115,9 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
   },
   nonDiscriminationPolicy: {
     title:
-      'Notice of Nondiscriminatory Policy as to Students | Montessori Skye View Montessori Skye View',
+      'Notice of Nondiscriminatory Policy as to Students | Montessori Skye View',
     description:
-      'Read Montessori Skye View Montessori Skye View notice of nondiscriminatory policy as to students, including race, color, national origin, and ethnic origin protections.',
+      'Read Montessori Skye View notice of nondiscriminatory policy as to students, including race, color, national origin, and ethnic origin protections.',
     keywords:
       'nondiscrimination policy, IRS private school notice, Montessori equal opportunity admissions, race color national ethnic origin policy',
     url: '/non-discrimination-policy',
@@ -191,5 +191,28 @@ export const ROUTE_SEO_CONFIGS: Record<string, RouteSEOConfig> = {
       'Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible. Interested in supporting Montessori Skye View? Email us at nwlvmontessori@gmail.com.',
     keywords: 'support Montessori Skye View, family contribution',
     url: '/family-business-partners',
+  },
+  teachers: {
+    title: 'Meet Our Teachers | Montessori Skye View',
+    description:
+      'Hannah Olsen is Director and a mother of four. Families meet the guides on campus during a tour.',
+    keywords:
+      'Montessori Skye View teachers, Hannah Olsen, homeschool co-op guides Las Vegas',
+    url: '/teachers',
+  },
+  parentInvolvement: {
+    title: 'Parent Involvement | Montessori Skye View',
+    description:
+      'As a parent cooperative, families contribute time and skills. Teaching is the main way moms join the campus day.',
+    keywords:
+      'parent involvement Montessori co-op, family contribution hours, homeschool cooperative Las Vegas',
+    url: '/parent-involvement',
+  },
+  notFound: {
+    title: 'Page Not Found | Montessori Skye View',
+    description:
+      "The page you're looking for doesn't exist or has been moved.",
+    keywords: '',
+    url: '/',
   },
 };

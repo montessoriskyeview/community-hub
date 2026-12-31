@@ -1,10 +1,30 @@
 # https://www.robotstxt.org/robotstxt.html
+# Common Google crawlers (Googlebot, Google-InspectionTool, GoogleOther,
+# Google-Extended) follow this group. Keep CSS, JS, and public pages open.
 User-agent: *
+Allow: /
+Allow: /static/
+Allow: /images/
+
+# AdsBot ignores User-agent: * . Repeat the same public-crawl rules here.
+User-agent: AdsBot-Google
 Allow: /
 Disallow: /chess
 Disallow: /teach/review
 Disallow: /teach/storage
 Disallow: /style-guide
+Disallow: /staff-resources
+
+User-agent: AdsBot-Google-Mobile
+Allow: /
+Disallow: /chess
+Disallow: /teach/review
+Disallow: /teach/storage
+Disallow: /style-guide
+Disallow: /staff-resources
+
+# Private pages stay crawlable for Googlebot so it can see noindex.
+# Do not list them in the sitemap.
 
 # Sitemap location
 Sitemap: https://montessoriskyeview.com/sitemap.xml
@@ -12,6 +32,3 @@ Sitemap: https://montessoriskyeview.com/sitemap.xml
 # Agentic Resource Discovery lives at /.well-known/ard.json and is linked
 # from the homepage. robots.txt only allows User-agent, Allow, Disallow,
 # and Sitemap. An Agentmap line is an unknown directive and fails Lighthouse.
-
-# Crawl-delay for respectful crawling
-# Crawl-delay: 1

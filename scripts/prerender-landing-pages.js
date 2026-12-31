@@ -3,16 +3,17 @@
 /**
  * Writes page-specific HTML for public crawler pages after the CRA build.
  *
- * The homepage stays at build/index.html. Other client routes fall back to
- * build/spa.html so they do not inherit homepage body copy. Listed routes
- * such as /tour, /schedule, and /registration get their own HTML files.
- * Blog articles are generated from the TypeScript sources.
+ * The homepage stays at build/index.html. Unknown URLs use build/404.html.
+ * Listed routes such as /tour, /schedule, and /location get their own HTML
+ * files so crawlers can read titles, canonicals, and body copy without
+ * JavaScript. Blog articles are generated from the TypeScript sources.
  */
 
 const fs = require('fs');
 const path = require('path');
 const {
   LANDING_PAGES,
+  NOT_FOUND_PAGE,
   SITE_ORIGIN,
   landingPage,
   wrapPage,
@@ -98,6 +99,7 @@ const applyLandingPage = (shell, page) => {
   html = upsertMeta(html, 'name', 'title', page.title);
   html = upsertMeta(html, 'name', 'description', page.description);
   html = upsertMeta(html, 'name', 'keywords', page.keywords);
+  html = upsertMeta(html, 'name', 'robots', page.robots || 'index, follow');
   html = upsertMeta(html, 'property', 'og:title', page.title);
   html = upsertMeta(html, 'property', 'og:description', page.description);
   html = upsertMeta(html, 'property', 'og:url', page.canonical);
@@ -120,8 +122,17 @@ const applyLandingPage = (shell, page) => {
 };
 
 const writeSpaShell = shell => {
-  const html = replaceNoscript(shell, GENERIC_NOSCRIPT);
+  let html = replaceNoscript(shell, GENERIC_NOSCRIPT);
+  html = upsertMeta(html, 'name', 'robots', 'noindex, follow');
   fs.writeFileSync(SPA, html);
+};
+
+const writeNotFoundPage = shell => {
+  const html = applyLandingPage(shell, NOT_FOUND_PAGE).replace(
+    /\s*<link rel="canonical" href="[^"]*"\s*\/?>/i,
+    ''
+  );
+  fs.writeFileSync(path.join(BUILD, '404.html'), html);
 };
 
 const blogPages = () => {
@@ -185,6 +196,7 @@ const prerender = () => {
 
   const shell = fs.readFileSync(INDEX, 'utf8');
   writeSpaShell(shell);
+  writeNotFoundPage(shell);
 
   allPages().forEach(page => {
     const html = applyLandingPage(shell, page);

@@ -124,146 +124,320 @@
     force = true
     query = {p = "family-business-partners"}
 
-  ## Prerendered public pages. Query strings such as gclid and UTM are preserved.
+  ## Prerendered pages. Query strings such as gclid and UTM are preserved.
+  ## .html files keep /schedule on 200 instead of a pretty-URL 301 to /schedule/.
   [[redirects]]
     from = "/tour"
-    to = "/tour/index.html"
+    to = "/tour.html"
     status = 200
 
   [[redirects]]
     from = "/tour/"
-    to = "/tour/index.html"
+    to = "/tour.html"
     status = 200
 
   [[redirects]]
     from = "/schedule"
-    to = "/schedule/index.html"
+    to = "/schedule.html"
     status = 200
 
   [[redirects]]
     from = "/schedule/"
-    to = "/schedule/index.html"
+    to = "/schedule.html"
     status = 200
 
   [[redirects]]
     from = "/schedule/full-time"
-    to = "/schedule/full-time/index.html"
+    to = "/schedule/full-time.html"
     status = 200
 
   [[redirects]]
     from = "/schedule/full-time/"
-    to = "/schedule/full-time/index.html"
+    to = "/schedule/full-time.html"
     status = 200
 
   [[redirects]]
     from = "/schedule/part-time"
-    to = "/schedule/part-time/index.html"
+    to = "/schedule/part-time.html"
     status = 200
 
   [[redirects]]
     from = "/schedule/part-time/"
-    to = "/schedule/part-time/index.html"
+    to = "/schedule/part-time.html"
     status = 200
 
   [[redirects]]
     from = "/registration"
-    to = "/registration/index.html"
+    to = "/registration.html"
     status = 200
 
   [[redirects]]
     from = "/registration/"
-    to = "/registration/index.html"
+    to = "/registration.html"
     status = 200
 
   [[redirects]]
     from = "/enrollments"
-    to = "/enrollments/index.html"
+    to = "/enrollments.html"
     status = 200
 
   [[redirects]]
     from = "/enrollments/"
-    to = "/enrollments/index.html"
+    to = "/enrollments.html"
     status = 200
 
   [[redirects]]
     from = "/teach"
-    to = "/teach/index.html"
+    to = "/teach.html"
     status = 200
 
   [[redirects]]
     from = "/teach/"
-    to = "/teach/index.html"
+    to = "/teach.html"
+    status = 200
+
+  [[redirects]]
+    from = "/teach/record"
+    to = "/teach/record.html"
+    status = 200
+
+  [[redirects]]
+    from = "/teach/record/"
+    to = "/teach/record.html"
+    status = 200
+
+  [[redirects]]
+    from = "/teach/review"
+    to = "/teach/review.html"
+    status = 200
+
+  [[redirects]]
+    from = "/teach/review/"
+    to = "/teach/review.html"
+    status = 200
+
+  [[redirects]]
+    from = "/teach/storage"
+    to = "/teach/storage.html"
+    status = 200
+
+  [[redirects]]
+    from = "/teach/storage/"
+    to = "/teach/storage.html"
     status = 200
 
   [[redirects]]
     from = "/faq"
-    to = "/faq/index.html"
+    to = "/faq.html"
     status = 200
 
   [[redirects]]
     from = "/faq/"
-    to = "/faq/index.html"
+    to = "/faq.html"
     status = 200
 
   [[redirects]]
     from = "/donations"
-    to = "/donations/index.html"
+    to = "/donations.html"
     status = 200
 
   [[redirects]]
     from = "/donations/"
-    to = "/donations/index.html"
+    to = "/donations.html"
     status = 200
 
   [[redirects]]
     from = "/privacy"
-    to = "/privacy/index.html"
+    to = "/privacy.html"
     status = 200
 
   [[redirects]]
     from = "/privacy/"
-    to = "/privacy/index.html"
+    to = "/privacy.html"
     status = 200
 
   [[redirects]]
     from = "/parents"
-    to = "/parents/index.html"
+    to = "/parents.html"
     status = 200
 
   [[redirects]]
     from = "/parents/"
-    to = "/parents/index.html"
+    to = "/parents.html"
+    status = 200
+
+  [[redirects]]
+    from = "/location"
+    to = "/location.html"
+    status = 200
+
+  [[redirects]]
+    from = "/location/"
+    to = "/location.html"
+    status = 200
+
+  [[redirects]]
+    from = "/philosophy"
+    to = "/philosophy.html"
+    status = 200
+
+  [[redirects]]
+    from = "/philosophy/"
+    to = "/philosophy.html"
+    status = 200
+
+  [[redirects]]
+    from = "/contact"
+    to = "/contact.html"
+    status = 200
+
+  [[redirects]]
+    from = "/contact/"
+    to = "/contact.html"
+    status = 200
+
+  [[redirects]]
+    from = "/teachers"
+    to = "/teachers.html"
+    status = 200
+
+  [[redirects]]
+    from = "/teachers/"
+    to = "/teachers.html"
+    status = 200
+
+  [[redirects]]
+    from = "/parent-involvement"
+    to = "/parent-involvement.html"
+    status = 200
+
+  [[redirects]]
+    from = "/parent-involvement/"
+    to = "/parent-involvement.html"
+    status = 200
+
+  [[redirects]]
+    from = "/farm-animal-time"
+    to = "/farm-animal-time.html"
+    status = 200
+
+  [[redirects]]
+    from = "/farm-animal-time/"
+    to = "/farm-animal-time.html"
+    status = 200
+
+  [[redirects]]
+    from = "/giveaway"
+    to = "/giveaway.html"
+    status = 200
+
+  [[redirects]]
+    from = "/giveaway/"
+    to = "/giveaway.html"
+    status = 200
+
+  [[redirects]]
+    from = "/review"
+    to = "/review.html"
+    status = 200
+
+  [[redirects]]
+    from = "/review/"
+    to = "/review.html"
+    status = 200
+
+  [[redirects]]
+    from = "/accessibility"
+    to = "/accessibility.html"
+    status = 200
+
+  [[redirects]]
+    from = "/accessibility/"
+    to = "/accessibility.html"
+    status = 200
+
+  [[redirects]]
+    from = "/non-discrimination-policy"
+    to = "/non-discrimination-policy.html"
+    status = 200
+
+  [[redirects]]
+    from = "/non-discrimination-policy/"
+    to = "/non-discrimination-policy.html"
+    status = 200
+
+  [[redirects]]
+    from = "/family-business-partners"
+    to = "/family-business-partners.html"
+    status = 200
+
+  [[redirects]]
+    from = "/family-business-partners/"
+    to = "/family-business-partners.html"
+    status = 200
+
+  [[redirects]]
+    from = "/staff-resources"
+    to = "/staff-resources.html"
+    status = 200
+
+  [[redirects]]
+    from = "/staff-resources/"
+    to = "/staff-resources.html"
+    status = 200
+
+  [[redirects]]
+    from = "/chess"
+    to = "/chess.html"
+    status = 200
+
+  [[redirects]]
+    from = "/chess/"
+    to = "/chess.html"
+    status = 200
+
+  [[redirects]]
+    from = "/style-guide"
+    to = "/style-guide.html"
+    status = 200
+
+  [[redirects]]
+    from = "/style-guide/"
+    to = "/style-guide.html"
     status = 200
 
   [[redirects]]
     from = "/blog"
-    to = "/blog/index.html"
+    to = "/blog.html"
     status = 200
 
   [[redirects]]
     from = "/blog/"
-    to = "/blog/index.html"
+    to = "/blog.html"
+    status = 200
+
+  [[redirects]]
+    from = "/blog/:slug/"
+    to = "/blog/:slug.html"
     status = 200
 
   [[redirects]]
     from = "/blog/*"
-    to = "/blog/:splat/index.html"
+    to = "/blog/:splat.html"
     status = 200
 
-  ## Keep the ARD well-known path on JSON. The SPA fallback would otherwise
-  ## return the app shell, which fails the agentic-browsing audit.
+  ## Keep the ARD well-known path on JSON. A missing file would otherwise 404.
   [[redirects]]
     from = "/.well-known/ard.json"
     to = "/ard.json"
     status = 200
     force = true
 
-  ## Remaining client-side routes use the generic shell. The homepage keeps
-  ## build/index.html, which includes page-specific copy before JavaScript.
+  ## Unknown URLs must 404 so Google does not treat the SPA shell as a real page.
   [[redirects]]
     from = "/*"
-    to = "/spa.html"
-    status = 200
+    to = "/404.html"
+    status = 404
 
 [[headers]]
   for = "/ard.json"
@@ -286,6 +460,56 @@
   for = "/agents/*"
   [headers.values]
     Content-Type = "text/markdown; charset=utf-8"
+
+[[headers]]
+  for = "/chess"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/chess/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/teach/review"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/teach/review/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/teach/storage"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/teach/storage/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/style-guide"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/style-guide/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/staff-resources"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/staff-resources/"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
 
   ## (optional) Settings for Netlify Dev
   ## https://github.com/netlify/cli/blob/main/docs/netlify-dev.md#project-detection
