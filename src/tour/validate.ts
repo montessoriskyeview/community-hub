@@ -99,6 +99,73 @@ export const isTourEmail = (value: string): boolean =>
 
 const phoneDigits = (value: string): number => value.replace(/\D/g, '').length;
 
+const cleanTourForm = (input: unknown): TourFormValues => {
+  const record = isRecord(input) ? input : {};
+  return {
+    parentName: cleanText(record.parentName, false),
+    phone: cleanText(record.phone, false),
+    email: cleanText(record.email, false).toLowerCase(),
+    childCount: cleanText(record.childCount, false),
+    childAges: cleanText(record.childAges, false),
+    programInterest: cleanText(record.programInterest, false),
+    preferredTimes: cleanText(record.preferredTimes, false),
+    heardAbout: cleanText(record.heardAbout, false),
+    message: cleanText(record.message, true),
+  };
+};
+
+/** One field, using the same rules as a full submit. */
+export const validateTourField = (
+  field: keyof TourFormValues,
+  values: TourFormValues
+): string | undefined => {
+  const cleaned = cleanTourForm(values);
+  switch (field) {
+    case 'parentName':
+      if (!cleaned.parentName) {
+        return tourFieldMessages.parentName;
+      }
+      return cleaned.parentName.length > LIMITS.parentName
+        ? tourFieldMessages.tooLong
+        : undefined;
+    case 'phone':
+      return phoneDigits(cleaned.phone) < 10 ||
+        phoneDigits(cleaned.phone) > 15 ||
+        cleaned.phone.length > LIMITS.phone
+        ? tourFieldMessages.phone
+        : undefined;
+    case 'email':
+      if (!cleaned.email) {
+        return tourFieldMessages.emailMissing;
+      }
+      return isTourEmail(cleaned.email) ? undefined : tourFieldMessages.emailInvalid;
+    case 'childCount':
+      return isChildCount(cleaned.childCount) ? undefined : tourFieldMessages.childCount;
+    case 'childAges':
+      return cleaned.childAges.length > LIMITS.childAges
+        ? tourFieldMessages.tooLong
+        : undefined;
+    case 'programInterest':
+      return cleaned.programInterest && !isProgram(cleaned.programInterest)
+        ? tourFieldMessages.programInterest
+        : undefined;
+    case 'preferredTimes':
+      return cleaned.preferredTimes.length > LIMITS.preferredTimes
+        ? tourFieldMessages.tooLong
+        : undefined;
+    case 'heardAbout':
+      return cleaned.heardAbout.length > LIMITS.heardAbout
+        ? tourFieldMessages.tooLong
+        : undefined;
+    case 'message':
+      return cleaned.message.length > LIMITS.message
+        ? tourFieldMessages.tooLong
+        : undefined;
+    default:
+      return undefined;
+  }
+};
+
 export type TourParseResult =
   | { ok: true; value: TourSubmission }
   | { ok: false; fields: TourFieldErrors };
@@ -107,70 +174,31 @@ export type TourParseResult =
  * Accepts only the tour fields. Address, map, and coordinate keys are ignored.
  */
 export const parseTourSubmission = (input: unknown): TourParseResult => {
-  const record = isRecord(input) ? input : {};
-  const parentName = cleanText(record.parentName, false);
-  const phone = cleanText(record.phone, false);
-  const email = cleanText(record.email, false).toLowerCase();
-  const childCount = cleanText(record.childCount, false);
-  const childAges = cleanText(record.childAges, false);
-  const programInterest = cleanText(record.programInterest, false);
-  const preferredTimes = cleanText(record.preferredTimes, false);
-  const heardAbout = cleanText(record.heardAbout, false);
-  const message = cleanText(record.message, true);
+  const values = cleanTourForm(input);
   const fields: TourFieldErrors = {};
+  (Object.keys(values) as Array<keyof TourFormValues>).forEach(field => {
+    const message = validateTourField(field, values);
+    if (message) {
+      fields[field] = message;
+    }
+  });
 
-  if (!parentName) {
-    fields.parentName = tourFieldMessages.parentName;
-  } else if (parentName.length > LIMITS.parentName) {
-    fields.parentName = tourFieldMessages.tooLong;
-  }
-
-  if (phoneDigits(phone) < 10 || phoneDigits(phone) > 15 || phone.length > LIMITS.phone) {
-    fields.phone = tourFieldMessages.phone;
-  }
-
-  if (!email) {
-    fields.email = tourFieldMessages.emailMissing;
-  } else if (!isTourEmail(email)) {
-    fields.email = tourFieldMessages.emailInvalid;
-  }
-
-  if (!isChildCount(childCount)) {
-    fields.childCount = tourFieldMessages.childCount;
-  }
-
-  if (childAges.length > LIMITS.childAges) {
-    fields.childAges = tourFieldMessages.tooLong;
-  }
-  if (programInterest && !isProgram(programInterest)) {
-    fields.programInterest = tourFieldMessages.programInterest;
-  }
-  if (preferredTimes.length > LIMITS.preferredTimes) {
-    fields.preferredTimes = tourFieldMessages.tooLong;
-  }
-  if (heardAbout.length > LIMITS.heardAbout) {
-    fields.heardAbout = tourFieldMessages.tooLong;
-  }
-  if (message.length > LIMITS.message) {
-    fields.message = tourFieldMessages.tooLong;
-  }
-
-  if (!isChildCount(childCount) || Object.keys(fields).length > 0) {
+  if (!isChildCount(values.childCount) || Object.keys(fields).length > 0) {
     return { ok: false, fields };
   }
 
   return {
     ok: true,
     value: {
-      parentName,
-      phone,
-      email,
-      childCount,
-      childAges,
-      programInterest: isProgram(programInterest) ? programInterest : '',
-      preferredTimes,
-      heardAbout,
-      message,
+      parentName: values.parentName,
+      phone: values.phone,
+      email: values.email,
+      childCount: values.childCount,
+      childAges: values.childAges,
+      programInterest: isProgram(values.programInterest) ? values.programInterest : '',
+      preferredTimes: values.preferredTimes,
+      heardAbout: values.heardAbout,
+      message: values.message,
     },
   };
 };

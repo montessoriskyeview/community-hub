@@ -21,6 +21,8 @@ describe('Privacy page', () => {
     expect(screen.getByText(privacyPolicy.use)).toBeInTheDocument();
     expect(screen.getByText(privacyPolicy.examples)).toBeInTheDocument();
     expect(screen.getByText(privacyPolicy.nothingElse)).toBeInTheDocument();
+    expect(screen.getByText(privacyPolicy.analytics)).toBeInTheDocument();
+    expect(screen.getByText(privacyPolicy.tourDraft)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('link', { name: '(760) 534-0671' }));
     expect(document.body.textContent).not.toMatch(bannedMoneyLanguage);
   });

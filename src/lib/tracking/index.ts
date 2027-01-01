@@ -81,6 +81,7 @@ export type {
   IConversionEventParams,
   ICtaSelectContentParams,
   IEnrollmentSelectContentParams,
+  IFormFieldParams,
   IFormStartParams,
   ISelectContentParams,
   ITeachFormSubmitParams,
@@ -89,6 +90,7 @@ export type {
   KnownCtaLocation,
   RequestedEventName,
   TeachFormName,
+  TourAnalyticsFieldName,
 } from './schema';
 export {
   AI_REFERRER_RULES,

@@ -1,6 +1,10 @@
 import { email, phone } from '../config/publicCopy';
 import { DEFAULT_DIRECTOR_EMAIL, nextSmtpWrite, readPlainEmailConfig } from '../teach/plain-email';
-import { TOUR_SUBMIT_EVENT, tourSubmitParams } from './analytics';
+import {
+  TOUR_SUBMIT_EVENT,
+  tourFieldParams,
+  tourSubmitParams,
+} from './analytics';
 import { TOUR_CONFIRMATION_SENTENCE, TOUR_CONSENT, TOUR_ROUTE } from './copy';
 import {
   buildParentEmail,
@@ -12,7 +16,12 @@ import {
   tourStaffRecipients,
 } from './email';
 import { handleTourRequest, SendTourMail } from './handler';
-import { parseTourSubmission, tourFieldMessages } from './validate';
+import {
+  emptyTourForm,
+  parseTourSubmission,
+  tourFieldMessages,
+  validateTourField,
+} from './validate';
 
 const submittedAt = new Date('2026-12-16T05:14:00.000Z');
 
@@ -98,6 +107,18 @@ describe('tour validation', () => {
     expect(parseTourSubmission({ ...validBody, childCount: '6' }).ok).toBe(false);
     expect(parseTourSubmission({ ...validBody, childCount: '6+' }).ok).toBe(true);
     expect(parseTourSubmission({ ...validBody, childCount: '1' }).ok).toBe(true);
+  });
+
+  it('checks one field with the same rules as a full submit', () => {
+    expect(validateTourField('phone', { ...emptyTourForm(), phone: '555-0100' })).toBe(
+      tourFieldMessages.phone
+    );
+    expect(
+      validateTourField('email', { ...emptyTourForm(), email: 'not-an-email' })
+    ).toBe(tourFieldMessages.emailInvalid);
+    expect(
+      validateTourField('phone', { ...emptyTourForm(), phone: '702-555-0100' })
+    ).toBeUndefined();
   });
 
   it('accepts a complete request and drops address fields', () => {
@@ -351,6 +372,22 @@ describe('tour analytics', () => {
     expect(JSON.stringify(params)).not.toContain('89149');
     expect(tourSubmitParams({ childCount: '1', programInterest: '' }).program_interest).toBe(
       'not_specified'
+    );
+  });
+
+  it('records a field name and whether it was filled, never the typed value', () => {
+    expect(tourFieldParams('email', 'ada@example.com')).toEqual({
+      form_name: 'tour',
+      field_name: 'email',
+      filled: true,
+    });
+    expect(tourFieldParams('message', '   ')).toEqual({
+      form_name: 'tour',
+      field_name: 'message',
+      filled: false,
+    });
+    expect(JSON.stringify(tourFieldParams('parentName', 'Ada Lovelace'))).not.toContain(
+      'Ada Lovelace'
     );
   });
 });

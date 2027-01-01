@@ -31,6 +31,21 @@ describe('sanitizeEventParams', () => {
     });
   });
 
+  it('keeps tour field analytics without treating the field name as PII', () => {
+    expect(
+      sanitizeEventParams({
+        form_name: 'tour',
+        field_name: 'email',
+        filled: true,
+        email: 'ada@example.com',
+      })
+    ).toEqual({
+      form_name: 'tour',
+      field_name: 'email',
+      filled: true,
+    });
+  });
+
   it('returns undefined when there are no parameters', () => {
     expect(sanitizeEventParams()).toBeUndefined();
   });

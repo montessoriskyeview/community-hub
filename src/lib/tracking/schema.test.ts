@@ -25,6 +25,7 @@ describe('analytics event catalog', () => {
       contactClick: 'contact_click',
       selectContent: 'select_content',
       formStart: 'form_start',
+      formField: 'form_field',
       webVitals: 'web_vitals',
       conversion: 'conversion',
     });

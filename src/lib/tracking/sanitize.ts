@@ -40,6 +40,8 @@ const PHONE_SAFE_KEYS = new Set([
   'method',
   'program_interest',
   'child_count',
+  'field_name',
+  'filled',
   'event_category',
   'event_label',
   'utm_source',

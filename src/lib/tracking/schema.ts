@@ -135,6 +135,28 @@ export interface IFormStartParams {
   form_name: string;
 }
 
+/** Tour field identifiers. Never the value the visitor typed. */
+export type TourAnalyticsFieldName =
+  | 'parent_name'
+  | 'phone'
+  | 'email'
+  | 'child_count'
+  | 'child_ages'
+  | 'program_interest'
+  | 'preferred_times'
+  | 'heard_about'
+  | 'message';
+
+/**
+ * A visitor left a form field. `filled` is whether the field had content.
+ * The typed value is never a parameter.
+ */
+export interface IFormFieldParams {
+  form_name: string;
+  field_name: TourAnalyticsFieldName;
+  filled: boolean;
+}
+
 /** One Web Vitals sample. Universal Analytics parameter names. */
 export interface IWebVitalsParams {
   event_category: 'Web Vitals';
@@ -158,6 +180,7 @@ export interface IAnalyticsEventMap {
   contact_click: IContactClickParams;
   select_content: ISelectContentParams;
   form_start: IFormStartParams;
+  form_field: IFormFieldParams;
   web_vitals: IWebVitalsParams;
   conversion: IConversionEventParams;
 }
@@ -180,6 +203,7 @@ export const ANALYTICS_EVENTS = {
   contactClick: 'contact_click',
   selectContent: 'select_content',
   formStart: 'form_start',
+  formField: 'form_field',
   webVitals: 'web_vitals',
   conversion: 'conversion',
 } as const satisfies Record<string, AnalyticsEventName>;

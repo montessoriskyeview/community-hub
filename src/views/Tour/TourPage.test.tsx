@@ -17,10 +17,14 @@ import {
   TOUR_CONFIRM_SENDING,
   TOUR_CONFIRM_TITLE,
   TOUR_CONSENT,
+  TOUR_DRAFT_CLEAR,
+  TOUR_DRAFT_RESTORED,
   TOUR_ENDPOINT,
   TOUR_PAPERWORK,
+  TOUR_PHONE_HINT,
   TOUR_REPLY,
 } from '../../tour/copy';
+import { TOUR_DRAFT_STORAGE_KEY } from '../../tour/draft';
 import { tourFieldMessages } from '../../tour/validate';
 import TourPage from './TourPage';
 
@@ -70,11 +74,26 @@ const confirmSend = async () => {
 
 describe('Book a Tour page', () => {
   const fetchMock = jest.fn();
+  const draftStore: Record<string, string> = {};
 
   beforeEach(() => {
     clearMockAnalytics();
     fetchMock.mockReset();
     global.fetch = fetchMock as unknown as typeof fetch;
+    Object.keys(draftStore).forEach(key => {
+      delete draftStore[key];
+    });
+    (window.localStorage.getItem as jest.Mock).mockImplementation(
+      (key: string) => draftStore[key] ?? null
+    );
+    (window.localStorage.setItem as jest.Mock).mockImplementation(
+      (key: string, value: string) => {
+        draftStore[key] = value;
+      }
+    );
+    (window.localStorage.removeItem as jest.Mock).mockImplementation((key: string) => {
+      delete draftStore[key];
+    });
   });
 
   it('shows the tour request, consent, and the area with the privacy sentence', () => {
@@ -92,6 +111,11 @@ describe('Book a Tour page', () => {
     expect(location.getByText(privacySentence)).toBeInTheDocument();
     expect(screen.getByLabelText('Your name (required)')).toBeRequired();
     expect(screen.getByLabelText('Phone (required)')).toBeRequired();
+    expect(screen.getByText(TOUR_PHONE_HINT)).toBeInTheDocument();
+    expect(screen.getByLabelText('Phone (required)')).toHaveAttribute(
+      'aria-describedby',
+      'tour-phone-hint'
+    );
     expect(screen.getByLabelText('Email (required)')).toBeRequired();
     expect(
       screen.getByLabelText('How many children do you want to enroll? (required)')
@@ -170,6 +194,8 @@ describe('Book a Tour page', () => {
     await confirmSend();
 
     expect(await screen.findByText(TOUR_CONFIRMATION_SENTENCE)).toBeInTheDocument();
+    expect(screen.getByTestId('tour-confirmation')).toHaveAttribute('role', 'status');
+    expect(screen.getByRole('heading', { name: 'Tour request received' })).toBeInTheDocument();
     expect(screen.getByTestId('tour-confirmation')).toHaveTextContent(phone);
     expect(screen.getByTestId('tour-confirmation')).toHaveTextContent(email);
     expect(fetchMock).toHaveBeenCalledWith(
@@ -200,6 +226,7 @@ describe('Book a Tour page', () => {
       },
     ]);
     expect(JSON.stringify(tracked)).not.toMatch(/latitude|longitude|89149|street|@/i);
+    expect(draftStore[TOUR_DRAFT_STORAGE_KEY]).toBeUndefined();
     expect(
       getMockAnalytics()
         ?.getEvents()
@@ -237,6 +264,7 @@ describe('Book a Tour page', () => {
     );
     expect(screen.queryByText(TOUR_CONFIRMATION_SENTENCE)).not.toBeInTheDocument();
     expect(screen.getByLabelText('Your name (required)')).toHaveValue('Ada Lovelace');
+    expect(draftStore[TOUR_DRAFT_STORAGE_KEY]).toContain('Ada Lovelace');
     expect(getMockAnalytics()?.getEvents().some(event => event.event === TOUR_SUBMIT_EVENT)).toBe(
       false
     );
@@ -328,5 +356,78 @@ describe('Book a Tour page', () => {
     expect(
       getMockAnalytics()?.getEvents().filter(event => event.event === 'form_start')
     ).toEqual([{ event: 'form_start', form_name: 'tour' }]);
+  });
+
+  it('saves field values on this device until the request is sent', () => {
+    const view = renderTour();
+    fireEvent.change(screen.getByLabelText('Your name (required)'), {
+      target: { value: 'Ada Lovelace' },
+    });
+    expect(draftStore[TOUR_DRAFT_STORAGE_KEY]).toContain('Ada Lovelace');
+
+    view.unmount();
+    renderTour();
+    expect(screen.getByTestId('tour-draft-restored')).toHaveTextContent(
+      TOUR_DRAFT_RESTORED
+    );
+    expect(screen.getByLabelText('Your name (required)')).toHaveValue('Ada Lovelace');
+  });
+
+  it('sends previous-field analytics when focus moves to the next field', () => {
+    renderTour();
+    const name = screen.getByLabelText('Your name (required)');
+    const phoneField = screen.getByLabelText('Phone (required)');
+    fireEvent.focus(name);
+    fireEvent.change(name, { target: { value: 'Ada Lovelace' } });
+    fireEvent.blur(name, { relatedTarget: phoneField });
+    fireEvent.focus(phoneField);
+
+    const fieldEvents =
+      getMockAnalytics()?.getEvents().filter(event => event.event === 'form_field') ?? [];
+    expect(fieldEvents).toEqual([
+      {
+        event: 'form_field',
+        form_name: 'tour',
+        field_name: 'parent_name',
+        filled: true,
+      },
+    ]);
+    expect(JSON.stringify(fieldEvents)).not.toContain('Ada Lovelace');
+  });
+
+  it('shows a field error after leaving an incomplete required field', () => {
+    renderTour();
+    const phoneField = screen.getByLabelText('Phone (required)');
+    const emailField = screen.getByLabelText('Email (required)');
+    fireEvent.change(phoneField, { target: { value: '555-0100' } });
+    fireEvent.blur(phoneField, { relatedTarget: emailField });
+    expect(screen.getByText(tourFieldMessages.phone)).toBeInTheDocument();
+    expect(
+      screen.queryByText('Please fix the highlighted fields before booking your tour.')
+    ).not.toBeInTheDocument();
+
+    fireEvent.change(phoneField, { target: { value: '702-555-0100' } });
+    expect(screen.queryByText(tourFieldMessages.phone)).not.toBeInTheDocument();
+    fireEvent.blur(phoneField, { relatedTarget: emailField });
+    expect(screen.queryByText(tourFieldMessages.phone)).not.toBeInTheDocument();
+  });
+
+  it('does not flag an empty required field the family has not started', () => {
+    renderTour();
+    const name = screen.getByLabelText('Your name (required)');
+    fireEvent.focus(name);
+    fireEvent.blur(name, { relatedTarget: screen.getByLabelText('Phone (required)') });
+    expect(screen.queryByText(tourFieldMessages.parentName)).not.toBeInTheDocument();
+  });
+
+  it('clears the saved request when the family starts over', () => {
+    renderTour();
+    fireEvent.change(screen.getByLabelText('Your name (required)'), {
+      target: { value: 'Ada Lovelace' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: TOUR_DRAFT_CLEAR }));
+    expect(screen.getByLabelText('Your name (required)')).toHaveValue('');
+    expect(draftStore[TOUR_DRAFT_STORAGE_KEY]).toBeUndefined();
+    expect(screen.queryByTestId('tour-draft-restored')).not.toBeInTheDocument();
   });
 });

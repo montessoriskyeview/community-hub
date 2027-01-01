@@ -20,6 +20,13 @@ export const TOUR_PAPERWORK =
 export const TOUR_SMTP_FAILURE_LEAD =
   'We could not send your tour request by email.';
 
+export const TOUR_DRAFT_RESTORED =
+  'We restored the tour request saved on this device. It stays here until you send it.';
+
+export const TOUR_DRAFT_CLEAR = 'Clear this saved request';
+
+export const TOUR_PHONE_HINT = 'Include the area code, such as 702-555-0100.';
+
 export const TOUR_CONFIRM_TITLE = 'Check your phone and email';
 
 export const TOUR_CONFIRM_LEAD =

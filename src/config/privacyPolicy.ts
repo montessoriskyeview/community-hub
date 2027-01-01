@@ -11,6 +11,8 @@ export const privacyPolicy = {
   contactLead: 'To ask about information you already sent, call, text, or email us.',
   analytics:
     'The site uses Google Analytics to understand which pages families use and how they found the co-op, and advertising cookies stay off until accepted.',
+  tourDraft:
+    'If you leave the tour form before sending it, this browser keeps a draft on the device until the request is sent.',
 } as const;
 
 export const privacyFormNotice =

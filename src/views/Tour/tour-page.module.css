@@ -25,6 +25,7 @@
 .tour-copy,
 .tour-consent,
 .tour-label,
+.tour-hint,
 .tour-field-error,
 .tour-choice {
   margin: 0;
@@ -113,6 +114,7 @@
 .tour-textarea:focus,
 .tour-choice input:focus,
 .tour-button:focus,
+.tour-clear:focus,
 .tour-confirm:focus,
 .tour-confirm-edit:focus {
   outline: 3px solid var(--color-text);
@@ -145,20 +147,34 @@
   accent-color: var(--color-text);
 }
 
-.tour-button {
+.tour-button,
+.tour-clear {
   align-self: flex-start;
   min-height: 44px;
   margin-top: var(--spacing-sm);
   padding: 1rem 2rem;
-  border: 0;
   border-radius: 4px;
-  background: var(--color-text);
-  color: var(--color-background);
   font-family: var(--font-primary);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.5;
   cursor: pointer;
+}
+
+.tour-button {
+  border: 0;
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+.tour-clear {
+  border: 2px solid var(--color-text);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.tour-clear:hover {
+  text-decoration: underline;
 }
 
 .tour-button:hover {
@@ -191,7 +207,18 @@
 }
 
 .tour-success {
-  border: 2px solid var(--color-text);
+  padding: var(--spacing-lg);
+  border: 2px solid #4f6b3c;
+  background: #e4eedc;
+  color: var(--color-text);
+}
+
+.tour-success .tour-subheading {
+  color: #2f4a28;
+}
+
+.tour-hint {
+  font-weight: 400;
 }
 
 .tour-field-error {
@@ -326,6 +353,22 @@
   border: 0;
 }
 
+@media (max-width: 899px) {
+  .tour-page {
+    padding-bottom: calc(8rem + var(--spacing-2xl) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .tour-input,
+  .tour-select,
+  .tour-textarea,
+  .tour-choice,
+  .tour-button,
+  .tour-clear {
+    scroll-margin-top: 5rem;
+    scroll-margin-bottom: calc(8rem + var(--spacing-lg));
+  }
+}
+
 @media (min-width: 768px) {
   .tour-card {
     padding: var(--spacing-xl) var(--spacing-2xl);
@@ -348,6 +391,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .tour-button,
+  .tour-clear,
   .tour-contact-link {
     transition: none;
   }

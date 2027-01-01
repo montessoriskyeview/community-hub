@@ -1,4 +1,11 @@
-import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
+import {
+  ChangeEvent,
+  FocusEvent,
+  FormEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { CanvasView } from '../../components/shared/Canvas/CanvasView';
 import EmailAddress from '../../components/shared/EmailAddress';
 import { PrivacyNotice } from '../../components/shared/PrivacyNotice';
@@ -12,16 +19,31 @@ import {
 } from '../../config/publicCopy';
 import {
   trackPhoneConversion,
+  trackTourFormField,
   trackTourFormStart,
   trackTourLeadConversion,
   trackTypedEvent,
 } from '../../utils/analytics';
-import { TOUR_SUBMIT_EVENT, tourSubmitParams } from '../../tour/analytics';
+import {
+  TOUR_SUBMIT_EVENT,
+  isTourFormField,
+  tourFieldParams,
+  tourSubmitParams,
+} from '../../tour/analytics';
+import {
+  clearTourDraft,
+  loadTourDraft,
+  saveTourDraft,
+  tourFormHasContent,
+} from '../../tour/draft';
 import { TourSubmitError, submitTourRequest } from '../../tour/api';
 import {
   TOUR_CONFIRMATION_SENTENCE,
   TOUR_CONSENT,
+  TOUR_DRAFT_CLEAR,
+  TOUR_DRAFT_RESTORED,
   TOUR_PAPERWORK,
+  TOUR_PHONE_HINT,
   TOUR_REPLY,
   TOUR_SMTP_FAILURE_LEAD,
 } from '../../tour/copy';
@@ -32,7 +54,11 @@ import {
   TourFormValues,
   TourSubmission,
 } from '../../tour/types';
-import { emptyTourForm, parseTourSubmission } from '../../tour/validate';
+import {
+  emptyTourForm,
+  parseTourSubmission,
+  validateTourField,
+} from '../../tour/validate';
 import { createTourTools, tourReviewResult, TourSendResult } from '../../webmcp/tourTools';
 import { useWebMcpTools } from '../../webmcp/useWebMcpTools';
 import styles from './tour-page.module.css';
@@ -61,9 +87,36 @@ const focusField = (fields: TourFieldErrors) => {
 
 const telHref = (value: string): string => `tel:${value.replace(/\D/g, '')}`;
 
+const describedBy = (...ids: Array<string | undefined>): string | undefined => {
+  const value = ids.filter(Boolean).join(' ');
+  return value || undefined;
+};
+
+const fieldKeyFromTarget = (
+  target: EventTarget | null
+): keyof TourFormValues | null => {
+  if (!(target instanceof HTMLElement)) {
+    return null;
+  }
+  const named =
+    target instanceof HTMLInputElement ||
+    target instanceof HTMLSelectElement ||
+    target instanceof HTMLTextAreaElement
+      ? target.name
+      : target.closest('[name]')?.getAttribute('name');
+  return isTourFormField(named) ? named : null;
+};
+
 const TourPage = () => {
-  const [values, setValues] = useState<TourFormValues>(emptyTourForm);
+  const restoredDraft = useRef(loadTourDraft());
+  const [values, setValues] = useState<TourFormValues>(
+    () => restoredDraft.current ?? emptyTourForm()
+  );
+  const [draftRestored, setDraftRestored] = useState(() =>
+    Boolean(restoredDraft.current)
+  );
   const [errors, setErrors] = useState<TourFieldErrors>({});
+  const [showErrorSummary, setShowErrorSummary] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [pending, setPending] = useState<TourSubmission | null>(null);
@@ -77,13 +130,65 @@ const TourPage = () => {
   const fieldFocusRequest = useRef<TourFieldErrors | null>(null);
   const formStarted = useRef(false);
   const tourLeadSent = useRef(false);
+  const valuesRef = useRef(values);
+  const activeField = useRef<keyof TourFormValues | null>(null);
+  const editedFields = useRef(new Set<keyof TourFormValues>());
+  valuesRef.current = values;
 
-  const onFormFocus = () => {
+  const onFormFocus = (event: FocusEvent<HTMLFormElement>) => {
+    const field = fieldKeyFromTarget(event.target);
+    if (field) {
+      activeField.current = field;
+    }
     if (formStarted.current) {
       return;
     }
     formStarted.current = true;
     trackTourFormStart();
+  };
+
+  const sendFieldAnalytics = (field: keyof TourFormValues) => {
+    const params = tourFieldParams(field, valuesRef.current[field]);
+    trackTourFormField(params.field_name, params.filled);
+  };
+
+  const applyFieldError = (field: keyof TourFormValues) => {
+    const message = validateTourField(field, valuesRef.current);
+    setErrors(current => {
+      const next = { ...current };
+      if (message) {
+        next[field as keyof TourFieldErrors] = message;
+      } else {
+        delete next[field as keyof TourFieldErrors];
+      }
+      return next;
+    });
+  };
+
+  const shouldValidateOnLeave = (field: keyof TourFormValues): boolean => {
+    const value = valuesRef.current[field].trim();
+    if (editedFields.current.has(field) || value.length > 0) {
+      return true;
+    }
+    return false;
+  };
+
+  const onFormBlur = (event: FocusEvent<HTMLFormElement>) => {
+    const field = fieldKeyFromTarget(event.target);
+    if (!field) {
+      return;
+    }
+    const nextField = fieldKeyFromTarget(event.relatedTarget);
+    if (nextField === field) {
+      return;
+    }
+    sendFieldAnalytics(field);
+    if (shouldValidateOnLeave(field)) {
+      applyFieldError(field);
+    }
+    if (activeField.current === field) {
+      activeField.current = null;
+    }
   };
 
   useEffect(() => {
@@ -114,12 +219,43 @@ const TourPage = () => {
     submitButtonRef.current?.focus();
   }, [pending]);
 
+  useEffect(() => {
+    if (submitted) {
+      return;
+    }
+    saveTourDraft(values);
+  }, [submitted, values]);
+
+  useEffect(() => {
+    const flush = () => {
+      if (!submitted) {
+        saveTourDraft(valuesRef.current);
+      }
+      if (activeField.current) {
+        sendFieldAnalytics(activeField.current);
+        activeField.current = null;
+      }
+    };
+    const onHidden = () => {
+      if (document.visibilityState === 'hidden') {
+        flush();
+      }
+    };
+    window.addEventListener('pagehide', flush);
+    document.addEventListener('visibilitychange', onHidden);
+    return () => {
+      window.removeEventListener('pagehide', flush);
+      document.removeEventListener('visibilitychange', onHidden);
+    };
+  }, [submitted]);
+
   const onChange =
     (key: keyof TourFormValues) =>
     (
       event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
     ) => {
       const nextValue = event.target.value;
+      editedFields.current.add(key);
       setValues(current => ({ ...current, [key]: nextValue }));
       if (key in errors) {
         setErrors(current => {
@@ -135,17 +271,34 @@ const TourPage = () => {
     if (submitting || pending) {
       return;
     }
+    if (activeField.current) {
+      sendFieldAnalytics(activeField.current);
+      activeField.current = null;
+    }
     const parsed = parseTourSubmission(values);
     if (!parsed.ok) {
       setErrors(parsed.fields);
+      setShowErrorSummary(true);
       setSmtpFailure(null);
       focusField(parsed.fields);
       return;
     }
 
     setErrors({});
+    setShowErrorSummary(false);
     setSmtpFailure(null);
     setPending(parsed.value);
+  };
+
+  const clearSavedRequest = () => {
+    setValues(emptyTourForm());
+    setErrors({});
+    setShowErrorSummary(false);
+    setDraftRestored(false);
+    setSmtpFailure(null);
+    setPending(null);
+    editedFields.current.clear();
+    clearTourDraft();
   };
 
   const editContact = () => {
@@ -177,6 +330,7 @@ const TourPage = () => {
     if (!parsed.ok) {
       setValues(nextValues);
       setErrors(parsed.fields);
+      setShowErrorSummary(true);
       setPending(null);
       setSmtpFailure(null);
       const fields = Object.fromEntries(
@@ -188,6 +342,7 @@ const TourPage = () => {
     }
     setValues(parsed.value);
     setErrors({});
+    setShowErrorSummary(false);
     setSmtpFailure(null);
     setPending(parsed.value);
     return tourReviewResult(parsed.value);
@@ -211,6 +366,7 @@ const TourPage = () => {
           tourLeadSent.current = true;
           trackTourLeadConversion();
         }
+        clearTourDraft();
         setSubmitted(true);
         setPending(null);
         return { sent: true as const };
@@ -219,6 +375,7 @@ const TourPage = () => {
         if (reason instanceof TourSubmitError && !reason.smtpFailed) {
           fieldFocusRequest.current = reason.fields;
           setErrors(reason.fields);
+          setShowErrorSummary(true);
           setPending(null);
           const message = Object.values(reason.fields).find(
             (item): item is string => typeof item === 'string' && item.length > 0
@@ -272,7 +429,11 @@ const TourPage = () => {
           </div>
 
           {submitted ? (
-            <div className={styles['tour-success']} data-testid="tour-confirmation">
+            <div
+              className={styles['tour-success']}
+              data-testid="tour-confirmation"
+              role="status"
+            >
               <h2
                 ref={successRef}
                 tabIndex={-1}
@@ -299,10 +460,31 @@ const TourPage = () => {
               noValidate
               onSubmit={onSubmit}
               onFocusCapture={onFormFocus}
-              aria-describedby={errorMessages.length > 0 ? 'tour-errors' : undefined}
+              onBlurCapture={onFormBlur}
+              aria-describedby={
+                showErrorSummary && errorMessages.length > 0 ? 'tour-errors' : undefined
+              }
             >
               <h2 className={styles['tour-subheading']}>Request a tour</h2>
-              {errorMessages.length > 0 && (
+              {draftRestored && (
+                <p
+                  className={styles['tour-copy']}
+                  data-testid="tour-draft-restored"
+                  role="status"
+                >
+                  {TOUR_DRAFT_RESTORED}
+                </p>
+              )}
+              {tourFormHasContent(values) && !pending && (
+                <button
+                  className={styles['tour-clear']}
+                  type="button"
+                  onClick={clearSavedRequest}
+                >
+                  {TOUR_DRAFT_CLEAR}
+                </button>
+              )}
+              {showErrorSummary && errorMessages.length > 0 && (
                 <div id="tour-errors" role="alert" className={styles['tour-alert']}>
                   <p className={styles['tour-copy']}>
                     Please fix the highlighted fields before booking your tour.
@@ -368,9 +550,15 @@ const TourPage = () => {
                   required
                   value={values.phone}
                   aria-invalid={errors.phone ? true : undefined}
-                  aria-describedby={errors.phone ? 'tour-phone-error' : undefined}
+                  aria-describedby={describedBy(
+                    'tour-phone-hint',
+                    errors.phone ? 'tour-phone-error' : undefined
+                  )}
                   onChange={onChange('phone')}
                 />
+                <p id="tour-phone-hint" className={styles['tour-hint']}>
+                  {TOUR_PHONE_HINT}
+                </p>
                 {errors.phone && (
                   <p id="tour-phone-error" className={styles['tour-field-error']}>
                     {errors.phone}

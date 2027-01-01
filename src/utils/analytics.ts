@@ -16,6 +16,7 @@ import {
   ANALYTICS_EVENTS,
   type CtaLocation,
   type IContactClickParams,
+  type TourAnalyticsFieldName,
 } from '../lib/tracking/schema';
 import {
   trackTypedEvent,
@@ -164,6 +165,21 @@ export const trackFormStart = (
 /** Requested funnel name for the first tour-form interaction. */
 export const trackTourFormStart = () => {
   trackFormStart('tour');
+};
+
+/**
+ * A tour field was left. Sends the field name and whether it had content.
+ * The typed value is never included.
+ */
+export const trackTourFormField = (
+  fieldName: TourAnalyticsFieldName,
+  filled: boolean
+) => {
+  trackTypedEvent(ANALYTICS_EVENTS.formField, {
+    form_name: 'tour',
+    field_name: fieldName,
+    filled,
+  });
 };
 
 /** Requested funnel name for a phone click. Same hit as `trackPhoneConversion`. */

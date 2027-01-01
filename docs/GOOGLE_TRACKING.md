@@ -83,6 +83,7 @@ Product briefs sometimes use names that this site already records. Implementatio
 | `tour_cta_click` | `select_content` | Book a Tour click. `cta_name: book_tour`, `cta_location`, `destination: /tour` |
 | `tour_page_view` | `page_view` | Do not add a second event. `AnalyticsRouteTracker` already sends one `page_view` for `/tour` |
 | `tour_form_start` | `form_start` | First focus on the tour form. `form_name: tour` |
+| Tour field completed | `form_field` | Sent when focus leaves a field. `form_name: tour`, `field_name`, `filled`. Never the typed value |
 | `tour_form_submit` | `tour_submit` | Only after the server accepts the request |
 | `contact_click` | `contact_click` | Already live. `method` is `phone` or `email` |
 | `phone_click` | `contact_click` | Same hit as phone `contact_click`. Do not send a second event |
@@ -99,6 +100,7 @@ Components can keep using the existing feature helpers in `src/utils/analytics.t
 - `trackBookTour`
 - `trackTourLeadConversion`
 - `trackFormStart`
+- `trackTourFormField`
 - `trackPageView`
 
 Prefer a feature helper when one already exists, and `trackTypedEvent` for everything else. `trackEvent(name, params)` with a raw string stays only for dynamic or legacy names; new events should go through the typed catalog.
@@ -280,6 +282,7 @@ Localhost and preview hosts do not load the Google tag. Use the live site, or a 
 | Book a Tour click (`tour_cta_click`) | `select_content` | `content_type: cta`, `cta_name: book_tour`, `cta_location`, `destination: /tour` |
 | Open `/tour` (`tour_page_view`) | `page_view` | `page_path` is `/tour`. There is no second `tour_page_view` event |
 | First focus on the tour form (`tour_form_start`) | `form_start` | `form_name: tour`. A second focus on the same visit does not send another hit |
+| Leave a tour field | `form_field` | `field_name` such as `parent_name` or `email`, plus `filled`. No name, phone, email, or message text |
 | Successful tour request (`tour_form_submit`) | `tour_submit` | `source_page`, `child_count`, `program_interest`. No name, email, or phone |
 | Failed validation or mail failure | none of the lead events | No `tour_submit` and no tour-lead `conversion` |
 | Phone click (`phone_click`) | `contact_click` | `method: phone`, `cta_location`. Plus Ads `conversion` |
@@ -296,8 +299,17 @@ Do this in GA4 Admin after the events appear. Do not mark Book a Tour, phone, em
 2. Mark `tour_submit` as a key event.
 3. Mark `teach_form_submit` as a key event, then add a condition or audience if you only want `form_name = screening`. Hours submits use the same event name with `form_name = hours`.
 4. Leave `select_content`, `form_start`, `contact_click`, and `page_view` as ordinary events unless you later decide a CTA click should be a key event.
-5. Register custom dimensions if you want them in standard reports: `cta_location`, `cta_name`, `form_name`, `child_count`, `program_interest`, `ai_source`.
+5. Register custom dimensions if you want them in standard reports: `cta_location`, `cta_name`, `form_name`, `field_name`, `filled`, `child_count`, `program_interest`, `ai_source`.
 6. Do not create a `tour_booking_complete` event. A successful form is a request. Staff schedule the visit later.
+
+## Register tour field dimensions
+
+The site already sends `form_field` with `field_name` and `filled`. GA4 will not show those parameters in standard reports until they are registered. This is an Admin step; the website cannot create the dimensions.
+
+1. Open Admin → Custom definitions for `G-PY0XJZNFX5`.
+2. Create an event-scoped custom dimension named `Tour field` with event parameter `field_name`.
+3. Create an event-scoped custom dimension named `Tour field filled` with event parameter `filled`.
+4. Leave the other listed parameters unregistered until you need them in a report. Do not change the property ID.
 
 ## Test with Google Tag Assistant
 

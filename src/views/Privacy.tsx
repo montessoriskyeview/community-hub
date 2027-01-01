@@ -59,6 +59,9 @@ export const Privacy = () => {
           {privacyPolicy.analytics}
         </Typography>
         <Typography variant="body1" sx={bodySx}>
+          {privacyPolicy.tourDraft}
+        </Typography>
+        <Typography variant="body1" sx={bodySx}>
           {privacyPolicy.contactLead}{' '}
           <a
             className="email-address"
