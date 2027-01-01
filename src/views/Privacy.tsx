@@ -1,6 +1,7 @@
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import EmailAddress from '../components/shared/EmailAddress';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import { PHONE_FORMATTED, createPhoneLink } from '../components/shared/contactUtils';
 import { trackPhoneConversion } from '../utils/analytics';
@@ -73,6 +74,7 @@ export const Privacy = () => {
           or <EmailAddress ctaLocation="privacy" />.
         </Typography>
       </ContentContainer>
+      <RelatedPages paths={['/contact', '/accessibility']} />
     </CanvasView>
   );
 };

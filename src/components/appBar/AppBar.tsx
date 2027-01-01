@@ -125,8 +125,9 @@ export const AppBar = () => {
                 fontWeight: 700,
                 color: 'var(--text-dark)',
                 fontFamily: 'var(--font-primary)',
-                fontSize: '1rem',
-                whiteSpace: 'nowrap',
+                fontSize: { xs: '0.95rem', md: '1rem' },
+                whiteSpace: { xs: 'normal', md: 'nowrap' },
+                lineHeight: 1.2,
                 marginBottom: 0
               }}
             >

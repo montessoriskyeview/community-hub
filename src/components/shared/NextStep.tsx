@@ -30,7 +30,7 @@ const headingFor = (track: NextStepTrack, lead: 'tour' | 'teach'): string => {
 
 const bodyFor = (track: NextStepTrack, lead: 'tour' | 'teach'): string => {
   if (track === 'teach' || (track === 'both' && lead === 'teach')) {
-    return 'Teach with us, mama — bring your kids. Teaching time counts toward the family contribution. A tour is how a family sees the campus.';
+    return 'We’re currently welcoming families interested in sharing their talents and teaching alongside their children. A tour is how a family sees the campus.';
   }
   return `${organizationName}. ${area} ${privacySentence} A tour is the next step for a family.`;
 };

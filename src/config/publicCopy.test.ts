@@ -43,7 +43,7 @@ describe('publicCopy', () => {
 
   it('locks the status banner', () => {
     expect(statusBanner).toBe(
-      'Now welcoming families - openings from preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.'
+      'Now welcoming families - openings from preschool-aged through 8th grade, and families can join midyear. Schedule a tour to see the campus.'
     );
     expect(publicCopy.statusBanner).toBe(statusBanner);
   });
@@ -56,9 +56,7 @@ describe('publicCopy', () => {
     expect(fullTimeSchedule.schedule).toBe('Mon–Fri, 8:00–4:00');
     expect(flexibleSchedule.name).toBe('Drop-in');
     expect(flexibleSchedule.donation).toBe('Hourly suggested donation');
-    expect(flexibleSchedule.schedule).toBe(
-      'When full-time or part-time is not the fit'
-    );
+    expect(flexibleSchedule.schedule).toBe('Available upon request');
     expect(flexibleSchedule.donation).not.toMatch(/\$/);
   });
 
@@ -76,7 +74,7 @@ describe('publicCopy', () => {
 
   it('locks the pending tax sentence', () => {
     expect(taxSentence).toBe(
-      'Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.'
+      'Montessori Skye View Cooperative is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.'
     );
     expect(publicCopy.taxSentence).toBe(taxSentence);
   });
@@ -118,17 +116,13 @@ describe('publicCopy', () => {
   });
 
   it('locks flexible hours apart from drop-in', () => {
-    expect(flexibleHoursLine).toBe(
-      'Drop-in visits are for families who are not choosing a full-time or part-time schedule. The suggested donation is hourly. We\'ll share the current amount on a tour.'
-    );
+    expect(flexibleHoursLine).toBe('Drop-in visits are available upon request.');
     expect(publicCopy.flexibleHoursLine).toBe(flexibleHoursLine);
     expect(flexibleHoursChartNote).toBe(
-      'Need different hours? We have flexible options for parents who need other accommodations. We\'ll walk through that on a tour and see what works for your family.'
+      "Schedules are flexible and we are glad to accommodate families when we can. If you have a circumstance or need outside of our established schedules let's chat and see what we can arrange!"
     );
     expect(publicCopy.flexibleHoursChartNote).toBe(flexibleHoursChartNote);
-    expect(flexibleHoursFaqAnswer).toBe(
-      'Yes. Beyond part-time (Mon–Thu, 9:00–1:00), full-time (Mon–Fri, 8:00–4:00), and drop-in, we offer flexible hours for parents who need other accommodations. We\'ll walk through what your family needs on a tour.'
-    );
+    expect(flexibleHoursFaqAnswer).toBe(flexibleHoursChartNote);
     expect(publicCopy.flexibleHoursFaqAnswer).toBe(flexibleHoursFaqAnswer);
     expect(director).toEqual({
       name: 'Hannah Olsen',
@@ -142,7 +136,7 @@ describe('publicCopy', () => {
 
   it('locks the vetting answer used on the FAQ', () => {
     expect(vettingFaqAnswer).toBe(
-      'Substitute teachers are mostly homeschool moms from our own community, and Hannah screens every new volunteer. The first few classes are supervised. A background check is required unless the volunteer has homeschooled her own children, in which case screening plus supervised classes is our vetting path. Questions? We\'ll walk you through it on a tour.'
+      'While we have a handful of regular parent volunteers in our classrooms, each class is taught by the same teacher each day. Each of our classrooms has a qualified teacher with teaching experience in CCSD or similar districts.'
     );
     expect(publicCopy.vettingFaqAnswer).toBe(vettingFaqAnswer);
     expect(vettingFaqAnswer).not.toMatch(/tuition|\bfees?\b|billing|pricing|refund|\$100/i);

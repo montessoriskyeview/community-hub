@@ -47,7 +47,7 @@ export const Contact = () => {
           <RouterLink to="/privacy">Privacy</RouterLink>
         </Typography>
       </ContentContainer>
-      <RelatedPages paths={['/location']} />
+      <RelatedPages paths={['/location', '/review', '/family-business-partners']} />
       <NextStep track="both" lead="tour" ctaLocation="contact" />
     </CanvasView>
   );

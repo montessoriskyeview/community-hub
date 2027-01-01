@@ -1,5 +1,7 @@
 # Prompt: Update the Montessori Skye View website
 
+**Current public-copy brief:** `docs/website-msvc-content-brief.md`. When that brief conflicts with this older prompt on voice, homepage structure, FAQ, or teach copy, follow the brief. Privacy, donation-language, and crawler rules in this file still apply.
+
 You are editing the live site in this repo (`montessoriskyeview/community-hub`), a React app hosted on Netlify. Public URL: https://montessoriskyeview.com. Implement the decisions below. Do not invent facts, prices, ages, safety claims, credentials, or schedules that are not written here. Where something is marked **omit**, leave it off the public site.
 
 Audience: a homeschool mom landing cold on her phone from a Facebook group post. In five seconds she must see what this is, who it serves, the general area, the monthly cost, the contribution expectation, who Hannah is, and one next step. Voice is Hannah’s, mom to mom. No paperwork before a tour.

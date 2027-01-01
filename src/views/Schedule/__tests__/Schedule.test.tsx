@@ -26,6 +26,7 @@ describe('Schedule Component', () => {
     expect(screen.getByRole('link', { name: 'Part-time' })).toHaveAttribute('href', '/schedule/part-time');
     expect(screen.getByRole('columnheader', { name: 'Full-time' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Full-time' })).toHaveAttribute('href', '/schedule/full-time');
+    expect(screen.getByRole('navigation', { name: 'Related pages' })).toBeInTheDocument();
     expect(screen.getByText('Drop-in')).toBeInTheDocument();
     expect(screen.getByText('Mon–Thu, 9:00–1:00')).toBeInTheDocument();
     expect(screen.getByText('Mon–Fri, 8:00–4:00')).toBeInTheDocument();
@@ -36,9 +37,8 @@ describe('Schedule Component', () => {
     expect(screen.getByText(workedExamplesSentence)).toBeInTheDocument();
     expect(screen.getByText(questionsLine)).toBeInTheDocument();
     expect(screen.getByText(flexibleHoursLine)).toBeInTheDocument();
-    expect(screen.getByText(/Need different hours\?/)).toBeInTheDocument();
     expect(
-      screen.getByText(/flexible options for parents who need other accommodations/)
+      screen.getByText(/Schedules are flexible and we are glad to accommodate families/)
     ).toBeInTheDocument();
     expect(screen.getByText(taxSentence)).toBeInTheDocument();
     expect(

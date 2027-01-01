@@ -636,7 +636,10 @@ describe('teaching screening', () => {
 
 describe('teach recruiting copy', () => {
   it('uses the screening pitch and does not say spots are confirmed when you sign up', () => {
-    expect(teachPageContent.heroTitle).toBe('Teach with us, mama — bring your kids.');
+    expect(teachPageContent.heroTitle).toBe(
+      'We’re currently welcoming families interested in sharing their talents and teaching alongside their children!'
+    );
+    expect(JSON.stringify(teachPageContent).toLowerCase()).not.toContain('mama');
     expect(teachPageContent.heroBlocks).toBe('Flexible half-hour (30-minute) blocks.');
     expect(teachPageContent.heroKids).toContain('part-time enrollment is fine');
     expect(teachPageContent.heroReply).toContain('within 48 hours');

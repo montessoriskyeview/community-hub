@@ -1,6 +1,7 @@
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { NextStep } from '../components/shared/NextStep';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import {
   pageBodySx,
@@ -29,6 +30,7 @@ export const Location = () => {
           {locationContent.privacySentence}
         </Typography>
       </ContentContainer>
+      <RelatedPages paths={['/contact', '/faq']} />
       <NextStep track="family" ctaLocation="location" />
     </CanvasView>
   );

@@ -1,4 +1,5 @@
 import { CanvasView } from '../../components/shared/Canvas/CanvasView';
+import RelatedPages from '../../components/shared/RelatedPages';
 import { Typography } from '../../components/shared/Typography';
 import { fullTimeSchedule } from '../../config/publicCopy';
 import { ContributionTable, ScheduleCard } from './ContributionTable';
@@ -17,6 +18,7 @@ export const FullTimeLanding = () => {
           <ContributionTable />
         </div>
       </ScheduleCard>
+      <RelatedPages paths={['/schedule', '/schedule/part-time', '/donations']} />
     </CanvasView>
   );
 };

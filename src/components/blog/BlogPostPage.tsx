@@ -3,6 +3,7 @@ import { Link as RouterLink, useParams } from 'react-router-dom';
 import { Box, Container, Button, Typography } from '@mui/material';
 import { ArrowBack } from '@mui/icons-material';
 import JsonLd from '../shared/JsonLd';
+import RelatedPages from '../shared/RelatedPages';
 import { SEO, toCanonicalUrl } from '../shared/SEO';
 import BlogPost from './BlogPost';
 import { getBlogPostBySlug } from '../../data/blogPosts';
@@ -19,8 +20,8 @@ const BlogPostPage: React.FC = () => {
     return (
       <Container maxWidth="lg" sx={{ py: 8, textAlign: 'center' }}>
         <SEO
-          title="Blog Post Not Found | Montessori Skye View"
-          description="That article is not on the Montessori Skye View blog."
+          title="Blog Post Not Found | Montessori Skye View Cooperative"
+          description="That article is not on the Montessori Skye View Cooperative blog."
           url={`/blog/${slug}`}
           noindex
         />
@@ -47,7 +48,7 @@ const BlogPostPage: React.FC = () => {
   return (
     <Box component="div">
       <SEO
-        title={`${post.title} | Montessori Skye View`}
+        title={`${post.title} | Montessori Skye View Cooperative`}
         description={post.excerpt}
         keywords={post.tags.join(', ')}
         image={post.featuredImage}
@@ -87,6 +88,7 @@ const BlogPostPage: React.FC = () => {
       </Container>
 
       <BlogPost post={post} showBreadcrumbs={false} />
+      <RelatedPages paths={['/blog', '/faq', '/schedule']} />
     </Box>
   );
 };

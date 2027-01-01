@@ -22,10 +22,11 @@ const StyledBox = styled(Box)`
 const StyledButton = styled(Button)`
   width: 100%;
   justify-content: flex-start;
-  gap: var(--spacing-md);
+  align-items: center;
+  gap: var(--spacing-xs);
   text-transform: none;
   text-align: left;
-  padding: var(--spacing-xl);
+  padding: var(--spacing-xl) var(--spacing-lg);
   border-radius: var(--radius-md);
   transition: all 0.3s ease;
   background-color: var(--color-background);
@@ -45,7 +46,19 @@ const StyledButton = styled(Button)`
     outline: 3px solid var(--color-text);
     outline-offset: 2px;
   }
+
+  @media (max-width: 768px) {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
 `;
+
+const collapseIconSx = {
+  color: 'var(--color-text)',
+  fontSize: '1rem',
+  width: '1rem',
+  height: '1rem',
+  flexShrink: 0,
+} as const;
 
 const StyledContent = styled(Box, {
   shouldForwardProp: prop => prop !== 'isExpanded',
@@ -93,7 +106,18 @@ export const CollapseContainer = ({
   };
 
   return (
-    <ContentContainer variant="card" spacing={spacing}>
+    <ContentContainer
+      variant="card"
+      spacing={spacing}
+      sx={{
+        '@media (max-width: 768px)': {
+          marginLeft: 'var(--spacing-md)',
+          marginRight: 'var(--spacing-md)',
+          paddingLeft: 'var(--spacing-md)',
+          paddingRight: 'var(--spacing-md)',
+        },
+      }}
+    >
       <StyledBox component="div">
         <StyledButton
           ref={buttonRef}
@@ -105,25 +129,23 @@ export const CollapseContainer = ({
           data-testid={testId}
         >
           {isExpanded ? (
-            <ExpandLessIcon
-              sx={{ color: 'var(--color-text)', fontSize: 'var(--text-xl)' }}
-              aria-hidden="true"
-            />
+            <ExpandLessIcon sx={collapseIconSx} aria-hidden="true" />
           ) : (
-            <ExpandMoreIcon
-              sx={{ color: 'var(--color-text)', fontSize: 'var(--text-xl)' }}
-              aria-hidden="true"
-            />
+            <ExpandMoreIcon sx={collapseIconSx} aria-hidden="true" />
           )}
           <Typography
             variant="h4"
             color="text"
             sx={{
-              fontSize: 'var(--text-xl)',
+              flex: '1 1 auto',
+              minWidth: 0,
+              fontSize: 'var(--text-lg)',
               fontWeight: 700,
               fontFamily: 'var(--font-primary)',
               color: 'var(--color-text)',
               margin: 0,
+              lineHeight: 'var(--leading-tight)',
+              textWrap: 'balance',
             }}
           >
             {title}

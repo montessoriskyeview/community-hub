@@ -9,6 +9,7 @@ import {
 import { CanvasView } from '../../components/shared/Canvas/CanvasView';
 import EmailAddress from '../../components/shared/EmailAddress';
 import { PrivacyNotice } from '../../components/shared/PrivacyNotice';
+import RelatedPages from '../../components/shared/RelatedPages';
 import TourContactConfirm from './TourContactConfirm';
 import {
   area,
@@ -828,6 +829,7 @@ const TourPage = () => {
           </div>
         </div>
       </section>
+      <RelatedPages paths={['/location', '/enrollments', '/schedule']} />
     </CanvasView>
   );
 };

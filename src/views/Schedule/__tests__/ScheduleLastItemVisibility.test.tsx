@@ -21,13 +21,12 @@ describe('Schedule last row stays visible', () => {
   ])('%s shows the flexible row and contribution sentence', (_name, View) => {
     render(<View />);
     expect(
-      screen.getByText('Occasional visits, arranged ahead of time')
+      screen.getByText('Occasional visits, arranged with us')
     ).toBeInTheDocument();
     expect(screen.getAllByText(contributionSentence).length).toBeGreaterThan(0);
     expect(screen.getByText(flexibleHoursLine)).toBeInTheDocument();
-    expect(screen.getByText(/Need different hours\?/)).toBeInTheDocument();
     expect(
-      screen.getByText(/flexible options for parents who need other accommodations/)
+      screen.getByText(/Schedules are flexible and we are glad to accommodate families/)
     ).toBeInTheDocument();
   });
 });

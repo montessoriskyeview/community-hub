@@ -1,6 +1,7 @@
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { NextStep } from '../components/shared/NextStep';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import {
   pageBodySx,
@@ -57,6 +58,7 @@ export const Philosophy = () => {
           {philosophyContent.joinText}
         </Typography>
       </ContentContainer>
+      <RelatedPages paths={['/teachers', '/schedule']} />
       <NextStep track="both" lead="tour" ctaLocation="philosophy" />
     </CanvasView>
   );

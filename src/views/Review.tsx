@@ -1,5 +1,6 @@
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import { reviewContent } from '../i18n/pages/review';
 
@@ -141,6 +142,7 @@ export const Review = () => {
           {reviewContent.thanksDescription}
         </Typography>
       </ContentContainer>
+      <RelatedPages paths={['/contact', '/faq']} />
     </CanvasView>
   );
 };

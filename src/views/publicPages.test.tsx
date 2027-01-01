@@ -62,14 +62,21 @@ describe('public visit pages', () => {
       screen.getByRole('heading', { level: 1, name: 'Frequently asked questions' })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { level: 2, name: 'Who teaches my child, and how are they vetted?' })
+      screen.getByRole('heading', { level: 2, name: 'Who teaches my child?' })
     ).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Are you a private school?' })).not.toBeInTheDocument();
     expect(screen.getByText(vettingFaqAnswer)).toBeInTheDocument();
     expect(screen.getByText(contributionSentence)).toBeInTheDocument();
     expect(screen.getByText(flexibleHoursFaqAnswer)).toBeInTheDocument();
     expect(screen.getByText(taxSentence)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Book a tour' })).toHaveAttribute('href', '/tour');
     expect(screen.getByRole('link', { name: 'Teach with us' })).toHaveAttribute('href', '/teach');
+    expect(screen.getByRole('navigation', { name: 'Related pages' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Schedule & Contribution' })).toHaveAttribute(
+      'href',
+      '/schedule'
+    );
+    expect(screen.getByRole('link', { name: 'Location' })).toHaveAttribute('href', '/location');
   });
 
   it('offers registration and enrollment without a street address', () => {

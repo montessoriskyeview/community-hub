@@ -4,7 +4,7 @@ export const teachersPageContent = {
     'Hannah Olsen is Director and a mother of four.',
   safetyTitle: 'Who is with your children?',
   safetyDescription:
-    'Hannah Olsen, our Director and a mother of four, screens every volunteer teacher personally. New volunteers teach their first few classes supervised.',
+    'While we have a handful of regular parent volunteers in our classrooms, each class is taught by the same teacher each day. Each of our classrooms has a qualified teacher with teaching experience in CCSD or similar districts.',
   photoAltSuffix: 'photo',
   montessoriDifferenceTitle: 'The cooperative difference',
   montessoriDifferenceDescription:

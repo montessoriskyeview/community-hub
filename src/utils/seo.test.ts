@@ -9,7 +9,6 @@ import {
   homeSeoTitle,
   organizationName,
   organizationSeoDescription,
-  privateSchoolFaqAnswer,
   searchTargets,
 } from '../config/publicCopy';
 import { locationContent } from '../i18n/pages/location';
@@ -158,19 +157,18 @@ describe('public SEO helpers', () => {
       philosophyContent.educationLead,
       ROUTE_SEO_CONFIGS.faq.title,
       ROUTE_SEO_CONFIGS.faq.description,
-      privateSchoolFaqAnswer,
     ]
       .join(' ')
       .toLowerCase();
 
     expect(homeSeoKeywords.split(', ')).toEqual([...searchTargets]);
-    expect(corpus).toMatch(/montessori homeschool cooperative in las vegas/);
+    expect(homeHeroTitle).toBe('A Place to Learn, Grow & Belong.');
     expect(corpus).toMatch(/montessori school in skye canyon/);
     expect(corpus).toMatch(/homeschool cooperative in northwest las vegas/);
     expect(corpus).toMatch(/alternative education in las vegas/);
     expect(corpus).toMatch(/montessori education in las vegas/);
-    expect(corpus).toMatch(/private schools in las vegas/);
-    expect(corpus).toMatch(/homeschool group in las vegas/);
     expect(corpus).toMatch(/homeschool group in north las vegas/);
+    expect(homeSeoKeywords.toLowerCase()).toMatch(/private schools las vegas/);
+    expect(homeSeoKeywords.toLowerCase()).toMatch(/homeschool group las vegas/);
   });
 });

@@ -129,7 +129,7 @@ export const Registration = () => {
         ))}
       </ContentContainer>
 
-      <RelatedPages paths={['/enrollments']} />
+      <RelatedPages paths={['/enrollments', '/schedule', '/faq']} />
       <NextStep track="family" ctaLocation="registration" />
     </CanvasView>
   );

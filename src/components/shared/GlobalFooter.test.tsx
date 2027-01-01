@@ -19,7 +19,7 @@ describe('global footer', () => {
     expect(screen.getByRole('link', { name: 'Book a Tour' })).toHaveAttribute('href', '/tour');
     expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
     expect(
-      screen.getByRole('img', { name: 'Montessori Skye View Learning Center' })
+      screen.getByRole('img', { name: 'Montessori Skye View Cooperative' })
     ).toHaveAttribute('src', '/flyer-banner.webp');
 
     fireEvent.click(screen.getByRole('button', { name: 'Contact Us' }));

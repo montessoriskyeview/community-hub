@@ -11,8 +11,9 @@ import {
   List,
 } from '@mui/material';
 import { ExpandMore, Assignment, Description, Info } from '@mui/icons-material';
-import { getResourcesByType } from './resourceUtils';
+import RelatedPages from './RelatedPages';
 import { ResourceListItem } from './ResourceListItem';
+import { getResourcesByType } from './resourceUtils';
 
 interface IResourcesViewProps {
   userType: 'parents' | 'staff';
@@ -472,6 +473,9 @@ export const ResourcesView: React.FC<IResourcesViewProps> = ({ userType }) => {
           documents, please don't hesitate to contact us directly.
         </Typography>
       </ContentContainer>
+      {userType === 'parents' && (
+        <RelatedPages paths={['/registration', '/parent-involvement', '/schedule']} />
+      )}
     </CanvasView>
   );
 };

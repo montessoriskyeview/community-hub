@@ -1,6 +1,7 @@
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { NextStep } from '../components/shared/NextStep';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import {
   pageBodySx,
@@ -19,6 +20,7 @@ export const Giveaway = () => {
           A community sharing program through Skye View; ask us for current details.
         </Typography>
       </ContentContainer>
+      <RelatedPages paths={['/farm-animal-time']} />
       <NextStep track="family" ctaLocation="giveaway" />
     </CanvasView>
   );

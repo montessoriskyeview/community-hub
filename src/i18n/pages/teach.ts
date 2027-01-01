@@ -10,11 +10,12 @@ export const teachAgeOptions = [
 ];
 
 export const teachPageContent = {
-  heroTitle: 'Teach with us, mama — bring your kids.',
+  heroTitle:
+    'We’re currently welcoming families interested in sharing their talents and teaching alongside their children!',
   heroLead:
     'Substitute rotation. We coordinate the schedule. Curriculum is provided, or your own with director approval.',
   heroDescription:
-    'Substitute rotation. We coordinate the schedule. Bring your kids — part-time enrollment is fine — so they learn alongside the children you teach.',
+    'Whether your passion is art, science, math, reading, or a specialized skill or interest, we’d love to explore opportunities to bring your knowledge and talents into our classrooms.',
   heroBlocks: 'Flexible half-hour (30-minute) blocks.',
   heroKids:
     'Substitute moms enroll their own children too — part-time enrollment is fine — so your kids learn alongside the children you teach.',
@@ -26,14 +27,14 @@ export const teachPageContent = {
   detailsHeading: 'Details',
   whoHeading: 'Who it is for',
   whoParagraph:
-    'Teach with us, mama. Bring your kids. Substitute moms enroll their own children too. Part-time enrollment is fine, so your kids learn alongside the children you teach.',
+    'We’re currently welcoming families interested in sharing their talents and teaching alongside their children. Whether your passion is art, science, math, reading, or a specialized skill or interest, we’d love to explore opportunities to bring your knowledge and talents into our classrooms.',
   teachingHeading: 'How teaching works',
   signupHeading: 'How to sign up',
   signupParagraph:
     'Send a request with your name, phone, email, teaching experience, the ages you would teach, and when you are available. We reply within 48 hours to schedule a short screening chat. Already screened? We reach out within 24 hours.',
   signupAges:
     'Ages you can offer to teach: preschool-aged, kindergarten, lower elementary, upper elementary, and middle school.',
-  screeningTitle: 'Tell us you are interested',
+  screeningTitle: 'Apply to teach in our classrooms',
   vettingHeading: 'How we vet substitute teachers.',
   vettingParagraph:
     'Every first-time volunteer starts with a short screening chat with Hannah, our Director. Your first few classes are supervised, so you are never thrown in alone — and neither are our kids. Volunteers who have homeschooled their own children are vetted through screening and supervised classes; a background check is required for everyone else. We reply within 48 hours, and within 24 hours when a next-day teaching need comes up for already-screened volunteers.',
@@ -126,5 +127,5 @@ export const teachPageContent = {
     'The signup service is not reachable, so open hours and saved hours cannot be shown yet.',
   parentCta: 'Teach with us',
   parentBlurb:
-    'Substitute moms enroll their own children too — part-time enrollment is fine — so your kids learn alongside the children you teach.',
+    'We’re currently welcoming families interested in sharing their talents and teaching alongside their children.',
 };

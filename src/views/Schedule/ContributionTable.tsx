@@ -65,7 +65,7 @@ export const ContributionTable = () => {
         </table>
       </HorizontalScroll>
       <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-        <strong>Need different hours?</strong>{flexibleHoursChartNote.slice('Need different hours?'.length)}
+        {flexibleHoursChartNote}
       </Typography>
       <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
         {workedExamplesSentence}
@@ -88,7 +88,7 @@ export const ContributionTable = () => {
         </Button>
       </div>
       <Typography variant="body1" sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}>
-        A tour is the next step for a family. Homeschool moms can sign up to teach and bring their kids. Teaching time counts toward the family contribution.
+        A tour is the next step for a family. Families can also share their talents and teach alongside their children. Teaching time counts toward the family contribution.
       </Typography>
     </>
   );

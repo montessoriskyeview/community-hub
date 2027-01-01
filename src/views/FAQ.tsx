@@ -2,6 +2,7 @@ import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import JsonLd from '../components/shared/JsonLd';
 import { NextStep } from '../components/shared/NextStep';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import {
   pageBodySx,
@@ -15,9 +16,9 @@ import {
   flexibleHoursFaqAnswer,
   questionsLine,
   privacySentence,
-  privateSchoolFaqAnswer,
   taxSentence,
   vettingFaqAnswer,
+  whoIsThisForFaqAnswer,
   workedExamplesSentence,
 } from '../config/publicCopy';
 import { generateFaqStructuredData } from '../utils/seo';
@@ -29,15 +30,10 @@ const faqs: Array<{
 }> = [
   {
     question: 'Who is this for?',
-    answer:
-      'Families who homeschool in Nevada. We welcome preschool-aged through 8th grade. Kindergarten is its own program. Middle school runs through 8th grade. A tour is the next step.',
+    answer: whoIsThisForFaqAnswer,
   },
   {
-    question: 'Are you a private school?',
-    answer: privateSchoolFaqAnswer,
-  },
-  {
-    question: 'Who teaches my child, and how are they vetted?',
+    question: 'Who teaches my child?',
     answer: vettingFaqAnswer,
   },
   {
@@ -48,7 +44,7 @@ const faqs: Array<{
   {
     question: 'What are the schedules?',
     answer:
-      'Part-time is Monday through Thursday, 9:00–1:00, $750 per child/month. Full-time is Monday through Friday, 8:00–4:00, $1,100 per child/month. Drop-in visits are for families who are not choosing one of those schedules. The suggested donation is hourly, and we\'ll share the current amount on a tour.',
+      'Part-time is Monday through Thursday, 9:00–1:00, $750 per child/month. Full-time is Monday through Friday, 8:00–4:00, $1,100 per child/month. Drop-in visits are available upon request.',
   },
   {
     question: 'Can hours be different?',
@@ -80,7 +76,7 @@ export const FaqView = () => {
           Frequently asked questions
         </Typography>
         <Typography variant="body1" sx={pageBodySx}>
-          Answers for families considering the co-op, and for moms who want to teach. A tour is the next step for a family. Teach with us is the next step for a volunteer.
+          Answers for families considering our community. Schedule a tour to see the campus, or apply to teach in our classrooms.
         </Typography>
       </ContentContainer>
 
@@ -100,6 +96,7 @@ export const FaqView = () => {
         </ContentContainer>
       ))}
 
+      <RelatedPages paths={['/schedule', '/location', '/donations', '/teachers']} />
       <NextStep track="both" lead="tour" ctaLocation="faq" />
     </CanvasView>
   );

@@ -1,15 +1,13 @@
 import {
-  ageDescription,
   contributionSentence,
   flexibleHoursFaqAnswer,
   flexibleHoursLine,
   flexibleSchedule,
   fullTimeSchedule,
-  kindergartenIsOwnProgram,
-  middleSchoolThroughEighth,
   partTimeSchedule,
   questionsLine,
   vettingFaqAnswer,
+  whoIsThisForFaqAnswer,
   workedExamplesSentence,
 } from '../config/publicCopy';
 import { registrationPageContent } from '../i18n/pages/registration';
@@ -30,7 +28,7 @@ const scheduleSentence = (name: string, schedule: string, donation: string): str
 
 /** Published answers already shown on the site, read from the shared copy. */
 export const ANSWERS: Record<AnswerTopic, string> = {
-  who_its_for: `Families who homeschool in Nevada. We welcome ${ageDescription}. ${kindergartenIsOwnProgram} ${middleSchoolThroughEighth} A tour is the next step.`,
+  who_its_for: whoIsThisForFaqAnswer,
   teachers: vettingFaqAnswer,
   contribution: `${contributionSentence} ${workedExamplesSentence} ${questionsLine}`,
   schedules: [

@@ -72,7 +72,7 @@ export const SEO: React.FC<ISEOProps> = ({
   imageAlt = homeSeoImageAlt,
   url = '/',
   type = 'website',
-  author = 'Montessori Skye View',
+  author = 'Montessori Skye View Cooperative',
   publishedTime,
   modifiedTime,
   section,

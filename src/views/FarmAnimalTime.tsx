@@ -1,6 +1,7 @@
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { NextStep } from '../components/shared/NextStep';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import {
   pageBodySx,
@@ -22,6 +23,7 @@ export const FarmAnimalTime = () => {
           Farm Animal Time is part of a campus day at Montessori Skye View. A tour is how a family sees the campus.
         </Typography>
       </ContentContainer>
+      <RelatedPages paths={['/giveaway', '/location']} />
       <NextStep track="family" ctaLocation="farm_animal_time" />
     </CanvasView>
   );

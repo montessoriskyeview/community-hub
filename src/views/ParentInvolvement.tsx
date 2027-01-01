@@ -1,6 +1,7 @@
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { NextStep } from '../components/shared/NextStep';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import {
   pageBodySx,
@@ -32,7 +33,7 @@ export const ParentInvolvement = () => {
           Teach with us
         </Typography>
         <Typography variant="body1" sx={pageBodySx}>
-          Teaching is the main volunteer path. Homeschool moms teach, bring their kids, and those hours count toward the family contribution.
+          Families can share their talents and teach alongside their children. Teaching time counts toward the family contribution.
         </Typography>
         <TeachTeaser />
       </ContentContainer>
@@ -105,6 +106,7 @@ export const ParentInvolvement = () => {
         </Typography>
       </ContentContainer>
 
+      <RelatedPages paths={['/teach', '/donations', '/teach/record']} />
       <NextStep track="both" lead="teach" ctaLocation="parent_involvement" />
     </CanvasView>
   );

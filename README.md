@@ -115,9 +115,10 @@ To add a public page:
 2. Add it to `PUBLIC_ROUTES` in `src/config/siteRoutes.ts`. Update `lastModified` there when a page's content changes.
 3. Add its component to `src/routes/pages.tsx`.
 4. Add its two rewrites to `netlify.toml`.
-5. Link to it from a page that visitors already reach.
+5. Put `RelatedPages` on the new page, with public paths from `src/config/siteRoutes.ts`. Example: `<RelatedPages paths={['/schedule', '/faq']} />`.
+6. Link to the new page from `RelatedPages` on a page visitors already reach, unless the header or footer already links to it.
 
-Tests fail if steps 1 to 4 do not match. The build fails if a page has a duplicate title, does not have exactly one `<h1>`, or points at a missing file. Blog articles need only an entry in `src/data/blogPosts.ts`.
+Tests fail if steps 1 to 4 do not match. `src/__tests__/crawler-links.test.tsx` fails if a public page is missing Related pages, or if no crawlable HTML link reaches it. The build fails if a page has a duplicate title, does not have exactly one `<h1>`, or points at a missing file. Blog articles need only an entry in `src/data/blogPosts.ts`; `BlogPostPage` already includes Related pages.
 
 The first render must be the same in Node and in the browser. Read `window`, `localStorage`, and the current date in an effect, not while rendering.
 

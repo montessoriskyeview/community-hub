@@ -3,6 +3,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { NextStep } from '../components/shared/NextStep';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import {
   pageBodySx,
@@ -43,9 +44,10 @@ export const Donations = () => {
           Teaching counts toward the contribution
         </Typography>
         <Typography variant="body1" sx={pageBodySx}>
-          Teaching time counts toward the family contribution. Homeschool moms can sign up to teach and bring their kids.
+          Teaching time counts toward the family contribution. Families can share their talents and teach alongside their children.
         </Typography>
       </ContentContainer>
+      <RelatedPages paths={['/schedule', '/family-business-partners', '/parent-involvement']} />
       <NextStep track="both" lead="tour" ctaLocation="donations" />
     </CanvasView>
   );

@@ -1,4 +1,18 @@
-# Cursor Rules for Montessori Skye View Learning Center Website
+# Cursor Rules for Montessori Skye View Cooperative Website
+
+## Website Content Rules (Critical)
+Source of truth: `docs/website-msvc-content-brief.md` and `docs/source/Website-MSVC.pdf`. Also stored in `.cursor/rules/website-content.mdc`.
+- Public name is **Montessori Skye View Cooperative**. Capitalize the first letter of each word whenever the name appears.
+- Prefer community, learning, and family language. Avoid leading with “homeschool” when the goal is attracting more full-time families.
+- Homepage first view is the approved hero: “A Place to Learn, Grow & Belong.” Remaining homepage sections go in toggle dropdowns.
+- Put amounts under **Contributions**. Do not label that section Pricing in visible UI.
+- Remove “Teach with us, mama” everywhere. Use the approved teach copy from the brief.
+- FAQ: use the approved who-is-this-for copy; remove the private-school question or answer “No, we are a homeschool co-op.”
+- Each classroom has a qualified teacher with CCSD or similar teaching experience; the same teacher each day; parent volunteers may also be present.
+- Drop-in visits are available upon request. Flexible schedules use the approved “let’s chat” wording.
+- Closers that start with “Questions about …?” end with: shoot us a message or give us a call and we’re happy to walk you through.
+- Keep pages clean and uncluttered. Do not invent reviews. Use the brief’s approved filler copy instead of inventing replacements.
+- When this brief conflicts with older website-update docs on voice, homepage, FAQ, or teach copy, follow this brief. Privacy, donation-language, and crawler rules still apply.
 
 ## File Organization
 - Components should be organized by feature/page
@@ -74,6 +88,15 @@
 - Use aria labels where needed
 - Test for accessibility
 - Optimize images before import
+
+## Crawler Access for Public Pages
+Every public page must include the shared `RelatedPages` component so crawlers can follow real HTML links.
+- Import `RelatedPages` from `src/components/shared/RelatedPages`
+- Render it on the page with public paths from `src/config/siteRoutes.ts`
+- Example: `<RelatedPages paths={['/schedule', '/faq']} />`
+- Link to a new public page from `RelatedPages` on a page visitors already reach, unless the header or footer already links to it
+- New blog articles inherit Related pages from `BlogPostPage`
+- `src/__tests__/crawler-links.test.tsx` fails when a public page is missing this pattern
 
 ## Git Commit Guidelines
 - Use conventional commits

@@ -55,11 +55,12 @@ describe('App Component - Mobile Experience', () => {
   });
 
   describe('Mobile Navigation', () => {
-    test('header reaches schedule, teach, FAQ, and tour, with one status banner', async () => {
+    test('header reaches schedule, teach, FAQ, and tour, with the status banner hidden', async () => {
       await renderApp(<App />);
 
       expect(screen.getByRole('banner')).toBeInTheDocument();
-      expect(screen.getByRole('status')).toHaveTextContent(statusBanner);
+      expect(screen.queryByRole('status')).not.toBeInTheDocument();
+      expect(screen.queryByText(statusBanner)).not.toBeInTheDocument();
       expect(
         screen.getAllByRole('link', { name: 'Schedule & Contribution', hidden: true }).length
       ).toBeGreaterThan(0);
@@ -72,7 +73,6 @@ describe('App Component - Mobile Experience', () => {
       expect(
         screen.getAllByRole('link', { name: 'Book a Tour', hidden: true }).length
       ).toBeGreaterThan(0);
-      expect(screen.getAllByRole('status')).toHaveLength(1);
     });
 
     test('navigation elements are present and accessible', async () => {

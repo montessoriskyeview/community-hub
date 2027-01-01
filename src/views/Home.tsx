@@ -1,24 +1,35 @@
 import { Link as RouterLink } from 'react-router-dom';
 import { Button } from '@mui/material';
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
+import { CollapseContainer } from '../components/shared/CollapseContainer';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { FormActionButton } from '../components/shared/FormActionButton';
-import { HorizontalScroll } from '../components/shared/HorizontalScroll';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import EmailAddress from '../components/shared/EmailAddress';
 import { PhoneContact } from '../components/shared/PhoneContact';
 import {
-  // ageBands,
   area,
-  contributionSentence,
-  flexibleHoursChartNote,
-  flexibleHoursLine,
+  everyLearnerLead,
+  everyLearnerOfferings,
+  everyLearnerTitle,
+  familyCommunityParagraphs,
+  familyCommunityTitle,
+  homeHeroParagraphs,
   homeHeroTitle,
+  joinCommunityParagraphs,
+  joinCommunityTitle,
+  moreSupportParagraphs,
+  moreSupportTitle,
+  moreThanAcademicsParagraphs,
+  moreThanAcademicsTitle,
   organizationName,
   privacySentence,
-  scheduleRows,
-  taxSentence
+  teachApplyLabel,
+  teachInviteParagraph,
+  teachInviteTitle,
 } from '../config/publicCopy';
+import { ContributionTable } from './Schedule/ContributionTable';
 import {
   homeHeroImageSizes,
   homeHeroImageSrc,
@@ -37,6 +48,21 @@ const buttonSx = {
   minHeight: 44,
   padding: '16px 32px'
 };
+
+const paragraphSx = {
+  marginTop: 'var(--spacing-lg)',
+  lineHeight: 1.5
+};
+
+const Paragraphs = ({ items }: { items: readonly string[] }) => (
+  <>
+    {items.map(text => (
+      <Typography key={text} variant='body1' sx={paragraphSx}>
+        {text}
+      </Typography>
+    ))}
+  </>
+);
 
 export const Home = () => {
   return (
@@ -74,13 +100,11 @@ export const Home = () => {
         >
           {homeHeroTitle}
         </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}
-        >
-          Preschool-aged through 8th grade · Openings at every age · Northwest
-          Las Vegas (89149)
-        </Typography>
+        {homeHeroParagraphs.map(text => (
+          <Typography key={text} variant='body1' sx={paragraphSx}>
+            {text}
+          </Typography>
+        ))}
         <div
           style={{
             display: 'flex',
@@ -90,244 +114,185 @@ export const Home = () => {
           }}
         >
           <FormActionButton to='/tour' ctaLocation='home_hero' sx={buttonSx}>
-            Book a tour
+            Schedule a Tour
           </FormActionButton>
           <Button
             component={RouterLink}
-            to='/teach'
+            to='/contact'
             variant='outlined'
             sx={buttonSx}
           >
-            Teach with us
+            Contact Us
           </Button>
         </div>
       </ContentContainer>
 
-      <ContentContainer variant='card' spacing='lg' style={cardStyle}>
-        <Typography
-          variant='h2'
-          sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}
-        >
-          A day at Skye View
-        </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
-          Children learn hands-on and outdoors in a small mixed-age community.
-          Homeschool moms teach, and we coordinate the schedule.
-        </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
-          {flexibleHoursLine}
-        </Typography>
-      </ContentContainer>
+      <CollapseContainer
+        title={moreThanAcademicsTitle}
+        spacing='lg'
+        testId='more-than-academics'
+        content={<Paragraphs items={moreThanAcademicsParagraphs} />}
+      />
 
-      <ContentContainer variant='card' spacing='lg' style={cardStyle}>
-        <Typography
-          variant='h2'
-          sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}
-        >
-          Donation and contribution
-        </Typography>
-        <div style={{ marginTop: 'var(--spacing-lg)' }}>
-          <HorizontalScroll>
-            <table
-              style={{
-                width: '100%',
-                borderCollapse: 'collapse',
-                textAlign: 'left'
+      <CollapseContainer
+        title={moreSupportTitle}
+        spacing='lg'
+        testId='more-support'
+        content={<Paragraphs items={moreSupportParagraphs} />}
+      />
+
+      <CollapseContainer
+        title={familyCommunityTitle}
+        spacing='lg'
+        testId='family-community'
+        content={<Paragraphs items={familyCommunityParagraphs} />}
+      />
+
+      <div id='programs' style={{ scrollMarginTop: '5rem' }}>
+        <CollapseContainer
+          title={everyLearnerTitle}
+          spacing='lg'
+          testId='every-learner'
+          content={
+            <>
+              <Typography variant='body1' sx={{ lineHeight: 1.5 }}>
+                {everyLearnerLead}
+              </Typography>
+              <Typography variant='body1' sx={paragraphSx}>
+                Our learning community offers:
+              </Typography>
+              <ul style={{ marginTop: 'var(--spacing-lg)', paddingLeft: '1.5rem' }}>
+                {everyLearnerOfferings.map(item => (
+                  <li key={item} style={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </>
+          }
+        />
+      </div>
+
+      <CollapseContainer
+        title='Contributions'
+        spacing='lg'
+        testId='contributions'
+        content={<ContributionTable />}
+      />
+
+      <CollapseContainer
+        title='Teach with us'
+        spacing='lg'
+        testId='teach-with-us'
+        content={
+          <>
+            <Typography variant='body1' sx={{ lineHeight: 1.5 }}>
+              {teachInviteTitle}
+            </Typography>
+            <Typography variant='body1' sx={paragraphSx}>
+              {teachInviteParagraph}
+            </Typography>
+            <Button
+              component={RouterLink}
+              to='/teach'
+              variant='contained'
+              sx={{
+                ...buttonSx,
+                marginTop: 'var(--spacing-lg)'
               }}
             >
-              <thead>
-                <tr>
-                  <th style={{ padding: '16px' }} />
-                  {scheduleRows.map(row => (
-                    <th key={row.id} style={{ padding: '16px' }}>
-                      {row.name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope='row' style={{ padding: '16px' }}>
-                    Schedule
-                  </th>
-                  {scheduleRows.map(row => (
-                    <td key={row.id} style={{ padding: '16px' }}>
-                      {row.schedule}
-                    </td>
-                  ))}
-                </tr>
-                <tr>
-                  <th scope='row' style={{ padding: '16px' }}>
-                    Donation
-                  </th>
-                  {scheduleRows.map(row => (
-                    <td key={row.id} style={{ padding: '16px' }}>
-                      {row.donation}
-                    </td>
-                  ))}
-                </tr>
-                <tr>
-                  <th scope='row' style={{ padding: '16px' }}>
-                    Contribution
-                  </th>
-                  {scheduleRows.map(row => (
-                    <td key={row.id} style={{ padding: '16px' }}>
-                      {contributionSentence}
-                    </td>
-                  ))}
-                </tr>
-                <tr>
-                  <th scope='row' style={{ padding: '16px' }}>
-                    Best for
-                  </th>
-                  {scheduleRows.map(row => (
-                    <td key={row.id} style={{ padding: '16px' }}>
-                      {row.bestFor}
-                    </td>
-                  ))}
-                </tr>
-              </tbody>
-            </table>
-          </HorizontalScroll>
-          <Typography
-            variant='body1'
-            sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-          >
-            <strong>Need different hours?</strong>
-            {flexibleHoursChartNote.slice('Need different hours?'.length)}
+              {teachApplyLabel}
+            </Button>
+          </>
+        }
+      />
+
+      <CollapseContainer
+        title='Meet Hannah'
+        spacing='lg'
+        testId='meet-hannah'
+        content={
+          <>
+            <Typography variant='body1' sx={{ lineHeight: 1.5 }}>
+              Hannah Olsen is Director and a mother of four.
+            </Typography>
+            <Button
+              component={RouterLink}
+              to='/teachers'
+              variant='outlined'
+              sx={{
+                ...buttonSx,
+                marginTop: 'var(--spacing-lg)'
+              }}
+            >
+              Our teachers
+            </Button>
+          </>
+        }
+      />
+
+      <CollapseContainer
+        title='Questions'
+        spacing='lg'
+        testId='questions'
+        content={
+          <>
+            <Typography variant='body1' sx={{ lineHeight: 1.5 }}>
+              {area} {privacySentence}
+            </Typography>
+            <Button
+              component={RouterLink}
+              to='/faq'
+              variant='outlined'
+              sx={{
+                ...buttonSx,
+                marginTop: 'var(--spacing-lg)'
+              }}
+            >
+              FAQ
+            </Button>
+          </>
+        }
+      />
+
+      <CollapseContainer
+        title='Campus life'
+        spacing='lg'
+        testId='campus-life'
+        content={
+          <>
+            <Typography variant='body1' sx={{ lineHeight: 1.5 }}>
+              Farm Animal Time: hands-on time with farm animals as part of campus
+              life.
+            </Typography>
+            <Typography variant='body1' sx={paragraphSx}>
+              Community Giveaway: a community sharing program through Skye View;
+              ask us for current details.
+            </Typography>
+            <Typography variant='body1' sx={paragraphSx}>
+              Spanish: Spanish enrichment is part of the learning experience; ask
+              us how it fits each age band.
+            </Typography>
+          </>
+        }
+      />
+
+      <ContentContainer variant='card' spacing='lg' style={cardStyle}>
+        <Typography
+          variant='h2'
+          sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}
+        >
+          {joinCommunityTitle}
+        </Typography>
+        {joinCommunityParagraphs.map(text => (
+          <Typography key={text} variant='body1' sx={paragraphSx}>
+            {text}
           </Typography>
-        </div>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
-          {taxSentence}
-        </Typography>
-        <Button
-          component={RouterLink}
-          to='/schedule'
-          variant='outlined'
-          sx={{
-            ...buttonSx,
-            marginTop: 'var(--spacing-lg)',
-            alignSelf: 'flex-start'
-          }}
-        >
-          Schedule & Contribution
-        </Button>
-      </ContentContainer>
-
-      <ContentContainer variant='card' spacing='lg' style={cardStyle}>
-        <Typography
-          variant='h2'
-          sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}
-        >
-          Meet Hannah
-        </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
-          Hannah Olsen is Director and a mother of four.
-        </Typography>
-        <Button
-          component={RouterLink}
-          to='/teachers'
-          variant='outlined'
-          sx={{
-            ...buttonSx,
-            marginTop: 'var(--spacing-lg)',
-            alignSelf: 'flex-start'
-          }}
-        >
-          Our teachers
-        </Button>
-      </ContentContainer>
-
-      <ContentContainer variant='card' spacing='lg' style={cardStyle}>
-        <Typography
-          variant='h2'
-          sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}
-        >
-          Teach with us
-        </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
-          Teach with us, mama — bring your kids. Teaching time counts toward the
-          family contribution.
-        </Typography>
-        <Button
-          component={RouterLink}
-          to='/teach'
-          variant='contained'
-          sx={{
-            ...buttonSx,
-            marginTop: 'var(--spacing-lg)',
-            alignSelf: 'flex-start'
-          }}
-        >
-          Teach with us
-        </Button>
-      </ContentContainer>
-
-      <ContentContainer variant='card' spacing='lg' style={cardStyle}>
-        <Typography
-          variant='h2'
-          sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}
-        >
-          Top questions
-        </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
-          {contributionSentence}
-        </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
-          {area} {privacySentence}
-        </Typography>
-        <Button
-          component={RouterLink}
-          to='/faq'
-          variant='outlined'
-          sx={{
-            ...buttonSx,
-            marginTop: 'var(--spacing-lg)',
-            alignSelf: 'flex-start'
-          }}
-        >
-          FAQ
-        </Button>
-      </ContentContainer>
-
-      <ContentContainer variant='card' spacing='lg' style={cardStyle}>
-        <Typography
-          variant='h2'
-          sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}
-        >
-          Tour and contact
-        </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
+        ))}
+        <Typography variant='body1' sx={paragraphSx}>
           {organizationName}. {area}
         </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
+        <Typography variant='body1' sx={paragraphSx}>
           {privacySentence}
         </Typography>
         <div
@@ -339,104 +304,28 @@ export const Home = () => {
           }}
         >
           <FormActionButton to='/tour' ctaLocation='home_contact' sx={buttonSx}>
-            Book a tour
+            Schedule a Tour
           </FormActionButton>
+          <Button
+            component={RouterLink}
+            to='/contact'
+            variant='outlined'
+            sx={buttonSx}
+          >
+            Contact Us
+          </Button>
           <PhoneContact variant='button' ctaLocation='home'>
             Call/text
           </PhoneContact>
         </div>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
+        <Typography variant='body1' sx={paragraphSx}>
           Email us at <EmailAddress ctaLocation='home' />.
         </Typography>
       </ContentContainer>
 
-      <ContentContainer variant='card' spacing='lg' style={cardStyle}>
-        <Typography variant='body1' sx={{ lineHeight: 1.5 }}>
-          Farm Animal Time: hands-on time with farm animals as part of campus
-          life.
-        </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}
-        >
-          Community Giveaway: a community sharing program through Skye View; ask
-          us for current details.
-        </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-md)', lineHeight: 1.5 }}
-        >
-          Spanish: Spanish enrichment is part of the learning experience; ask us
-          how it fits each age band.
-        </Typography>
-      </ContentContainer>
+      <RelatedPages
+        paths={['/location', '/farm-animal-time', '/giveaway', '/review', '/parents']}
+      />
     </CanvasView>
   );
 };
-
-/**
- * 
-      <ContentContainer
-        variant='card'
-        spacing='lg'
-        style={cardStyle}
-        hidden
-        aria-hidden
-      >
-        <Typography
-          variant='h2'
-          sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}
-        >
-          Is this your family?
-        </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
-          You homeschool in Nevada. We welcome preschool-aged through 8th grade.
-          A tour is the next step.
-        </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
-          {contributionSentence}
-        </Typography>
-        <FormActionButton
-          to='/tour'
-          ctaLocation='home_fit'
-          sx={{
-            ...buttonSx,
-            marginTop: 'var(--spacing-lg)',
-            alignSelf: 'flex-start'
-          }}
-        >
-          Book a tour
-        </FormActionButton>
-      </ContentContainer>
-
-      <ContentContainer
-        id='programs'
-        variant='card'
-        spacing='lg'
-        style={{ ...cardStyle, scrollMarginTop: '5rem' }}
-      >
-        <Typography
-          variant='h2'
-          sx={{ fontSize: 'var(--text-3xl)', fontWeight: 700 }}
-        >
-          Programs by age
-        </Typography>
-        <Typography
-          variant='body1'
-          sx={{ marginTop: 'var(--spacing-lg)', lineHeight: 1.5 }}
-        >
-          {ageBands.join(' · ')}. Preschool-aged through 8th grade. Kindergarten
-          is its own program. Middle school runs through 8th grade.
-        </Typography>
-      </ContentContainer>
-
- */

@@ -20,7 +20,9 @@ export interface ISiteRoute {
  * pre-rendering, and sitemap.xml.
  *
  * To add a public page: add its text to src/i18n/seo/routes.ts, an entry here,
- * its component to src/routes/pages.tsx, and a rewrite in netlify.toml.
+ * its component to src/routes/pages.tsx, a rewrite in netlify.toml, and
+ * RelatedPages on the new view. Link to the new path from RelatedPages on a
+ * page visitors already reach, unless the header or footer already links to it.
  * Tests fail when one of those is missing.
  */
 export const PUBLIC_ROUTES: readonly ISiteRoute[] = [

@@ -101,7 +101,7 @@ export const GlobalFooter = () => {
         </Box>
 
         <Typography variant="body1" sx={{ lineHeight: 1.5 }}>
-          Interested in supporting Montessori Skye View? Email us at <EmailAddress ctaLocation="footer" />.
+          Interested in supporting Montessori Skye View Cooperative? Email us at <EmailAddress ctaLocation="footer" />.
         </Typography>
 
         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
@@ -127,7 +127,7 @@ export const GlobalFooter = () => {
           <div className="footer-banner-strip">
             <img
               src={`${process.env.PUBLIC_URL || ''}/flyer-banner.webp`}
-              alt="Montessori Skye View Learning Center"
+              alt="Montessori Skye View Cooperative"
               width={2688}
               height={384}
             />

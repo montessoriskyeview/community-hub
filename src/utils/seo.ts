@@ -211,7 +211,7 @@ export const generateOrganizationStructuredData = (): IStructuredData => {
     '@type': 'EducationalOrganization',
     '@id': ORGANIZATION_ID,
     name: organizationName,
-    alternateName: ['Montessori Skye View Learning Center', 'Skye View'],
+    alternateName: ['Montessori Skye View', 'Skye View'],
     description: organizationSeoDescription,
     url: 'https://montessoriskyeview.com',
     logo: 'https://montessoriskyeview.com/logo_192.webp',

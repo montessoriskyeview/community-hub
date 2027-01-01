@@ -34,7 +34,7 @@ describe('Family Business Partners layout with listings', () => {
     renderWithRouter(<FamilyBusinessPartners />);
 
     const ask =
-      'Interested in supporting Montessori Skye View? Email us at nwlvmontessori@gmail.com.';
+      'Interested in supporting Montessori Skye View Cooperative? Email us at nwlvmontessori@gmail.com.';
     expect(
       screen.getByText((_, element) => element?.textContent === ask, {
         selector: 'p',

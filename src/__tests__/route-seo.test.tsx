@@ -182,7 +182,7 @@ describe('route SEO', () => {
   it('keeps teach, FAQ, registration, and teachers SEO on trailing-slash URLs', async () => {
     const teach = await visit('/teach/');
     await waitFor(() => {
-      expect(document.title).toBe('Teach with the co-op | Montessori Skye View Community Hub');
+      expect(document.title).toBe('Teach With Us | Montessori Skye View Cooperative');
     });
     expect(canonicalHref()).toBe('https://montessoriskyeview.com/teach');
     teach.unmount();
@@ -220,15 +220,15 @@ describe('route SEO', () => {
 
   it('sets the teach, hours, and blog titles, and keeps private practice out of the index', async () => {
     const teach = await visit('/teach');
-    expect(document.title).toBe('Teach with the co-op | Montessori Skye View Community Hub');
+    expect(document.title).toBe('Teach With Us | Montessori Skye View Cooperative');
     teach.unmount();
 
     const record = await visit('/teach/record');
-    expect(document.title).toBe('Contribution hours | Montessori Skye View Community Hub');
+    expect(document.title).toBe('Contribution hours | Montessori Skye View Cooperative');
     record.unmount();
 
     const blog = await visit('/blog');
-    expect(document.title).toBe('Learning Insights & Resources | Montessori Skye View');
+    expect(document.title).toBe('Learning Insights & Resources | Montessori Skye View Cooperative');
     expect(description()).toMatch(/homeschool co-op/);
     blog.unmount();
 
@@ -258,7 +258,7 @@ describe('route SEO', () => {
     const post = blogPosts[0];
     const article = await visit(`/blog/${post.slug}`);
     await waitFor(() => {
-      expect(document.title).toBe(`${post.title} | Montessori Skye View`);
+      expect(document.title).toBe(`${post.title} | Montessori Skye View Cooperative`);
     });
     expect(description()).toBe(post.excerpt);
     expect(metaContent('property', 'article:author')).toBe(post.author.name);
@@ -267,9 +267,9 @@ describe('route SEO', () => {
 
     const missing = await visit('/blog/not-a-real-article');
     await waitFor(() => {
-      expect(document.title).toBe('Blog Post Not Found | Montessori Skye View');
+      expect(document.title).toBe('Blog Post Not Found | Montessori Skye View Cooperative');
     });
-    expect(description()).toBe('That article is not on the Montessori Skye View blog.');
+    expect(description()).toBe('That article is not on the Montessori Skye View Cooperative blog.');
     expect(robots()).toBe('noindex, nofollow');
     missing.unmount();
   });

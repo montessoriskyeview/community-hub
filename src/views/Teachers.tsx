@@ -2,6 +2,7 @@ import { Avatar } from '@mui/material';
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
 import { NextStep } from '../components/shared/NextStep';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import {
   pageBodySx,
@@ -99,6 +100,7 @@ export const Teachers = () => {
         </Typography>
       </ContentContainer>
 
+      <RelatedPages paths={['/philosophy', '/faq']} />
       <NextStep track="both" lead="teach" ctaLocation="teachers" />
     </CanvasView>
   );

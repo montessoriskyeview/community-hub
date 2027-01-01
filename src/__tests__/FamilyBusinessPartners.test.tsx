@@ -23,11 +23,11 @@ describe('Montessori Family Business Partners', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Support Montessori Skye View',
+        name: 'Support Montessori Skye View Cooperative',
       })
     ).toBeInTheDocument();
     const ask =
-      'Interested in supporting Montessori Skye View? Email us at nwlvmontessori@gmail.com.';
+      'Interested in supporting Montessori Skye View Cooperative? Email us at nwlvmontessori@gmail.com.';
     expect(
       screen.getByText((_, element) => element?.textContent === ask, {
         selector: 'p',

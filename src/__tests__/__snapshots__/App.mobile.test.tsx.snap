@@ -14,12 +14,12 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
     <script
       type="application/ld+json"
     >
-      {"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://montessoriskyeview.com/#organization","name":"Montessori Skye View","alternateName":["Montessori Skye View Learning Center","Skye View"],"description":"Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools. Private campus in Skye Canyon, Northwest Las Vegas (89149). For privacy, we'll share the exact campus address when we schedule your tour.","url":"https://montessoriskyeview.com","logo":"https://montessoriskyeview.com/logo_192.webp","image":"https://montessoriskyeview.com/og-image.webp","address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","postalCode":"89149","addressCountry":"US"},"telephone":"+1-760-534-0671","email":"nwlvmontessori@gmail.com","areaServed":[{"@type":"City","name":"Las Vegas"},{"@type":"City","name":"North Las Vegas"},{"@type":"Place","name":"Northwest Las Vegas"},{"@type":"Place","name":"Skye Canyon"}],"knowsAbout":["Montessori education","Homeschool cooperative","Alternative education"],"serviceType":"Montessori Education","ageRange":"preschool-aged through 8th grade"}
+      {"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://montessoriskyeview.com/#organization","name":"Montessori Skye View Cooperative","alternateName":["Montessori Skye View","Skye View"],"description":"Montessori Skye View Cooperative is a community learning and social group where children come together each day to learn, explore, build friendships, and develop meaningful relationships. Private campus in Skye Canyon, Northwest Las Vegas (89149). For privacy, we'll share the exact campus address when we schedule your tour.","url":"https://montessoriskyeview.com","logo":"https://montessoriskyeview.com/logo_192.webp","image":"https://montessoriskyeview.com/og-image.webp","address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","postalCode":"89149","addressCountry":"US"},"telephone":"+1-760-534-0671","email":"nwlvmontessori@gmail.com","areaServed":[{"@type":"City","name":"Las Vegas"},{"@type":"City","name":"North Las Vegas"},{"@type":"Place","name":"Northwest Las Vegas"},{"@type":"Place","name":"Skye Canyon"}],"knowsAbout":["Montessori education","Homeschool cooperative","Alternative education"],"serviceType":"Montessori Education","ageRange":"preschool-aged through 8th grade"}
     </script>
     <script
       type="application/ld+json"
     >
-      {"@context":"https://schema.org","@type":"WebSite","@id":"https://montessoriskyeview.com/#website","name":"Montessori Skye View","url":"https://montessoriskyeview.com/","description":"Montessori homeschool cooperative in Skye Canyon, Northwest and North Las Vegas. Homeschool group, Montessori education, and an alternative to private schools.","inLanguage":"en-US","publisher":{"@id":"https://montessoriskyeview.com/#organization"}}
+      {"@context":"https://schema.org","@type":"WebSite","@id":"https://montessoriskyeview.com/#website","name":"Montessori Skye View Cooperative","url":"https://montessoriskyeview.com/","description":"Montessori Skye View Cooperative is a community learning and social group where children come together each day to learn, explore, build friendships, and develop meaningful relationships.","inLanguage":"en-US","publisher":{"@id":"https://montessoriskyeview.com/#organization"}}
     </script>
     <header
       aria-label="Main navigation"
@@ -44,9 +44,9 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               width="250"
             />
             <span
-              class="MuiTypography-root MuiTypography-h6 css-h6ix3f-MuiTypography-root"
+              class="MuiTypography-root MuiTypography-h6 css-q2rxxb-MuiTypography-root"
             >
-              Montessori Skye View
+              Montessori Skye View Cooperative
             </span>
           </a>
         </div>
@@ -144,12 +144,6 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
     <div
       class="site-frame"
     >
-      <p
-        role="status"
-        style="margin: 0px; padding: 24px; font-family: var(--font-secondary); font-size: 1rem; line-height: 1.5; text-align: left;"
-      >
-        Now welcoming families - openings from preschool-aged through 8th grade, and families can join midyear. Book a tour to see the campus.
-      </p>
       <main
         id="main-content"
         role="main"
@@ -184,12 +178,27 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 <h1
                   class="MuiTypography-root MuiTypography-h1 css-zvrbdi-MuiTypography-root"
                 >
-                  Montessori homeschool cooperative in Las Vegas
+                  A Place to Learn, Grow & Belong.
                 </h1>
                 <p
-                  class="MuiTypography-root MuiTypography-body1 css-6j0urm-MuiTypography-root"
+                  class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
                 >
-                  Preschool-aged through 8th grade · Openings at every age · Northwest Las Vegas (89149)
+                  Montessori Skye View Cooperative is a community learning and social group where children come together each day to learn, explore, build friendships, and develop meaningful relationships.
+                </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                >
+                  We believe alternative schooling doesn’t have a one-size fits all approach. Whether your family is looking for additional academic support while homeschooling, opportunities for social connection, or drop-off opportunities, we’re here to help.
+                </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                >
+                  With flexible schedules, attendance options, and opportunities for both parent participation and regular drop-off, families can find the support and structure that works best for their children and their season of life.
+                </p>
+                <p
+                  class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                >
+                  Come learn with us. Find your community.
                 </p>
                 <div
                   style="display: flex; flex-wrap: wrap; gap: 16px;"
@@ -199,17 +208,17 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                     href="/tour"
                     tabindex="0"
                   >
-                    Book a tour
+                    Schedule a Tour
                     <span
                       class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
                     />
                   </a>
                   <a
                     class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-kik8dw-MuiButtonBase-root-MuiButton-root"
-                    href="/teach"
+                    href="/contact"
                     tabindex="0"
                   >
-                    Teach with us
+                    Contact Us
                     <span
                       class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
                     />
@@ -217,39 +226,337 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 </div>
               </div>
               <div
-                class="MuiBox-root css-1qcdutf"
+                class="MuiBox-root css-cm5pt7"
                 spacing="lg"
-                style="text-align: left; box-shadow: none;"
                 variant="card"
               >
-                <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1wu4q81-MuiTypography-root"
+                <div
+                  class="MuiBox-root css-1dswlej"
                 >
-                  A day at Skye View
-                </h2>
-                <p
-                  class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  <button
+                    aria-controls="collapse-more-than-academics"
+                    aria-expanded="false"
+                    aria-label="Expand More Than Academics. A Community."
+                    class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-n3lzhp-MuiButtonBase-root-MuiButton-root"
+                    data-testid="more-than-academics"
+                    tabindex="0"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1dkg6z2-MuiSvgIcon-root"
+                      data-testid="ExpandMoreIcon"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                      />
+                    </svg>
+                    <h4
+                      class="MuiTypography-root MuiTypography-h4 css-1rt9wrw-MuiTypography-root"
+                    >
+                      More Than Academics. A Community.
+                    </h4>
+                    <span
+                      class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                    />
+                  </button>
+                </div>
+                <div
+                  aria-labelledby="collapse-more-than-academics-button"
+                  class="MuiBox-root css-1fl23c2"
+                  id="collapse-more-than-academics"
+                  role="region"
                 >
-                  Children learn hands-on and outdoors in a small mixed-age community. Homeschool moms teach, and we coordinate the schedule.
-                </p>
-                <p
-                  class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
-                >
-                  Drop-in visits are for families who are not choosing a full-time or part-time schedule. The suggested donation is hourly. We'll share the current amount on a tour.
-                </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    Children thrive when they have opportunities to learn alongside others, form friendships, discover their interests, and feel a sense of belonging.
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    At Montessori Skye View Cooperative, we bring children together in a welcoming, hands-on environment where learning extends beyond worksheets and lessons. From classroom activities and creative exploration to outdoor adventures, shared experiences, and everyday friendships, there’s room for every child to grow.
+                  </p>
+                </div>
               </div>
               <div
-                class="MuiBox-root css-1qcdutf"
+                class="MuiBox-root css-cm5pt7"
                 spacing="lg"
-                style="text-align: left; box-shadow: none;"
                 variant="card"
               >
-                <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1wu4q81-MuiTypography-root"
+                <div
+                  class="MuiBox-root css-1dswlej"
                 >
-                  Donation and contribution
-                </h2>
-                <div>
+                  <button
+                    aria-controls="collapse-more-support"
+                    aria-expanded="false"
+                    aria-label="Expand Homeschooling, With a Little More Support"
+                    class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-n3lzhp-MuiButtonBase-root-MuiButton-root"
+                    data-testid="more-support"
+                    tabindex="0"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1dkg6z2-MuiSvgIcon-root"
+                      data-testid="ExpandMoreIcon"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                      />
+                    </svg>
+                    <h4
+                      class="MuiTypography-root MuiTypography-h4 css-1rt9wrw-MuiTypography-root"
+                    >
+                      Homeschooling, With a Little More Support
+                    </h4>
+                    <span
+                      class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                    />
+                  </button>
+                </div>
+                <div
+                  aria-labelledby="collapse-more-support-button"
+                  class="MuiBox-root css-1fl23c2"
+                  id="collapse-more-support"
+                  role="region"
+                >
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    Every homeschooling family looks a little different. Some families need additional academic guidance and structured learning time, while others are looking for social opportunities, enrichment, or a little more flexibility in their week.
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    We offer flexible scheduling and attendance options, including regular drop-off opportunities for families who need additional support throughout the week.
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    Parents and family members are also welcome to remain on campus, volunteer, share their talents, assist with activities, or simply enjoy being part of the learning environment. Whether you’re looking for independent learning time for your child or a more hands-on community experience, there’s a place for your family here.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="MuiBox-root css-cm5pt7"
+                spacing="lg"
+                variant="card"
+              >
+                <div
+                  class="MuiBox-root css-1dswlej"
+                >
+                  <button
+                    aria-controls="collapse-family-community"
+                    aria-expanded="false"
+                    aria-label="Expand The Role of Family & Community"
+                    class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-n3lzhp-MuiButtonBase-root-MuiButton-root"
+                    data-testid="family-community"
+                    tabindex="0"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1dkg6z2-MuiSvgIcon-root"
+                      data-testid="ExpandMoreIcon"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                      />
+                    </svg>
+                    <h4
+                      class="MuiTypography-root MuiTypography-h4 css-1rt9wrw-MuiTypography-root"
+                    >
+                      The Role of Family & Community
+                    </h4>
+                    <span
+                      class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                    />
+                  </button>
+                </div>
+                <div
+                  aria-labelledby="collapse-family-community-button"
+                  class="MuiBox-root css-1fl23c2"
+                  id="collapse-family-community"
+                  role="region"
+                >
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    We believe parents are an essential part of a child’s learning journey. Our cooperative was built around the idea that families can accomplish more when they support one another.
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    Parents bring unique talents, experiences, interests, and strengths to our community. Through volunteering, sharing specialized skills, participating in activities, or simply spending time alongside their children, families help create a richer learning environment for everyone.
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    There is no one-size-fits-all way to participate. We welcome families to contribute in ways that work for their schedules, interests, and abilities.
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    You don’t have to do it all alone.
+                  </p>
+                </div>
+              </div>
+              <div
+                id="programs"
+                style="scroll-margin-top: 5rem;"
+              >
+                <div
+                  class="MuiBox-root css-cm5pt7"
+                  spacing="lg"
+                  variant="card"
+                >
+                  <div
+                    class="MuiBox-root css-1dswlej"
+                  >
+                    <button
+                      aria-controls="collapse-every-learner"
+                      aria-expanded="false"
+                      aria-label="Expand A Place for Every Kind of Learner"
+                      class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-n3lzhp-MuiButtonBase-root-MuiButton-root"
+                      data-testid="every-learner"
+                      tabindex="0"
+                      type="button"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1dkg6z2-MuiSvgIcon-root"
+                        data-testid="ExpandMoreIcon"
+                        focusable="false"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                        />
+                      </svg>
+                      <h4
+                        class="MuiTypography-root MuiTypography-h4 css-1rt9wrw-MuiTypography-root"
+                      >
+                        A Place for Every Kind of Learner
+                      </h4>
+                      <span
+                        class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                      />
+                    </button>
+                  </div>
+                  <div
+                    aria-labelledby="collapse-every-learner-button"
+                    class="MuiBox-root css-1fl23c2"
+                    id="collapse-every-learner"
+                    role="region"
+                  >
+                    <p
+                      class="MuiTypography-root MuiTypography-body1 css-143b09y-MuiTypography-root"
+                    >
+                      We value childhood, curiosity, independence, creativity, and meaningful connections.
+                    </p>
+                    <p
+                      class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                    >
+                      Our learning community offers:
+                    </p>
+                    <ul
+                      style="padding-left: 1.5rem;"
+                    >
+                      <li
+                        style="line-height: 1.5;"
+                      >
+                        Individualized academic support and learning opportunities
+                      </li>
+                      <li
+                        style="line-height: 1.5;"
+                      >
+                        Mixed-age friendships and collaboration
+                      </li>
+                      <li
+                        style="line-height: 1.5;"
+                      >
+                        Hands-on, Montessori-inspired experiences
+                      </li>
+                      <li
+                        style="line-height: 1.5;"
+                      >
+                        Outdoor exploration and nature-based learning
+                      </li>
+                      <li
+                        style="line-height: 1.5;"
+                      >
+                        Creative activities, enrichment, and specialty lessons
+                      </li>
+                      <li
+                        style="line-height: 1.5;"
+                      >
+                        Opportunities for social development and meaningful friendships
+                      </li>
+                      <li
+                        style="line-height: 1.5;"
+                      >
+                        Flexible attendance, scheduling, and drop-off options
+                      </li>
+                      <li
+                        style="line-height: 1.5;"
+                      >
+                        Opportunities for parents to volunteer, participate, and remain on-site
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="MuiBox-root css-cm5pt7"
+                spacing="lg"
+                variant="card"
+              >
+                <div
+                  class="MuiBox-root css-1dswlej"
+                >
+                  <button
+                    aria-controls="collapse-contributions"
+                    aria-expanded="false"
+                    aria-label="Expand Contributions"
+                    class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-n3lzhp-MuiButtonBase-root-MuiButton-root"
+                    data-testid="contributions"
+                    tabindex="0"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1dkg6z2-MuiSvgIcon-root"
+                      data-testid="ExpandMoreIcon"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                      />
+                    </svg>
+                    <h4
+                      class="MuiTypography-root MuiTypography-h4 css-1rt9wrw-MuiTypography-root"
+                    >
+                      Contributions
+                    </h4>
+                    <span
+                      class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                    />
+                  </button>
+                </div>
+                <div
+                  aria-labelledby="collapse-contributions-button"
+                  class="MuiBox-root css-1fl23c2"
+                  id="collapse-contributions"
+                  role="region"
+                >
                   <div
                     class="scroll-frame"
                   >
@@ -299,23 +606,31 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                           <table
                             style="width: 100%; border-collapse: collapse; text-align: left;"
                           >
+                            <caption
+                              style="text-align: left; padding: 16px; font-weight: 700;"
+                            >
+                              Schedule & Contribution
+                            </caption>
                             <thead>
                               <tr>
                                 <th
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 />
                                 <th
-                                  style="padding: 16px;"
+                                  scope="col"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Part-time
                                 </th>
                                 <th
-                                  style="padding: 16px;"
+                                  scope="col"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Full-time
                                 </th>
                                 <th
-                                  style="padding: 16px;"
+                                  scope="col"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Drop-in
                                 </th>
@@ -325,45 +640,45 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                               <tr>
                                 <th
                                   scope="row"
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Schedule
                                 </th>
                                 <td
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Mon–Thu, 9:00–1:00
                                 </td>
                                 <td
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Mon–Fri, 8:00–4:00
                                 </td>
                                 <td
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
-                                  When full-time or part-time is not the fit
+                                  Available upon request
                                 </td>
                               </tr>
                               <tr>
                                 <th
                                   scope="row"
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Donation
                                 </th>
                                 <td
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   $750 per child/month
                                 </td>
                                 <td
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   $1,100 per child/month
                                 </td>
                                 <td
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Hourly suggested donation
                                 </td>
@@ -371,22 +686,22 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                               <tr>
                                 <th
                                   scope="row"
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Contribution
                                 </th>
                                 <td
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
                                 </td>
                                 <td
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
                                 </td>
                                 <td
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
                                 </td>
@@ -394,24 +709,24 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                               <tr>
                                 <th
                                   scope="row"
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Best for
                                 </th>
                                 <td
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Core learning and family afternoons
                                 </td>
                                 <td
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
                                   Extended day / working families
                                 </td>
                                 <td
-                                  style="padding: 16px;"
+                                  style="padding: 16px; vertical-align: top;"
                                 >
-                                  Occasional visits, arranged ahead of time
+                                  Occasional visits, arranged with us
                                 </td>
                               </tr>
                             </tbody>
@@ -423,27 +738,309 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                   <p
                     class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
                   >
-                    <strong>
-                      Need different hours?
-                    </strong>
-                     We have flexible options for parents who need other accommodations. We'll walk through that on a tour and see what works for your family.
+                    Schedules are flexible and we are glad to accommodate families when we can. If you have a circumstance or need outside of our established schedules let's chat and see what we can arrange!
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    Worked examples, before any discount: one part-time child $750; one full-time child $1,100; two part-time $1,500; two full-time $2,200; one full-time and one part-time $1,850.
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    Questions about membership, sibling/military discounts, lunch, or contribution details? Shoot us a message or give us a call and we're happy to walk you through.
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    Drop-in visits are available upon request.
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    Montessori Skye View Cooperative is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.
+                  </p>
+                  <div
+                    style="display: flex; flex-wrap: wrap; gap: 16px;"
+                  >
+                    <a
+                      class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-rlxk5m-MuiButtonBase-root-MuiButton-root"
+                      href="/tour"
+                      tabindex="0"
+                    >
+                      Book a tour
+                      <span
+                        class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                      />
+                    </a>
+                    <a
+                      class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1ej9gmz-MuiButtonBase-root-MuiButton-root"
+                      href="/teach"
+                      tabindex="0"
+                    >
+                      Teach with us
+                      <span
+                        class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                      />
+                    </a>
+                  </div>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    A tour is the next step for a family. Families can also share their talents and teach alongside their children. Teaching time counts toward the family contribution.
                   </p>
                 </div>
-                <p
-                  class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+              </div>
+              <div
+                class="MuiBox-root css-cm5pt7"
+                spacing="lg"
+                variant="card"
+              >
+                <div
+                  class="MuiBox-root css-1dswlej"
                 >
-                  Montessori Skye View is a nonprofit organization with 501(c)(3) determination pending; contributions are not currently represented as tax-deductible.
-                </p>
-                <a
-                  class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1vnvwj4-MuiButtonBase-root-MuiButton-root"
-                  href="/schedule"
-                  tabindex="0"
+                  <button
+                    aria-controls="collapse-teach-with-us"
+                    aria-expanded="false"
+                    aria-label="Expand Teach with us"
+                    class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-n3lzhp-MuiButtonBase-root-MuiButton-root"
+                    data-testid="teach-with-us"
+                    tabindex="0"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1dkg6z2-MuiSvgIcon-root"
+                      data-testid="ExpandMoreIcon"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                      />
+                    </svg>
+                    <h4
+                      class="MuiTypography-root MuiTypography-h4 css-1rt9wrw-MuiTypography-root"
+                    >
+                      Teach with us
+                    </h4>
+                    <span
+                      class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                    />
+                  </button>
+                </div>
+                <div
+                  aria-labelledby="collapse-teach-with-us-button"
+                  class="MuiBox-root css-1fl23c2"
+                  id="collapse-teach-with-us"
+                  role="region"
                 >
-                  Schedule & Contribution
-                  <span
-                    class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
-                  />
-                </a>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-143b09y-MuiTypography-root"
+                  >
+                    We’re currently welcoming families interested in sharing their talents and teaching alongside their children!
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    Whether your passion is art, science, math, reading, or a specialized skill or interest, we’d love to explore opportunities to bring your knowledge and talents into our classrooms.
+                  </p>
+                  <a
+                    class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-9vsnyf-MuiButtonBase-root-MuiButton-root"
+                    href="/teach"
+                    tabindex="0"
+                  >
+                    Apply to teach in our classrooms
+                    <span
+                      class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                    />
+                  </a>
+                </div>
+              </div>
+              <div
+                class="MuiBox-root css-cm5pt7"
+                spacing="lg"
+                variant="card"
+              >
+                <div
+                  class="MuiBox-root css-1dswlej"
+                >
+                  <button
+                    aria-controls="collapse-meet-hannah"
+                    aria-expanded="false"
+                    aria-label="Expand Meet Hannah"
+                    class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-n3lzhp-MuiButtonBase-root-MuiButton-root"
+                    data-testid="meet-hannah"
+                    tabindex="0"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1dkg6z2-MuiSvgIcon-root"
+                      data-testid="ExpandMoreIcon"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                      />
+                    </svg>
+                    <h4
+                      class="MuiTypography-root MuiTypography-h4 css-1rt9wrw-MuiTypography-root"
+                    >
+                      Meet Hannah
+                    </h4>
+                    <span
+                      class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                    />
+                  </button>
+                </div>
+                <div
+                  aria-labelledby="collapse-meet-hannah-button"
+                  class="MuiBox-root css-1fl23c2"
+                  id="collapse-meet-hannah"
+                  role="region"
+                >
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-143b09y-MuiTypography-root"
+                  >
+                    Hannah Olsen is Director and a mother of four.
+                  </p>
+                  <a
+                    class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-tvuq27-MuiButtonBase-root-MuiButton-root"
+                    href="/teachers"
+                    tabindex="0"
+                  >
+                    Our teachers
+                    <span
+                      class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                    />
+                  </a>
+                </div>
+              </div>
+              <div
+                class="MuiBox-root css-cm5pt7"
+                spacing="lg"
+                variant="card"
+              >
+                <div
+                  class="MuiBox-root css-1dswlej"
+                >
+                  <button
+                    aria-controls="collapse-questions"
+                    aria-expanded="false"
+                    aria-label="Expand Questions"
+                    class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-n3lzhp-MuiButtonBase-root-MuiButton-root"
+                    data-testid="questions"
+                    tabindex="0"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1dkg6z2-MuiSvgIcon-root"
+                      data-testid="ExpandMoreIcon"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                      />
+                    </svg>
+                    <h4
+                      class="MuiTypography-root MuiTypography-h4 css-1rt9wrw-MuiTypography-root"
+                    >
+                      Questions
+                    </h4>
+                    <span
+                      class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                    />
+                  </button>
+                </div>
+                <div
+                  aria-labelledby="collapse-questions-button"
+                  class="MuiBox-root css-1fl23c2"
+                  id="collapse-questions"
+                  role="region"
+                >
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-143b09y-MuiTypography-root"
+                  >
+                    Private campus in Skye Canyon, Northwest Las Vegas (89149).
+                     
+                    For privacy, we'll share the exact campus address when we schedule your tour.
+                  </p>
+                  <a
+                    class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-tvuq27-MuiButtonBase-root-MuiButton-root"
+                    href="/faq"
+                    tabindex="0"
+                  >
+                    FAQ
+                    <span
+                      class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                    />
+                  </a>
+                </div>
+              </div>
+              <div
+                class="MuiBox-root css-cm5pt7"
+                spacing="lg"
+                variant="card"
+              >
+                <div
+                  class="MuiBox-root css-1dswlej"
+                >
+                  <button
+                    aria-controls="collapse-campus-life"
+                    aria-expanded="false"
+                    aria-label="Expand Campus life"
+                    class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-n3lzhp-MuiButtonBase-root-MuiButton-root"
+                    data-testid="campus-life"
+                    tabindex="0"
+                    type="button"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1dkg6z2-MuiSvgIcon-root"
+                      data-testid="ExpandMoreIcon"
+                      focusable="false"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
+                      />
+                    </svg>
+                    <h4
+                      class="MuiTypography-root MuiTypography-h4 css-1rt9wrw-MuiTypography-root"
+                    >
+                      Campus life
+                    </h4>
+                    <span
+                      class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                    />
+                  </button>
+                </div>
+                <div
+                  aria-labelledby="collapse-campus-life-button"
+                  class="MuiBox-root css-1fl23c2"
+                  id="collapse-campus-life"
+                  role="region"
+                >
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-143b09y-MuiTypography-root"
+                  >
+                    Farm Animal Time: hands-on time with farm animals as part of campus life.
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    Community Giveaway: a community sharing program through Skye View; ask us for current details.
+                  </p>
+                  <p
+                    class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
+                  >
+                    Spanish: Spanish enrichment is part of the learning experience; ask us how it fits each age band.
+                  </p>
+                </div>
               </div>
               <div
                 class="MuiBox-root css-1qcdutf"
@@ -454,100 +1051,22 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 <h2
                   class="MuiTypography-root MuiTypography-h2 css-1wu4q81-MuiTypography-root"
                 >
-                  Meet Hannah
+                  Come Be Part of Our Community
                 </h2>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
                 >
-                  Hannah Olsen is Director and a mother of four.
-                </p>
-                <a
-                  class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1vnvwj4-MuiButtonBase-root-MuiButton-root"
-                  href="/teachers"
-                  tabindex="0"
-                >
-                  Our teachers
-                  <span
-                    class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
-                  />
-                </a>
-              </div>
-              <div
-                class="MuiBox-root css-1qcdutf"
-                spacing="lg"
-                style="text-align: left; box-shadow: none;"
-                variant="card"
-              >
-                <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1wu4q81-MuiTypography-root"
-                >
-                  Teach with us
-                </h2>
-                <p
-                  class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
-                >
-                  Teach with us, mama — bring your kids. Teaching time counts toward the family contribution.
-                </p>
-                <a
-                  class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-contained MuiButton-containedPrimary MuiButton-sizeMedium MuiButton-containedSizeMedium MuiButton-colorPrimary css-1ae0fj2-MuiButtonBase-root-MuiButton-root"
-                  href="/teach"
-                  tabindex="0"
-                >
-                  Teach with us
-                  <span
-                    class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
-                  />
-                </a>
-              </div>
-              <div
-                class="MuiBox-root css-1qcdutf"
-                spacing="lg"
-                style="text-align: left; box-shadow: none;"
-                variant="card"
-              >
-                <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1wu4q81-MuiTypography-root"
-                >
-                  Top questions
-                </h2>
-                <p
-                  class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
-                >
-                  Every family contributes in approved ways, either with time, resources (snacks, supplies, etc.), or a financial contribution.
+                  Whether you’re just beginning your homeschool journey or looking for a community to grow with, we’d love to meet your family.
                 </p>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
                 >
-                  Private campus in Skye Canyon, Northwest Las Vegas (89149).
-                   
-                  For privacy, we'll share the exact campus address when we schedule your tour.
+                  Let’s make homeschooling a little less lonely and a lot more connected.
                 </p>
-                <a
-                  class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1vnvwj4-MuiButtonBase-root-MuiButton-root"
-                  href="/faq"
-                  tabindex="0"
-                >
-                  FAQ
-                  <span
-                    class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
-                  />
-                </a>
-              </div>
-              <div
-                class="MuiBox-root css-1qcdutf"
-                spacing="lg"
-                style="text-align: left; box-shadow: none;"
-                variant="card"
-              >
-                <h2
-                  class="MuiTypography-root MuiTypography-h2 css-1wu4q81-MuiTypography-root"
-                >
-                  Tour and contact
-                </h2>
                 <p
                   class="MuiTypography-root MuiTypography-body1 css-4sjvvi-MuiTypography-root"
                 >
-                  Montessori Skye View
+                  Montessori Skye View Cooperative
                   . 
                   Private campus in Skye Canyon, Northwest Las Vegas (89149).
                 </p>
@@ -564,7 +1083,17 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                     href="/tour"
                     tabindex="0"
                   >
-                    Book a tour
+                    Schedule a Tour
+                    <span
+                      class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                    />
+                  </a>
+                  <a
+                    class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-kik8dw-MuiButtonBase-root-MuiButton-root"
+                    href="/contact"
+                    tabindex="0"
+                  >
+                    Contact Us
                     <span
                       class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
                     />
@@ -605,21 +1134,71 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
                 style="text-align: left; box-shadow: none;"
                 variant="card"
               >
-                <p
-                  class="MuiTypography-root MuiTypography-body1 css-143b09y-MuiTypography-root"
+                <nav
+                  aria-labelledby="related-pages-title"
+                  class="MuiBox-root css-0"
                 >
-                  Farm Animal Time: hands-on time with farm animals as part of campus life.
-                </p>
-                <p
-                  class="MuiTypography-root MuiTypography-body1 css-6j0urm-MuiTypography-root"
-                >
-                  Community Giveaway: a community sharing program through Skye View; ask us for current details.
-                </p>
-                <p
-                  class="MuiTypography-root MuiTypography-body1 css-6j0urm-MuiTypography-root"
-                >
-                  Spanish: Spanish enrichment is part of the learning experience; ask us how it fits each age band.
-                </p>
+                  <h2
+                    class="MuiTypography-root MuiTypography-h2 css-tjkkhu-MuiTypography-root"
+                    id="related-pages-title"
+                  >
+                    Related pages
+                  </h2>
+                  <div
+                    class="MuiStack-root css-4zp5ac-MuiStack-root"
+                  >
+                    <a
+                      class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1ej9gmz-MuiButtonBase-root-MuiButton-root"
+                      href="/location"
+                      tabindex="0"
+                    >
+                      Location
+                      <span
+                        class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                      />
+                    </a>
+                    <a
+                      class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1ej9gmz-MuiButtonBase-root-MuiButton-root"
+                      href="/farm-animal-time"
+                      tabindex="0"
+                    >
+                      Farm Animal Time
+                      <span
+                        class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                      />
+                    </a>
+                    <a
+                      class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1ej9gmz-MuiButtonBase-root-MuiButton-root"
+                      href="/giveaway"
+                      tabindex="0"
+                    >
+                      Community Giveaway
+                      <span
+                        class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                      />
+                    </a>
+                    <a
+                      class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1ej9gmz-MuiButtonBase-root-MuiButton-root"
+                      href="/review"
+                      tabindex="0"
+                    >
+                      Share Your Experience
+                      <span
+                        class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                      />
+                    </a>
+                    <a
+                      class="MuiButtonBase-root MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-outlined MuiButton-outlinedPrimary MuiButton-sizeMedium MuiButton-outlinedSizeMedium MuiButton-colorPrimary css-1ej9gmz-MuiButtonBase-root-MuiButton-root"
+                      href="/parents"
+                      tabindex="0"
+                    >
+                      Parent Resources
+                      <span
+                        class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+                      />
+                    </a>
+                  </div>
+                </nav>
               </div>
             </div>
           </div>
@@ -793,7 +1372,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
           <p
             class="MuiTypography-root MuiTypography-body1 css-143b09y-MuiTypography-root"
           >
-            Interested in supporting Montessori Skye View? Email us at 
+            Interested in supporting Montessori Skye View Cooperative? Email us at 
             <a
               class="email-address"
               href="mailto:nwlvmontessori@gmail.com?subject=Inquiry%20from%20Skye%20View%20Website"
@@ -833,7 +1412,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               class="footer-banner-strip"
             >
               <img
-                alt="Montessori Skye View Learning Center"
+                alt="Montessori Skye View Cooperative"
                 height="384"
                 src="/flyer-banner.webp"
                 width="2688"

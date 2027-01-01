@@ -3,6 +3,7 @@ import { Button } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 import { CanvasView } from '../../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../../components/shared/ContentContainer';
+import RelatedPages from '../../components/shared/RelatedPages';
 import { Typography } from '../../components/shared/Typography';
 import {
   pageBodySx,
@@ -111,6 +112,7 @@ export const TeachRecord = () => {
           {teachPageContent.recordBack}
         </Button>
       </ContentContainer>
+      <RelatedPages paths={['/teach', '/parent-involvement']} />
     </CanvasView>
   );
 };

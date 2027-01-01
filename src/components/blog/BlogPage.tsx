@@ -2,6 +2,7 @@ import React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import { Box, Container, Typography, Breadcrumbs, Link } from '@mui/material';
 import BlogList from './BlogList';
+import RelatedPages from '../shared/RelatedPages';
 import { blogPosts } from '../../data/blogPosts';
 
 const newestFirst = [...blogPosts].sort((a, b) =>
@@ -44,6 +45,8 @@ const BlogPage: React.FC = () => (
         ))}
       </Box>
     </Box>
+
+    <RelatedPages paths={['/faq', '/philosophy', '/schedule']} />
   </Container>
 );
 

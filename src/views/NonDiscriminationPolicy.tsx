@@ -1,5 +1,6 @@
 import { CanvasView } from '../components/shared/Canvas/CanvasView';
 import { ContentContainer } from '../components/shared/ContentContainer';
+import RelatedPages from '../components/shared/RelatedPages';
 import { Typography } from '../components/shared/Typography';
 import { nonDiscriminationPolicy } from '../config/nonDiscriminationPolicy';
 
@@ -95,6 +96,7 @@ export const NonDiscriminationPolicy = () => {
           </Typography>
         </ContentContainer>
       </ContentContainer>
+      <RelatedPages paths={['/registration', '/philosophy']} />
     </CanvasView>
   );
 };
