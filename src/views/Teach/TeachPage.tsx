@@ -12,72 +12,48 @@ import { TeachDetails } from './TeachDetails';
 import { TeachScreeningForm } from './TeachScreeningForm';
 import styles from './teach-page.module.css';
 
-const focusScreening = () => {
-  const target = document.getElementById('teach-screening-title');
-  if (!target) {
-    return;
+const openHours = () => {
+  const details = document.getElementById('hours');
+  if (details instanceof HTMLDetailsElement) {
+    details.open = true;
   }
-  target.focus();
 };
 
 export const TeachPage = () => {
   return (
     <CanvasView>
       <ContentContainer
-        variant="card"
-        spacing="lg"
+        id='teach-screening'
+        variant='card'
+        spacing='lg'
+        hoverLift={false}
         style={{
           ...pageCardStyle,
           marginTop: 'var(--spacing-xl)',
           marginBottom: 'var(--spacing-xl)',
-          padding: 'var(--spacing-xl) var(--spacing-lg)',
+          padding: 'var(--spacing-xl) var(--spacing-lg)'
         }}
-        className={`${styles.hero} ${styles.heroCard}`}
+        className={`${styles.hero} ${styles.heroCard} ${styles.anchor}`}
       >
-        <Typography variant="h1" sx={{ ...pageH1Sx, marginBottom: 0 }}>
+        <Typography variant='h1' sx={{ ...pageH1Sx, marginBottom: 0 }}>
           {teachPageContent.heroTitle}
         </Typography>
-        <Typography variant="body1" className={styles.heroDescription}>
+        <Typography variant='body1' className={styles.heroDescription}>
           {teachPageContent.heroDescription}
         </Typography>
-        <div className={styles.ctaRow}>
-          <Button
-            component="a"
-            href="#teach-screening"
-            variant="contained"
-            onClick={focusScreening}
-            sx={pageButtonSx}
-          >
-            {teachPageContent.screeningTitle}
-          </Button>
-          <Button
-            component="a"
-            href="#hours"
-            variant="outlined"
-            onClick={() => {
-              const details = document.getElementById('hours');
-              if (details instanceof HTMLDetailsElement) {
-                details.open = true;
-              }
-            }}
-            sx={pageButtonSx}
-          >
-            {teachPageContent.hoursTitle}
-          </Button>
-        </div>
+        <TeachScreeningForm />
+        <Button
+          component='a'
+          href='#hours'
+          variant='outlined'
+          onClick={openHours}
+          sx={{ ...pageButtonSx, alignSelf: 'flex-start' }}
+        >
+          {teachPageContent.hoursTitle}
+        </Button>
       </ContentContainer>
 
       <TeachDetails />
-
-      <ContentContainer
-        id="teach-screening"
-        variant="card"
-        spacing="lg"
-        className={styles.anchor}
-        style={pageCardStyle}
-      >
-        <TeachScreeningForm />
-      </ContentContainer>
     </CanvasView>
   );
 };

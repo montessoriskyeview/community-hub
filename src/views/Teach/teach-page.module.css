@@ -15,10 +15,7 @@
   font-family: var(--font-secondary);
 }
 
-.ctaRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm);
+.heroCard form {
   margin-top: 0;
 }
 

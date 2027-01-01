@@ -190,7 +190,7 @@ export const TeachScreeningForm = () => {
         id="teach-screening-title"
         variant="h2"
         tabIndex={-1}
-        sx={{ fontSize: 'var(--text-2xl)', fontWeight: 700 }}
+        sx={{ fontSize: 'var(--text-2xl)', fontWeight: 700, marginBottom: 0 }}
       >
         {teachPageContent.screeningTitle}
       </Typography>
