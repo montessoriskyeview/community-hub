@@ -9,6 +9,7 @@ import { DrawerContent } from './DrawerContent';
 import { Button } from '@mui/material';
 import { Link } from 'react-router-dom';
 import { FormActionButton } from '../shared/FormActionButton';
+import InstagramLink from '../shared/InstagramLink';
 import { handleInPageHashClick } from '../shared/formAction';
 import {
   BOOK_TOUR_ITEM,
@@ -17,33 +18,14 @@ import {
 import { organizationName } from '../../config/publicCopy';
 import logo from '../../resources/images/location/logo.webp';
 
-const drawerWidth = 240;
-
-interface AppBarProps extends MuiAppBarProps {
-  open?: boolean;
-}
-
-export const StyledAppBar = styled(MuiAppBar, {
-  shouldForwardProp: prop => prop !== 'open',
-})<AppBarProps>(({ theme, open }) => ({
+export const StyledAppBar = styled(MuiAppBar)<MuiAppBarProps>({
   backgroundColor: 'var(--header-background)',
   color: 'var(--color-text)',
   boxShadow: 'none',
   borderBottom: '1px solid var(--color-decorative-1)',
   borderRadius: 0,
-  transition: theme.transitions.create(['margin', 'width'], {
-    easing: theme.transitions.easing.sharp,
-    duration: theme.transitions.duration.leavingScreen,
-  }),
-  ...(open && {
-    width: `calc(100% - ${drawerWidth}px)`,
-    marginRight: `${drawerWidth}px`,
-    transition: theme.transitions.create(['margin', 'width'], {
-      easing: theme.transitions.easing.easeOut,
-      duration: theme.transitions.duration.enteringScreen,
-    }),
-  }),
-}));
+  width: '100%',
+});
 
 export const AppBar = () => {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -85,10 +67,10 @@ export const AppBar = () => {
 
   return (
     <StyledAppBar
-      open={drawerOpen}
       component="header"
       role="banner"
       aria-label="Main navigation"
+      position="fixed"
     >
       <Toolbar sx={{ gap: 1 }}>
         <Box
@@ -138,7 +120,12 @@ export const AppBar = () => {
         <Box
           component="nav"
           aria-label="Main"
-          sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1 }}
+          sx={{
+            display: 'none',
+            alignItems: 'center',
+            gap: 1,
+            '@media (min-width: 1400px)': { display: 'flex' },
+          }}
         >
           {PRIMARY_NAVIGATION_ITEMS.map(item => (
             <Button
@@ -151,6 +138,7 @@ export const AppBar = () => {
                 color: 'var(--color-text)',
                 fontFamily: 'var(--font-primary)',
                 textDecoration: 'none',
+                whiteSpace: 'nowrap',
                 '&:hover, &:focus-visible': { textDecoration: 'underline' },
               }}
             >
@@ -161,6 +149,7 @@ export const AppBar = () => {
             {BOOK_TOUR_ITEM.text}
           </FormActionButton>
         </Box>
+        <InstagramLink />
         <IconButton
           ref={menuButtonRef}
           color="inherit"
@@ -171,11 +160,11 @@ export const AppBar = () => {
           onClick={handleDrawerOpen}
           edge="end"
           sx={{
-            display: { xs: 'inline-flex', md: 'none' },
+            display: 'inline-flex',
             flexShrink: 0,
             minWidth: 44,
             minHeight: 44,
-            ...(drawerOpen && { display: 'none' }),
+            '@media (min-width: 1400px)': { display: 'none' },
             color: 'var(--text-dark)',
             '&:hover': {
               backgroundColor: 'var(--light-gray)',

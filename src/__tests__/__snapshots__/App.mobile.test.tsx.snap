@@ -14,7 +14,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
     <script
       type="application/ld+json"
     >
-      {"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://montessoriskyeview.com/#organization","name":"Montessori Skye View Cooperative","alternateName":["Montessori Skye View","Skye View"],"description":"Montessori Skye View Cooperative is a community learning and social group where children come together each day to learn, explore, build friendships, and develop meaningful relationships. Private campus in Skye Canyon, Northwest Las Vegas (89149). For privacy, we'll share the exact campus address when we schedule your tour.","url":"https://montessoriskyeview.com","logo":"https://montessoriskyeview.com/logo_192.webp","image":"https://montessoriskyeview.com/og-image.webp","address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","postalCode":"89149","addressCountry":"US"},"telephone":"+1-760-534-0671","email":"nwlvmontessori@gmail.com","areaServed":[{"@type":"City","name":"Las Vegas"},{"@type":"City","name":"North Las Vegas"},{"@type":"Place","name":"Northwest Las Vegas"},{"@type":"Place","name":"Skye Canyon"}],"knowsAbout":["Montessori education","Homeschool cooperative","Alternative education"],"serviceType":"Montessori Education","ageRange":"preschool-aged through 8th grade"}
+      {"@context":"https://schema.org","@type":"EducationalOrganization","@id":"https://montessoriskyeview.com/#organization","name":"Montessori Skye View Cooperative","alternateName":["Montessori Skye View","Skye View"],"description":"Montessori Skye View Cooperative is a community learning and social group where children come together each day to learn, explore, build friendships, and develop meaningful relationships. Private campus in Skye Canyon, Northwest Las Vegas (89149). For privacy, we'll share the exact campus address when we schedule your tour.","url":"https://montessoriskyeview.com","logo":"https://montessoriskyeview.com/logo_192.webp","image":"https://montessoriskyeview.com/og-image.webp","address":{"@type":"PostalAddress","addressLocality":"Las Vegas","addressRegion":"NV","postalCode":"89149","addressCountry":"US"},"telephone":"+1-760-534-0671","email":"nwlvmontessori@gmail.com","sameAs":["https://www.instagram.com/montessoriskyeview"],"areaServed":[{"@type":"City","name":"Las Vegas"},{"@type":"City","name":"North Las Vegas"},{"@type":"Place","name":"Northwest Las Vegas"},{"@type":"Place","name":"Skye Canyon"}],"knowsAbout":["Montessori education","Homeschool cooperative","Alternative education"],"serviceType":"Montessori Education","ageRange":"preschool-aged through 8th grade"}
     </script>
     <script
       type="application/ld+json"
@@ -23,7 +23,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
     </script>
     <header
       aria-label="Main navigation"
-      class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed mui-fixed css-el9nuh-MuiPaper-root-MuiAppBar-root"
+      class="MuiPaper-root MuiPaper-elevation MuiPaper-elevation4 MuiAppBar-root MuiAppBar-colorPrimary MuiAppBar-positionFixed mui-fixed css-1q0zhtx-MuiPaper-root-MuiAppBar-root"
       role="banner"
     >
       <div
@@ -52,10 +52,10 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
         </div>
         <nav
           aria-label="Main"
-          class="MuiBox-root css-fujat1"
+          class="MuiBox-root css-qk9rw6"
         >
           <a
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1ctjjzd-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1c4pdww-MuiButtonBase-root-MuiButton-root"
             href="/#programs"
             tabindex="0"
           >
@@ -65,7 +65,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             />
           </a>
           <a
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1ctjjzd-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1c4pdww-MuiButtonBase-root-MuiButton-root"
             href="/schedule"
             tabindex="0"
           >
@@ -75,7 +75,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             />
           </a>
           <a
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1ctjjzd-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1c4pdww-MuiButtonBase-root-MuiButton-root"
             href="/teach"
             tabindex="0"
           >
@@ -85,7 +85,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             />
           </a>
           <a
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1ctjjzd-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1c4pdww-MuiButtonBase-root-MuiButton-root"
             href="/teachers"
             tabindex="0"
           >
@@ -95,7 +95,7 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             />
           </a>
           <a
-            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1ctjjzd-MuiButtonBase-root-MuiButton-root"
+            class="MuiButtonBase-root MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary MuiButton-root MuiButton-text MuiButton-textPrimary MuiButton-sizeMedium MuiButton-textSizeMedium MuiButton-colorPrimary css-1c4pdww-MuiButtonBase-root-MuiButton-root"
             href="/faq"
             tabindex="0"
           >
@@ -115,12 +115,35 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
             />
           </a>
         </nav>
+        <a
+          aria-label="Montessori Skye View Cooperative on Instagram (opens in a new tab)"
+          class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium css-1ihmjm4-MuiButtonBase-root-MuiIconButton-root"
+          href="https://www.instagram.com/montessoriskyeview"
+          rel="me noopener noreferrer"
+          tabindex="0"
+          target="_blank"
+        >
+          <svg
+            aria-hidden="true"
+            class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-i4bv87-MuiSvgIcon-root"
+            data-testid="InstagramIcon"
+            focusable="false"
+            viewBox="0 0 24 24"
+          >
+            <path
+              d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"
+            />
+          </svg>
+          <span
+            class="MuiTouchRipple-root css-8je8zh-MuiTouchRipple-root"
+          />
+        </a>
         <button
           aria-controls="navigation-drawer"
           aria-expanded="false"
           aria-haspopup="true"
           aria-label="Open navigation menu"
-          class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-xxtqj0-MuiButtonBase-root-MuiIconButton-root"
+          class="MuiButtonBase-root MuiIconButton-root MuiIconButton-colorInherit MuiIconButton-edgeEnd MuiIconButton-sizeMedium css-1eyo4sw-MuiButtonBase-root-MuiIconButton-root"
           tabindex="0"
           type="button"
         >
@@ -1369,6 +1392,26 @@ exports[`App Component - Mobile Experience Mobile Layout and Responsiveness snap
               </a>
             </div>
           </nav>
+          <a
+            aria-label="Montessori Skye View Cooperative on Instagram (opens in a new tab)"
+            class="MuiTypography-root MuiTypography-inherit MuiLink-root MuiLink-underlineHover css-1hjqzt6-MuiTypography-root-MuiLink-root"
+            href="https://www.instagram.com/montessoriskyeview"
+            rel="me noopener noreferrer"
+            target="_blank"
+          >
+            <svg
+              aria-hidden="true"
+              class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-i4bv87-MuiSvgIcon-root"
+              data-testid="InstagramIcon"
+              focusable="false"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"
+              />
+            </svg>
+            Instagram
+          </a>
           <p
             class="MuiTypography-root MuiTypography-body1 css-143b09y-MuiTypography-root"
           >

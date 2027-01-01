@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { area, privacySentence } from '../../config/publicCopy';
+import { area, instagramUrl, organizationName, privacySentence } from '../../config/publicCopy';
 import { GlobalFooter } from './GlobalFooter';
 
 describe('global footer', () => {
@@ -18,6 +18,11 @@ describe('global footer', () => {
     expect(screen.getByRole('link', { name: 'Teach With Us' })).toHaveAttribute('href', '/teach');
     expect(screen.getByRole('link', { name: 'Book a Tour' })).toHaveAttribute('href', '/tour');
     expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
+    expect(
+      screen.getByRole('link', {
+        name: `${organizationName} on Instagram (opens in a new tab)`,
+      })
+    ).toHaveAttribute('href', instagramUrl);
     expect(
       screen.getByRole('img', { name: 'Montessori Skye View Cooperative' })
     ).toHaveAttribute('src', '/flyer-banner.webp');

@@ -1,6 +1,7 @@
 import React from 'react';
 import { cleanup, render, screen, waitFor, fireEvent } from '@testing-library/react';
 import App from '../App';
+import { instagramUrl } from '../config/publicCopy';
 import { ROUTE_SEO_CONFIGS } from '../i18n/seo/routes';
 import { blogPosts } from '../data/blogPosts';
 import { fetchBoard, fetchLeaderboard, fetchReview, fetchStorage } from '../teach/api';
@@ -65,6 +66,16 @@ const description = () => metaContent('name', 'description');
 function canonicalHref(): string | null {
   // Canonical tags are appended to document.head, which Testing Library does not query.
   return document.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null;
+}
+
+function jsonLdDocuments(): Array<Record<string, unknown>> {
+  // Script tags are ignored by default text queries.
+  return screen
+    .getAllByText(
+      (_content, element) => element?.getAttribute('type') === 'application/ld+json',
+      { ignore: false }
+    )
+    .map(script => JSON.parse(script.textContent || '{}'));
 }
 
 const visit = async (path: string) => {
@@ -162,6 +173,10 @@ describe('route SEO', () => {
   it('sets canonical URLs for the home and tour routes', async () => {
     const home = await visit('/');
     expect(canonicalHref()).toBe('https://montessoriskyeview.com/');
+    const organization = jsonLdDocuments().find(
+      data => data['@type'] === 'EducationalOrganization'
+    );
+    expect(organization?.sameAs).toEqual([instagramUrl]);
     home.unmount();
 
     const tour = await visit('/tour');

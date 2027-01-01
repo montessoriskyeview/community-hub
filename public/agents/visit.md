@@ -40,6 +40,8 @@ Call or text [(760) 534-0671](tel:+17605340671).
 
 Email [nwlvmontessori@gmail.com](mailto:nwlvmontessori@gmail.com).
 
+Instagram: [https://www.instagram.com/montessoriskyeview](https://www.instagram.com/montessoriskyeview).
+
 Private campus in Skye Canyon, Northwest Las Vegas (89149). The exact campus address is shared privately when a tour is scheduled. For privacy, we'll share the exact campus address when we schedule your tour.
 
 Contact page: [https://montessoriskyeview.com/contact](https://montessoriskyeview.com/contact).

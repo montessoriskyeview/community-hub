@@ -15,6 +15,7 @@ import {
   PRIMARY_NAVIGATION_ITEMS,
 } from '../../i18n/site/navigation';
 import { FormActionButton } from './FormActionButton';
+import InstagramLink from './InstagramLink';
 import { handleInPageHashClick } from './formAction';
 import { Typography } from './Typography';
 import EmailAddress from './EmailAddress';
@@ -99,6 +100,8 @@ export const GlobalFooter = () => {
             ))}
           </Stack>
         </Box>
+
+        <InstagramLink variant="labeled" />
 
         <Typography variant="body1" sx={{ lineHeight: 1.5 }}>
           Interested in supporting Montessori Skye View Cooperative? Email us at <EmailAddress ctaLocation="footer" />.

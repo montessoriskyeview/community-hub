@@ -23,11 +23,13 @@ import PolicyIcon from '@mui/icons-material/Policy';
 import PrivacyTipIcon from '@mui/icons-material/PrivacyTip';
 import SchoolIcon from '@mui/icons-material/School';
 import GroupIcon from '@mui/icons-material/Group';
+import InstagramIcon from '@mui/icons-material/Instagram';
 import { OverridableComponent } from '@mui/material/OverridableComponent';
 import { SvgIconTypeMap } from '@mui/material';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FormActionButton } from '../shared/FormActionButton';
+import { instagramUrl, organizationName } from '../../config/publicCopy';
 import {
   formActionStateForPath,
   handleInPageHashClick
@@ -131,6 +133,7 @@ export const DrawerContent = ({
       sx={{
         width: DRAWER_WIDTH,
         flexShrink: 0,
+        zIndex: theme => theme.zIndex.modal,
         '& .MuiDrawer-paper': {
           width: DRAWER_WIDTH,
           boxSizing: 'border-box'
@@ -141,7 +144,8 @@ export const DrawerContent = ({
       role='navigation'
       aria-label='Main navigation menu'
       ModalProps={{
-        keepMounted: true // Better mobile performance
+        keepMounted: true, // Better mobile performance
+        disableScrollLock: true
       }}
     >
       <DrawerHeader>
@@ -203,6 +207,31 @@ export const DrawerContent = ({
             )}
           </ListItem>
         ))}
+
+        <Divider sx={{ my: 1 }} />
+        <ListItem disablePadding>
+          <ListItemButton
+            role="menuitem"
+            component="a"
+            href={instagramUrl}
+            target="_blank"
+            rel="me noopener noreferrer"
+            aria-label={`${organizationName} on Instagram (opens in a new tab)`}
+            onClick={handleItemClick}
+            sx={{ minHeight: 44 }}
+          >
+            <ListItemIcon aria-hidden="true">
+              <InstagramIcon />
+            </ListItemIcon>
+            <ListItemText
+              primary="Instagram"
+              sx={{
+                color: 'var(--text-dark)',
+                fontFamily: 'var(--font-primary)'
+              }}
+            />
+          </ListItemButton>
+        </ListItem>
 
         {/* More Options collapsible section */}
         {collapseItems.length > 0 && (

@@ -10,6 +10,9 @@ export const phone = '(760) 534-0671';
 
 export const email = 'nwlvmontessori@gmail.com';
 
+/** Canonical Instagram profile. Keep the share-query string off this URL. */
+export const instagramUrl = 'https://www.instagram.com/montessoriskyeview';
+
 export const area =
   'Private campus in Skye Canyon, Northwest Las Vegas (89149).';
 
@@ -205,6 +208,7 @@ export const publicCopy = {
   organizationName,
   phone,
   email,
+  instagramUrl,
   area,
   privacySentence,
   taxSentence,

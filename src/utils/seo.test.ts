@@ -2,6 +2,7 @@ import { PHONE_INTERNATIONAL } from '../components/shared/contactUtils';
 import {
   ageDescription,
   email,
+  instagramUrl,
   homeHeroTitle,
   homeSearchParagraph,
   homeSeoDescription,
@@ -92,6 +93,7 @@ describe('public SEO helpers', () => {
     ]);
     expect(organization.telephone).toBe(PHONE_INTERNATIONAL);
     expect(organization.email).toBe(email);
+    expect(organization.sameAs).toEqual([instagramUrl]);
     expect(organization.ageRange).toBe(ageDescription);
 
     addStructuredData(article);

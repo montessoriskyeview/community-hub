@@ -3,6 +3,7 @@ import { PHONE_INTERNATIONAL } from '../components/shared/contactUtils';
 import {
   ageDescription,
   email,
+  instagramUrl,
   homeSeoDescription,
   homeSeoImageAlt,
   homeSeoKeywords,
@@ -225,6 +226,7 @@ export const generateOrganizationStructuredData = (): IStructuredData => {
     },
     telephone: PHONE_INTERNATIONAL,
     email,
+    sameAs: [instagramUrl],
     areaServed: [
       { '@type': 'City', name: 'Las Vegas' },
       { '@type': 'City', name: 'North Las Vegas' },
