@@ -1,0 +1,161 @@
+.hero {
+  text-align: left;
+}
+
+.heroCard {
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  padding: var(--spacing-xl) var(--spacing-lg);
+  gap: var(--spacing-lg);
+}
+
+.heroDescription {
+  margin: 0;
+  line-height: 1.5;
+  font-family: var(--font-secondary);
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-top: 0;
+}
+
+.detailsCard {
+  text-align: left;
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-decorative-1);
+  box-shadow: none;
+}
+
+.detailsHeading {
+  margin: 0 0 var(--spacing-lg);
+}
+
+.detailsMenu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.item {
+  border: 1px solid var(--color-decorative-1);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+}
+
+.item[open] {
+  padding-bottom: var(--spacing-md);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-secondary);
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.summary::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: var(--spacing-md);
+  border-right: 2px solid var(--color-text);
+  border-bottom: 2px solid var(--color-text);
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+.item[open] > .summary::before {
+  transform: rotate(45deg);
+}
+
+.summary:hover {
+  text-decoration: underline;
+}
+
+.summary:focus {
+  outline: none;
+}
+
+.summary:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.summaryTitle {
+  margin: 0;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  font-family: var(--font-secondary);
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.body {
+  padding: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+.body p {
+  margin: 0 0 var(--spacing-lg);
+  line-height: 1.5;
+  font-family: var(--font-secondary);
+  font-size: var(--text-lg);
+  color: var(--color-text);
+}
+
+.body p:last-child {
+  margin-bottom: 0;
+}
+
+.hoursBody {
+  padding: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+.hoursNote {
+  margin: 0 0 var(--spacing-lg);
+  line-height: 1.5;
+  font-family: var(--font-secondary);
+  font-size: var(--text-lg);
+  color: var(--color-text);
+}
+
+.recordLink {
+  margin-top: var(--spacing-lg);
+  align-self: flex-start;
+}
+
+.anchor {
+  scroll-margin-top: 5rem;
+}
+
+@media (max-width: 768px) {
+  .heroCard {
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .summary,
+  .body,
+  .hoursBody {
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summary::before {
+    transition: none;
+  }
+}

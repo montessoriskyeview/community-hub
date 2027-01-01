@@ -13,6 +13,8 @@ export const teachPageContent = {
   heroTitle: 'Teach with us, mama — bring your kids.',
   heroLead:
     'Substitute rotation. We coordinate the schedule. Curriculum is provided, or your own with director approval.',
+  heroDescription:
+    'Substitute rotation. We coordinate the schedule. Bring your kids — part-time enrollment is fine — so they learn alongside the children you teach.',
   heroBlocks: 'Flexible half-hour (30-minute) blocks.',
   heroKids:
     'Substitute moms enroll their own children too — part-time enrollment is fine — so your kids learn alongside the children you teach.',
@@ -21,6 +23,16 @@ export const teachPageContent = {
     'Teaching time counts toward the family contribution. Paid or drop-off opportunities are possibilities depending on experience and contribution.',
   heroReply:
     "Tell us you're interested and we'll reply within 48 hours to schedule a short screening chat. Already screened? We'll reach out within 24 hours.",
+  detailsHeading: 'Details',
+  whoHeading: 'Who it is for',
+  whoParagraph:
+    'Teach with us, mama. Bring your kids. Substitute moms enroll their own children too. Part-time enrollment is fine, so your kids learn alongside the children you teach.',
+  teachingHeading: 'How teaching works',
+  signupHeading: 'How to sign up',
+  signupParagraph:
+    'Send a request with your name, phone, email, teaching experience, the ages you would teach, and when you are available. We reply within 48 hours to schedule a short screening chat. Already screened? We reach out within 24 hours.',
+  signupAges:
+    'Ages you can offer to teach: preschool-aged, kindergarten, lower elementary, upper elementary, and middle school.',
   screeningTitle: 'Tell us you are interested',
   vettingHeading: 'How we vet substitute teachers.',
   vettingParagraph:
@@ -82,6 +94,8 @@ export const teachPageContent = {
   hoursTitle: 'Already screened?',
   hoursNote:
     'Half-hour blocks for people already screened. An empty block is not confirmed when you select it. If we have not screened you, your request will be denied.',
+  hoursBlocks:
+    'Half-hour blocks run from 9:00 to 4:00. Choose up to 8 half hours. An empty block is not confirmed when you select it. The director approves or denies the request.',
   hoursToggle: 'Choose hours',
   hoursHide: 'Hide hour choices',
   flowStepWho: 'Who is this for?',

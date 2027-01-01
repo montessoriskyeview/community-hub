@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { teachPageContent } from '../../i18n/pages/teach';
 import { fetchBoard } from '../../teach/api';
@@ -25,7 +25,7 @@ describe('Teach with us', () => {
     fetchBoardMock.mockRejectedValue(new Error('The signup service did not respond.'));
   });
 
-  it('shows the screening pitch and the hour request', async () => {
+  it('shows a screening CTA and keeps the details in collapsible sections', async () => {
     render(
       <MemoryRouter>
         <TeachPage />
@@ -33,10 +33,23 @@ describe('Teach with us', () => {
     );
 
     expect(screen.getByRole('heading', { level: 1, name: teachPageContent.heroTitle })).toBeInTheDocument();
-    expect(screen.getByText(teachPageContent.heroLead)).toBeInTheDocument();
-    expect(screen.getByText(teachPageContent.heroContribution)).toBeInTheDocument();
-    expect(screen.getByText(teachPageContent.heroReply)).toBeInTheDocument();
+    expect(screen.getByText(teachPageContent.heroDescription)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: teachPageContent.screeningTitle })).toHaveAttribute(
+      'href',
+      '#teach-screening'
+    );
+    expect(screen.getByRole('link', { name: teachPageContent.hoursTitle })).toHaveAttribute(
+      'href',
+      '#hours'
+    );
+    expect(screen.getByRole('heading', { level: 2, name: teachPageContent.detailsHeading })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: teachPageContent.screeningTitle })).toBeInTheDocument();
+
+    expect(screen.getByText(teachPageContent.whoParagraph)).not.toBeVisible();
+    fireEvent.click(screen.getByText(teachPageContent.whoHeading));
+    expect(screen.getByText(teachPageContent.whoParagraph)).toBeVisible();
+
+    fireEvent.click(screen.getByRole('heading', { level: 3, name: teachPageContent.hoursTitle }));
     expect(await screen.findByRole('alert')).toHaveTextContent('The signup service did not respond.');
   });
 });
