@@ -41,14 +41,55 @@ export {
   updateTrackingConsent,
 } from './consent';
 export {
+  clearMockAnalytics,
+  configAnalytics,
+  dispatchEvent,
+  dispatchPageView,
+  getAnalyticsEnvironment,
+  getMockAnalytics,
+  isAnalyticsMocked,
+  trackEvent,
+  trackTypedEvent,
+  updateConsent,
+} from './dispatch';
+export type {
+  IAnalyticsConfig,
+  IAnalyticsEvent,
+  ITrackTypedEventOptions,
+} from './dispatch';
+export { resetTrackingOnceKeysForTests } from './once';
+export { sanitizeEventParams } from './sanitize';
+export {
   initializeGoogleTracking,
-  resetTrackingOnceKeysForTests,
   sendEventToDestinations,
   trackConversion,
   trackCustomEvent,
   trackPageView,
 } from './events';
 export type { ITrackConversionOptions } from './events';
+export { ANALYTICS_EVENTS, REQUESTED_EVENT_MAP } from './schema';
+export type {
+  AnalyticsEventKey,
+  AnalyticsEventName,
+  AnalyticsEventParams,
+  ContactMethod,
+  ContentType,
+  CtaLocation,
+  IAnalyticsEventMap,
+  IBeaconParam,
+  IContactClickParams,
+  IConversionEventParams,
+  ICtaSelectContentParams,
+  IEnrollmentSelectContentParams,
+  IFormStartParams,
+  ISelectContentParams,
+  ITeachFormSubmitParams,
+  ITourSubmitParams,
+  IWebVitalsParams,
+  KnownCtaLocation,
+  RequestedEventName,
+  TeachFormName,
+} from './schema';
 export {
   AI_REFERRER_RULES,
   AI_UTM_SOURCES,

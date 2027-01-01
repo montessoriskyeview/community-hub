@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react';
+import { clearMockAnalytics, getMockAnalytics } from '../../utils/analytics';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Route, Routes, useParams } from 'react-router-dom';
 import BlogList from './BlogList';
@@ -114,6 +115,29 @@ describe('blog post', () => {
     );
     expect(screen.queryByRole('link', { name: 'Blog' })).not.toBeInTheDocument();
     expect(screen.getByText('Plain note.')).toBeInTheDocument();
+  });
+
+  it('tracks a Book a tour link in the article body', () => {
+    clearMockAnalytics();
+    render(
+      <BlogPost
+        post={sample({
+          content: '<p>Come see a morning. <a href="/tour">Book a tour</a>.</p>',
+        })}
+      />,
+      { wrapper: MemoryRouter }
+    );
+
+    fireEvent.click(screen.getByRole('link', { name: 'Book a tour' }));
+    expect(getMockAnalytics()?.getEvents()).toEqual([
+      {
+        event: 'select_content',
+        content_type: 'cta',
+        cta_name: 'book_tour',
+        cta_location: 'blog',
+        destination: '/tour',
+      },
+    ]);
   });
 });
 

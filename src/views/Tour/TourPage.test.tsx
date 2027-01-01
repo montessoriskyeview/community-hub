@@ -314,5 +314,19 @@ describe('Book a Tour page', () => {
     const confirmation = await screen.findByTestId('tour-confirmation');
     fireEvent.click(within(confirmation).getByRole('link', { name: phone }));
     expect(confirmation).toHaveTextContent(TOUR_CONFIRMATION_SENTENCE);
+    expect(getMockAnalytics()?.getEvents()).toEqual(
+      expect.arrayContaining([
+        { event: 'contact_click', method: 'phone', cta_location: 'tour' },
+      ])
+    );
+  });
+
+  it('tracks the first form focus once', () => {
+    renderTour();
+    fireEvent.focus(screen.getByLabelText('Your name (required)'));
+    fireEvent.focus(screen.getByLabelText('Email (required)'));
+    expect(
+      getMockAnalytics()?.getEvents().filter(event => event.event === 'form_start')
+    ).toEqual([{ event: 'form_start', form_name: 'tour' }]);
   });
 });

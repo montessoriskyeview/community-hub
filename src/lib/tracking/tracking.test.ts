@@ -15,6 +15,7 @@ import {
   googleTagScriptUrl,
 } from './config';
 import { sendGtagCommand } from './client';
+import { clearMockAnalytics, getMockAnalytics } from './dispatch';
 import {
   initializeGoogleTracking,
   resetTrackingOnceKeysForTests,
@@ -109,6 +110,7 @@ describe('tracking API', () => {
 
   beforeEach(() => {
     resetTrackingOnceKeysForTests();
+    clearMockAnalytics();
     (window as any).dataLayer = [];
     (window as any).gtag = function gtag() {
       (window as any).dataLayer.push(arguments);
@@ -126,19 +128,30 @@ describe('tracking API', () => {
 
   it('sends page views, custom events, and destination-specific events', () => {
     expect(trackPageView('Tour', 'https://montessoriskyeview.com/tour')).toBe(true);
-    expect(trackCustomEvent('tour_submit', { source_page: '/tour' })).toBe(true);
+    expect(
+      trackCustomEvent('tour_submit', {
+        source_page: '/tour',
+        child_count: '2',
+        program_interest: 'not_specified',
+      })
+    ).toBe(true);
     expect(
       sendEventToDestinations('conversion', [CONVERSION_ACTIONS.phone.sendTo])
     ).toBe(true);
 
-    const commands = queuedCommands();
-    expect(commands[0][1]).toBe('page_view');
-    expect(commands[1]).toEqual([
-      'event',
-      'tour_submit',
-      { source_page: '/tour' },
-    ]);
-    expect(commands[2][2]).toMatchObject({
+    const events = getMockAnalytics()?.getEvents() || [];
+    expect(events[0]).toMatchObject({
+      event: 'page_view',
+      page_title: 'Tour',
+    });
+    expect(events[1]).toEqual({
+      event: 'tour_submit',
+      source_page: '/tour',
+      child_count: '2',
+      program_interest: 'not_specified',
+    });
+    expect(events[2]).toMatchObject({
+      event: 'conversion',
       send_to: CONVERSION_ACTIONS.phone.sendTo,
     });
   });
@@ -152,13 +165,17 @@ describe('tracking API', () => {
       })
     ).toBe(true);
 
-    const conversions = queuedCommands().filter(command => command[1] === 'conversion');
-    expect(conversions[0][2]).toEqual({
+    const conversions = (getMockAnalytics()?.getEvents() || []).filter(
+      event => event.event === 'conversion'
+    );
+    expect(conversions[0]).toEqual({
+      event: 'conversion',
       send_to: CONVERSION_ACTIONS.email.sendTo,
       value: 1.0,
       currency: 'USD',
     });
-    expect(conversions[1][2]).toEqual({
+    expect(conversions[1]).toEqual({
+      event: 'conversion',
       send_to: 'AW-16665018583/CUSTOM_ID',
       transport_type: 'beacon',
     });
@@ -168,7 +185,9 @@ describe('tracking API', () => {
     expect(trackConversion('phone', { onceKey: 'phone-confirm' })).toBe(true);
     expect(trackConversion('phone', { onceKey: 'phone-confirm' })).toBe(false);
     expect(
-      queuedCommands().filter(command => command[1] === 'conversion')
+      (getMockAnalytics()?.getEvents() || []).filter(
+        event => event.event === 'conversion'
+      )
     ).toHaveLength(1);
   });
 
@@ -177,7 +196,13 @@ describe('tracking API', () => {
       throw new Error('blocked');
     };
     expect(sendGtagCommand('event', 'page_view')).toBe(false);
-    expect(trackCustomEvent('tour_submit')).toBe(false);
+    expect(
+      trackCustomEvent('tour_submit', {
+        source_page: '/tour',
+        child_count: '2',
+        program_interest: 'not_specified',
+      })
+    ).toBe(true);
   });
 
   it('does not initialize the live tag in the test environment', () => {

@@ -1,6 +1,6 @@
 import { Button, type ButtonProps } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
-import { trackBookTour } from '../../utils/analytics';
+import { trackTourCtaClick } from '../../utils/analytics';
 import { formActionState } from './formAction';
 
 interface IFormActionButtonProps {
@@ -35,7 +35,7 @@ export const FormActionButton = ({
     variant={variant}
     onClick={() => {
       if (isTourDestination(to)) {
-        trackBookTour(ctaLocation);
+        trackTourCtaClick(ctaLocation);
       }
     }}
     sx={

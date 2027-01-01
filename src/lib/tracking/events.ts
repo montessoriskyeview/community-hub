@@ -1,22 +1,24 @@
 /**
  * Reusable tracking API for the React application.
  *
- * Existing click helpers in src/utils/analytics.ts remain the
- * environment-aware path used by components. These functions are the
- * production transport those helpers share with new call sites.
+ * Event helpers go through the environment-aware dispatcher so tests
+ * mock them, development logs them, and production queues them. Ads
+ * conversions still use the configured labels in config.ts.
  */
 
-import { sendGtagCommand } from './client';
 import {
   CONVERSION_ACTIONS,
   type ConversionActionName,
   type IConversionAction,
 } from './config';
 import {
-  buildPageViewParams,
-  isAnalyticsHost,
-  scheduleSharedGoogleTag,
-} from './googleTag';
+  dispatchEvent,
+  dispatchPageView,
+  trackTypedEvent,
+} from './dispatch';
+import { isAnalyticsHost, scheduleSharedGoogleTag } from './googleTag';
+import { shouldSkipOnce } from './once';
+import type { AnalyticsEventName, IAnalyticsEventMap } from './schema';
 
 export interface ITrackConversionOptions {
   sendTo?: string;
@@ -30,25 +32,12 @@ export interface ITrackConversionOptions {
   onceKey?: string;
 }
 
-const sentOnceKeys = new Set<string>();
-
-export function resetTrackingOnceKeysForTests(): void {
-  sentOnceKeys.clear();
-}
+export { resetTrackingOnceKeysForTests } from './once';
+export { trackTypedEvent } from './dispatch';
+export type { ITrackTypedEventOptions } from './dispatch';
 
 function beaconTransport(beacon?: boolean): { transport_type?: 'beacon' } {
   return beacon ? { transport_type: 'beacon' } : {};
-}
-
-function shouldSkipOnce(onceKey?: string): boolean {
-  if (!onceKey) {
-    return false;
-  }
-  if (sentOnceKeys.has(onceKey)) {
-    return true;
-  }
-  sentOnceKeys.add(onceKey);
-  return false;
 }
 
 export function initializeGoogleTracking(): boolean {
@@ -76,21 +65,14 @@ export function trackPageView(
   pageTitle?: string,
   pageLocation?: string
 ): boolean {
-  return sendGtagCommand(
-    'event',
-    'page_view',
-    buildPageViewParams(pageTitle, pageLocation)
-  );
+  return dispatchPageView(pageTitle, pageLocation);
 }
 
-export function trackCustomEvent(
-  eventName: string,
-  parameters?: Record<string, unknown>
+export function trackCustomEvent<K extends AnalyticsEventName>(
+  eventName: K,
+  parameters: IAnalyticsEventMap[K]
 ): boolean {
-  if (!eventName) {
-    return false;
-  }
-  return sendGtagCommand('event', eventName, parameters);
+  return trackTypedEvent(eventName, parameters);
 }
 
 export function sendEventToDestinations(
@@ -102,7 +84,7 @@ export function sendEventToDestinations(
     return false;
   }
   return destinations.every(destination =>
-    sendGtagCommand('event', eventName, {
+    dispatchEvent(eventName, {
       ...parameters,
       send_to: destination,
     })
@@ -149,5 +131,5 @@ export function trackConversion(
   if (currency) {
     payload.currency = currency;
   }
-  return sendGtagCommand('event', 'conversion', payload);
+  return dispatchEvent('conversion', payload);
 }

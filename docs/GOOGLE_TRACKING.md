@@ -54,14 +54,54 @@ Tracking functions still queue commands when the library has not loaded. Google 
 
 ## Application API
 
-Components can keep using the existing helpers in `src/utils/analytics.ts`:
+Every GA4 event the site can send is cataloged in `src/lib/tracking/schema.ts`. That file is the single source of truth for event names and for the parameter shape of each event. Nothing else should hard-code a GA4 event-name string.
+
+The standard way to fire an event is `trackTypedEvent` from `src/utils/analytics.ts`. It is generic over the catalog, so the event name must be one that exists in the schema and the parameters are checked against that event's declared shape at compile time:
+
+```ts
+import { trackTypedEvent } from '../../utils/analytics';
+import { ANALYTICS_EVENTS } from '../../lib/tracking';
+
+trackTypedEvent(ANALYTICS_EVENTS.contactClick, {
+  method: 'email',
+  cta_location: 'footer',
+});
+```
+
+`trackTypedEvent` lives in `src/lib/tracking/dispatch.ts`. Tests record the event, development logs it, and production queues it on the Google tag. `src/utils/analytics.ts` re-exports that dispatcher so existing call sites keep working. `trackCustomEvent` in this library uses the same sink, so both import paths share one environment, one PII gate, and one once-key table.
+
+Every hit is sanitized before it is recorded: keys such as `email`, `phone`, `name`, and `message` are dropped, and string values that look like an email address or a phone number are dropped. Conversion labels and page URLs are kept. A blocked or missing Google tag never throws into the React tree.
+
+Pass `{ onceKey }` when a hit must fire once for the page lifetime, such as `form_start` or a confirmation view. Click helpers omit `onceKey` so a second click still records.
+
+## Requested funnel names
+
+Product briefs sometimes use names that this site already records. Implementation reuses the live GA4 event. `REQUESTED_EVENT_MAP` in `src/lib/tracking/schema.ts` is the mapping.
+
+| Requested name | Live GA4 event | Notes |
+| --- | --- | --- |
+| `tour_cta_click` | `select_content` | Book a Tour click. `cta_name: book_tour`, `cta_location`, `destination: /tour` |
+| `tour_page_view` | `page_view` | Do not add a second event. `AnalyticsRouteTracker` already sends one `page_view` for `/tour` |
+| `tour_form_start` | `form_start` | First focus on the tour form. `form_name: tour` |
+| `tour_form_submit` | `tour_submit` | Only after the server accepts the request |
+| `contact_click` | `contact_click` | Already live. `method` is `phone` or `email` |
+| `phone_click` | `contact_click` | Same hit as phone `contact_click`. Do not send a second event |
+| `email_click` | `contact_click` | Same hit as email `contact_click`. Do not send a second event |
+| `tour_booking_complete` | none | Do not implement. A successful form is a request. Staff schedule the visit later |
+
+Keep the live names. Renaming `tour_submit` or replacing `contact_click` would break historical reports and the existing Ads pairing.
+
+Components can keep using the existing feature helpers in `src/utils/analytics.ts`, which are now built on the catalog:
 
 - `trackEmailConversion`
 - `trackPhoneConversion`
 - `trackEnrollmentSelect`
+- `trackBookTour`
 - `trackTourLeadConversion`
-- `trackEvent`
+- `trackFormStart`
 - `trackPageView`
+
+Prefer a feature helper when one already exists, and `trackTypedEvent` for everything else. `trackEvent(name, params)` with a raw string stays only for dynamic or legacy names; new events should go through the typed catalog.
 
 New code can import from `src/lib/tracking`:
 
@@ -77,11 +117,42 @@ import {
 
 - `initializeGoogleTracking()` starts the shared tags on a public production host.
 - `trackPageView()` sends a GA4 page view with the current acquisition fields.
-- `trackCustomEvent(name, params)` sends a GA4 event.
+- `trackTypedEvent(name, params, options?)` is the typed GA4 entry point. Pass `{ onceKey }` for one-shot hits.
+- `trackCustomEvent(name, params)` sends a cataloged GA4 event through the same dispatcher.
 - `trackConversion('email' | 'phone' | 'enrollment' | 'tourLead')` sends the configured Ads conversion.
 - `sendEventToDestinations(name, destinations, params)` sends one event to specific destination IDs.
 
 Call conversion helpers from click or submit handlers. Do not call them during render. Pass `onceKey` only when a conversion must fire once for the page lifetime, such as a confirmation view. Click helpers omit `onceKey` so a second click still records a second conversion.
+
+## Add an analytics event
+
+Event names and parameters are centralized and strongly typed in `src/lib/tracking/schema.ts`. To add a new event:
+
+1. Add a parameter interface to `src/lib/tracking/schema.ts` (or reuse an existing one). Keep it free of names, email addresses, phone numbers, free-text messages, street addresses, and referrer paths or queries.
+2. Add the event to `IAnalyticsEventMap`, keyed by its GA4 event name.
+3. Add a stable key for it to `ANALYTICS_EVENTS` (the `satisfies` clause enforces that the value is a real event name).
+4. Fire it with `trackTypedEvent(ANALYTICS_EVENTS.yourEvent, params)`, or wrap that call in a small feature helper when several call sites share it (see `trackBookTour`, `trackEnrollmentSelect`, and `src/tour/analytics.ts` for examples).
+
+Because `trackTypedEvent` is generic over `IAnalyticsEventMap`, step 2 makes the new event's parameters strongly typed at every call site. Passing the wrong event name, a missing required parameter, or a bad value is a compile error caught by `npm run validate`.
+
+```ts
+// src/lib/tracking/schema.ts
+export interface INewsletterSignupParams {
+  cta_location: CtaLocation;
+}
+
+export interface IAnalyticsEventMap {
+  // ...existing events...
+  newsletter_signup: INewsletterSignupParams;
+}
+
+export const ANALYTICS_EVENTS = {
+  // ...existing keys...
+  newsletterSignup: 'newsletter_signup',
+} as const satisfies Record<string, AnalyticsEventName>;
+```
+
+Reserve conversion labels (`send_to`) for `CONVERSION_ACTIONS` in `src/lib/tracking/config.ts`; the catalog describes GA4 events, not the Ads account that owns a conversion. After adding an event, run `npm run test:analytics`.
 
 ## Add a Google tag installation
 
@@ -195,6 +266,38 @@ function ExampleNewAction() {
 ```
 
 Existing contact and enrollment buttons already call the analytics helpers. Prefer those helpers so GA4 events and Ads conversions stay paired.
+
+## Verify funnel events in GA4 DebugView
+
+Localhost and preview hosts do not load the Google tag. Use the live site, or a production build on an allow-listed host.
+
+1. Open [GA4 DebugView](https://analytics.google.com/) for property `G-PY0XJZNFX5`.
+2. Connect the site in [Google Tag Assistant](https://tagassistant.google.com/), or add `?debug_mode=true` if you already use that debug path. Do not change the property ID or destination config.
+3. Walk the funnel and confirm these live event names. The brief names in parentheses are the same actions; they are not sent as extra hits.
+
+| Action | DebugView event | Parameters to confirm |
+| --- | --- | --- |
+| Book a Tour click (`tour_cta_click`) | `select_content` | `content_type: cta`, `cta_name: book_tour`, `cta_location`, `destination: /tour` |
+| Open `/tour` (`tour_page_view`) | `page_view` | `page_path` is `/tour`. There is no second `tour_page_view` event |
+| First focus on the tour form (`tour_form_start`) | `form_start` | `form_name: tour`. A second focus on the same visit does not send another hit |
+| Successful tour request (`tour_form_submit`) | `tour_submit` | `source_page`, `child_count`, `program_interest`. No name, email, or phone |
+| Failed validation or mail failure | none of the lead events | No `tour_submit` and no tour-lead `conversion` |
+| Phone click (`phone_click`) | `contact_click` | `method: phone`, `cta_location`. Plus Ads `conversion` |
+| Email click (`email_click`) | `contact_click` | `method: email`, `cta_location`. Plus Ads `conversion` |
+
+4. Confirm payloads never contain a name, email address, phone number, message, or street address.
+5. Confirm a route change still sends one `page_view`, and that clicking Book a Tour, phone, or email twice sends two hits.
+
+## Configure Key Events in GA4
+
+Do this in GA4 Admin after the events appear. Do not mark Book a Tour, phone, email, or a `/tour` page view as a lead.
+
+1. Open Admin → Events for `G-PY0XJZNFX5`.
+2. Mark `tour_submit` as a key event.
+3. Mark `teach_form_submit` as a key event, then add a condition or audience if you only want `form_name = screening`. Hours submits use the same event name with `form_name = hours`.
+4. Leave `select_content`, `form_start`, `contact_click`, and `page_view` as ordinary events unless you later decide a CTA click should be a key event.
+5. Register custom dimensions if you want them in standard reports: `cta_location`, `cta_name`, `form_name`, `child_count`, `program_interest`, `ai_source`.
+6. Do not create a `tour_booking_complete` event. A successful form is a request. Staff schedule the visit later.
 
 ## Test with Google Tag Assistant
 

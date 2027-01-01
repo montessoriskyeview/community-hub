@@ -15,6 +15,7 @@ import {
   Category,
   AccessTime,
 } from '@mui/icons-material';
+import { trackTourCtaClick } from '../../utils/analytics';
 
 interface IBlogPost {
   id: string;
@@ -38,6 +39,26 @@ interface IBlogPostProps {
   post: IBlogPost;
   showBreadcrumbs?: boolean;
 }
+
+const isTourHref = (href: string): boolean => {
+  try {
+    const url = new URL(href, 'https://montessoriskyeview.com');
+    const path = url.pathname.replace(/\/$/, '') || '/';
+    return path === '/tour' || path === '/book-a-tour';
+  } catch {
+    const path = href.split('?')[0].split('#')[0];
+    return path === '/tour' || path === '/book-a-tour';
+  }
+};
+
+const onBlogContentClick = (event: React.MouseEvent<HTMLElement>) => {
+  const target = event.target as HTMLElement | null;
+  const link = target?.closest?.('a');
+  const href = link?.getAttribute('href');
+  if (href && isTourHref(href)) {
+    trackTourCtaClick('blog');
+  }
+};
 
 const PostContainer = styled(Box)(({ theme }) => ({
   maxWidth: '800px',
@@ -237,7 +258,10 @@ const BlogPost: React.FC<IBlogPostProps> = ({
           />
         )}
 
-        <PostContent dangerouslySetInnerHTML={{ __html: post.content }} />
+        <PostContent
+          onClick={onBlogContentClick}
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
 
         <TagsContainer>
           {post.tags.map(tag => (

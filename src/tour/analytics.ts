@@ -1,15 +1,17 @@
+import { ANALYTICS_EVENTS, type ITourSubmitParams } from '../lib/tracking/schema';
 import { TOUR_ROUTE } from './copy';
 import { TourSubmission } from './types';
 
 /**
- * Successful tour submit. Integrators can document this name.
- * Parameters stay free of street addresses and coordinates.
+ * Successful tour submit. Name and parameter shape come from the central
+ * analytics catalog (src/lib/tracking/schema.ts). Parameters stay free of
+ * street addresses and coordinates.
  */
-export const TOUR_SUBMIT_EVENT = 'tour_submit';
+export const TOUR_SUBMIT_EVENT = ANALYTICS_EVENTS.tourSubmit;
 
 export const tourSubmitParams = (
   submission: Pick<TourSubmission, 'childCount' | 'programInterest'>
-): { source_page: string; child_count: string; program_interest: string } => ({
+): ITourSubmitParams => ({
   source_page: TOUR_ROUTE,
   child_count: submission.childCount,
   program_interest: submission.programInterest || 'not_specified',

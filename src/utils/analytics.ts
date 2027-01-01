@@ -1,262 +1,48 @@
 /**
  * Analytics Utility
  *
- * Environment-aware analytics handling that:
- * - Mocks analytics in test environment
- * - Bypasses analytics in local development with console logging
- * - Uses real analytics only in production
+ * Compatibility facade over src/lib/tracking. Environment routing,
+ * PII sanitization, once-keys, and the typed event catalog live there.
+ * Feature helpers below keep the existing call-site API.
  */
 
-import { sendGtagCommand } from '../lib/tracking/client';
 import {
   EMAIL_CONVERSION_LABEL as CONFIG_EMAIL_CONVERSION_LABEL,
   ENROLLMENT_CONVERSION_LABEL as CONFIG_ENROLLMENT_CONVERSION_LABEL,
   PHONE_CONVERSION_LABEL as CONFIG_PHONE_CONVERSION_LABEL,
   TOUR_LEAD_CONVERSION_LABEL as CONFIG_TOUR_LEAD_CONVERSION_LABEL,
 } from '../lib/tracking/config';
-import { buildPageViewParams } from './googleTag';
+import {
+  ANALYTICS_EVENTS,
+  type CtaLocation,
+  type IContactClickParams,
+} from '../lib/tracking/schema';
+import {
+  trackTypedEvent,
+  type ITrackTypedEventOptions,
+} from '../lib/tracking/dispatch';
 
-// ============================================================================
-// ENVIRONMENT DETECTION
-// ============================================================================
-
-const isTestEnvironment = process.env.NODE_ENV === 'test';
-const isDevelopmentEnvironment = process.env.NODE_ENV === 'development';
-const isProductionEnvironment = process.env.NODE_ENV === 'production';
-
-// ============================================================================
-// ANALYTICS INTERFACE
-// ============================================================================
-
-interface IAnalyticsEvent {
-  event: string;
-  [key: string]: any;
-}
-
-interface IAnalyticsConfig {
-  measurementId: string;
-  analyticsMeasurementId: string;
-  secondaryAnalyticsMeasurementId?: string;
-  anonymizeIp?: boolean;
-  debugMode?: boolean;
-  pageViewTimeout?: number;
-}
-
-// ============================================================================
-// MOCK ANALYTICS FOR TESTS
-// ============================================================================
-
-class MockAnalytics {
-  private events: IAnalyticsEvent[] = [];
-  private configs: any[] = [];
-  private consentUpdates: any[] = [];
-
-  trackEvent(eventName: string, parameters?: Record<string, any>) {
-    const event: IAnalyticsEvent = {
-      event: eventName,
-      ...parameters,
-    };
-    this.events.push(event);
-    console.log('[MOCK ANALYTICS] Event tracked:', event);
-  }
-
-  trackPageView(pageTitle?: string, pageLocation?: string) {
-    const event: IAnalyticsEvent = {
-      event: 'page_view',
-      ...buildPageViewParams(pageTitle, pageLocation),
-    };
-    this.events.push(event);
-    console.log('[MOCK ANALYTICS] Page view tracked:', event);
-  }
-
-  config(measurementId: string, config?: any) {
-    this.configs.push({ measurementId, config });
-    console.log('[MOCK ANALYTICS] Config set:', { measurementId, config });
-  }
-
-  consent(command: string, defaults: any) {
-    this.consentUpdates.push({ command, defaults });
-    console.log('[MOCK ANALYTICS] Consent updated:', { command, defaults });
-  }
-
-  getEvents() {
-    return [...this.events];
-  }
-
-  getConfigs() {
-    return [...this.configs];
-  }
-
-  getConsentUpdates() {
-    return [...this.consentUpdates];
-  }
-
-  clear() {
-    this.events = [];
-    this.configs = [];
-    this.consentUpdates = [];
-  }
-}
-
-// ============================================================================
-// DEVELOPMENT ANALYTICS (CONSOLE LOGGING)
-// ============================================================================
-
-class DevelopmentAnalytics {
-  trackEvent(eventName: string, parameters?: Record<string, any>) {
-    console.log('[DEV ANALYTICS] Event would be tracked:', {
-      event: eventName,
-      ...parameters,
-    });
-  }
-
-  trackPageView(pageTitle?: string, pageLocation?: string) {
-    console.log('[DEV ANALYTICS] Page view would be tracked:', {
-      event: 'page_view',
-      ...buildPageViewParams(pageTitle, pageLocation),
-    });
-  }
-
-  config(measurementId: string, config?: any) {
-    console.log('[DEV ANALYTICS] Config would be set:', {
-      measurementId,
-      config,
-    });
-  }
-
-  consent(command: string, defaults: any) {
-    console.log('[DEV ANALYTICS] Consent would be updated:', {
-      command,
-      defaults,
-    });
-  }
-}
-
-// ============================================================================
-// PRODUCTION ANALYTICS (REAL GTAG)
-// ============================================================================
-
-class ProductionAnalytics {
-  /**
-   * Push onto dataLayer. If the library has not replaced the stub yet,
-   * the command waits there and flushes in order when gtag.js starts.
-   */
-  private send(...args: any[]) {
-    sendGtagCommand(...args);
-  }
-
-  trackEvent(eventName: string, parameters?: Record<string, any>) {
-    this.send('event', eventName, parameters);
-  }
-
-  trackPageView(pageTitle?: string, pageLocation?: string) {
-    this.send('event', 'page_view', buildPageViewParams(pageTitle, pageLocation));
-  }
-
-  config(measurementId: string, config?: any) {
-    this.send('config', measurementId, config);
-  }
-
-  consent(command: string, defaults: any) {
-    this.send('consent', command, defaults);
-  }
-}
-
-// ============================================================================
-// ANALYTICS INSTANCE SELECTION
-// ============================================================================
-
-let analyticsInstance:
-  | MockAnalytics
-  | DevelopmentAnalytics
-  | ProductionAnalytics;
-
-if (isTestEnvironment) {
-  analyticsInstance = new MockAnalytics();
-  console.log('[ANALYTICS] Using mock analytics for test environment');
-} else if (isDevelopmentEnvironment) {
-  analyticsInstance = new DevelopmentAnalytics();
-  console.log('[ANALYTICS] Using development analytics (console logging)');
-} else if (isProductionEnvironment) {
-  analyticsInstance = new ProductionAnalytics();
-  console.log('[ANALYTICS] Using production analytics (real gtag)');
-} else {
-  // Fallback to development mode
-  analyticsInstance = new DevelopmentAnalytics();
-  console.log('[ANALYTICS] Unknown environment, using development analytics');
-}
-
-// ============================================================================
-// PUBLIC API
-// ============================================================================
-
-/**
- * Track an analytics event
- */
-export const trackEvent = (
-  eventName: string,
-  parameters?: Record<string, any>
-) => {
-  analyticsInstance.trackEvent(eventName, parameters);
-};
-
-/**
- * Track a page view
- */
-export const trackPageView = (pageTitle?: string, pageLocation?: string) => {
-  analyticsInstance.trackPageView(pageTitle, pageLocation);
-};
-
-/**
- * Configure analytics
- */
-export const configAnalytics = (measurementId: string, config?: any) => {
-  analyticsInstance.config(measurementId, config);
-};
-
-/**
- * Update consent settings
- */
-export const updateConsent = (command: string, defaults: any) => {
-  analyticsInstance.consent(command, defaults);
-};
-
-/**
- * Get mock analytics instance (for testing)
- */
-export const getMockAnalytics = (): MockAnalytics | null => {
-  if (isTestEnvironment && analyticsInstance instanceof MockAnalytics) {
-    return analyticsInstance;
-  }
-  return null;
-};
-
-/**
- * Clear mock analytics data (for testing)
- */
-export const clearMockAnalytics = () => {
-  if (isTestEnvironment && analyticsInstance instanceof MockAnalytics) {
-    analyticsInstance.clear();
-  }
-};
-
-/**
- * Check if analytics are mocked
- */
-export const isAnalyticsMocked = () => {
-  return isTestEnvironment || isDevelopmentEnvironment;
-};
-
-/**
- * Get current environment
- */
-export const getAnalyticsEnvironment = () => {
-  return {
-    isTest: isTestEnvironment,
-    isDevelopment: isDevelopmentEnvironment,
-    isProduction: isProductionEnvironment,
-  };
-};
+export {
+  DevelopmentAnalytics,
+  MockAnalytics,
+  ProductionAnalytics,
+  clearMockAnalytics,
+  configAnalytics,
+  dispatchEvent,
+  dispatchPageView,
+  getAnalyticsEnvironment,
+  getMockAnalytics,
+  isAnalyticsMocked,
+  trackEvent,
+  trackPageView,
+  trackTypedEvent,
+  updateConsent,
+} from '../lib/tracking/dispatch';
+export type {
+  IAnalyticsConfig,
+  IAnalyticsEvent,
+  ITrackTypedEventOptions,
+} from '../lib/tracking/dispatch';
 
 // ============================================================================
 // CONVERSION TRACKING HELPERS
@@ -274,12 +60,13 @@ const beaconTransport = (beacon?: boolean) =>
  * Email click. One GA4 contact event and one Ads conversion.
  * The address itself is never a parameter.
  */
-export const trackEmailConversion = (ctaLocation?: string) => {
-  trackEvent('contact_click', {
-    method: 'email',
-    ...(ctaLocation ? { cta_location: ctaLocation } : {}),
-  });
-  trackEvent('conversion', {
+export const trackEmailConversion = (ctaLocation?: CtaLocation) => {
+  const params: IContactClickParams = { method: 'email' };
+  if (ctaLocation) {
+    params.cta_location = ctaLocation;
+  }
+  trackTypedEvent(ANALYTICS_EVENTS.contactClick, params);
+  trackTypedEvent(ANALYTICS_EVENTS.conversion, {
     send_to: EMAIL_CONVERSION_LABEL,
     value: 1.0,
     currency: 'USD',
@@ -290,12 +77,13 @@ export const trackEmailConversion = (ctaLocation?: string) => {
  * Phone click. One GA4 contact event and one Ads conversion.
  * The number itself is never a parameter.
  */
-export const trackPhoneConversion = (ctaLocation?: string) => {
-  trackEvent('contact_click', {
-    method: 'phone',
-    ...(ctaLocation ? { cta_location: ctaLocation } : {}),
-  });
-  trackEvent('conversion', {
+export const trackPhoneConversion = (ctaLocation?: CtaLocation) => {
+  const params: IContactClickParams = { method: 'phone' };
+  if (ctaLocation) {
+    params.cta_location = ctaLocation;
+  }
+  trackTypedEvent(ANALYTICS_EVENTS.contactClick, params);
+  trackTypedEvent(ANALYTICS_EVENTS.conversion, {
     send_to: PHONE_CONVERSION_LABEL,
   });
 };
@@ -307,7 +95,7 @@ export const trackEnrollmentConversion = (
   conversionId?: string,
   beacon?: boolean
 ) => {
-  trackEvent('conversion', {
+  trackTypedEvent(ANALYTICS_EVENTS.conversion, {
     send_to: conversionId || ENROLLMENT_CONVERSION_LABEL,
     ...beaconTransport(beacon),
   });
@@ -319,10 +107,10 @@ export const trackEnrollmentConversion = (
  */
 export const trackEnrollmentSelect = (
   itemId: string,
-  ctaLocation: string,
+  ctaLocation: CtaLocation,
   options?: { conversionId?: string; beacon?: boolean }
 ) => {
-  trackEvent('select_content', {
+  trackTypedEvent(ANALYTICS_EVENTS.selectContent, {
     content_type: 'enrollment',
     item_id: itemId,
     cta_location: ctaLocation,
@@ -336,14 +124,14 @@ export const trackEnrollmentSelect = (
  * confirmation view is shown. A visit to /tour is not a conversion.
  */
 export const trackTourLeadConversion = () => {
-  trackEvent('conversion', {
+  trackTypedEvent(ANALYTICS_EVENTS.conversion, {
     send_to: TOUR_LEAD_CONVERSION_LABEL,
   });
 };
 
 /** In-site Book a Tour click. Not a lead. */
-export const trackBookTour = (ctaLocation: string) => {
-  trackEvent('select_content', {
+export const trackBookTour = (ctaLocation: CtaLocation) => {
+  trackTypedEvent(ANALYTICS_EVENTS.selectContent, {
     content_type: 'cta',
     cta_name: 'book_tour',
     cta_location: ctaLocation,
@@ -351,10 +139,38 @@ export const trackBookTour = (ctaLocation: string) => {
   });
 };
 
-/** First focus on a form. Not a key event. Callers fire this once per view. */
-export const trackFormStart = (formName: string) => {
-  trackEvent('form_start', { form_name: formName });
+/**
+ * Requested funnel name for a Book a Tour click.
+ * Sends the live `select_content` hit so historical reports stay intact.
+ */
+export const trackTourCtaClick = trackBookTour;
+
+/**
+ * First focus on a form. Not a key event.
+ * The once-key keeps React re-renders and a second focus from sending
+ * another `form_start` for the same form on this page lifetime.
+ */
+export const trackFormStart = (
+  formName: string,
+  options?: ITrackTypedEventOptions
+) => {
+  trackTypedEvent(
+    ANALYTICS_EVENTS.formStart,
+    { form_name: formName },
+    { onceKey: options?.onceKey ?? `form_start:${formName}` }
+  );
 };
+
+/** Requested funnel name for the first tour-form interaction. */
+export const trackTourFormStart = () => {
+  trackFormStart('tour');
+};
+
+/** Requested funnel name for a phone click. Same hit as `trackPhoneConversion`. */
+export const trackPhoneClick = trackPhoneConversion;
+
+/** Requested funnel name for an email click. Same hit as `trackEmailConversion`. */
+export const trackEmailClick = trackEmailConversion;
 
 // ============================================================================
 // WEB VITALS TRACKING
@@ -364,17 +180,10 @@ export const trackFormStart = (formName: string) => {
  * Track Web Vitals
  */
 export const trackWebVitals = (name: string, value: number) => {
-  trackEvent('web_vitals', {
+  trackTypedEvent(ANALYTICS_EVENTS.webVitals, {
     event_category: 'Web Vitals',
     event_label: name,
     value: Math.round(name === 'CLS' ? value * 1000 : value),
     non_interaction: true,
   });
 };
-
-// ============================================================================
-// EXPORT TYPES
-// ============================================================================
-
-export type { IAnalyticsEvent, IAnalyticsConfig };
-export { MockAnalytics, DevelopmentAnalytics, ProductionAnalytics };

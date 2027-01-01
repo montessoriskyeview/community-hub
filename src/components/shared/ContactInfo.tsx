@@ -1,5 +1,6 @@
 import { Link as RouterLink } from 'react-router-dom';
 
+import { trackEmailClick, trackPhoneClick } from '../../utils/analytics';
 import { ContentContainer } from './ContentContainer';
 import { Typography } from './Typography';
 import { EnrollmentButtons } from './EnrollmentButtons';
@@ -99,6 +100,7 @@ export const ContactInfo = () => {
       >
         <a
           href={createPhoneLink()}
+          onClick={() => trackPhoneClick('contact')}
           style={contactLinkStyle}
           onMouseEnter={e => {
             e.currentTarget.style.textDecoration = 'underline';
@@ -114,6 +116,7 @@ export const ContactInfo = () => {
       <Typography variant="body1">
         <a
           href={createEmailLink()}
+          onClick={() => trackEmailClick('contact')}
           style={contactLinkStyle}
           onMouseEnter={e => {
             e.currentTarget.style.textDecoration = 'underline';

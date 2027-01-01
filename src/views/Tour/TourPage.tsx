@@ -11,10 +11,10 @@ import {
   privacySentence,
 } from '../../config/publicCopy';
 import {
-  trackEvent,
-  trackFormStart,
   trackPhoneConversion,
+  trackTourFormStart,
   trackTourLeadConversion,
+  trackTypedEvent,
 } from '../../utils/analytics';
 import { TOUR_SUBMIT_EVENT, tourSubmitParams } from '../../tour/analytics';
 import { TourSubmitError, submitTourRequest } from '../../tour/api';
@@ -83,7 +83,7 @@ const TourPage = () => {
       return;
     }
     formStarted.current = true;
-    trackFormStart('tour');
+    trackTourFormStart();
   };
 
   useEffect(() => {
@@ -206,7 +206,7 @@ const TourPage = () => {
     setSubmitting(true);
     return submitTourRequest(request)
       .then(() => {
-        trackEvent(TOUR_SUBMIT_EVENT, tourSubmitParams(request));
+        trackTypedEvent(TOUR_SUBMIT_EVENT, tourSubmitParams(request));
         if (!tourLeadSent.current) {
           tourLeadSent.current = true;
           trackTourLeadConversion();
